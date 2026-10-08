@@ -1,0 +1,60 @@
+# EXACT environment lock for the Phase 1 experiments.
+#
+# requirements.txt carries floor constraints (>=) and is what you install
+# from. This file is what the experiments actually ran against, captured at
+# the protocol freeze. The two are not interchangeable: a floor constraint
+# reproduces an install, only a pin reproduces a result.
+#
+# Captured      : 2026-10-08
+# Python        : 3.13.3
+# Platform      : Windows-11-10.0.26200-SP0
+# Processor     : AMD64 Family 23 Model 104 Stepping 1, AuthenticAMD
+# Cores         : 8 physical / 16 logical
+# RAM           : 6.3 GB
+# CUDA available: False
+#
+# Regenerate with:  .venv/Scripts/python.exe -m pip freeze
+# Do NOT regenerate once the sweep has begun -- a changed dependency mid-run
+# invalidates the comparison between arms that ran before and after it.
+
+annotated-doc==0.0.5
+annotated-types==0.8.0
+anyio==4.14.2
+charset-normalizer==3.4.9
+click==8.4.2
+colorama==0.4.6
+defusedxml==0.7.1
+fastapi==0.141.1
+filelock==3.32.2
+fsspec==2026.7.0
+h11==0.16.0
+httptools==0.8.0
+idna==3.18
+itsdangerous==2.2.0
+Jinja2==3.1.6
+lxml==6.1.2
+MarkupSafe==3.0.3
+mpmath==1.3.0
+networkx==3.6.1
+numpy==2.5.1
+pillow==12.3.0
+psutil==7.2.2
+pydantic==2.13.4
+pydantic_core==2.46.4
+pydicom==3.0.2
+pypdf==6.19.0
+python-dotenv==1.2.2
+python-multipart==0.0.32
+PyYAML==6.0.3
+reportlab==5.0.0
+scipy==1.18.1
+setuptools==83.0.0
+starlette==1.3.1
+sympy==1.14.0
+torch==2.13.0
+torchvision==0.28.0
+typing-inspection==0.4.2
+typing_extensions==4.16.0
+uvicorn==0.52.1
+watchfiles==1.2.0
+websockets==17.0.1
