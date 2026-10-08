@@ -1,0 +1,11 @@
+subject,n_slices,n_annotated,height,width,dtype,annotated_cols_min,annotated_cols_max,all_nan_cols,fluid_px,annotated_px,lesion_prevalence_pct,empty_annotated_slices,inter_grader_mean_dice,inter_grader_n_scored,inter_grader_n_both_empty
+Subject_01,61,11,496,768,uint8,768,768,0,79466,4190208,1.8965,2,0.5211,11,0
+Subject_02,61,11,496,768,uint8,768,768,0,11966,4190208,0.2856,4,0.5083,7,4
+Subject_03,61,11,496,768,uint8,768,768,0,4849,4190208,0.1157,6,0.3427,8,3
+Subject_04,61,11,496,768,uint8,768,768,0,39084,4190208,0.9327,2,0.431,10,1
+Subject_05,61,11,496,768,uint8,768,768,0,88941,4190208,2.1226,1,0.5686,11,0
+Subject_06,61,11,496,768,uint8,768,768,0,50845,4190208,1.2134,1,0.639,10,1
+Subject_07,61,11,496,768,uint8,768,768,0,7556,4190208,0.1803,7,0.5539,4,7
+Subject_08,61,11,496,768,uint8,768,768,0,12460,4190208,0.2974,3,0.413,9,2
+Subject_09,61,11,496,768,uint8,768,768,0,4352,4190208,0.1039,4,0.3659,11,0
+Subject_10,61,11,496,768,uint8,768,768,0,46633,4190208,1.1129,2,0.5951,10,1

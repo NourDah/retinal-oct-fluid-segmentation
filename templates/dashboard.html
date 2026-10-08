@@ -1,0 +1,198 @@
+{% extends "base.html" %}
+{% block nav_dashboard %}active{% endblock %}
+{% block title %}Dashboard &middot; OCT Segmentation Platform{% endblock %}
+
+{% block content %}
+{% include "_device_panel.html" %}
+
+<div class="row g-4">
+  <!-- Upload: available to every signed-in user -->
+  <div class="{{ 'col-lg-5' if user.is_admin else 'col-12' }}">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-cloud-upload"></i> Upload OCT Volume
+      </div>
+      <div class="card-body">
+        <form id="upload-form" enctype="multipart/form-data">
+          <div class="mb-3">
+            <label class="form-label">Volume files</label>
+            <input class="form-control" type="file" name="files" id="upload-files" multiple required>
+            <div class="form-text">
+              DICOM series (select all files), a multi-frame <code>.dcm</code>,
+              a PNG/JPG/TIFF B-scan stack, a <code>.npy</code> volume, or a <code>.zip</code>.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Display name <span class="text-muted">(optional)</span></label>
+            <input class="form-control" type="text" name="display_name" id="upload-name"
+                   placeholder="e.g. Patient 001 OD">
+          </div>
+          <button class="btn btn-primary w-100" type="submit" id="upload-submit">
+            <i class="bi bi-upload"></i> Upload
+          </button>
+          <div class="progress mt-3 d-none" id="upload-progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" style="width: 100%">
+              Uploading&hellip;
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {# Training is a governance action, not a clinical one -- admins only.
+     Hiding it here is presentation; POST /train is guarded independently
+     in app/routes/train.py, which is what actually enforces this. #}
+  {% if user.is_admin %}
+  <!-- Training -->
+  <div class="col-lg-7">
+    <div class="card shadow-sm h-100">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-cpu"></i> Start Training Job
+      </div>
+      <div class="card-body">
+        <form id="train-form">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label">Model name</label>
+              <input class="form-control" name="model_name" id="train-model-name" value="oct_unet" required>
+              <div class="form-text">Checkpoints save to <code>models/{name}/{version}/</code>.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Epochs</label>
+              <input class="form-control" type="number" name="epochs" id="train-epochs" value="5" min="1" max="500">
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Batch size</label>
+              <input class="form-control" type="number" name="batch_size" id="train-batch"
+                     placeholder="{{ settings.batch_size }}" min="1">
+              <div class="form-text">Blank = auto</div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Dataset root</label>
+              <input class="form-control" name="data_root" id="train-data-root" placeholder="sample_data">
+              <div class="form-text">Needs <code>images/</code> and <code>masks/</code> subfolders.</div>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Compute mode</label>
+              <select class="form-select" id="train-mode">
+                <option value="">Auto ({{ settings.compute_mode }})</option>
+                <option value="2D">2D</option>
+                <option value="2.5D">2.5D</option>
+                <option value="3D">3D</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">Encoder</label>
+              <select class="form-select" id="train-encoder">
+                <option value="">Auto ({{ settings.encoder_name }})</option>
+                <option value="resnet18">ResNet18</option>
+                <option value="resnet50">ResNet50</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn btn-success w-100 mt-3" type="submit">
+            <i class="bi bi-play-fill"></i> Start Training
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+
+  <!-- Uploads list -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-folder2-open"></i> Uploaded Volumes</span>
+        <span class="badge bg-secondary" id="uploads-count">{{ uploads | length }}</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr><th>Name</th><th>Slices</th><th>Size</th><th>Uploaded</th><th></th></tr>
+          </thead>
+          <tbody id="uploads-tbody">
+            {% for u in uploads %}
+            <tr data-volume-id="{{ u.volume_id }}">
+              <td class="text-truncate" style="max-width: 200px" title="{{ u.volume_id }}">{{ u.display_name }}</td>
+              <td>{{ u.num_slices }}</td>
+              <td class="small text-muted">{{ u.width }}&times;{{ u.height }}</td>
+              <td class="small text-muted">{{ u.uploaded_at[:16] | replace('T', ' ') }}</td>
+              <td class="text-end">
+                <a class="btn btn-sm btn-outline-primary" href="/reports?volume={{ u.volume_id }}"
+                   title="Run inference"><i class="bi bi-play"></i></a>
+                <button class="btn btn-sm btn-outline-danger btn-delete-upload"
+                        data-volume-id="{{ u.volume_id }}" title="Delete"><i class="bi bi-trash"></i></button>
+              </td>
+            </tr>
+            {% else %}
+            <tr id="uploads-empty"><td colspan="5" class="text-center text-muted py-4">
+              No volumes yet. Upload one above, or generate demo data with
+              <code>python scripts/generate_demo_data.py</code>.
+            </td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {% if user.is_admin %}
+  <!-- Jobs list -->
+  <div class="col-lg-6">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-list-task"></i> Training Jobs</span>
+        <span class="small text-muted">auto-refreshing</span>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-sm table-hover mb-0 align-middle">
+          <thead class="table-light">
+            <tr><th>Model</th><th>Config</th><th>Progress</th><th>Loss</th><th>Dice</th><th>Status</th></tr>
+          </thead>
+          <tbody id="jobs-tbody">
+            <tr id="jobs-empty"><td colspan="6" class="text-center text-muted py-4">No training jobs yet.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  {% endif %}
+
+  <!-- Models -->
+  <div class="col-12">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-box-seam"></i> Trained Models
+      </div>
+      <div class="card-body p-0">
+        <div class="table-responsive">
+          <table class="table table-sm table-hover mb-0 align-middle">
+            <thead class="table-light">
+              <tr>
+                <th>Model</th><th>Version</th><th>Mode</th><th>Encoder</th>
+                <th>Epoch</th><th>Val Dice</th><th>Size</th><th>Status</th><th></th>
+              </tr>
+            </thead>
+            <tbody id="models-tbody">
+              <tr id="models-empty"><td colspan="9" class="text-center text-muted py-4">
+                No trained models yet. Start a training job above, or create a stub checkpoint with
+                <code>python scripts/make_stub_checkpoint.py</code>.
+              </td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  OCT.initDashboard();
+</script>
+{% endblock %}

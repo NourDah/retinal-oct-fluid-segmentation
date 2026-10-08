@@ -1,0 +1,1026 @@
+{
+  "generated_utc": "2026-10-06T17:45:31.240940+00:00",
+  "archive": null,
+  "subjects": [
+    {
+      "subject": "Subject_01",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        10,
+        15,
+        20,
+        25,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 79466,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 1.8965,
+      "empty_annotated_slices": 2,
+      "inter_grader_mean_dice": 0.5211,
+      "inter_grader_n_scored": 11,
+      "inter_grader_n_both_empty": 0,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 10,
+          "fluid_px": 538,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 15,
+          "fluid_px": 2484,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 20,
+          "fluid_px": 4106,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 25,
+          "fluid_px": 10519,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 14718,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 21651,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 32,
+          "fluid_px": 17545,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 35,
+          "fluid_px": 7651,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 40,
+          "fluid_px": 254,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 45,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 50,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_02",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        10,
+        15,
+        20,
+        25,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 11966,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 0.2856,
+      "empty_annotated_slices": 4,
+      "inter_grader_mean_dice": 0.5083,
+      "inter_grader_n_scored": 7,
+      "inter_grader_n_both_empty": 4,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 10,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 15,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 20,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 25,
+          "fluid_px": 1947,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 2871,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 2672,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 32,
+          "fluid_px": 929,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 35,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 40,
+          "fluid_px": 1110,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 45,
+          "fluid_px": 845,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 50,
+          "fluid_px": 1592,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_03",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        10,
+        15,
+        20,
+        25,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 4849,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 0.1157,
+      "empty_annotated_slices": 6,
+      "inter_grader_mean_dice": 0.3427,
+      "inter_grader_n_scored": 8,
+      "inter_grader_n_both_empty": 3,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 10,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 15,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 20,
+          "fluid_px": 467,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 25,
+          "fluid_px": 899,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 1766,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 693,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 32,
+          "fluid_px": 1024,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 35,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 40,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 45,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 50,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_04",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        6,
+        11,
+        16,
+        21,
+        24,
+        26,
+        28,
+        31,
+        36,
+        41,
+        46
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 39084,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 0.9327,
+      "empty_annotated_slices": 2,
+      "inter_grader_mean_dice": 0.431,
+      "inter_grader_n_scored": 10,
+      "inter_grader_n_both_empty": 1,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 6,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 11,
+          "fluid_px": 1552,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 16,
+          "fluid_px": 1971,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 21,
+          "fluid_px": 3913,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 24,
+          "fluid_px": 6973,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 26,
+          "fluid_px": 11326,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 7993,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 31,
+          "fluid_px": 3031,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 36,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 41,
+          "fluid_px": 859,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 46,
+          "fluid_px": 1466,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_05",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        8,
+        13,
+        18,
+        23,
+        26,
+        28,
+        30,
+        33,
+        38,
+        43,
+        48
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 88941,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 2.1226,
+      "empty_annotated_slices": 1,
+      "inter_grader_mean_dice": 0.5686,
+      "inter_grader_n_scored": 11,
+      "inter_grader_n_both_empty": 0,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 8,
+          "fluid_px": 464,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 13,
+          "fluid_px": 5658,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 18,
+          "fluid_px": 8014,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 23,
+          "fluid_px": 12878,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 26,
+          "fluid_px": 17195,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 17283,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 15242,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 33,
+          "fluid_px": 8014,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 38,
+          "fluid_px": 2975,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 43,
+          "fluid_px": 1218,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 48,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_06",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        10,
+        15,
+        20,
+        25,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 50845,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 1.2134,
+      "empty_annotated_slices": 1,
+      "inter_grader_mean_dice": 0.639,
+      "inter_grader_n_scored": 10,
+      "inter_grader_n_both_empty": 1,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 10,
+          "fluid_px": 354,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 15,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 20,
+          "fluid_px": 2172,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 25,
+          "fluid_px": 5191,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 7394,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 10186,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 32,
+          "fluid_px": 8659,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 35,
+          "fluid_px": 8173,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 40,
+          "fluid_px": 4215,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 45,
+          "fluid_px": 3477,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 50,
+          "fluid_px": 1024,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_07",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        11,
+        16,
+        21,
+        26,
+        29,
+        31,
+        33,
+        36,
+        41,
+        46,
+        51
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 7556,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 0.1803,
+      "empty_annotated_slices": 7,
+      "inter_grader_mean_dice": 0.5539,
+      "inter_grader_n_scored": 4,
+      "inter_grader_n_both_empty": 7,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 11,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 16,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 21,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 26,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 29,
+          "fluid_px": 864,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 31,
+          "fluid_px": 3008,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 33,
+          "fluid_px": 3324,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 36,
+          "fluid_px": 360,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 41,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 46,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 51,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_08",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        8,
+        13,
+        18,
+        23,
+        26,
+        28,
+        30,
+        33,
+        38,
+        43,
+        48
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 12460,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 0.2974,
+      "empty_annotated_slices": 3,
+      "inter_grader_mean_dice": 0.413,
+      "inter_grader_n_scored": 9,
+      "inter_grader_n_both_empty": 2,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 8,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 13,
+          "fluid_px": 212,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 18,
+          "fluid_px": 3113,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 23,
+          "fluid_px": 3309,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 26,
+          "fluid_px": 1348,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 862,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 2024,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 33,
+          "fluid_px": 1305,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 38,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 43,
+          "fluid_px": 287,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 48,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_09",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        10,
+        15,
+        20,
+        25,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 4352,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 0.1039,
+      "empty_annotated_slices": 4,
+      "inter_grader_mean_dice": 0.3659,
+      "inter_grader_n_scored": 11,
+      "inter_grader_n_both_empty": 0,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 10,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 15,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 20,
+          "fluid_px": 917,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 25,
+          "fluid_px": 605,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 750,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 634,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 32,
+          "fluid_px": 608,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 35,
+          "fluid_px": 759,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 40,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 45,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 50,
+          "fluid_px": 79,
+          "annotated_px": 380928
+        }
+      ]
+    },
+    {
+      "subject": "Subject_10",
+      "n_slices": 61,
+      "n_annotated": 11,
+      "annotated_indices": [
+        10,
+        15,
+        20,
+        25,
+        28,
+        30,
+        32,
+        35,
+        40,
+        45,
+        50
+      ],
+      "height": 496,
+      "width": 768,
+      "dtype": "uint8",
+      "fluid_px": 46633,
+      "annotated_px": 4190208,
+      "lesion_prevalence_pct": 1.1129,
+      "empty_annotated_slices": 2,
+      "inter_grader_mean_dice": 0.5951,
+      "inter_grader_n_scored": 10,
+      "inter_grader_n_both_empty": 1,
+      "mat_keys": [
+        "automaticFluidDME",
+        "automaticLayersDME",
+        "automaticLayersNormal",
+        "images",
+        "manualFluid1",
+        "manualFluid2",
+        "manualLayers1",
+        "manualLayers2"
+      ],
+      "annotated_cols_min": 768,
+      "annotated_cols_max": 768,
+      "all_nan_cols": 0,
+      "annotated_col_first": 0,
+      "annotated_col_last": 767,
+      "margin_is_edge_contiguous": true,
+      "scattered_nan_px": 0,
+      "_per_slice": [
+        {
+          "slice": 10,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 15,
+          "fluid_px": 0,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 20,
+          "fluid_px": 1413,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 25,
+          "fluid_px": 3600,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 28,
+          "fluid_px": 5315,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 30,
+          "fluid_px": 6765,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 32,
+          "fluid_px": 9515,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 35,
+          "fluid_px": 7456,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 40,
+          "fluid_px": 7521,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 45,
+          "fluid_px": 3544,
+          "annotated_px": 380928
+        },
+        {
+          "slice": 50,
+          "fluid_px": 1504,
+          "annotated_px": 380928
+        }
+      ]
+    }
+  ]
+}

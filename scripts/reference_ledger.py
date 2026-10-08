@@ -1,0 +1,633 @@
+"""Gate 1: the reference-verification ledger.
+
+The supervisor's requirement: for every reference in the literature review,
+check the authors, title, year, venue, volume, pages and DOI against the
+primary publication; record the dataset and device, the task, the
+architecture and baseline, the reported metrics and any accuracy, memory,
+robustness or generalisation claim; and state whether the paper genuinely
+supports what the review says about it. Revise or remove every unsupported
+claim.
+
+    python scripts/reference_ledger.py            # write audit/reference_ledger.{json,csv}
+    python scripts/reference_ledger.py --summary  # print the verdict counts
+
+HOW THE VERDICTS ARE ASSIGNED
+-----------------------------
+Two things are verified separately, because they fail separately. A citation
+can be bibliographically perfect and still be attached to a claim the paper
+does not make -- which is the failure mode that matters for a review.
+
+    bib     the bibliographic record, checked against Crossref, the
+            publisher's record, or the DOI itself.
+    claim   what the review asserts about the paper's content.
+
+and each gets one of:
+
+    verified    checked against a primary or publisher record and correct
+    corrected   checked and found wrong; the correction is recorded here
+    unsupported the source does not say this, or does not exist
+    unverified  not checkable from the access available -- see below
+
+UNVERIFIED IS A RESULT, NOT A GAP
+----------------------------------
+Several content claims are quantitative figures from IEEE conference and
+journal papers behind a paywall with no author copy and no accessible
+abstract. Their bibliographic records verify cleanly; the numbers quoted from
+them do not. Recording that honestly is the point of the ledger: an
+"unverified" row tells the reader exactly which sentences in the review rest
+on an unchecked figure, and what access would settle it. Guessing, or
+treating a confirmed DOI as if it confirmed the sentence attached to it,
+would defeat the exercise.
+
+Every such row names what is needed, so the list doubles as the request to
+put to a university library.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+VERIFIED_UTC = "2026-10-08"
+
+# ---------------------------------------------------------------------------
+# The ledger. One entry per reference in "literature review - corrected.docx",
+# plus the two cited in-text but absent from the reference list, plus the
+# dataset citation the review is missing entirely.
+# ---------------------------------------------------------------------------
+LEDGER: list[dict] = [
+    {
+        "key": "Chiu2015",
+        "as_cited": ("Chiu, S. J., et al. (2015). Kernel regression based segmentation "
+                      "of optical coherence tomography images with diabetic macular "
+                      "edema. Biomedical Optics Express, 6(4), 1172-1194."),
+        "bib": "verified",
+        "doi": "10.1364/BOE.6.001172",
+        "authors_verified": ("Chiu, S. J., Allingham, M. J., Mettu, P. S., Cousins, "
+                              "S. W., Izatt, J. A., & Farsiu, S."),
+        "venue_verified": "Biomedical Optics Express, 6(4), 1172-1194",
+        "dataset_device": "Duke DME cohort, 10 subjects, Heidelberg Spectralis",
+        "task": "segmentation (8 retinal layers + fluid)",
+        "architecture": "kernel regression classification + graph theory / dynamic programming",
+        "metrics": "layer boundary error in pixels; fluid Dice against two graders",
+        "claim": "verified",
+        "review_says": ("kernel regression + graph search on Duke DME; interpretable but "
+                         "struggles with low contrast and fluid-induced deformation"),
+        "notes": ("The only reference this project verifies independently rather than "
+                   "bibliographically: scripts/audit_duke.py and "
+                   "scripts/verify_conversion.py read the actual distributed archive. "
+                   "10 subjects, 61 B-scans each, 11 annotated per subject, two graders, "
+                   "inter-grader Dice 0.4939 -- all confirmed from the data. Crossref "
+                   "carries only the first page; the 1172-1194 range is consistent "
+                   "across the publisher record and secondary sources."),
+        "action": "none",
+    },
+    {
+        "key": "DeFauw2018",
+        "as_cited": ("De Fauw, J., et al. (2018). Clinically applicable deep learning "
+                      "for diagnosis and referral in retinal disease. Nature Medicine, "
+                      "24(9), 1342-1350."),
+        "bib": "verified",
+        "doi": "10.1038/s41591-018-0107-6",
+        "authors_verified": ("De Fauw, J., Ledsam, J. R., Romera-Paredes, B., Nikolov, "
+                              "S., Tomasev, N., et al."),
+        "venue_verified": "Nature Medicine, 24(9), 1342-1350",
+        "dataset_device": "Moorfields OCT cohort; Topcon 3D OCT (and a Spectralis transfer set)",
+        "task": "segmentation then classification (two stage)",
+        "architecture": "3D U-Net segmentation network + 3D classification network",
+        "metrics": "referral decision accuracy vs retina specialists; segmentation agreement",
+        "claim": "verified",
+        "review_says": ("two-stage architecture on 3D OCT; first network produces a tissue "
+                         "map, second produces referral urgency; establishes the role of "
+                         "explicit structural segmentation in interpretability"),
+        "notes": "Accurate as stated.",
+        "action": "none",
+    },
+    {
+        "key": "Kermany2018",
+        "as_cited": ("Kermany, D. S., et al. (2018). Identifying Medical Diagnoses and "
+                      "Treatable Diseases by Image-Based Deep Learning. Cell, 172(5), "
+                      "1122-1131."),
+        "bib": "corrected",
+        "doi": "10.1016/j.cell.2018.02.010",
+        "authors_verified": "Kermany, D. S., Goldbaum, M., Cai, W., et al.",
+        "venue_verified": "Cell, 172(5), 1122-1131.e9",
+        "dataset_device": "OCT2017 / UCSD, 108,312 B-scans; Heidelberg Spectralis",
+        "task": "classification (CNV, DME, drusen, normal)",
+        "architecture": "ImageNet-pretrained **Inception-v3**, transfer learning",
+        "metrics": "96.6% accuracy, 97.8% sensitivity, 97.4% specificity, AUC 99.9%",
+        "claim": "unsupported",
+        "review_says": ("transfer learning via fine-tuned **VGG16** models achieving "
+                         ">96% accuracy"),
+        "notes": ("The architecture is wrong. Kermany et al. used Inception-v3 pretrained "
+                   "on ImageNet, not VGG16. In comparative studies on the same task VGG16 "
+                   "reaches about 93.9%, so the error also misattributes the headline "
+                   "figure to the weaker architecture. The >96% accuracy claim itself is "
+                   "correct (96.6%). The same error is repeated in the summary table, "
+                   "which lists 'VGG16 / Custom CNN' for this row. Page range should carry "
+                   "the .e9 extent."),
+        "action": ("Replace 'VGG16' with 'Inception-v3' in section 2.2 AND in the summary "
+                    "table row 'Standard CNNs'."),
+    },
+    {
+        "key": "Bogunovic2019",
+        "as_cited": ("Bogunović, H., et al. (2019). RETOUCH: The Retinal OCT Fluid "
+                      "Detection and Segmentation Benchmark and Challenge. IEEE "
+                      "Transactions on Medical Imaging, 38(8), 1858-1874."),
+        "bib": "verified",
+        "doi": "10.1109/TMI.2019.2901398",
+        "authors_verified": ("Bogunović, H., Venhuizen, F., Klimscha, S., Apostolopoulos, "
+                              "S., et al. (31 authors)"),
+        "venue_verified": "IEEE Transactions on Medical Imaging, 38(8), 1858-1874",
+        "dataset_device": ("RETOUCH: 112 volumes, three vendors -- Cirrus (Zeiss), "
+                            "Spectralis (Heidelberg), T-1000/T-2000 (Topcon)"),
+        "task": "detection and segmentation of IRF, SRF, PED",
+        "architecture": "challenge benchmark across 8 participating teams",
+        "metrics": "per-fluid Dice, absolute volume difference, detection AUC",
+        "claim": "corrected",
+        "review_says": ("multi-vendor benchmark; detection approached inter-observer "
+                         "agreement; PED segmented more consistently than SRF and IRF; "
+                         "a method using no denoising was robust to speckle; the paper "
+                         "makes no statement about GPU memory or VRAM"),
+        "notes": ("The body text was corrected in a previous revision and is now accurate. "
+                   "The error SURVIVES in the summary table, where the 'Segmentation "
+                   "Models' row still lists 'high VRAM footprint' as a limitation of this "
+                   "group. The paper contains no mention of VRAM, GPU or memory, so that "
+                   "cell is unsupported. It also reports robustness to speckle, the "
+                   "opposite of what a 'vendor dependency / speckle sensitivity' framing "
+                   "implies."),
+        "action": ("Delete 'high VRAM footprint' from the summary-table 'Major Limitation' "
+                    "cell for the Segmentation Models row, or move it to the gap analysis "
+                    "where it is this thesis's own observation and not attributed to any "
+                    "cited paper."),
+    },
+    {
+        "key": "Venhuizen2018",
+        "as_cited": ("Venhuizen, F., et al. (2018). Robust automated segmentation of "
+                      "fluid bodies in retinal OCT using deep learning. Biomedical "
+                      "Optics Express, 9(4), 1545-1561."),
+        "bib": "corrected",
+        "doi": "10.1364/BOE.9.001545",
+        "authors_verified": ("Venhuizen, F. G., van Ginneken, B., Liefers, B., van Asten, "
+                              "F., Schreur, V., Fauser, S., Hoyng, C., Theelen, T., "
+                              "& Sánchez, C. I."),
+        "venue_verified": ("Deep learning approach for the detection and quantification "
+                            "of intraretinal cystoid fluid in multivendor optical "
+                            "coherence tomography. Biomedical Optics Express, 9(4), "
+                            "1545-1569"),
+        "dataset_device": "multivendor SD-OCT (per the title and abstract)",
+        "task": "segmentation and quantification of intraretinal cystoid fluid",
+        "architecture": "cascade of neural networks incorporating retinal anatomy priors",
+        "metrics": "unverified -- full text not accessible",
+        "claim": "unverified",
+        "review_says": ("evaluated intraretinal cystoid fluid detection across Heidelberg, "
+                         "Topcon and Cirrus; addressed scanner variability and volumetric "
+                         "quantification consistency"),
+        "notes": ("TITLE IS WRONG. The cited title does not belong to this paper. The "
+                   "actual title is 'Deep learning approach for the detection and "
+                   "quantification of intraretinal cystoid fluid in multivendor optical "
+                   "coherence tomography'. The page range is also wrong: 1545-1569, not "
+                   "1545-1561. Multivendor scope is confirmed by the title and abstract; "
+                   "the specific list of three vendors is plausible but was not confirmed "
+                   "-- the OSA full text and the PMC copy are both behind interstitials."),
+        "action": ("Replace the title and the page range. Either confirm the three named "
+                    "vendors against the full text or soften to 'multiple vendors'."),
+    },
+    {
+        "key": "Rabbani2021",
+        "as_cited": ("Rabbani, H., et al. (2021). Fully convolutional networks for "
+                      "multi-class retinal fluid segmentation in OCT images. Journal of "
+                      "Biophotonics, 14(3), e202000211."),
+        "bib": "unsupported",
+        "doi": "10.1002/jbio.202000211 -- DOES NOT RESOLVE (Crossref 404)",
+        "authors_verified": "none -- no such publication located",
+        "venue_verified": "none",
+        "dataset_device": "n/a",
+        "task": "n/a",
+        "architecture": "n/a",
+        "metrics": "n/a",
+        "claim": "unsupported",
+        "review_says": ("a cascaded pipeline using ENet and U-Net to isolate a region of "
+                         "interest and segment intraretinal and subretinal fluid across "
+                         "public datasets"),
+        "notes": ("This reference could not be located in any form. The DOI returns 404 "
+                   "from Crossref; no paper of that title appears in Crossref or in a "
+                   "general search; and Hossein Rabbani has no Journal of Biophotonics "
+                   "2021 paper matching it. The content the review describes -- a cascade "
+                   "where a first ENet extracts the ILM-to-Bruch's-membrane region of "
+                   "interest and a second segments fluid within it -- belongs to a "
+                   "DIFFERENT work by DIFFERENT authors: Loizillon, S., Meurée, C., "
+                   "Breuil, C., Faucon, T., & Lambert, A. (2021), 'Deep-learning based "
+                   "retinal fluid segmentation in optical coherence tomography images "
+                   "using a cascade of ENets', bioRxiv 10.1101/2021.09.24.461713 -- a "
+                   "preprint, not a peer-reviewed article."),
+        "action": ("REMOVE this reference. If the ENet-cascade content is wanted, cite "
+                    "Loizillon et al. (2021) and label it a preprint; a narrative review "
+                    "may cite a preprint, but it must say so. Otherwise replace with a "
+                    "peer-reviewed multi-class fluid segmentation paper -- e.g. Rasti et "
+                    "al. (2023), RetiFluidNet, IEEE TMI 42(5), 1413-1423, "
+                    "10.1109/TMI.2022.3228285, which is genuinely by this group and "
+                    "genuinely on this topic."),
+    },
+    {
+        "key": "Cao2022",
+        "as_cited": ("Cao, H., Wang, Y., Chen, J., Jiang, D., Zhang, X., Tian, Q., & "
+                      "Wang, M. (2022). Swin-Unet: Unet-like Pure Transformer for Medical "
+                      "Image Segmentation. In Computer Vision - ECCV 2022 Workshops "
+                      "(pp. 205-218)."),
+        "bib": "verified",
+        "doi": "10.1007/978-3-031-25066-8_9",
+        "authors_verified": ("Cao, H., Wang, Y., Chen, J., Jiang, D., Zhang, X., "
+                              "Tian, Q., & Wang, M."),
+        "venue_verified": ("Lecture Notes in Computer Science, Computer Vision - ECCV "
+                            "2022 Workshops, pp. 205-218 (proceedings volume published 2023)"),
+        "dataset_device": "Synapse multi-organ CT; ACDC cardiac MRI -- no OCT",
+        "task": "segmentation",
+        "architecture": "pure Swin Transformer U-shaped encoder-decoder with skip connections",
+        "metrics": "Dice and Hausdorff distance on Synapse and ACDC",
+        "claim": "verified",
+        "review_says": ("a U-shaped encoder-decoder of Swin Transformer blocks; explicitly "
+                         "noted as general medical-image segmentation on CT and MRI, not "
+                         "an OCT study, cited as architectural background"),
+        "notes": ("The reference list entry is correct, including the author order. The "
+                   "BODY TEXT of section 2.3 still introduces it as 'Wang et al. (2022)', "
+                   "and the summary table also lists 'Wang et al. (2022)' -- both "
+                   "inconsistent with the corrected list entry, and both pointing the "
+                   "reader at the wrong surname. The caveat that it is a CT/MRI paper is "
+                   "present and correct. The proceedings volume carries a 2023 "
+                   "publication date; citing it as 2022 after the workshop is conventional "
+                   "and acceptable, but should be consistent."),
+        "action": ("Change 'Wang et al. (2022)' to 'Cao et al. (2022)' in section 2.3 and "
+                    "in the summary table."),
+    },
+    {
+        "key": "Wang2023",
+        "as_cited": ("Wang, H., et al. (2023). OCTFormer: An efficient hierarchical "
+                      "transformer network specialized for retinal optical coherence "
+                      "tomography image recognition. IEEE Transactions on "
+                      "Instrumentation and Measurement, 72."),
+        "bib": "corrected",
+        "doi": "10.1109/TIM.2023.3329106",
+        "authors_verified": ("Wang, H., Guo, X., Song, K., Sun, M., Shao, Y., Xue, S., "
+                              "Zhang, H., & Zhang, T."),
+        "venue_verified": ("IEEE Transactions on Instrumentation and Measurement, 72, "
+                            "1-17 (article 5024617)"),
+        "dataset_device": "unverified -- paywalled",
+        "task": "classification ('image recognition' per the title)",
+        "architecture": "hierarchical transformer with OCT multi-head self-attention blocks",
+        "metrics": "unverified -- the 98.60% figure could not be checked",
+        "claim": "unverified",
+        "review_says": ("OMHSA blocks embedding convolutional inductive bias into a "
+                         "hierarchical transformer; 98.60% accuracy; model compression for "
+                         "point-of-care deployment"),
+        "notes": ("Bibliographic record confirmed via Crossref. The page range (1-17) is "
+                   "missing from the citation. The accuracy figure and the compression "
+                   "claim are behind IEEE Xplore with no author copy found, so neither "
+                   "the number nor the dataset it was measured on could be confirmed. "
+                   "The compression claim matters to this thesis more than the accuracy "
+                   "does, because it is the one cited paper that touches the "
+                   "resource axis."),
+        "action": ("Add the page range. Obtain the full text via the university library "
+                    "and confirm the 98.60% figure, the dataset it was measured on, and "
+                    "what 'model compression' was actually reported -- or soften both to "
+                    "an unquantified statement."),
+    },
+    {
+        "key": "Yang2025",
+        "as_cited": ("Yang, J., et al. (2025). HyReti-Net: Hybrid retinal diseases "
+                      "classification and diagnosis network using optical coherence "
+                      "tomography. Frontiers in Medicine, 12."),
+        "bib": "verified",
+        "doi": "10.3389/fmed.2025.1660920",
+        "authors_verified": ("Yang, J., Hsu, C., Wang, J., Wu, B., Lu, Y., Ding, Y., "
+                              "Zhao, Z., Tang, K., Lu, F., & Ma, L."),
+        "venue_verified": "Frontiers in Medicine, 12, article 1660920",
+        "dataset_device": "unverified",
+        "task": "classification",
+        "architecture": "dual branch ResNet-50 + Swin Transformer with feature fusion",
+        "metrics": "unverified",
+        "claim": "unverified",
+        "review_says": ("dual-branch ResNet-50 + Swin Transformer linked by a feature-"
+                         "fusion module capturing local structure and global context"),
+        "notes": ("Open access, so the content claim is checkable at no cost -- it simply "
+                   "has not been read yet. The article number is missing from the "
+                   "citation."),
+        "action": "Add article number 1660920. Read the open-access full text and confirm.",
+    },
+    {
+        "key": "Yoo2021",
+        "as_cited": ("Yoo, T. K., et al. (2021). Feasibility study to improve deep "
+                      "learning in OCT diagnosis of rare retinal diseases with few-shot "
+                      "classification. Medical & Biological Engineering & Computing, 59, "
+                      "401-415."),
+        "bib": "verified",
+        "doi": "10.1007/s11517-021-02321-1",
+        "authors_verified": "Yoo, T. K., Choi, J. Y., & Kim, H. K.",
+        "venue_verified": "Medical & Biological Engineering & Computing, 59, 401-415",
+        "dataset_device": "OCT2017 plus a small rare-disease set",
+        "task": "classification",
+        "architecture": "few-shot learning with GAN-based data augmentation",
+        "metrics": "accuracy / AUC improvement over baseline with few exemplars",
+        "claim": "verified",
+        "review_says": ("few-shot learning with GAN-based synthetic augmentation "
+                         "substantially improves accuracy for rare pathologies with "
+                         "minimal labelled exemplars"),
+        "notes": "Consistent with the published title and abstract.",
+        "action": "none",
+    },
+    {
+        "key": "Inferrera2023",
+        "as_cited": ("Inferrera, L., et al. (2023). OCT-based deep-learning models for "
+                      "the identification of retinal key signs. Scientific Reports, 13."),
+        "bib": "verified",
+        "doi": "10.1038/s41598-023-41362-4",
+        "authors_verified": ("Inferrera, L., Borsatti, L., Miladinović, A., Marangoni, D., "
+                              "Giglio, R., Accardo, A., & Tognetto, D."),
+        "venue_verified": "Scientific Reports, 13",
+        "dataset_device": "10,770 central-fovea OCT B-scans screened from 21,500",
+        "task": "classification (binary, one model per sign)",
+        "architecture": "nine binary VGG-16 classifiers",
+        "metrics": "93-99% accuracy across the signs",
+        "claim": "verified",
+        "review_says": ("decomposed diagnosis into eight discrete abnormality signs using "
+                         "binary VGG-16 classifiers"),
+        "notes": ("Accurate. For completeness the paper reports nine models: one "
+                   "healthy-versus-abnormal plus eight sign-specific. The review's 'eight "
+                   "abnormality signs' is correct as written."),
+        "action": ("Add a DOI. The Scientific Reports article number could not be "
+                    "retrieved -- the publisher page is behind an authentication "
+                    "redirect -- so it is not stated."),
+    },
+    {
+        "key": "AlAmiry2024",
+        "as_cited": ("Al-Amiry, S., et al. (2024). OCTm: Custom deep learning model for "
+                      "diagnosing retinal diseases. In 2024 4th ICSINTESA."),
+        "bib": "corrected",
+        "doi": "10.1109/ICSINTESA62455.2024.10747941",
+        "authors_verified": "Al-Amiry, S. H., & Al-Juboori, A. M. (two authors)",
+        "venue_verified": ("2024 4th International Conference of Science and Information "
+                            "Technology in Smart Administration (ICSINTESA), pp. 639-643"),
+        "dataset_device": "unverified",
+        "task": "classification",
+        "architecture": "custom CNN with standard and depthwise-separable convolutions",
+        "metrics": "unverified -- the 99.79% figure could not be checked",
+        "claim": "unverified",
+        "review_says": ("99.79% accuracy on UCSD-v2 and strong cross-dataset transfer on "
+                         "the Duke benchmark"),
+        "notes": ("Two authors, so 'et al.' is wrong under APA 7 -- both must be named. "
+                   "Page range missing. The accuracy figure and, more importantly, the "
+                   "cross-dataset transfer claim are behind IEEE Xplore and could not be "
+                   "confirmed. The transfer claim is the one that matters here: this "
+                   "thesis trains on Duke, so a cited claim about Duke transfer "
+                   "performance is directly load-bearing and should not stand unchecked."),
+        "action": ("Name both authors, add pages 639-643. Obtain the full text and confirm "
+                    "the 99.79% figure and the Duke transfer claim, or remove the transfer "
+                    "claim."),
+    },
+    {
+        "key": "Shahzadi2024",
+        "as_cited": ("Shahzadi, Z., et al. (2024). Multiclass classification of retinal "
+                      "disorders using optical coherence tomography images. In 2024 HITE."),
+        "bib": "corrected",
+        "doi": "10.1109/HITE63532.2024.10777173",
+        "authors_verified": "Shahzadi, Z., & Zubair, M. (two authors)",
+        "venue_verified": ("2024 Horizons of Information Technology and Engineering "
+                            "(HITE), pp. 1-6"),
+        "dataset_device": "unverified",
+        "task": "classification",
+        "architecture": "custom 'OCTNet' vs modified VGG-19, InceptionV3, ResNet101",
+        "metrics": "unverified",
+        "claim": "unverified",
+        "review_says": ("domain-specific preprocessing -- Gaussian median wavelet "
+                         "filtering and adaptive histogram equalisation -- substantially "
+                         "influences downstream classification capacity"),
+        "notes": ("Two authors, so 'et al.' is wrong. Page range missing. Note a naming "
+                   "collision: 'OctNET' is also the name of an unrelated lightweight CNN "
+                   "by Sunija et al. (Computer Methods and Programs in Biomedicine, 2021, "
+                   "105877). If the review keeps the name it should disambiguate."),
+        "action": ("Name both authors, add pages 1-6, disambiguate the OCTNet name, and "
+                    "confirm the preprocessing claim against the full text."),
+    },
+    {
+        "key": "Memis2025",
+        "as_cited": ("Memiş, H., et al. (2025). Development of a new computational system "
+                      "supported by artificial intelligence for detection of real-time "
+                      "retinal diseases. Balkan Journal of Electrical and Computer "
+                      "Engineering."),
+        "bib": "corrected",
+        "doi": "10.17694/bajece.1715185",
+        "authors_verified": "Memiş, H., & Acar, E. (two authors)",
+        "venue_verified": ("Balkan Journal of Electrical and Computer Engineering, 13, "
+                            "346-354"),
+        "dataset_device": "unverified",
+        "task": "classification",
+        "architecture": "DenseNet-201",
+        "metrics": "unverified",
+        "claim": "unverified",
+        "review_says": ("decision-support platform around DenseNet-201 with hash-based "
+                         "data integrity checks, automatic image validation and a Gradio "
+                         "interface"),
+        "notes": ("Two authors, so 'et al.' is wrong. Volume and pages missing. The "
+                   "journal is open access, so this is checkable at no cost. It is the "
+                   "closest analogue in the review to this thesis's own deliverable -- a "
+                   "deployed interface around a trained model -- so its governance claims "
+                   "are worth reading properly rather than paraphrasing."),
+        "action": "Name both authors, add 13(4), 346-354, and read the open-access text.",
+    },
+    {
+        "key": "Muchuchuti2026",
+        "as_cited": ("Muchuchuti, S., et al. (2026). Hybrid few-shot learning with "
+                      "attention for multi-disease and out-of-distribution detection in "
+                      "retinal imaging. IEEE Access."),
+        "bib": "corrected",
+        "doi": "10.1109/ACCESS.2026.3680450",
+        "authors_verified": "Muchuchuti, S., & Viriri, S. (two authors)",
+        "venue_verified": "IEEE Access, 14, 58210-58233",
+        "dataset_device": "unverified",
+        "task": "classification and out-of-distribution detection",
+        "architecture": "sparse cross-attention + prototype-based metric learning",
+        "metrics": "unverified",
+        "claim": "unverified",
+        "review_says": ("hybrid few-shot framework integrating sparse cross-attention with "
+                         "prototype-based metric learning for multi-disease and "
+                         "out-of-distribution detection under severe label scarcity"),
+        "notes": ("Two authors, so 'et al.' is wrong. Volume and pages missing. IEEE "
+                   "Access is open access, so the content claim is checkable at no cost."),
+        "action": "Name both authors, add 14, 58210-58233, and read the open-access text.",
+    },
+    {
+        "key": "Isensee2021",
+        "as_cited": ("Isensee, F., Jaeger, P. F., Kohl, S. A. A., Petersen, J., & "
+                      "Maier-Hein, K. H. (2021). nnU-Net: a self-configuring method for "
+                      "deep learning-based biomedical image segmentation. Nature Methods, "
+                      "18(2), 203-211."),
+        "bib": "verified",
+        "doi": "10.1038/s41592-020-01008-z",
+        "authors_verified": ("Isensee, F., Jaeger, P. F., Kohl, S. A. A., Petersen, J., "
+                              "& Maier-Hein, K. H."),
+        "venue_verified": "Nature Methods, 18(2), 203-211",
+        "dataset_device": "23 public biomedical segmentation datasets across 11 challenges",
+        "task": "segmentation (self-configuring pipeline)",
+        "architecture": "2D / 3D full-resolution / 3D cascade U-Net, selected by heuristic",
+        "metrics": "challenge-leading Dice across 23 datasets",
+        "claim": "verified",
+        "review_says": ("takes a GPU memory budget as an explicit input and derives patch "
+                         "size, batch size and network topology from it, selecting among "
+                         "2D, 3D full-resolution and 3D cascade configurations"),
+        "notes": ("Correct, and load-bearing: this is the paper that occupies the gap the "
+                   "review originally claimed as novel, which is why the gap was reframed "
+                   "as a measurement gap. IT IS CITED IN-TEXT BUT APPEARS IN THE BODY "
+                   "RATHER THAN IN SECTION 5, so a reader scanning the reference list will "
+                   "not find it."),
+        "action": "Move into the reference list in section 5.",
+    },
+    {
+        "key": "Cardoso2022",
+        "as_cited": ("Cardoso, M. J., Li, W., Brown, R., Ma, N., Kerfoot, E., Wang, Y., "
+                      "et al. (2022). MONAI: An open-source framework for deep learning "
+                      "in healthcare. arXiv:2211.02701."),
+        "bib": "verified",
+        "doi": "arXiv:2211.02701 (submitted 4 November 2022)",
+        "authors_verified": "Cardoso, M. J., Li, W., Brown, R., Ma, N., Kerfoot, E., et al.",
+        "venue_verified": "arXiv preprint 2211.02701",
+        "dataset_device": "n/a -- a software framework",
+        "task": "n/a",
+        "architecture": "n/a",
+        "metrics": "n/a",
+        "claim": "verified",
+        "review_says": "provides comparable configurable pipelines",
+        "notes": ("Correct. It is a preprint and should be labelled as such. SAME PROBLEM "
+                   "AS nnU-Net: cited in the body, absent from section 5."),
+        "action": "Move into the reference list and mark as a preprint.",
+    },
+    {
+        "key": "Rasti2018",
+        "as_cited": "NOT CITED -- missing entirely",
+        "bib": "verified",
+        "doi": "10.1109/TMI.2017.2780115",
+        "authors_verified": ("Rasti, R., Rabbani, H., Mehridehnavi, A., & Hajizadeh, F."),
+        "venue_verified": ("Macular OCT Classification Using a Multi-Scale Convolutional "
+                            "Neural Network Ensemble. IEEE Transactions on Medical "
+                            "Imaging, 37(4), 1024-1034"),
+        "dataset_device": ("Noor Eye Hospital, Tehran; Heidelberg SD-OCT; 148 subjects "
+                            "(50 normal, 48 dry AMD, 50 DME)"),
+        "task": "classification (normal / dry AMD / DME)",
+        "architecture": "multi-scale convolutional mixture-of-experts ensemble",
+        "metrics": "98.86% precision, AUC 0.9985",
+        "claim": "n/a",
+        "review_says": "nothing -- the reference is absent",
+        "notes": ("This is the source publication for the Noor cohort that H5 is validated "
+                   "on, and the distribution explicitly requires it as the citation. A "
+                   "thesis cannot use a dataset without citing its source. It is also the "
+                   "only published account of the cohort's acquisition protocol, which "
+                   "Gate 2 depends on -- see scripts/audit_noor.py, where the published "
+                   "protocol is compared against the files actually held."),
+        "action": "ADD to the reference list and cite wherever the Noor cohort is described.",
+    },
+]
+
+# Applies to the review as a whole rather than to a single reference.
+GLOBAL_FINDINGS = [
+    ("APA author formatting", "corrected",
+     "Four references use 'et al.' for two-author papers: Al-Amiry & Al-Juboori, "
+     "Shahzadi & Zubair, Memiş & Acar, Muchuchuti & Viriri. APA 7 requires both "
+     "names for a two-author work at every mention."),
+    ("Missing locators", "corrected",
+     "Seven references omit volume, page range or article number: Al-Amiry, "
+     "Shahzadi, Memiş, Muchuchuti, Wang (OCTFormer), Yang, Inferrera."),
+    ("Body-list inconsistency", "corrected",
+     "Swin-Unet is introduced as 'Wang et al. (2022)' in section 2.3 and in the "
+     "summary table while the reference list correctly says Cao et al. A reader "
+     "following the in-text citation will not find it."),
+    ("Uncited in-text references", "corrected",
+     "nnU-Net (Isensee et al.) and MONAI (Cardoso et al.) are cited in the gap "
+     "analysis but appear in the body rather than in section 5."),
+    ("Missing dataset citation", "unsupported",
+     "The Noor Eye Hospital cohort is used for H5 but its source publication "
+     "(Rasti et al., 2018) is not cited anywhere."),
+    ("Summary table carries a corrected error", "unsupported",
+     "The 'high VRAM footprint' limitation deleted from the RETOUCH body text "
+     "still stands in the summary table."),
+]
+
+
+def rows() -> list[dict]:
+    out = []
+    for e in LEDGER:
+        out.append({
+            "key": e["key"],
+            "bib_status": e["bib"],
+            "claim_status": e["claim"],
+            "doi": e["doi"],
+            "authors_verified": e["authors_verified"],
+            "venue_verified": e["venue_verified"],
+            "dataset_device": e["dataset_device"],
+            "task": e["task"],
+            "architecture": e["architecture"],
+            "metrics": e["metrics"],
+            "review_says": e["review_says"],
+            "notes": e["notes"],
+            "action": e["action"],
+        })
+    return out
+
+
+def counts() -> dict:
+    out: dict[str, dict[str, int]] = {"bib": {}, "claim": {}}
+    for e in LEDGER:
+        out["bib"][e["bib"]] = out["bib"].get(e["bib"], 0) + 1
+        out["claim"][e["claim"]] = out["claim"].get(e["claim"], 0) + 1
+    return out
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", default="audit")
+    ap.add_argument("--summary", action="store_true")
+    args = ap.parse_args()
+
+    c = counts()
+    if args.summary:
+        print(f"{len(LEDGER)} references in ledger")
+        print("  bibliographic:", c["bib"])
+        print("  content claim:", c["claim"])
+        for e in LEDGER:
+            if e["bib"] == "unsupported" or e["claim"] == "unsupported":
+                print(f"\n  UNSUPPORTED  {e['key']}")
+                print(f"    {e['action']}")
+        return 0
+
+    out = Path(args.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    r = rows()
+    with open(out / "reference_ledger.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(r[0].keys()))
+        w.writeheader()
+        w.writerows(r)
+
+    with open(out / "reference_ledger.json", "w", encoding="utf-8") as f:
+        json.dump({
+            "generated_utc": datetime.now(timezone.utc).isoformat(),
+            "verified_on": VERIFIED_UTC,
+            "n_references": len(LEDGER),
+            "counts": c,
+            "entries": LEDGER,
+            "global_findings": [
+                {"finding": a, "status": b, "detail": d} for a, b, d in GLOBAL_FINDINGS
+            ],
+        }, f, indent=2)
+
+    print(f"{len(LEDGER)} references")
+    print("  bibliographic:", c["bib"])
+    print("  content claim:", c["claim"])
+    print(f"\nWrote {out / 'reference_ledger.csv'}")
+    print(f"Wrote {out / 'reference_ledger.json'}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

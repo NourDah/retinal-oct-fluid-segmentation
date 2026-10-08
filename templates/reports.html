@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block nav_reports %}active{% endblock %}
+{% block title %}Inference &amp; Reports &middot; OCT Segmentation Platform{% endblock %}
+
+{% block content %}
+{% include "_device_panel.html" %}
+
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold">
+        <i class="bi bi-activity"></i> Run Inference
+      </div>
+      <div class="card-body">
+        <form id="predict-form">
+          <div class="mb-3">
+            <label class="form-label">Volume</label>
+            <select class="form-select" id="predict-volume" required>
+              <option value="">Select a volume&hellip;</option>
+              {% for u in uploads %}
+              <option value="{{ u.volume_id }}">{{ u.display_name }} ({{ u.num_slices }} slices)</option>
+              {% endfor %}
+            </select>
+            <div class="form-text">
+              Demo volumes from <code>sample_data/</code> can also be entered by name below.
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">&hellip;or a sample_data volume name</label>
+            <input class="form-control" id="predict-volume-name" placeholder="volume_000">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Model</label>
+            <select class="form-select" id="predict-model" required>
+              {% for name, info in models.items() %}
+              <option value="{{ name }}">{{ name }}{% if info.promoted %} (promoted: {{ info.promoted }}){% endif %}</option>
+              {% else %}
+              <option value="oct_unet">oct_unet</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Version</label>
+            <select class="form-select" id="predict-version">
+              <option value="promoted">Promoted (falls back to latest)</option>
+              <option value="latest">Latest</option>
+            </select>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="predict-report" checked>
+            <label class="form-check-label" for="predict-report">Generate PDF report</label>
+          </div>
+          <button class="btn btn-primary w-100" type="submit" id="predict-submit">
+            <i class="bi bi-play-fill"></i> Run Inference
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-8">
+    <div class="card shadow-sm">
+      <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
+        <span><i class="bi bi-clipboard2-pulse"></i> Results</span>
+        <a class="btn btn-sm btn-outline-danger d-none" id="report-link" href="#" target="_blank">
+          <i class="bi bi-file-earmark-pdf"></i> Download PDF Report
+        </a>
+      </div>
+      <div class="card-body">
+        <div id="predict-placeholder" class="text-center text-muted py-5">
+          <i class="bi bi-graph-up fs-1 d-block mb-2 opacity-50"></i>
+          Run inference on a volume to see segmentation results here.
+        </div>
+
+        <div id="predict-spinner" class="text-center py-5 d-none">
+          <div class="spinner-border text-primary" role="status"></div>
+          <div class="mt-3 text-muted">Running segmentation over all slices&hellip;</div>
+        </div>
+
+        <div id="predict-results" class="d-none">
+          <!-- Derived finding. Always rendered with its rationale and, while
+               the threshold is uncalibrated, an explicit warning -- it must
+               never read as a standalone diagnostic verdict. -->
+          <div id="res-assessment" class="alert d-none mb-3" role="status">
+            <div class="d-flex align-items-center gap-2">
+              <span id="res-finding-icon" aria-hidden="true"></span>
+              <strong id="res-finding" class="flex-grow-1"></strong>
+            </div>
+            <div class="small mt-2 mb-0" id="res-rationale"></div>
+            <div class="small fw-bold mt-2 d-none" id="res-uncalibrated"></div>
+            <div class="small fst-italic mt-2 opacity-75" id="res-disclaimer"></div>
+          </div>
+
+          <!-- Per-compartment breakdown: IRF, SRF and PED drive different
+               clinical decisions, so the pooled totals below are not enough. -->
+          <div id="res-compartments" class="row g-2 mb-3 d-none"></div>
+
+          <div class="row g-3 mb-4">
+            <div class="col-6 col-md-3">
+              <div class="metric-tile">
+                <div class="metric-label">Slices</div>
+                <div class="metric-value" id="res-slices">&ndash;</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="metric-tile">
+                <div class="metric-label">Lesion Slices</div>
+                <div class="metric-value text-warning" id="res-lesion-slices">&ndash;</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="metric-tile">
+                <div class="metric-label">Total Volume</div>
+                <div class="metric-value text-danger" id="res-volume">&ndash;</div>
+                <div class="metric-sub">px<sup>3</sup></div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="metric-tile">
+                <div class="metric-label">Max Area</div>
+                <div class="metric-value" id="res-max-area">&ndash;</div>
+                <div class="metric-sub">px<sup>2</sup> / slice</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="alert alert-light border small py-2 mb-3">
+            Model <strong id="res-model">&ndash;</strong> &middot;
+            mode <strong id="res-mode">&ndash;</strong> &middot;
+            encoder <strong id="res-encoder">&ndash;</strong>
+          </div>
+
+          <label class="form-label small text-muted">
+            Slice viewer &mdash; <span id="slice-label">slice 0</span>
+          </label>
+          <input type="range" class="form-range" id="slice-slider" min="0" max="0" value="0">
+          <div class="row g-3 mt-1">
+            <div class="col-md-6 text-center">
+              <div class="small text-muted mb-1">Original B-scan</div>
+              <img id="slice-original" class="img-fluid rounded border bg-dark" alt="Original slice">
+            </div>
+            <div class="col-md-6 text-center">
+              <div class="small text-muted mb-1">Predicted mask overlay</div>
+              <img id="slice-overlay" class="img-fluid rounded border bg-dark" alt="Mask overlay">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  OCT.initReports();
+</script>
+{% endblock %}

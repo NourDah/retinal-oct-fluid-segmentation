@@ -1,0 +1,81 @@
+{# Device/compute panel: shows detected VRAM, compute mode, encoder, and the
+   manual override controls. Included on every page that needs them. #}
+<div class="card shadow-sm mb-4">
+  <div class="card-header bg-white d-flex justify-content-between align-items-center">
+    <span class="fw-semibold"><i class="bi bi-gpu-card"></i> Compute Configuration</span>
+    {% if user and user.is_admin %}
+    <button class="btn btn-sm btn-outline-secondary" id="btn-reset-config"
+            title="Discard manual overrides and re-run auto-detection">
+      <i class="bi bi-arrow-clockwise"></i> Auto-detect
+    </button>
+    {% endif %}
+  </div>
+  <div class="card-body">
+    <div class="row g-3 mb-3">
+      <div class="col-6 col-md-3">
+        <div class="metric-tile">
+          <div class="metric-label">GPU VRAM</div>
+          <div class="metric-value" id="stat-vram">
+            {% if settings.gpu_vram_gb is none %}None (CPU){% else %}{{ settings.gpu_vram_gb }} GB{% endif %}
+          </div>
+          <div class="metric-sub">source: <span id="stat-source">{{ settings.detection_source }}</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="metric-tile">
+          <div class="metric-label">Compute Mode</div>
+          <div class="metric-value text-primary" id="stat-mode">{{ settings.compute_mode }}</div>
+          <div class="metric-sub">device: <span id="stat-device">{{ settings.device }}</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="metric-tile">
+          <div class="metric-label">Encoder</div>
+          <div class="metric-value text-info" id="stat-encoder">{{ settings.encoder_name }}</div>
+          <div class="metric-sub">channels: <span id="stat-channels">{{ settings.channels }}</span></div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="metric-tile">
+          <div class="metric-label">Batch / Accum</div>
+          <div class="metric-value" id="stat-batch">{{ settings.batch_size }} &times; {{ settings.accum_steps }}</div>
+          <div class="metric-sub">img size: <span id="stat-imgsize">{{ settings.img_size }}</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="encoder-warning" class="alert alert-warning py-2 small {% if not settings.encoder_warning %}d-none{% endif %}">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      <span id="encoder-warning-text">{{ settings.encoder_warning or '' }}</span>
+    </div>
+
+    {% if user and user.is_admin %}
+    <div class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small text-muted mb-1">Encoder (manual override)</label>
+        <div class="btn-group w-100" role="group">
+          <button type="button" class="btn btn-outline-info btn-encoder" data-encoder="resnet18">ResNet18</button>
+          <button type="button" class="btn btn-outline-info btn-encoder" data-encoder="resnet50">ResNet50</button>
+        </div>
+        <div class="form-text">Auto-selected by VRAM (ResNet50 at &ge; 6 GB by default).</div>
+      </div>
+      <div class="col-md-6">
+        <label class="form-label small text-muted mb-1">Compute mode (for testing)</label>
+        <div class="btn-group w-100" role="group">
+          <button type="button" class="btn btn-outline-primary btn-mode" data-mode="2D">2D</button>
+          <button type="button" class="btn btn-outline-primary btn-mode" data-mode="2.5D">2.5D</button>
+          <button type="button" class="btn btn-outline-primary btn-mode" data-mode="3D">3D</button>
+        </div>
+        <div class="form-text">
+          2D &lt; 3 GB &middot; 2.5D 3&ndash;11 GB &middot; 3D &ge; 11 GB. Overrides apply to this process only.
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="form-text mb-0">
+      <i class="bi bi-lock-fill"></i>
+      Compute configuration is managed by an administrator.
+    </div>
+    {% endif %}
+  </div>
+</div>

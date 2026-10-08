@@ -1,0 +1,423 @@
+"""Grouped cross-validation sweep -- the experiment that produces the frontier.
+
+WHY CROSS-VALIDATION AND NOT A SINGLE SPLIT
+-------------------------------------------
+Duke DME has ten patients. A single 80/20 grouped split validates on two of
+them, and a Dice averaged over two patients is too unstable to tell one
+architecture from another -- the difference between arms is smaller than the
+swing between draws. Leave-one-patient-out uses every patient as validation
+exactly once and returns one observation per patient per arm.
+
+That matters for the statistics as much as the stability: paired per-patient
+observations are exactly the input the analysis plan calls for, and pairing
+removes between-patient variance, which is the largest term when patients
+differ more than architectures do.
+
+WHY EACH FIT RUNS IN A FRESH PROCESS
+------------------------------------
+Peak resident memory is the resource axis of the whole study, so it has to be
+attributable to one configuration. It is not, if several fits share a process.
+Measured on Duke with three arms run sequentially in one process, the 2.5D arm
+reported a LOWER peak (670 MB) than the 2D arm (757 MB) despite taking seven
+input channels instead of one -- an allocator artifact of running second,
+since the first fit absorbs one-time initialisation into its high-water mark
+and later fits reuse memory already returned to the allocator.
+
+So the parent process enumerates the (arm, seed, fold) grid and spawns one
+subprocess per fit, each reporting its own peak. `--in-process` disables that
+for debugging only; figures produced that way must not be quoted.
+
+RESUME
+------
+The sweep is projected at 51-127 hours on this host. Results are appended to
+the CSV after every fit, and a restart skips (arm, seed, fold) combinations
+already present, so a crash costs at most one fit.
+
+WHAT IT WRITES
+--------------
+One CSV row per (arm, seed, fold), holding the accuracy and the cost side by
+side: macro Dice, per-class Dice, peak resident memory, the batch size that
+memory was measured at, epochs run, and the validation patient. A memory
+figure without its batch size is not comparable across runs -- that is one of
+the gaps this thesis is about, so the sweep records the denominator.
+
+No checkpoints are written. This measures configurations; it does not produce
+models for the clinic. Use scripts/train_cli.py for that.
+
+USAGE
+-----
+    python scripts/crossval_cli.py --data-root data/duke_dme --arms 2D,2.5D
+    python scripts/crossval_cli.py --data-root data/duke_dme --arms 2D:resnet50 --seeds 3
+    python scripts/crossval_cli.py --data-root data/duke_dme --epochs 40 --patience 8
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import torch  # noqa: E402
+
+from app import config as app_config  # noqa: E402
+from training.datasets import build_dataset  # noqa: E402
+from training.splits import (describe_split, grouped_kfold,  # noqa: E402
+                              grouped_nested_kfold)
+from training.losses import compute_class_weights  # noqa: E402
+from training.train_loop import train_on_split  # noqa: E402
+from utils.memory import MemoryTracker  # noqa: E402
+
+RESULT_SENTINEL = "__FIT_RESULT__"
+
+CSV_COLUMNS = [
+    "arm", "compute_mode", "encoder_name", "seed", "fold", "n_folds",
+    "val_groups", "n_items_train", "n_items_val",
+    "best_epoch", "epochs_run", "stopped_early",
+    "test_dice", "inner_val_dice", "inner_val_groups", "n_items_inner_val",
+    "selection_degenerate",
+    "host_peak_mb", "host_delta_mb", "host_peak_os_mb", "cuda_peak_mb",
+    "batch_size", "accum_steps", "effective_batch_size",
+    "img_size", "k_slices", "num_classes", "pretrained", "isolated",
+    "seconds", "finished_utc",
+]
+
+
+def parse_arm(spec: str) -> tuple[str, str | None]:
+    """``"2.5D"`` or ``"2D:resnet50"`` -> ``(mode, encoder or None)``."""
+    mode, _, encoder = spec.partition(":")
+    mode = mode.strip()
+    if mode not in {"2D", "2.5D", "3D"}:
+        raise argparse.ArgumentTypeError(
+            f"Unknown compute mode {mode!r} in arm {spec!r}; expected 2D, 2.5D or 3D."
+        )
+    return mode, (encoder.strip() or None)
+
+
+def _score_held_out(best_state, test_ds, *, mode: str, encoder_name: str,
+                     k_slices: int, num_classes: int, device, batch_size: int):
+    """Evaluate the SELECTED checkpoint on the outer held-out patient.
+
+    This is the experiment's endpoint and the only moment the test patient is
+    read. The weights passed in are already fixed: they were chosen by the
+    inner validation patient, and nothing about this call can change them.
+    Keeping the scoring in its own function is deliberate -- it makes the
+    one-way flow visible, and makes it obvious in review if anything ever
+    tries to feed a test score back into selection.
+
+    Returns ``(macro_dice, per_class_by_name)``, the same pair the training
+    loop's own validation pass returns, so the two are directly comparable.
+    """
+    from torch.utils.data import DataLoader
+
+    from training.model_factory import build_model
+    from training.train_loop import _evaluate
+
+    model = build_model(mode, encoder_name, k_slices=k_slices,
+                        num_classes=num_classes, pretrained=False)
+    model.load_state_dict(best_state)
+    model.to(device)
+    model.eval()
+    loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
+    return _evaluate(model, loader, device, num_classes)
+
+
+def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
+                 data_root: Path, img_size: int, batch_size: int, accum_steps: int,
+                 num_classes: int, k_slices: int, epochs: int, patience: int,
+                 min_epochs: int, pretrained: bool, n_folds: int | None,
+                 isolated: bool) -> dict:
+    """Train one (arm, seed, fold) and return its row. Writes no checkpoint."""
+    device = torch.device(app_config.DEVICE)
+    dataset = build_dataset(mode, data_root, img_size=img_size,
+                             k_slices=k_slices, num_classes=num_classes)
+    if len(dataset) == 0:
+        raise SystemExit(f"No training data found under {data_root}.")
+
+    # NESTED leave-one-patient-out. The outer held-out patient is scored and
+    # does nothing else; a separate inner patient drives early stopping and
+    # checkpoint selection, and class weights come from the training subset
+    # alone. Before this the held-out patient did all three jobs, so the
+    # reported Dice was a maximum over epochs taken on the test data itself --
+    # see training/splits.py::grouped_nested_kfold for why that biases the
+    # arm comparison and not merely the absolute number.
+    folds = list(grouped_nested_kfold(dataset, n_folds=n_folds, seed=seed,
+                                       root=data_root))
+    if not 0 <= fold < len(folds):
+        raise SystemExit(f"fold {fold} out of range (0..{len(folds)-1})")
+    train_ds, inner_val_ds, test_ds, report = folds[fold]
+
+    # Training subset only: both the inner and the outer patient are excluded
+    # from the subset this is measured on.
+    weights = compute_class_weights(train_ds, num_classes, seed=seed)
+
+    # Early stopping, declared in the protocol: patience on INNER validation
+    # Dice with a minimum epoch count, so a slow starter is not cut off.
+    state = {"best": -1.0, "since": 0, "stop_at": None}
+
+    def on_epoch(epoch, avg_loss, val_dice, val_per_class, mem):
+        if val_dice is None:
+            return
+        if val_dice > state["best"] + 1e-6:
+            state["best"], state["since"] = val_dice, 0
+        else:
+            state["since"] += 1
+        if epoch >= min_epochs and state["since"] >= patience and state["stop_at"] is None:
+            state["stop_at"] = epoch
+
+    started = time.time()
+    memory = MemoryTracker(device_type=device.type)
+    memory.start()
+    try:
+        result = train_on_split(
+            train_ds, inner_val_ds, epochs=epochs, compute_mode=mode,
+            encoder_name=encoder_name, k_slices=k_slices, img_size=img_size,
+            batch_size=batch_size, accum_steps=accum_steps,
+            learning_rate=app_config.LEARNING_RATE, num_classes=num_classes,
+            device=device, pretrained=pretrained, memory=memory,
+            on_epoch=on_epoch, early_stop=lambda: state["stop_at"] is not None,
+            keep_best_state=True,
+        )
+
+        # Score the SELECTED checkpoint on the outer held-out patient. This is
+        # the only time the test patient is touched, and the weights are fixed
+        # before it happens.
+        test_dice, test_per_class = _score_held_out(
+            result["best_state"], test_ds, mode=mode, encoder_name=encoder_name,
+            k_slices=k_slices, num_classes=num_classes, device=device,
+            batch_size=batch_size)
+    finally:
+        memory.stop()
+
+    seconds = time.time() - started
+    mem = result["memory"]
+    row = {
+        "arm": f"{mode}:{encoder_name}",
+        "compute_mode": mode,
+        "encoder_name": encoder_name,
+        "seed": seed,
+        "fold": report.fold,
+        "n_folds": report.n_folds,
+        "val_groups": "|".join(report.val_groups),
+        "n_items_train": report.n_items_train,
+        "n_items_val": report.n_items_val,
+        "best_epoch": result["best_epoch"],
+        "epochs_run": len(result["history"]),
+        "stopped_early": state["stop_at"] is not None,
+        # The endpoint: the selected checkpoint's Dice on the outer held-out
+        # patient. `inner_val_dice` is the selection signal, recorded beside
+        # it so the two can never be confused in the results CSV -- the gap
+        # between them is itself informative about how far selection was
+        # overfitting the inner patient.
+        "test_dice": test_dice,
+        "inner_val_dice": result["best_dice"],
+        "inner_val_groups": "|".join(report.inner_val_groups),
+        "n_items_inner_val": report.n_items_inner_val,
+        "selection_degenerate": result.get("selection_degenerate", False),
+        "host_peak_mb": mem.get("host_peak_mb"),
+        "host_delta_mb": mem.get("host_delta_mb"),
+        "host_peak_os_mb": mem.get("host_peak_os_mb"),
+        "cuda_peak_mb": mem.get("cuda_peak_mb"),
+        "batch_size": batch_size,
+        "accum_steps": accum_steps,
+        "effective_batch_size": batch_size * accum_steps,
+        "img_size": img_size,
+        "k_slices": k_slices,
+        "num_classes": num_classes,
+        "pretrained": pretrained,
+        "isolated": isolated,
+        "seconds": round(seconds, 1),
+        "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+    }
+    for name, value in (test_per_class or {}).items():
+        row[f"dice_{name}"] = value
+    for name, value in (result["best_per_class"] or {}).items():
+        row[f"inner_dice_{name}"] = value
+    row["_split"] = describe_split(report)
+    return row
+
+
+def load_done(path: Path) -> set[tuple[str, str, str]]:
+    """(arm, seed, fold) combinations already in the CSV, for resume."""
+    if not path.is_file():
+        return set()
+    with path.open(newline="", encoding="utf-8") as handle:
+        return {(r["arm"], r["seed"], r["fold"]) for r in csv.DictReader(handle)}
+
+
+def append_row(path: Path, row: dict, columns: list[str]) -> None:
+    """Append one row, writing the header if the file is new."""
+    new = not path.is_file()
+    with path.open("a", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=columns, extrasaction="ignore")
+        if new:
+            writer.writeheader()
+        writer.writerow(row)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__,
+                                      formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--data-root", type=Path, default=Path("data/duke_dme"))
+    parser.add_argument("--arms", default="2D,2.5D",
+                        help="Comma-separated arms, each MODE or MODE:ENCODER.")
+    parser.add_argument("--folds", type=int, default=None,
+                        help="Number of folds; default leave-one-group-out.")
+    parser.add_argument("--seeds", type=int, default=1)
+    parser.add_argument("--base-seed", type=int, default=42)
+    parser.add_argument("--epochs", type=int, default=40, help="Hard epoch cap.")
+    parser.add_argument("--patience", type=int, default=8,
+                        help="Stop after this many epochs without improvement.")
+    parser.add_argument("--min-epochs", type=int, default=15,
+                        help="Never stop before this epoch.")
+    parser.add_argument("--batch-size", type=int, default=None)
+    parser.add_argument("--img-size", type=int, default=None)
+    parser.add_argument("--num-classes", type=int, default=None)
+    parser.add_argument("--no-pretrained", action="store_true")
+    parser.add_argument("--out", type=Path, default=Path("results/crossval.csv"))
+    parser.add_argument("--in-process", action="store_true",
+                        help="DEBUG ONLY. Runs every fit in this process, which makes "
+                             "peak-memory figures incomparable across arms.")
+    # Worker mode: run exactly one fit and print its JSON row.
+    parser.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
+    parser.add_argument("--arm", default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--seed", type=int, default=None, help=argparse.SUPPRESS)
+    parser.add_argument("--fold", type=int, default=None, help=argparse.SUPPRESS)
+    args = parser.parse_args()
+
+    img_size = args.img_size or app_config.IMG_SIZE
+    batch_size = args.batch_size or app_config.BATCH_SIZE
+    num_classes = args.num_classes or app_config.NUM_CLASSES
+    accum_steps = app_config.ACCUM_STEPS
+    pretrained = not args.no_pretrained
+
+    common = dict(data_root=args.data_root, img_size=img_size, batch_size=batch_size,
+                   accum_steps=accum_steps, num_classes=num_classes,
+                   k_slices=app_config.K_SLICES, epochs=args.epochs,
+                   patience=args.patience, min_epochs=args.min_epochs,
+                   pretrained=pretrained, n_folds=args.folds)
+
+    # ---- worker: one fit, JSON to stdout -------------------------------
+    if args.worker:
+        mode, encoder_override = parse_arm(args.arm)
+        row = run_one_fit(mode=mode,
+                           encoder_name=encoder_override or app_config.ENCODER_NAME,
+                           seed=args.seed, fold=args.fold, isolated=True, **common)
+        print(RESULT_SENTINEL + json.dumps(row))
+        return
+
+    # ---- parent: enumerate the grid and spawn one process per fit ------
+    arms = [parse_arm(spec) for spec in args.arms.split(",") if spec.strip()]
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    done = load_done(args.out)
+
+    # Fold count comes from the data, so ask the dataset once.
+    probe = build_dataset(arms[0][0], args.data_root, img_size=img_size,
+                           k_slices=app_config.K_SLICES, num_classes=num_classes)
+    n_folds = len(list(grouped_nested_kfold(probe, n_folds=args.folds,
+                                      seed=args.base_seed, root=args.data_root)))
+    del probe
+
+    grid = [(f"{m}:{e or app_config.ENCODER_NAME}", m, e, args.base_seed + s, f)
+            for (m, e) in arms
+            for s in range(args.seeds)
+            for f in range(n_folds)]
+
+    print(f"Sweep: {len(arms)} arm(s) x {args.seeds} seed(s) x {n_folds} fold(s) "
+          f"= {len(grid)} fits")
+    print(f"  epochs<= {args.epochs}, patience {args.patience}, min {args.min_epochs}")
+    print(f"  img {img_size}, batch {batch_size}x{accum_steps}, classes {num_classes}, "
+          f"device {app_config.DEVICE}")
+    print(f"  isolation: {'ONE PROCESS (DEBUG -- memory not comparable)' if args.in_process else 'one process per fit'}")
+    if done:
+        print(f"  resuming: {len(done)} fit(s) already in {args.out}")
+    print()
+
+    columns = list(CSV_COLUMNS)
+    completed = failed = 0
+    sweep_start = time.time()
+
+    for arm_label, mode, encoder_override, seed, fold in grid:
+        key = (arm_label, str(seed), str(fold))
+        if key in done:
+            print(f"[{arm_label}] seed={seed} fold={fold+1}/{n_folds} -- skipped (done)")
+            continue
+
+        print(f"[{arm_label}] seed={seed} fold={fold+1}/{n_folds} ...", flush=True)
+
+        if args.in_process:
+            row = run_one_fit(mode=mode,
+                               encoder_name=encoder_override or app_config.ENCODER_NAME,
+                               seed=seed, fold=fold, isolated=False, **common)
+        else:
+            cmd = [sys.executable, str(Path(__file__).resolve()), "--worker",
+                   "--arm", arm_label, "--seed", str(seed), "--fold", str(fold),
+                   "--data-root", str(args.data_root), "--img-size", str(img_size),
+                   "--batch-size", str(batch_size), "--num-classes", str(num_classes),
+                   "--epochs", str(args.epochs), "--patience", str(args.patience),
+                   "--min-epochs", str(args.min_epochs)]
+            if args.folds is not None:
+                cmd += ["--folds", str(args.folds)]
+            if args.no_pretrained:
+                cmd.append("--no-pretrained")
+            proc = subprocess.run(cmd, capture_output=True, text=True)
+            line = next((l for l in proc.stdout.splitlines()
+                          if l.startswith(RESULT_SENTINEL)), None)
+            if proc.returncode != 0 or line is None:
+                failed += 1
+                print(f"    FAILED (exit {proc.returncode}). Last stderr:")
+                for l in (proc.stderr or "").strip().splitlines()[-6:]:
+                    print(f"      {l}")
+                continue
+            row = json.loads(line[len(RESULT_SENTINEL):])
+
+        for key_name in row:
+            if key_name.startswith("dice_") and key_name not in columns:
+                columns.append(key_name)
+        append_row(args.out, row, columns)
+        completed += 1
+
+        print(f"    {row.pop('_split', '')}")
+        print(f"    dice={row['val_dice']} peak={row['host_peak_mb']} MB "
+              f"epochs={row['epochs_run']}"
+              f"{' (early stop)' if row['stopped_early'] else ''} "
+              f"({row['seconds']:.0f}s)", flush=True)
+
+    elapsed = time.time() - sweep_start
+    sidecar = args.out.with_suffix(".json")
+    sidecar.write_text(json.dumps({
+        "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "data_root": str(args.data_root),
+        "arms": [f"{m}:{e}" if e else m for m, e in arms],
+        "folds": n_folds, "seeds": args.seeds, "base_seed": args.base_seed,
+        "epochs_cap": args.epochs, "patience": args.patience,
+        "min_epochs": args.min_epochs, "img_size": img_size,
+        "batch_size": batch_size, "accum_steps": accum_steps,
+        "num_classes": num_classes, "device": app_config.DEVICE,
+        "pretrained": pretrained,
+        "isolated_per_fit": not args.in_process,
+        "fits_completed_this_run": completed, "fits_failed": failed,
+        "wall_clock_seconds": round(elapsed, 1),
+    }, indent=2), encoding="utf-8")
+
+    print()
+    print(f"Completed {completed} fit(s), {failed} failed, in {elapsed/3600:.2f} h")
+    print(f"Rows appended to {args.out}")
+    print(f"Run parameters in {sidecar}")
+    if args.in_process:
+        print()
+        print("WARNING: --in-process was used. Peak-memory figures in this CSV are")
+        print("not comparable across arms and must not be quoted for H2.")
+    print()
+    print("Pair rows across arms by (seed, fold) and aggregate to per-patient")
+    print("Dice before testing; folds share training subjects, so fold-level")
+    print("observations are not independent.")
+
+
+if __name__ == "__main__":
+    main()

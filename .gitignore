@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Model checkpoints -- large binaries, regenerate with scripts/
+models/*/
+!models/.gitkeep
+
+# Uploaded volumes and generated reports -- may contain patient data
+uploads/*/
+!uploads/.gitkeep
+
+# Synthetic demo data -- regenerate with scripts/generate_demo_data.py
+sample_data/images/
+sample_data/masks/
+
+# Real training data -- PATIENT DATA, never commit. RETOUCH is also
+# licence-restricted and cannot be redistributed.
+data/*/images/
+data/*/masks/
+data/*/raw/
+# data/raw/ holds the source archives themselves (195 MB of Duke .mat files).
+# The pattern above is data/<dataset>/raw/ and does NOT match data/raw/, so it
+# needs its own line -- without it the whole Duke cohort would be committed.
+data/raw/
+!data/*/.gitkeep
+!data/README.md
+
+# Derived metadata that MUST be committed: audit reports, the frozen split
+# manifest, conversion manifests and group maps. These carry checksums,
+# anonymous ids and per-subject statistics -- no pixels, no identifiers -- and
+# they are the evidence behind every reported result, so they are tracked
+# deliberately rather than ignored along with the data they describe.
+
+# User accounts -- contains password hashes, never commit
+users.json
+
+# Claude Code local settings -- per-machine permission grants containing
+# absolute home paths and session ids. The shared .claude/launch.json IS
+# tracked; this one is local state.
+.claude/settings.local.json
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

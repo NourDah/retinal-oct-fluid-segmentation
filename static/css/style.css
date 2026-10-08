@@ -1,0 +1,52 @@
+/* Small layer on top of Bootstrap 5 -- metric tiles and image viewer tweaks. */
+
+.metric-tile {
+  background: var(--bs-body-bg);
+  border: 1px solid var(--bs-border-color);
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  height: 100%;
+}
+
+.metric-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--bs-secondary-color);
+  margin-bottom: 0.15rem;
+}
+
+.metric-value {
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.metric-sub {
+  font-size: 0.72rem;
+  color: var(--bs-secondary-color);
+  margin-top: 0.1rem;
+}
+
+/* Slice viewer: keep both panes the same height so they compare cleanly. */
+#slice-original,
+#slice-overlay {
+  max-height: 340px;
+  width: auto;
+  image-rendering: crisp-edges;
+}
+
+.card-header {
+  border-bottom: 1px solid var(--bs-border-color);
+}
+
+/* Active state for the manual encoder/mode override buttons. */
+.btn-encoder.active,
+.btn-mode.active {
+  font-weight: 600;
+}
+
+table td,
+table th {
+  vertical-align: middle;
+}

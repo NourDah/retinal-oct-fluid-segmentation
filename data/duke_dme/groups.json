@@ -1,0 +1,42 @@
+{
+  "Subject_01": {
+    "patient_id": "Subject_01",
+    "vendor": "Spectralis"
+  },
+  "Subject_02": {
+    "patient_id": "Subject_02",
+    "vendor": "Spectralis"
+  },
+  "Subject_03": {
+    "patient_id": "Subject_03",
+    "vendor": "Spectralis"
+  },
+  "Subject_04": {
+    "patient_id": "Subject_04",
+    "vendor": "Spectralis"
+  },
+  "Subject_05": {
+    "patient_id": "Subject_05",
+    "vendor": "Spectralis"
+  },
+  "Subject_06": {
+    "patient_id": "Subject_06",
+    "vendor": "Spectralis"
+  },
+  "Subject_07": {
+    "patient_id": "Subject_07",
+    "vendor": "Spectralis"
+  },
+  "Subject_08": {
+    "patient_id": "Subject_08",
+    "vendor": "Spectralis"
+  },
+  "Subject_09": {
+    "patient_id": "Subject_09",
+    "vendor": "Spectralis"
+  },
+  "Subject_10": {
+    "patient_id": "Subject_10",
+    "vendor": "Spectralis"
+  }
+}

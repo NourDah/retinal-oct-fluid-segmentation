@@ -1,0 +1,24 @@
+{
+  "generated_utc": "2026-10-06T20:37:22+00:00",
+  "data_root": "data\\duke_dme",
+  "arms": [
+    "2D",
+    "2.5D"
+  ],
+  "folds": 3,
+  "seeds": 1,
+  "base_seed": 42,
+  "epochs_cap": 3,
+  "patience": 8,
+  "min_epochs": 15,
+  "img_size": 96,
+  "batch_size": 4,
+  "accum_steps": 2,
+  "num_classes": 2,
+  "device": "cpu",
+  "pretrained": true,
+  "isolated_per_fit": true,
+  "fits_completed_this_run": 0,
+  "fits_failed": 0,
+  "wall_clock_seconds": 0.0
+}
