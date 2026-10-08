@@ -31,14 +31,20 @@ the synthetic data, not as evidence that leakage is harmless -- rerun on
 real data to get a meaningful number.
 
 Usage:
-    python scripts/leakage_experiment.py --epochs 40 --mode 2D
-    python scripts/leakage_experiment.py --epochs 40 --mode 2.5D --data-root data/retouch
+    python scripts/leakage_experiment.py --all-volumes --out results/leakage_2D.json
+    python scripts/leakage_experiment.py --all-volumes --mode 2.5D --out results/leakage_25D.json
+
+Defaults match the frozen Phase 1 training configuration (Duke, 2-class head,
+lr 1e-3, 256 px, ImageNet init), so a bare invocation measures the optimism of
+the setup actually in use rather than of some other one.
 """
 from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
+import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -71,34 +77,17 @@ def evaluate(model, loader, device, num_classes) -> float:
     return sum(scores) / max(len(scores), 1)
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--epochs", type=int, default=40)
-    parser.add_argument("--mode", default="2D", choices=["2D", "2.5D"])
-    parser.add_argument("--encoder", default="resnet18")
-    parser.add_argument("--num-classes", type=int, default=4)
-    parser.add_argument("--batch-size", type=int, default=4)
-    parser.add_argument("--lr", type=float, default=1e-4)
-    parser.add_argument("--leaky-frac", type=float, default=0.2,
-                        help="Fraction of training-volume slices held out as the leaky set")
-    parser.add_argument("--seed", type=int, default=42)
-    parser.add_argument("--data-root", type=Path, default=app_config.SAMPLE_DATA_DIR)
-    parser.add_argument("--out", type=Path, default=None)
-    args = parser.parse_args()
+def run_one(dataset, volumes, unique, held_out: str, args, device) -> dict:
+    """Train one model and score it on the leaky and the clean set.
 
-    device = torch.device(app_config.DEVICE)
-    dataset = build_dataset(args.mode, args.data_root, img_size=app_config.IMG_SIZE,
-                             k_slices=app_config.K_SLICES, num_classes=args.num_classes)
-    volumes = item_volume_ids(dataset)
-    unique = sorted(set(volumes))
-    if len(unique) < 2:
-        raise SystemExit(f"Need at least 2 volumes to hold one out; found {len(unique)}.")
-
+    `held_out` is quarantined entirely -- never trained on, never used for
+    model selection, and in fact there IS no model selection here: the model
+    is trained for a fixed epoch budget and both sets are scored from the same
+    final weights. That is deliberate. The question is what the evaluation set
+    buys, so nothing else may differ between the two scores.
+    """
     rng = torch.Generator().manual_seed(args.seed)
 
-    # One volume is quarantined entirely -- never trained on, never used for
-    # model selection. It stands in for a genuinely new patient.
-    held_out = unique[torch.randint(len(unique), (1,), generator=rng).item()]
     clean_idx = [i for i, v in enumerate(volumes) if v == held_out]
     pool_idx = [i for i, v in enumerate(volumes) if v != held_out]
 
@@ -113,26 +102,17 @@ def main() -> None:
     leaky_ds = Subset(dataset, sorted(leaky_idx))
     clean_ds = Subset(dataset, sorted(clean_idx))
 
-    train_volumes = sorted({volumes[i] for i in train_idx})
-    leaky_volumes = sorted({volumes[i] for i in leaky_idx})
-
-    print(f"Dataset      : {len(dataset)} items from {len(unique)} volumes, mode={args.mode}")
-    print(f"Train        : {len(train_ds)} slices from {len(train_volumes)} volumes")
-    print(f"Leaky eval   : {len(leaky_ds)} slices from {len(leaky_volumes)} volumes "
-          f"-- ALL of which the model trains on")
-    print(f"Clean eval   : {len(clean_ds)} slices from volume {held_out!r} "
-          f"-- never seen in any form")
-    print()
-
     torch.manual_seed(args.seed)
     model = build_model(args.mode, args.encoder, k_slices=app_config.K_SLICES,
-                        num_classes=args.num_classes, pretrained=False).to(device)
+                        num_classes=args.num_classes,
+                        pretrained=args.pretrained).to(device)
     criterion = build_loss(args.num_classes).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
     train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True)
     leaky_loader = DataLoader(leaky_ds, batch_size=args.batch_size, shuffle=False)
     clean_loader = DataLoader(clean_ds, batch_size=args.batch_size, shuffle=False)
 
+    started = time.time()
     history = []
     for epoch in range(1, args.epochs + 1):
         model.train()
@@ -147,42 +127,150 @@ def main() -> None:
             clean = evaluate(model, clean_loader, device, args.num_classes)
             history.append({"epoch": epoch, "leaky": round(leaky, 4),
                              "clean": round(clean, 4), "gap": round(leaky - clean, 4)})
-            print(f"  epoch {epoch:>3}/{args.epochs}  leaky={leaky:.4f}  "
+            print(f"    epoch {epoch:>3}/{args.epochs}  leaky={leaky:.4f}  "
                   f"clean={clean:.4f}  gap={leaky - clean:+.4f}", flush=True)
 
     final = history[-1]
     gap = final["leaky"] - final["clean"]
-    relative = (gap / final["clean"] * 100) if final["clean"] > 0 else float("nan")
-
-    print("\n" + "=" * 66)
-    print(f"  mode={args.mode}  epochs={args.epochs}  seed={args.seed}")
-    print(f"  leaky eval  (slices from volumes it trained on) : {final['leaky']:.4f}")
-    print(f"  clean eval  (a volume it never saw)             : {final['clean']:.4f}")
-    print(f"  optimism of the leaky score                     : {gap:+.4f} ({relative:+.1f}%)")
-    print("=" * 66)
-    if gap > 0.02:
-        print("\nThe leaky score overstates real performance by the gap above.")
-    else:
-        print("\nLittle or no gap. On synthetic data this is expected -- every volume")
-        print("comes from the same generator, so a held-out volume is not meaningfully")
-        print("different from a training one. It is NOT evidence that leakage is safe;")
-        print("rerun on real data, where patients genuinely differ.")
-
-    result = {
-        "mode": args.mode, "epochs": args.epochs, "seed": args.seed,
-        "data_root": str(args.data_root),
+    return {
         "held_out_volume": held_out,
         "n_train_slices": len(train_ds),
         "n_leaky_slices": len(leaky_ds),
         "n_clean_slices": len(clean_ds),
-        "leaky_dice": final["leaky"], "clean_dice": final["clean"],
+        "leaky_dice": final["leaky"],
+        "clean_dice": final["clean"],
         "optimism_absolute": round(gap, 4),
-        "optimism_relative_pct": round(relative, 2),
+        "optimism_relative_pct": round(gap / final["clean"] * 100, 2)
+        if final["clean"] > 0 else None,
+        "seconds": round(time.time() - started, 1),
         "history": history,
     }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--epochs", type=int, default=40)
+    parser.add_argument("--mode", default="2D", choices=["2D", "2.5D"])
+    parser.add_argument("--encoder", default="resnet18")
+    # Defaults below match the frozen Phase 1 training configuration, so a bare
+    # invocation measures the optimism of the setup actually in use. They used
+    # to default to the synthetic demo set with a 4-class head, a 1e-4 learning
+    # rate and randomly initialised weights -- none of which the experiments
+    # use, which would have made the measured gap a property of a
+    # configuration that appears nowhere in the thesis.
+    parser.add_argument("--num-classes", type=int, default=2,
+                        help="Duke is background + IRF")
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--lr", type=float, default=1e-3)
+    parser.add_argument("--img-size", type=int, default=256)
+    parser.add_argument("--pretrained", action=argparse.BooleanOptionalAction,
+                        default=True, help="ImageNet init, as the frozen arms use")
+    parser.add_argument("--leaky-frac", type=float, default=0.2,
+                        help="Fraction of training-volume slices held out as the leaky set")
+    parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--data-root", type=Path, default=Path("data/duke_dme"))
+    parser.add_argument("--all-volumes", action="store_true",
+                        help="Repeat with every volume held out in turn (recommended)")
+    parser.add_argument("--out", type=Path, default=None)
+    args = parser.parse_args()
+
+    device = torch.device(app_config.DEVICE)
+    dataset = build_dataset(args.mode, args.data_root, img_size=args.img_size,
+                             k_slices=app_config.K_SLICES, num_classes=args.num_classes)
+    volumes = item_volume_ids(dataset)
+    unique = sorted(set(volumes))
+    if len(unique) < 2:
+        raise SystemExit(f"Need at least 2 volumes to hold one out; found {len(unique)}.")
+
+    # Every volume held out in turn, not one drawn at random.
+    #
+    # A single draw gives a point estimate with no uncertainty attached, and on
+    # this cohort that is not good enough: lesion burden varies twenty-fold
+    # across the ten Duke patients, from 0.104% of annotated pixels to 2.123%.
+    # Which patient happens to be quarantined therefore moves the measured gap
+    # a great deal, and a single number would be reporting that draw as though
+    # it were the effect. Holding each out in turn gives ten paired
+    # observations -- the same unit of analysis the main experiment uses -- so
+    # the gap can be reported with a spread rather than asserted.
+    targets = unique if args.all_volumes else [
+        unique[torch.randint(len(unique), (1,),
+                             generator=torch.Generator().manual_seed(args.seed)).item()]
+    ]
+
+    print(f"Dataset   : {len(dataset)} items from {len(unique)} volumes, mode={args.mode}")
+    print(f"Config    : {args.epochs} epochs, lr={args.lr}, img={args.img_size}, "
+          f"classes={args.num_classes}, pretrained={args.pretrained}")
+    print(f"Holding out: {len(targets)} volume(s)\n")
+
+    runs = []
+    for n, held_out in enumerate(targets, 1):
+        print(f"[{n}/{len(targets)}] held out: {held_out}")
+        runs.append(run_one(dataset, volumes, unique, held_out, args, device))
+        r = runs[-1]
+        print(f"    -> leaky {r['leaky_dice']:.4f}  clean {r['clean_dice']:.4f}  "
+              f"optimism {r['optimism_absolute']:+.4f}  ({r['seconds']:.0f}s)\n",
+              flush=True)
+        if args.out:                      # checkpoint after every run
+            args.out.parent.mkdir(parents=True, exist_ok=True)
+            args.out.write_text(json.dumps({"config": vars(args) | {
+                "data_root": str(args.data_root), "out": str(args.out)},
+                "runs": runs}, indent=2, default=str))
+
+    gaps = [r["optimism_absolute"] for r in runs]
+    leaky = [r["leaky_dice"] for r in runs]
+    clean = [r["clean_dice"] for r in runs]
+
+    print("=" * 70)
+    print(f"  SLICE-LEAKAGE OPTIMISM  --  mode={args.mode}, {len(runs)} held-out volume(s)")
+    print("=" * 70)
+    print(f"  {'held out':<14} {'leaky':>8} {'clean':>8} {'optimism':>10}")
+    for r in runs:
+        print(f"  {r['held_out_volume']:<14} {r['leaky_dice']:>8.4f} "
+              f"{r['clean_dice']:>8.4f} {r['optimism_absolute']:>+10.4f}")
+    print("-" * 70)
+    if len(runs) > 1:
+        print(f"  {'mean':<14} {statistics.mean(leaky):>8.4f} "
+              f"{statistics.mean(clean):>8.4f} {statistics.mean(gaps):>+10.4f}")
+        print(f"  {'median':<14} {statistics.median(leaky):>8.4f} "
+              f"{statistics.median(clean):>8.4f} {statistics.median(gaps):>+10.4f}")
+        print(f"  {'min / max':<14} {'':>8} {'':>8} "
+              f"{min(gaps):>+.4f} / {max(gaps):>+.4f}")
+        if len(runs) > 2:
+            print(f"  {'sd':<14} {'':>8} {'':>8} {statistics.stdev(gaps):>10.4f}")
+    print("=" * 70)
+
+    mean_gap = statistics.mean(gaps)
+    positive = sum(1 for g in gaps if g > 0)
+    print(f"\n  The leaky score was optimistic in {positive} of {len(gaps)} cases.")
+    print(f"  Mean optimism: {mean_gap:+.4f} Dice.")
+    print("\n  This is the amount by which a slice-level validation score would")
+    print("  overstate performance on a genuinely new patient. It is the reason")
+    print("  the main experiment splits by patient and not by slice.")
+    if args.data_root.name not in ("duke_dme", "retouch"):
+        print("\n  NOTE: not run on real patient data. On synthetic volumes every")
+        print("  volume comes from one generator, so a held-out volume is not")
+        print("  meaningfully different from a training one and the gap collapses.")
+        print("  A small gap here is a property of the data, not evidence that")
+        print("  leakage is harmless.")
+
     if args.out:
-        args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(result, indent=2))
+        summary = {
+            "n_runs": len(runs),
+            "mean_optimism": round(mean_gap, 4),
+            "median_optimism": round(statistics.median(gaps), 4),
+            "min_optimism": round(min(gaps), 4),
+            "max_optimism": round(max(gaps), 4),
+            "sd_optimism": round(statistics.stdev(gaps), 4) if len(gaps) > 2 else None,
+            "mean_leaky_dice": round(statistics.mean(leaky), 4),
+            "mean_clean_dice": round(statistics.mean(clean), 4),
+            "n_positive_gaps": positive,
+        }
+        args.out.write_text(json.dumps({
+            "config": vars(args) | {"data_root": str(args.data_root),
+                                     "out": str(args.out)},
+            "summary": summary,
+            "runs": runs,
+        }, indent=2, default=str))
         print(f"\nWrote {args.out}")
 
 
