@@ -310,9 +310,256 @@ def figure_lesion_burden() -> str:
     return svg(W, H, "".join(b))
 
 
+# ---------------------------------------------------------------------------
+# Figure 3 -- what each dataset can and cannot supervise
+# ---------------------------------------------------------------------------
+def duke_facts() -> dict:
+    rows = list(csv.DictReader(open("audit/duke_audit.csv", encoding="utf-8")))
+    w, h = int(rows[0]["width"]), int(rows[0]["height"])
+    annotated = sum(int(r["n_annotated"]) for r in rows)
+    return {
+        "subjects": len(rows),
+        "bscans": sum(int(r["n_slices"]) for r in rows),
+        "annotated": annotated,
+        "w": w, "h": h,
+        "labelled_px": annotated * w * h,
+        "fluid_px": sum(int(r["fluid_px"]) for r in rows),
+    }
+
+
+def noor_facts() -> dict:
+    import json
+    v = json.load(open("audit/noor_audit.json", encoding="utf-8"))["verdict"]
+    return {
+        "volumes": v["n_volumes"],
+        "geometry": list(v["geometries"])[0],
+        "bscans": sum(s["total_bscans"] for s in v["slice_counts_by_label"].values()),
+        "labels": v["n_volumes"],
+    }
+
+
+def figure_data_lineage() -> str:
+    """The asymmetry between the two cohorts, and why it forces the design.
+
+    This is the figure that answers "why not just train a classifier". The
+    answer is visible once the supervision available in each cohort is put
+    side by side: roughly 42 million labelled pixels against 100 labels.
+    """
+    d, n = duke_facts(), noor_facts()
+    times = "×"
+    W, H = 1000, 660
+    b = [text(40, 42, "Two datasets, two roles", 21, "600"),
+         wrapped(40, 66,
+                 "Duke is the only source of pixel masks, so it is the only thing "
+                 "that can train a segmentation model. Noor carries one diagnosis "
+                 "per volume and no masks, so it cannot train one, but it can judge "
+                 "the finding derived from one.",
+                 920, 13, "normal", MUTED)[0]]
+
+    col_w, top = 400, 130
+    columns = [
+        ("Duke / Chiu 2015", "Heidelberg Spectralis",
+         [f"{d['subjects']} subjects",
+          f"{d['bscans']} B-scans, {d['annotated']} annotated",
+          f"{d['w']} {times} {d['h']} pixels per B-scan",
+          f"{d['labelled_px']:,} labelled pixels",
+          f"{d['fluid_px']:,} of them fluid "
+          f"({100 * d['fluid_px'] / d['labelled_px']:.3f}%)"],
+         "trains and scores the segmentation",
+         "H1, H2, H4 — per-patient IRF Dice", TRAIN_FILL, TRAIN_EDGE),
+        ("Noor Eye Hospital", "Heidelberg SD-OCT (Rasti et al., 2018)",
+         [f"{n['volumes']} volumes ({n['volumes'] // 2} DME, "
+          f"{n['volumes'] // 2} control)",
+          f"{n['bscans']:,} B-scans, none annotated",
+          f"{n['geometry'].replace('x', ' ' + times + ' ')} pixels per B-scan",
+          "0 labelled pixels",
+          f"{n['labels']} volume-level diagnoses"],
+         "scores the derived finding only",
+         "H5 — sensitivity and specificity", INNER_FILL, INNER_EDGE),
+    ]
+    for side, (title, sub, facts, role, supports, fill, edge) in enumerate(columns):
+        x = 40 + side * (col_w + 120)
+        b += [box(x, top, col_w, 250, "#FCFCFD", RULE, r=6, sw=1),
+              box(x, top, col_w, 46, fill, edge, r=6, sw=1),
+              text(x + 18, top + 22, title, 14.5, "600"),
+              text(x + 18, top + 38, sub, 11.5, "normal", MUTED)]
+        for i, line in enumerate(facts):
+            zero = line.startswith("0 labelled")
+            strong = "labelled pixels" in line
+            b += [text(x + 18, top + 74 + i * 24, line, 12.5,
+                       "600" if strong else "normal",
+                       TEST_EDGE if zero else INK)]
+        b += [f'<line x1="{x + 18}" y1="{top + 196}" x2="{x + col_w - 18}" '
+              f'y2="{top + 196}" stroke="{RULE}" stroke-width="1"/>',
+              text(x + 18, top + 216, role, 12.5, "600"),
+              text(x + 18, top + 236, supports, 12, "normal", MUTED)]
+
+    b += [text(40 + col_w + 60, top + 130, "vs", 15, "600", MUTED, anchor="middle")]
+
+    py = 430
+    b += [box(40, py, 920, 150, "#FCFCFD", RULE, r=6, sw=1),
+          text(62, py + 28,
+               "How a diagnosis gets judged without ever training on one",
+               14, "600")]
+
+    stages = [("segment", ["IRF pixels", "predicted"]),
+              ("measure", ["peak B-scan", "area, px²"]),
+              ("threshold", ["frozen", "decision rule"]),
+              ("compare", ["against the", "diagnosis"])]
+    sx, bw_, gap = 80, 170, 60
+    for i, (head, lines) in enumerate(stages):
+        x = sx + i * (bw_ + gap)
+        last = i == len(stages) - 1
+        b += [box(x, py + 48, bw_, 62, INNER_FILL if last else TRAIN_FILL,
+                  INNER_EDGE if last else TRAIN_EDGE, r=4, sw=1.1),
+              text(x + bw_ / 2, py + 70, head, 13, "600", anchor="middle")]
+        for j, ln in enumerate(lines):
+            b += [text(x + bw_ / 2, py + 88 + j * 15, ln, 11, "normal", MUTED,
+                       anchor="middle")]
+        if not last:
+            b += [arrow(x + bw_ + 8, py + 79, x + bw_ + gap - 8, py + 79)]
+
+    b += [wrapped(62, py + 132,
+                  "A diagnosis says fluid exists somewhere in an eye; it does not "
+                  "say which pixels, so Dice is undefined on it. The pipeline runs "
+                  "one way only, which is why no classifier is trained here.",
+                  880, 11.5, "normal", MUTED)[0]]
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# Figure 4 -- what 2.5D actually changes
+# ---------------------------------------------------------------------------
+def figure_25d_input() -> str:
+    """The independent variable in H1, drawn.
+
+    Everything is held constant between the two arms except the number of
+    neighbouring B-scans the network sees. Supervision is on the same slice
+    and the score is against the same mask, so any difference is attributable
+    to context alone.
+    """
+    K = 3
+    W, H = 1000, 560
+    b = [text(40, 42, "The one variable H1 changes", 21, "600"),
+         wrapped(40, 66,
+                 "Both arms are supervised on the same annotated B-scan and scored "
+                 "against the same mask. They differ only in how many neighbouring "
+                 "B-scans the network may see while predicting it.",
+                 920, 13, "normal", MUTED)[0]]
+
+    sl_w, sl_h, sl_gap = 42, 100, 7
+    n_slices, centre = 11, 5
+    strip = n_slices * (sl_w + sl_gap)
+
+    for panel, (label, k, note) in enumerate([
+            ("Arm A — 2D", 0, "1 input channel"),
+            (f"Arm B — 2.5D, K = {K}", K, f"{2 * K + 1} input channels")]):
+        y = 132 + panel * 186
+        b += [text(40, y, label, 14.5, "600"),
+              text(250, y, note, 12.5, "normal", MUTED)]
+        for i in range(n_slices):
+            x = 40 + i * (sl_w + sl_gap)
+            inside = abs(i - centre) <= k
+            is_centre = i == centre
+            fill = TEST_FILL if is_centre else (INNER_FILL if inside else "#FFFFFF")
+            edge = TEST_EDGE if is_centre else (INNER_EDGE if inside else RULE)
+            b += [box(x, y + 18, sl_w, sl_h, fill, edge, r=3,
+                      sw=1.4 if inside else 1, dash=None if inside else "3 3"),
+                  text(x + sl_w / 2, y + 18 + sl_h + 16,
+                       f"{i - centre:+d}" if i != centre else "0", 10.5,
+                       "600" if inside else "normal",
+                       INK if inside else RULE, anchor="middle")]
+        cx = 40 + centre * (sl_w + sl_gap) + sl_w / 2
+        b += [text(cx, y + 12, "annotated", 10.5, "600", TEST_EDGE, anchor="middle")]
+        ax = 40 + strip + 2
+        b += [arrow(ax, y + 68, ax + 36, y + 68),
+              text(ax + 46, y + 58, "network", 12.5, "600"),
+              text(ax + 46, y + 76, "supervised on the", 11, "normal", MUTED),
+              text(ax + 46, y + 90, "centre slice only", 11, "normal", MUTED)]
+
+    b += [wrapped(40, 516,
+                  "At a volume boundary the window clamps rather than wraps: the "
+                  "edge B-scan repeats itself for the missing neighbours. Wrapping "
+                  "would pull the opposite end of the retina in as context and "
+                  "penalise the 2.5D arm for what is really a loading bug.",
+                  920, 11.5, "normal", MUTED)[0]]
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# Figure 5 -- the governance the thesis is built on
+# ---------------------------------------------------------------------------
+def figure_governance() -> str:
+    """The stage gates, each labelled with the failure it exists to prevent.
+
+    Drawn this way on purpose. A gate diagram that only lists activities
+    reads as bureaucracy; the same diagram with the blocked failure under
+    each gate reads as an argument.
+    """
+    W, H = 1000, 580
+    b = [text(40, 42, "Stage gates: what each one blocks", 21, "600"),
+         wrapped(40, 66,
+                 "Each gate closes before the next stage begins. The point is not "
+                 "tidiness: every gate blocks one specific way the result could be "
+                 "wrong without anyone noticing.",
+                 920, 13, "normal", MUTED)[0]]
+
+    stages = [
+        ("Stage 0", "Integrity", ["references verified", "at source"],
+         ["a review repeating", "claims never checked"]),
+        ("Stage 1", "Data audit", ["checksums, coverage,", "inter-grader Dice"],
+         ["training on data", "nobody inspected"]),
+        ("Stage 2", "Pipeline", ["exact-equality checks,", "metric unit tests"],
+         ["a metric scoring", "empty slices perfect"]),
+        ("Freeze", "Protocol", ["hypotheses, endpoints,", "split, selection"],
+         ["choosing the analysis", "after seeing results"]),
+        ("Preflight", "Engineering", ["one fold per arm,", "28 assertions"],
+         ["a leak or wiring fault", "found after 90 fits"]),
+        ("Stage 3", "Experiments", ["leakage study,", "then arms A, B, C"], None),
+    ]
+
+    bw, gap, top = 142, 18, 142
+    for i, (tag, title, does, blocks) in enumerate(stages):
+        x = 40 + i * (bw + gap)
+        last = blocks is None
+        b += [box(x, top, bw, 110, INNER_FILL if last else TRAIN_FILL,
+                  INNER_EDGE if last else TRAIN_EDGE, r=5, sw=1.2),
+              text(x + bw / 2, top + 24, tag, 11.5, "600", MUTED, anchor="middle"),
+              text(x + bw / 2, top + 44, title, 14, "600", anchor="middle")]
+        for j, ln in enumerate(does):
+            b += [text(x + bw / 2, top + 68 + j * 14, ln, 10.5, "normal", MUTED,
+                       anchor="middle")]
+        if i < len(stages) - 1:
+            b += [arrow(x + bw + 2, top + 55, x + bw + gap - 2, top + 55)]
+        if blocks:
+            b += [f'<line x1="{x + bw / 2}" y1="{top + 116}" x2="{x + bw / 2}" '
+                  f'y2="{top + 166}" stroke="{TEST_EDGE}" stroke-width="1" '
+                  f'stroke-dasharray="2 3"/>']
+            for j, ln in enumerate(blocks):
+                b += [text(x + bw / 2, top + 186 + j * 14, ln, 10.5, "normal",
+                           TEST_EDGE, anchor="middle")]
+
+    b += [text(40, top + 152, "blocks", 12, "600", TEST_EDGE)]
+
+    fy = 436
+    b += [box(40, fy, 920, 108, "#FCFCFD", RULE, r=6, sw=1),
+          text(62, fy + 30, "Why the order is one-way", 13.5, "600")]
+    b += [wrapped(62, fy + 54,
+                  "A gate passed after the stage it guards is not a gate. The "
+                  "freeze is the clearest case: once an arm's result is visible, no "
+                  "choice of endpoint, threshold, split or selection rule made "
+                  "afterwards can be shown to be independent of it, and a choice "
+                  "that cannot be shown independent cannot be defended.",
+                  880, 11.5, "normal", MUTED)[0]]
+    return svg(W, H, "".join(b))
+
+
 FIGURES = {
     "fig-nested-cv.svg": figure_nested_cv,
     "fig-lesion-burden.svg": figure_lesion_burden,
+    "fig-data-lineage.svg": figure_data_lineage,
+    "fig-25d-input.svg": figure_25d_input,
+    "fig-governance.svg": figure_governance,
 }
 
 
