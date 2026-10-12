@@ -13,6 +13,7 @@ from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 from app import config as app_config
 from app.auth import ROLE_ADMIN, User, require_role, require_user
 from app.schemas import JobStatusResponse, TrainRequest, TrainResponse
+from training.datasets import observed_label_set
 from training.jobs import job_registry
 from training.train_loop import train_model
 
@@ -58,12 +59,40 @@ def start_training(payload: TrainRequest, background_tasks: BackgroundTasks,
     if encoder_name not in ("resnet18", "resnet50"):
         raise HTTPException(status_code=400, detail=f"Invalid encoder_name: {encoder_name}")
 
+    # Head width must be able to represent the labels the data actually
+    # contains. The form used to send nothing here, so the request fell back
+    # to the app config -- 4 classes -- whatever the dataset held. On Duke,
+    # which is background and IRF only, that produced a model whose SRF and
+    # PED channels were trained on nothing but zeros, and whose head width did
+    # not match the one the protocol freezes. Nothing failed; the run just
+    # answered a different question.
+    num_classes = payload.num_classes or app_config.NUM_CLASSES
+    observed = observed_label_set(data_root)
+    if observed["masks_read"] and num_classes <= observed["max_label"]:
+        raise HTTPException(
+            status_code=400,
+            detail=(f"A {num_classes}-class head cannot represent this dataset: "
+                     f"its masks contain class index {observed['max_label']}. "
+                     f"Use at least {observed['min_num_classes']} classes."))
+
+    # A head wider than the data needs is not an error -- it is how a 4-class
+    # RETOUCH model is trained on a cohort that happens to lack PED -- but it
+    # trains dead channels, so it is said out loud rather than left for the
+    # operator to discover in the metrics.
+    warning = ""
+    if observed["complete"] and num_classes > observed["min_num_classes"]:
+        dead = num_classes - observed["min_num_classes"]
+        warning = (f" Note: {num_classes}-class head on data containing only "
+                    f"{observed['min_num_classes']} classes "
+                    f"({observed['labels']}); {dead} output "
+                    f"channel{'s' if dead > 1 else ''} will train on empty masks.")
+
     job = job_registry.create(
         compute_mode=compute_mode,
         encoder_name=encoder_name,
         model_name=payload.model_name,
         total_epochs=payload.epochs,
-        message="Queued",
+        message="Queued." + warning,
     )
 
     kwargs = dict(
@@ -76,7 +105,7 @@ def start_training(payload: TrainRequest, background_tasks: BackgroundTasks,
         batch_size=payload.batch_size,
         accum_steps=payload.accum_steps,
         learning_rate=payload.learning_rate,
-        num_classes=payload.num_classes,
+        num_classes=num_classes,
         seed=payload.seed,
         pretrained=payload.pretrained,
     )
@@ -128,3 +157,29 @@ def get_job(job_id: str, user: User = Depends(require_user)) -> JobStatusRespons
     if job is None:
         raise HTTPException(status_code=404, detail=f"Unknown job_id: {job_id}")
     return JobStatusResponse(**job.as_dict())
+
+
+@router.get("/api/dataset-info")
+def dataset_info(data_root: str | None = None,
+                  user: User = Depends(require_user)) -> dict:
+    """What a dataset's masks actually contain, for the training form.
+
+    Lets the operator see the head width the data calls for before starting a
+    run, rather than finding out afterwards from a metrics table with two
+    permanently empty columns.
+    """
+    try:
+        root = _resolve_data_root(data_root)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+    observed = observed_label_set(root)
+    return {
+        "data_root": str(root.relative_to(app_config.BASE_DIR))
+        if str(root).startswith(str(app_config.BASE_DIR)) else str(root),
+        "labels": observed["labels"],
+        "recommended_num_classes": observed["min_num_classes"],
+        "masks_read": observed["masks_read"],
+        "complete": observed["complete"],
+        "configured_num_classes": app_config.NUM_CLASSES,
+    }

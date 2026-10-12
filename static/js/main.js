@@ -176,6 +176,47 @@ const OCT = (() => {
     const form = document.getElementById('train-form');
     if (!form) return;
 
+    // Report what the chosen dataset's masks actually contain, and preselect
+    // the head width they call for. The operator can still override it; the
+    // point is that the default now comes from the data rather than from a
+    // config value that has nothing to do with the dataset in the box.
+    const rootInput = document.getElementById('train-data-root');
+    const info = document.getElementById('train-data-info');
+    const headSelect = document.getElementById('train-num-classes');
+    let headTouched = false;
+    if (headSelect) headSelect.addEventListener('change', () => { headTouched = true; });
+
+    if (rootInput && info) {
+      let timer = null;
+      const inspect = async () => {
+        const root = rootInput.value.trim();
+        try {
+          const q = root ? `?data_root=${encodeURIComponent(root)}` : '';
+          const d = await api(`/api/dataset-info${q}`);
+          if (!d.masks_read) {
+            info.innerHTML = '<span class="text-warning">No masks found in this folder.</span>';
+            return;
+          }
+          const sampled = d.complete ? 'all' : `first ${d.masks_read}`;
+          info.innerHTML = `Masks contain classes [${d.labels.join(', ')}] `
+            + `&mdash; needs a <strong>${d.recommended_num_classes}-class</strong> head `
+            + `<span class="text-muted">(${sampled} masks read)</span>`;
+          if (headSelect && !headTouched) {
+            const match = [...headSelect.options]
+              .find((o) => parseInt(o.value, 10) === d.recommended_num_classes);
+            if (match) headSelect.value = match.value;
+          }
+        } catch (err) {
+          info.innerHTML = `<span class="text-danger">${err.message}</span>`;
+        }
+      };
+      rootInput.addEventListener('input', () => {
+        clearTimeout(timer);
+        timer = setTimeout(inspect, 400);
+      });
+      inspect();
+    }
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const payload = {
@@ -185,6 +226,10 @@ const OCT = (() => {
         compute_mode: document.getElementById('train-mode').value || null,
         encoder_name: document.getElementById('train-encoder').value || null,
         batch_size: parseInt(document.getElementById('train-batch').value, 10) || null,
+        // Was omitted entirely, so every run fell back to the app config's head
+        // width whatever the dataset held. The server rejects a head too narrow
+        // for the masks and warns when one is wider than the data needs.
+        num_classes: parseInt(document.getElementById('train-num-classes').value, 10) || null,
       };
       try {
         const job = await api('/train', { method: 'POST', body: JSON.stringify(payload) });

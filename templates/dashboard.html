@@ -71,7 +71,12 @@
             <div class="col-md-6">
               <label class="form-label">Dataset root</label>
               <input class="form-control" name="data_root" id="train-data-root" placeholder="sample_data">
-              <div class="form-text">Needs <code>images/</code> and <code>masks/</code> subfolders.</div>
+              {# Filled by GET /api/dataset-info as the operator types, so the
+                 head width below can be checked against the data before the
+                 run starts rather than after it. #}
+              <div class="form-text" id="train-data-info">
+                Needs <code>images/</code> and <code>masks/</code> subfolders.
+              </div>
             </div>
             <div class="col-md-3">
               <label class="form-label">Compute mode</label>
@@ -89,6 +94,22 @@
                 <option value="resnet18">ResNet18</option>
                 <option value="resnet50">ResNet50</option>
               </select>
+            </div>
+            {# Head width was not on this form at all, so every run fell back to
+               the app config regardless of the dataset. On a 2-class cohort
+               that trains output channels on empty masks and produces a model
+               whose head does not match the frozen protocol. #}
+            <div class="col-md-6">
+              <label class="form-label">Segmentation head</label>
+              <select class="form-select" id="train-num-classes">
+                <option value="">Auto ({{ settings.num_classes }} classes, from app config)</option>
+                <option value="2">2 — background + IRF (Duke DME)</option>
+                <option value="4">4 — background + IRF + SRF + PED (RETOUCH)</option>
+              </select>
+              <div class="form-text">
+                Must cover every class present in the masks. A wider head trains
+                channels on empty masks.
+              </div>
             </div>
           </div>
           <button class="btn btn-success w-100 mt-3" type="submit">

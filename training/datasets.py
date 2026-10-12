@@ -234,3 +234,55 @@ def build_dataset(compute_mode: str, root: Path, img_size: int, k_slices: int = 
     if compute_mode == "3D":
         return Oct3DDataset(root, img_size=img_size, depth=depth, num_classes=num_classes)
     raise ValueError(f"Unknown compute_mode: {compute_mode!r}")
+
+
+def observed_label_set(root: Path, max_masks: int = 400) -> dict:
+    """Which class indices actually occur in a dataset's masks.
+
+    The dashboard lets an operator pick a segmentation head width, and the
+    default came from the app config rather than from the data. On Duke --
+    which carries background and IRF only -- that silently produced a 4-class
+    head whose SRF and PED channels were trained on nothing but zeros, and
+    which did not match the head width the protocol freezes. Nothing failed;
+    the run simply answered a different question from the one intended.
+
+    This reports what the masks contain so the choice can be checked against
+    the data instead of assumed. It reads at most `max_masks` files, which is
+    enough to see every class that occurs with any regularity and keeps the
+    call fast enough to run on a form submission.
+
+    Returns ``{"labels": [...], "max_label": int, "min_num_classes": int,
+    "masks_read": int, "complete": bool}``. ``complete`` is False when the
+    sample was truncated, in which case a class occurring in only a handful
+    of unread masks could still have been missed -- so the result is used to
+    REJECT a head that is provably too small, never to silently shrink one.
+    """
+    mask_root = Path(root) / "masks"
+    if not mask_root.is_dir():
+        return {"labels": [], "max_label": 0, "min_num_classes": 1,
+                "masks_read": 0, "complete": False}
+
+    paths: List[Path] = []
+    for volume in sorted(p for p in mask_root.iterdir() if p.is_dir()):
+        paths.extend(sorted(volume.glob("slice_*.png")))
+    total = len(paths)
+    sample = paths[:max_masks]
+
+    labels: set[int] = set()
+    for p in sample:
+        with Image.open(p) as im:
+            labels.update(np.unique(np.asarray(im.convert("L"))).tolist())
+
+    # A legacy binary mask stores foreground as 255 rather than as class 1.
+    if labels and max(labels) == 255:
+        labels = {0, 1} if labels <= {0, 255} else labels
+
+    ordered = sorted(labels)
+    max_label = max(ordered) if ordered else 0
+    return {
+        "labels": ordered,
+        "max_label": int(max_label),
+        "min_num_classes": int(max_label) + 1,
+        "masks_read": len(sample),
+        "complete": len(sample) == total,
+    }
