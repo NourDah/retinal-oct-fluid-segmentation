@@ -1,0 +1,106 @@
+[gpu] No GPU detected (torch.cuda unavailable and nvidia-smi not found/failed). Falling back to CPU-safe 2D settings.
+[gpu] GPU_VRAM_GB=None COMPUTE_MODE=2D ENCODER_NAME=resnet18 DEVICE=cpu SOURCE=none
+[config] COMPUTE_MODE=2D ENCODER_NAME=resnet18 IMG_SIZE=128 CHANNELS=1 BATCH_SIZE=4 ACCUM_STEPS=2 K_SLICES=3 DEVICE=cpu NUM_CLASSES=4 (background/IRF/SRF/PED)
+Dataset   : 110 items from 10 volumes, mode=2D
+Config    : 40 epochs, lr=0.001, img=256, classes=2, pretrained=True
+Holding out: 10 volume(s)
+
+[1/10] held out: Subject_01
+    epoch  10/40  leaky=0.4237  clean=0.2902  gap=+0.1334
+    epoch  20/40  leaky=0.6045  clean=0.6324  gap=-0.0279
+    epoch  30/40  leaky=0.6038  clean=0.5898  gap=+0.0140
+    epoch  40/40  leaky=0.5938  clean=0.5159  gap=+0.0779
+    -> leaky 0.5938  clean 0.5159  optimism +0.0779  (594s)
+
+[2/10] held out: Subject_02
+    epoch  10/40  leaky=0.6019  clean=0.5177  gap=+0.0842
+    epoch  20/40  leaky=0.6614  clean=0.5845  gap=+0.0769
+    epoch  30/40  leaky=0.3420  clean=0.2051  gap=+0.1369
+    epoch  40/40  leaky=0.5639  clean=0.5653  gap=-0.0014
+    -> leaky 0.5639  clean 0.5653  optimism -0.0014  (582s)
+
+[3/10] held out: Subject_03
+    epoch  10/40  leaky=0.5742  clean=0.3766  gap=+0.1976
+    epoch  20/40  leaky=0.6415  clean=0.1899  gap=+0.4516
+    epoch  30/40  leaky=0.2806  clean=0.3299  gap=-0.0493
+    epoch  40/40  leaky=0.6002  clean=0.5382  gap=+0.0621
+    -> leaky 0.6002  clean 0.5382  optimism +0.0620  (595s)
+
+[4/10] held out: Subject_04
+    epoch  10/40  leaky=0.3701  clean=0.3654  gap=+0.0047
+    epoch  20/40  leaky=0.4151  clean=0.3324  gap=+0.0827
+    epoch  30/40  leaky=0.3217  clean=0.3704  gap=-0.0487
+    epoch  40/40  leaky=0.5531  clean=0.5592  gap=-0.0060
+    -> leaky 0.5531  clean 0.5592  optimism -0.0061  (611s)
+
+[5/10] held out: Subject_05
+    epoch  10/40  leaky=0.4191  clean=0.5823  gap=-0.1632
+    epoch  20/40  leaky=0.6648  clean=0.4479  gap=+0.2169
+    epoch  30/40  leaky=0.0000  clean=0.0000  gap=+0.0000
+    epoch  40/40  leaky=0.0000  clean=0.0000  gap=+0.0000
+    -> leaky 0.0000  clean 0.0000  optimism +0.0000  (590s)
+
+[6/10] held out: Subject_06
+    epoch  10/40  leaky=0.4451  clean=0.5432  gap=-0.0981
+    epoch  20/40  leaky=0.5526  clean=0.6578  gap=-0.1053
+    epoch  30/40  leaky=0.4944  clean=0.3960  gap=+0.0984
+    epoch  40/40  leaky=0.5265  clean=0.5780  gap=-0.0515
+    -> leaky 0.5265  clean 0.5780  optimism -0.0515  (582s)
+
+[7/10] held out: Subject_07
+    epoch  10/40  leaky=0.5347  clean=0.0659  gap=+0.4688
+    epoch  20/40  leaky=0.6644  clean=0.2472  gap=+0.4172
+    epoch  30/40  leaky=0.5639  clean=0.7166  gap=-0.1527
+    epoch  40/40  leaky=0.3886  clean=0.2226  gap=+0.1660
+    -> leaky 0.3886  clean 0.2226  optimism +0.1660  (586s)
+
+[8/10] held out: Subject_08
+    epoch  10/40  leaky=0.3950  clean=0.2087  gap=+0.1863
+    epoch  20/40  leaky=0.5380  clean=0.4055  gap=+0.1325
+    epoch  30/40  leaky=0.6475  clean=0.4129  gap=+0.2345
+    epoch  40/40  leaky=0.6475  clean=0.4321  gap=+0.2154
+    -> leaky 0.6475  clean 0.4321  optimism +0.2154  (583s)
+
+[9/10] held out: Subject_09
+    epoch  10/40  leaky=0.2599  clean=0.0645  gap=+0.1954
+    epoch  20/40  leaky=0.5834  clean=0.3670  gap=+0.2164
+    epoch  30/40  leaky=0.1882  clean=0.0313  gap=+0.1569
+    epoch  40/40  leaky=0.6130  clean=0.0396  gap=+0.5734
+    -> leaky 0.6130  clean 0.0396  optimism +0.5734  (583s)
+
+[10/10] held out: Subject_10
+    epoch  10/40  leaky=0.4512  clean=0.5949  gap=-0.1436
+    epoch  20/40  leaky=0.5425  clean=0.5775  gap=-0.0351
+    epoch  30/40  leaky=0.4454  clean=0.4875  gap=-0.0422
+    epoch  40/40  leaky=0.4075  clean=0.3334  gap=+0.0740
+    -> leaky 0.4075  clean 0.3334  optimism +0.0741  (588s)
+
+======================================================================
+  SLICE-LEAKAGE OPTIMISM  --  mode=2D, 10 held-out volume(s)
+======================================================================
+  held out          leaky    clean   optimism
+  Subject_01       0.5938   0.5159    +0.0779
+  Subject_02       0.5639   0.5653    -0.0014
+  Subject_03       0.6002   0.5382    +0.0620
+  Subject_04       0.5531   0.5592    -0.0061
+  Subject_05       0.0000   0.0000    +0.0000
+  Subject_06       0.5265   0.5780    -0.0515
+  Subject_07       0.3886   0.2226    +0.1660
+  Subject_08       0.6475   0.4321    +0.2154
+  Subject_09       0.6130   0.0396    +0.5734
+  Subject_10       0.4075   0.3334    +0.0741
+----------------------------------------------------------------------
+  mean             0.4894   0.3784    +0.1110
+  median           0.5585   0.4740    +0.0680
+  min / max                        -0.0515 / +0.5734
+  sd                                   0.1819
+======================================================================
+
+  The leaky score was optimistic in 6 of 10 cases.
+  Mean optimism: +0.1110 Dice.
+
+  This is the amount by which a slice-level validation score would
+  overstate performance on a genuinely new patient. It is the reason
+  the main experiment splits by patient and not by slice.
+
+Wrote results\leakage_2D.json
