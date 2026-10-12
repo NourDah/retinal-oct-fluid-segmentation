@@ -409,6 +409,97 @@ const OCT = (() => {
     PED: 'Pigment epithelial detachment',
   };
 
+
+  /* Whether this model ever saw this volume. A segmentation shown on a volume
+   * the model memorised looks far better than the model is, and no reader can
+   * tell by eye -- so it is stated, not implied. Mirrors the banner in
+   * utils/report_pdf.py and training/inference.py::training_exposure. */
+  const EXPOSURE_STYLE = {
+    train: ['alert-danger', 'Seen in training'],
+    validation: ['alert-warning', 'Used for model selection'],
+    unseen: ['alert-success', 'Not seen by this model'],
+    unknown: ['alert-secondary', 'Training exposure unknown'],
+  };
+
+  function renderExposure(exposure) {
+    const box = document.getElementById('res-exposure');
+    if (!box) return;
+    if (!exposure) {
+      box.classList.add('d-none');
+      return;
+    }
+    const [cls, label] = EXPOSURE_STYLE[exposure.status] || EXPOSURE_STYLE.unknown;
+    box.className = `alert ${cls} py-2 px-3 mb-3 small`;
+    document.getElementById('res-exposure-label').textContent = `${label}: `;
+    document.getElementById('res-exposure-detail').textContent = exposure.detail || '';
+  }
+
+  /* The colour key for the overlay image. Only the compartments this
+   * checkpoint can actually predict are listed -- showing SRF and PED for a
+   * 2-class model would imply the absence of fluid it was never able to find. */
+  function renderLegend(classNames, numClasses) {
+    const el = document.getElementById('overlay-legend');
+    if (!el) return;
+    const names = (classNames || []).filter((n) => n && n !== 'background');
+    if (!names.length) {
+      el.classList.add('d-none');
+      return;
+    }
+    el.classList.remove('d-none');
+    el.innerHTML = '<span class="text-muted">Overlay key:</span>'
+      + names.map((n) => {
+        const c = COMPARTMENT_COLORS[n] || 'rgb(150,150,150)';
+        const long = COMPARTMENT_LONG[n] || n;
+        return `<span class="d-inline-flex align-items-center gap-2">
+            <span style="width:14px;height:14px;border-radius:3px;background:${c};
+                         display:inline-block;border:1px solid rgba(0,0,0,.25)"></span>
+            <span><strong>${n}</strong> <span class="text-muted">${long}</span></span>
+          </span>`;
+      }).join('');
+  }
+
+  /* The grid the areas were counted on. A pixel count means nothing without
+   * it: the same eye measured on a different grid gives a different number,
+   * which is why training/inference.py counts at native resolution and
+   * records the dimensions alongside. */
+  function renderMeasureBasis(res) {
+    const el = document.getElementById('measure-basis');
+    if (!el) return;
+    if (!res.slice_width || !res.slice_height) {
+      el.textContent = '';
+      return;
+    }
+    const where = res.measured_at === 'native'
+      ? 'at the B-scan’s native resolution'
+      : `on the ${res.measured_at} grid`;
+    el.innerHTML = `Areas counted ${where}, ${res.slice_width}&nbsp;&times;&nbsp;`
+      + `${res.slice_height}&nbsp;px. Pixel counts compare across scans of these `
+      + 'dimensions only — not across devices or acquisition settings.';
+  }
+
+  /* Side by side halves each image's width. On a 768x496 B-scan that leaves
+   * too little to judge a boundary by, which matters because the overlay is
+   * the evidence a reader checks the finding against. */
+  function initSliceView() {
+    const panes = document.getElementById('slice-panes');
+    if (!panes) return;
+    const original = document.getElementById('pane-original');
+    const overlay = document.getElementById('pane-overlay');
+    const apply = (mode) => {
+      const both = mode === 'both';
+      original.classList.toggle('d-none', mode === 'overlay');
+      overlay.classList.toggle('d-none', mode === 'original');
+      for (const pane of [original, overlay]) {
+        pane.classList.toggle('col-md-6', both);
+        pane.classList.toggle('col-12', !both);
+      }
+    };
+    for (const radio of document.querySelectorAll('input[name="slice-view"]')) {
+      radio.addEventListener('change', (e) => apply(e.target.value));
+    }
+    apply('both');
+  }
+
   function renderAssessment(assessment) {
     const box = document.getElementById('res-assessment');
     if (!assessment) {
@@ -529,6 +620,9 @@ const OCT = (() => {
 
     renderAssessment(res.assessment);
     renderCompartments(res.class_stats, res.assessment);
+    renderExposure(res.training_exposure);
+    renderLegend(res.class_names, res.num_classes);
+    renderMeasureBasis(res);
 
     const reportLink = document.getElementById('report-link');
     reportLink.classList.toggle('d-none', !res.report_url);
@@ -581,6 +675,7 @@ const OCT = (() => {
   function initReports() {
     initDevicePanel();
     initPredict();
+    initSliceView();
   }
 
   return { initDashboard, initReports };

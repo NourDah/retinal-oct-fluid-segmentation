@@ -50,3 +50,81 @@ table td,
 table th {
   vertical-align: middle;
 }
+
+/* A single pane gets the whole card, so it may be taller than the 340px that
+   keeps two side-by-side panes comparable. The cap above is what actually
+   limited overlay size -- not the column width -- and on a 768x496 B-scan it
+   left too little to judge a boundary by. */
+#slice-panes .col-12 > img {
+  max-height: 620px;
+  width: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Print.
+
+   A results page printed from the browser is a document someone keeps, so it
+   has to carry the things that make the numbers interpretable: the finding,
+   the uncalibrated warning, the training-exposure banner, the overlay key and
+   the measurement basis. What it must NOT carry is interactive furniture --
+   the slider, the view toggle and the navigation are meaningless on paper and
+   a printed slider implies a view the reader cannot change.
+
+   Bootstrap's own .d-print-none is not used here because the elements to drop
+   are identified by role rather than marked up for printing.
+   --------------------------------------------------------------------------- */
+@media print {
+  nav,
+  footer,
+  .navbar,
+  #slice-slider,
+  [role="group"][aria-label="Slice view"],
+  #predict-form,
+  #upload-form,
+  #train-form,
+  #report-link,
+  .btn {
+    display: none !important;
+  }
+
+  /* Colour matters here: the finding's severity and the overlay key are both
+     encoded in it, so printing them as grey boxes would lose the meaning. */
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background: #fff;
+  }
+
+  .card {
+    border: 1px solid #999 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  /* Print both panes whatever the screen toggle was set to: a printed page
+     with one image is missing the comparison the reader needs. */
+  #pane-original,
+  #pane-overlay {
+    display: block !important;
+    width: 48% !important;
+    float: left;
+  }
+
+  #slice-panes img {
+    max-height: none !important;
+    max-width: 100%;
+  }
+
+  /* Keep the finding and its caveats together -- a page break between a
+     result and its "uncalibrated" warning is how a caveat gets lost. */
+  #res-assessment,
+  #res-exposure,
+  #overlay-legend,
+  #measure-basis {
+    break-inside: avoid;
+  }
+
+  a[href]::after {
+    content: "";
+  }
+}

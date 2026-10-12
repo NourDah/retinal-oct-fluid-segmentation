@@ -78,13 +78,23 @@
         </div>
 
         <div id="predict-results" class="d-none">
+          <!-- Whether this model was ever trained on this volume. A
+               segmentation shown on a memorised volume looks far better than
+               the model is and a reader cannot tell by eye, so it is stated
+               above the finding rather than left to be inferred. The PDF has
+               carried this since the Gate 4 work; the screen now matches. -->
+          <div id="res-exposure" class="alert d-none py-2 px-3 mb-3 small" role="status">
+            <strong id="res-exposure-label"></strong>
+            <span id="res-exposure-detail"></span>
+          </div>
+
           <!-- Derived finding. Always rendered with its rationale and, while
                the threshold is uncalibrated, an explicit warning -- it must
                never read as a standalone diagnostic verdict. -->
           <div id="res-assessment" class="alert d-none mb-3" role="status">
-            <div class="d-flex align-items-center gap-2">
-              <span id="res-finding-icon" aria-hidden="true"></span>
-              <strong id="res-finding" class="flex-grow-1"></strong>
+            <div class="d-flex align-items-start gap-3">
+              <span id="res-finding-icon" class="fs-3 lh-1" aria-hidden="true"></span>
+              <strong id="res-finding" class="flex-grow-1 fs-5"></strong>
             </div>
             <div class="small mt-2 mb-0" id="res-rationale"></div>
             <div class="small fw-bold mt-2 d-none" id="res-uncalibrated"></div>
@@ -130,20 +140,44 @@
             encoder <strong id="res-encoder">&ndash;</strong>
           </div>
 
-          <label class="form-label small text-muted">
-            Slice viewer &mdash; <span id="slice-label">slice 0</span>
-          </label>
+          <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+            <label class="form-label small text-muted mb-1">
+              Slice viewer &mdash; <span id="slice-label">slice 0</span>
+            </label>
+            {# Side by side halves each image's width, which on a 768x496
+               B-scan leaves too little to judge a boundary by. The single
+               views give the full card width to one image. #}
+            <div class="btn-group btn-group-sm" role="group" aria-label="Slice view">
+              <input type="radio" class="btn-check" name="slice-view" id="slice-view-both"
+                     value="both" checked>
+              <label class="btn btn-outline-secondary" for="slice-view-both">Side by side</label>
+              <input type="radio" class="btn-check" name="slice-view" id="slice-view-overlay"
+                     value="overlay">
+              <label class="btn btn-outline-secondary" for="slice-view-overlay">Overlay</label>
+              <input type="radio" class="btn-check" name="slice-view" id="slice-view-original"
+                     value="original">
+              <label class="btn btn-outline-secondary" for="slice-view-original">Original</label>
+            </div>
+          </div>
           <input type="range" class="form-range" id="slice-slider" min="0" max="0" value="0">
-          <div class="row g-3 mt-1">
-            <div class="col-md-6 text-center">
+
+          <div class="row g-3 mt-1" id="slice-panes">
+            <div class="col-md-6 text-center" id="pane-original">
               <div class="small text-muted mb-1">Original B-scan</div>
               <img id="slice-original" class="img-fluid rounded border bg-dark" alt="Original slice">
             </div>
-            <div class="col-md-6 text-center">
+            <div class="col-md-6 text-center" id="pane-overlay">
               <div class="small text-muted mb-1">Predicted mask overlay</div>
               <img id="slice-overlay" class="img-fluid rounded border bg-dark" alt="Mask overlay">
             </div>
           </div>
+
+          <!-- Which colour in the overlay means what. Without it the reader
+               has to infer the mapping from the compartment tiles above, and
+               on a model predicting one compartment there is nothing to
+               infer it from. -->
+          <div id="overlay-legend" class="d-flex flex-wrap gap-3 mt-2 small d-none"></div>
+          <div id="measure-basis" class="small text-muted mt-2"></div>
         </div>
       </div>
     </div>

@@ -99,6 +99,16 @@ class PredictResponse(BaseModel):
     max_lesion_area_px: int
     class_stats: dict = {}   # per-compartment volume/area statistics
     assessment: Optional[dict] = None  # derived volume-level finding; not a diagnosis
+    # Whether this model was ever trained on this volume. The PDF report has
+    # said so since the Gate 4 work; the API dropped it, so a reader on screen
+    # saw less governance information than one who downloaded the PDF.
+    training_exposure: Optional[dict] = None
+    # The grid the areas were counted on. Pixel counts are comparable only
+    # across scans sharing these dimensions, so the dimensions travel with
+    # the numbers rather than being assumed.
+    measured_at: Optional[str] = None
+    slice_width: Optional[int] = None
+    slice_height: Optional[int] = None
     num_classes: int = 1
     class_names: list[str] = []
     model_name: str
