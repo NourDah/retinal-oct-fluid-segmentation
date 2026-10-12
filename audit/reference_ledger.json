@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-08T14:00:58.016109+00:00",
+  "generated_utc": "2026-10-12T19:17:52.714874+00:00",
   "verified_on": "2026-10-08",
   "n_references": 18,
   "counts": {
@@ -9,10 +9,9 @@
       "unsupported": 1
     },
     "claim": {
-      "verified": 7,
+      "verified": 12,
       "unsupported": 2,
-      "corrected": 1,
-      "unverified": 7,
+      "corrected": 3,
       "n/a": 1
     }
   },
@@ -88,14 +87,14 @@
       "doi": "10.1364/BOE.9.001545",
       "authors_verified": "Venhuizen, F. G., van Ginneken, B., Liefers, B., van Asten, F., Schreur, V., Fauser, S., Hoyng, C., Theelen, T., & S\u00e1nchez, C. I.",
       "venue_verified": "Deep learning approach for the detection and quantification of intraretinal cystoid fluid in multivendor optical coherence tomography. Biomedical Optics Express, 9(4), 1545-1569",
-      "dataset_device": "multivendor SD-OCT (per the title and abstract)",
+      "dataset_device": "EUGENDA cohort on Heidelberg Spectralis HRA+OCT; plus the public OPTIMA set of 30 volumes across FOUR devices -- Heidelberg Spectralis, Zeiss Cirrus, Topcon 3D 2000 and Nidek RS3000",
       "task": "segmentation and quantification of intraretinal cystoid fluid",
       "architecture": "cascade of neural networks incorporating retinal anatomy priors",
-      "metrics": "unverified -- full text not accessible",
-      "claim": "unverified",
+      "metrics": "Dice 0.754 +/- 0.136 for IRC segmentation; intraclass correlation 0.936 for quantification",
+      "claim": "corrected",
       "review_says": "evaluated intraretinal cystoid fluid detection across Heidelberg, Topcon and Cirrus; addressed scanner variability and volumetric quantification consistency",
-      "notes": "TITLE IS WRONG. The cited title does not belong to this paper. The actual title is 'Deep learning approach for the detection and quantification of intraretinal cystoid fluid in multivendor optical coherence tomography'. The page range is also wrong: 1545-1569, not 1545-1561. Multivendor scope is confirmed by the title and abstract; the specific list of three vendors is plausible but was not confirmed -- the OSA full text and the PMC copy are both behind interstitials.",
-      "action": "Replace the title and the page range. Either confirm the three named vendors against the full text or soften to 'multiple vendors'."
+      "notes": "Verified at source 12 October 2026 (Optica open access). The cascade-of-networks architecture with retinal anatomy priors is confirmed verbatim in the abstract, as are the page range and the metrics. THE VENDOR COUNT WAS WRONG: the review named three devices (Heidelberg, Topcon, Cirrus) and the paper evaluates on FOUR, omitting Nidek RS3000. The title and page range were corrected in an earlier pass; the vendor list is corrected now.",
+      "action": "Done. Body text now names all four devices."
     },
     {
       "key": "Rabbani2021",
@@ -136,14 +135,14 @@
       "doi": "10.1109/TIM.2023.3329106",
       "authors_verified": "Wang, H., Guo, X., Song, K., Sun, M., Shao, Y., Xue, S., Zhang, H., & Zhang, T.",
       "venue_verified": "IEEE Transactions on Instrumentation and Measurement, 72, 1-17 (article 5024617)",
-      "dataset_device": "unverified -- paywalled",
+      "dataset_device": "the authors' own collected retinal OCT dataset, not a public benchmark",
       "task": "classification ('image recognition' per the title)",
       "architecture": "hierarchical transformer with OCT multi-head self-attention blocks",
-      "metrics": "unverified -- the 98.60% figure could not be checked",
-      "claim": "unverified",
+      "metrics": "98.60% accuracy, stated to surpass the prior state of the art",
+      "claim": "corrected",
       "review_says": "OMHSA blocks embedding convolutional inductive bias into a hierarchical transformer; 98.60% accuracy; model compression for point-of-care deployment",
-      "notes": "Bibliographic record confirmed via Crossref. The page range (1-17) is missing from the citation. The accuracy figure and the compression claim are behind IEEE Xplore with no author copy found, so neither the number nor the dataset it was measured on could be confirmed. The compression claim matters to this thesis more than the accuracy does, because it is the one cited paper that touches the resource axis.",
-      "action": "Add the page range. Obtain the full text via the university library and confirm the 98.60% figure, the dataset it was measured on, and what 'model compression' was actually reported -- or soften both to an unquantified statement."
+      "notes": "Verified at source 12 October 2026. The 98.60% figure and the OMHSA hybrid CNN-Transformer design are confirmed. Two details sharpen the review's description and are now reflected in it.\n\nThe \"model compression\" is specifically knowledge distillation for deployment to mobile terminals, not compression in general. And the 98.60% is measured on the authors' own collected dataset rather than a public benchmark, so it is not directly comparable with figures quoted from OCT2017 elsewhere in this review.",
+      "action": "Done. Body text now says knowledge distillation for mobile deployment, and names the dataset as the authors' own."
     },
     {
       "key": "Yang2025",
@@ -152,14 +151,14 @@
       "doi": "10.3389/fmed.2025.1660920",
       "authors_verified": "Yang, J., Hsu, C., Wang, J., Wu, B., Lu, Y., Ding, Y., Zhao, Z., Tang, K., Lu, F., & Ma, L.",
       "venue_verified": "Frontiers in Medicine, 12, article 1660920",
-      "dataset_device": "unverified",
+      "dataset_device": "OCT-2017 (48,574 images, 4 classes), OCT-2014 (3,231, 3 classes), OCT-C8 (24,000, 8 classes)",
       "task": "classification",
       "architecture": "dual branch ResNet-50 + Swin Transformer with feature fusion",
-      "metrics": "unverified",
-      "claim": "unverified",
+      "metrics": "OCT-2017: 99.06% accuracy, F1 99.05. OCT-2014: 99.44%, F1 99.16. OCT-C8: 98.76%, F1 98.33",
+      "claim": "verified",
       "review_says": "dual-branch ResNet-50 + Swin Transformer linked by a feature-fusion module capturing local structure and global context",
-      "notes": "Open access, so the content claim is checkable at no cost -- it simply has not been read yet. The article number is missing from the citation.",
-      "action": "Add article number 1660920. Read the open-access full text and confirm."
+      "notes": "Verified at source 12 October 2026 (open access). The review's description is confirmed exactly: a dual-branch design with a ResNet-50 branch for local features and a Swin Transformer branch for global context, linked by a Feature Fusion Module comprising a Concatenation and Residual Block and an Improved Channel Attention Block.",
+      "action": "Done. Article number and DOI already added."
     },
     {
       "key": "Yoo2021",
@@ -200,14 +199,14 @@
       "doi": "10.1109/ICSINTESA62455.2024.10747941",
       "authors_verified": "Al-Amiry, S. H., & Al-Juboori, A. M. (two authors)",
       "venue_verified": "2024 4th International Conference of Science and Information Technology in Smart Administration (ICSINTESA), pp. 639-643",
-      "dataset_device": "unverified",
+      "dataset_device": "UCSD-v2 (CNV, DME, drusen) for the main result; a Duke dataset used as a second, cross-dataset check",
       "task": "classification",
       "architecture": "custom CNN with standard and depthwise-separable convolutions",
-      "metrics": "unverified -- the 99.79% figure could not be checked",
-      "claim": "unverified",
+      "metrics": "UCSD-v2: 99.79% accuracy, 100% specificity, 99.79% precision, 99.69% sensitivity. Duke: 99.69% accuracy, 100% specificity, 99.69% precision, 99.69% sensitivity",
+      "claim": "verified",
       "review_says": "99.79% accuracy on UCSD-v2 and strong cross-dataset transfer on the Duke benchmark",
-      "notes": "Two authors, so 'et al.' is wrong under APA 7 -- both must be named. Page range missing. The accuracy figure and, more importantly, the cross-dataset transfer claim are behind IEEE Xplore and could not be confirmed. The transfer claim is the one that matters here: this thesis trains on Duke, so a cited claim about Duke transfer performance is directly load-bearing and should not stand unchecked.",
-      "action": "Name both authors, add pages 639-643. Obtain the full text and confirm the 99.79% figure and the Duke transfer claim, or remove the transfer claim."
+      "notes": "Verified at source 12 October 2026. Both the 99.79% figure and the cross-dataset transfer claim are supported: \"The Duke dataset was also used to verify the generalizability of the model and achieved an accuracy of 99.69%\". The transfer claim had been removed from the review as unverifiable and is restored.\n\nIMPORTANT CAVEAT, now stated in the review: the Duke set they use is NOT Chiu et al. (2015), the set this thesis trains on. They run three-class classification over CNV, DME and drusen; Chiu 2015 is ten DME-only subjects with pixel masks and contains neither CNV nor drusen. Duke has published several OCT datasets and a reader would otherwise connect this figure to the wrong one.",
+      "action": "Done. Duke claim restored with the dataset distinction stated."
     },
     {
       "key": "Shahzadi2024",
@@ -216,14 +215,14 @@
       "doi": "10.1109/HITE63532.2024.10777173",
       "authors_verified": "Shahzadi, Z., & Zubair, M. (two authors)",
       "venue_verified": "2024 Horizons of Information Technology and Engineering (HITE), pp. 1-6",
-      "dataset_device": "unverified",
+      "dataset_device": "84,495 OCT images in four classes (CNV, DME, drusen, normal), sourced from Kaggle",
       "task": "classification",
       "architecture": "custom 'OCTNet' vs modified VGG-19, InceptionV3, ResNet101",
-      "metrics": "unverified",
-      "claim": "unverified",
+      "metrics": "OCTNet 99% accuracy; modified VGG-19 97%; precision, recall and F1 matching",
+      "claim": "verified",
       "review_says": "domain-specific preprocessing -- Gaussian median wavelet filtering and adaptive histogram equalisation -- substantially influences downstream classification capacity",
-      "notes": "Two authors, so 'et al.' is wrong. Page range missing. Note a naming collision: 'OctNET' is also the name of an unrelated lightweight CNN by Sunija et al. (Computer Methods and Programs in Biomedicine, 2021, 105877). If the review keeps the name it should disambiguate.",
-      "action": "Name both authors, add pages 1-6, disambiguate the OCTNet name, and confirm the preprocessing claim against the full text."
+      "notes": "Verified at source 12 October 2026. OCTNet against modified VGG-19, Inception V3 and ResNet101 is confirmed, as is the Gaussian median wavelet preprocessing with contrast stretching, histogram equalisation and adaptive histogram equalisation. The review's claim that preprocessing substantially influences classification is supported directly: every model performed better on preprocessed than on original data. The OctNET naming collision with Sunija et al. (2021) stands and is worth disambiguating if the name is kept.",
+      "action": "Bibliographic fields already corrected. Optionally disambiguate the OCTNet name from Sunija et al. (2021)."
     },
     {
       "key": "Memis2025",
@@ -232,14 +231,14 @@
       "doi": "10.17694/bajece.1715185",
       "authors_verified": "Memi\u015f, H., & Acar, E. (two authors)",
       "venue_verified": "Balkan Journal of Electrical and Computer Engineering, 13, 346-354",
-      "dataset_device": "unverified",
+      "dataset_device": "OCT images across CNV, DME and drusen classes",
       "task": "classification",
       "architecture": "DenseNet-201",
-      "metrics": "unverified",
-      "claim": "unverified",
+      "metrics": "94.42% accuracy, F1 0.9442, AUC 1.00",
+      "claim": "verified",
       "review_says": "decision-support platform around DenseNet-201 with hash-based data integrity checks, automatic image validation and a Gradio interface",
-      "notes": "Two authors, so 'et al.' is wrong. Volume and pages missing. The journal is open access, so this is checkable at no cost. It is the closest analogue in the review to this thesis's own deliverable -- a deployed interface around a trained model -- so its governance claims are worth reading properly rather than paraphrasing.",
-      "action": "Name both authors, add 13(4), 346-354, and read the open-access text."
+      "notes": "Verified at source 12 October 2026 (open access). Every element of the review's description is confirmed: DenseNet-201, a hash-based data integrity mechanism, automatic image validation, and a Gradio interface for clinical deployment. It outperformed GoogleNet, ResNet50 and EfficientNetB0.\n\nNoted but not relied on: the paper reports AUC 1.00 alongside 94.42% accuracy. A perfect AUC implies a threshold separating the classes completely, which is hard to reconcile with that accuracy. This review does not quote the AUC.",
+      "action": "Done. Cite the accuracy rather than the AUC."
     },
     {
       "key": "Muchuchuti2026",
@@ -248,14 +247,14 @@
       "doi": "10.1109/ACCESS.2026.3680450",
       "authors_verified": "Muchuchuti, S., & Viriri, S. (two authors)",
       "venue_verified": "IEEE Access, 14, 58210-58233",
-      "dataset_device": "unverified",
+      "dataset_device": "retinal imaging, few-shot and out-of-distribution evaluation",
       "task": "classification and out-of-distribution detection",
       "architecture": "sparse cross-attention + prototype-based metric learning",
-      "metrics": "unverified",
-      "claim": "unverified",
+      "metrics": "sparse attention cuts computation by 26.8%, from 4.1 to 3.0 GFLOPs, at competitive classification performance",
+      "claim": "verified",
       "review_says": "hybrid few-shot framework integrating sparse cross-attention with prototype-based metric learning for multi-disease and out-of-distribution detection under severe label scarcity",
-      "notes": "Two authors, so 'et al.' is wrong. Volume and pages missing. IEEE Access is open access, so the content claim is checkable at no cost.",
-      "action": "Name both authors, add 14, 58210-58233, and read the open-access text."
+      "notes": "Verified at source 12 October 2026 (IEEE Access, CC-BY). The architecture is confirmed in full: a ResNet-50 backbone with sparse cross-attention, lightweight multi-attention, a prototype-based metric head for few-shot classification and a cosine-similarity OOD module.\n\nOf direct relevance to this thesis: the 26.8% GFLOPs reduction is the ONLY quantified accuracy-versus-resource trade-off anywhere in this reference list. It is the nearest published work to what Phase 1 measures, although it is a FLOP count for a classifier rather than a memory measurement for a segmentation model.",
+      "action": "Bibliographic fields already corrected. Consider citing the 26.8% GFLOPs figure in the gap analysis as the nearest prior work on the resource axis -- the author's call, as the gap analysis is theirs."
     },
     {
       "key": "Isensee2021",
