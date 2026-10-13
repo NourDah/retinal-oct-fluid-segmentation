@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-10-12T22:12:12.540169+00:00",
+  "generated_utc": "2026-10-13T22:15:39.739226+00:00",
   "passed": [
     "every fold's train / inner-val / test groups are pairwise disjoint",
     "every patient is the test patient exactly once",
@@ -16,8 +16,50 @@
     "a model predicting only background scores ~0, not ~0.5",
     "a perfect prediction scores 1.0",
     "an all-background slice predicted as all-background scores None, not 1.0",
-    "predicting fluid where there is none is penalised, not skipped"
+    "predicting fluid where there is none is penalised, not skipped",
+    "every arm produced a finite held-out score from reloaded weights",
+    "no arm fell back to a degenerate selection",
+    "every fit reported itself as isolated",
+    "every arm measured a non-zero peak",
+    "every arm's peak exceeds its own baseline",
+    "the split re-derives identically for the same (arm, seed, fold)",
+    "2D:resnet18: every declared column present",
+    "2D:resnet18: no declared column left empty",
+    "2.5D:resnet18: every declared column present",
+    "2.5D:resnet18: no declared column left empty",
+    "2D:resnet50: every declared column present",
+    "2D:resnet50: no declared column left empty"
   ],
   "failed": [],
-  "note": "Engineering validation only. Not a result; must not be used to revise any endpoint after performance is seen."
+  "note": "Engineering validation only. Not a result; must not be used to revise any endpoint after performance is seen.",
+  "protocol": {
+    "protocol_revision": 37,
+    "protocol_revision_date": "2026-10-13",
+    "img_size": 256,
+    "num_classes": 2,
+    "k_slices": 3,
+    "pretrained": true,
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "accum_steps": 2,
+    "effective_batch_size": 8,
+    "epochs_max": 100,
+    "min_epochs": 20,
+    "patience": 15,
+    "selection_tolerance": 1e-06,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "2D:resnet18",
+      "2.5D:resnet18",
+      "2D:resnet50"
+    ]
+  },
+  "off_protocol": [
+    "img_size=96 (protocol: 256)",
+    "epochs_max=3 (protocol: 100)"
+  ]
 }
