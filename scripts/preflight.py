@@ -60,6 +60,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np  # noqa: E402
 import torch  # noqa: E402
 
+from training import protocol  # noqa: E402
 from training.datasets import build_dataset  # noqa: E402
 from training.splits import grouped_nested_kfold  # noqa: E402
 from utils.metrics import macro_dice  # noqa: E402
@@ -330,10 +331,16 @@ def main() -> int:
     ap.add_argument("--arms", default="2D:resnet18,2.5D:resnet18,2D:resnet50")
     ap.add_argument("--epochs", type=int, default=3,
                     help="short by design: this checks wiring, not convergence")
+    # Small and short BY DESIGN: 96 px and three epochs. This checks wiring --
+    # patient disjointness, channel construction, window clamping, metric
+    # behaviour -- none of which depends on the image size or the epoch
+    # budget, and all of which would cost three days to check at protocol
+    # resolution. The report records the departure so no figure from here can
+    # be mistaken for a measurement at the frozen settings.
     ap.add_argument("--img-size", type=int, default=96)
-    ap.add_argument("--num-classes", type=int, default=2)
-    ap.add_argument("--k-slices", type=int, default=3)
-    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--num-classes", type=int, default=protocol.NUM_CLASSES)
+    ap.add_argument("--k-slices", type=int, default=protocol.K_SLICES)
+    ap.add_argument("--seed", type=int, default=protocol.SEEDS[0])
     ap.add_argument("--out", type=Path, default=Path("audit"))
     ap.add_argument("--skip-fits", action="store_true")
     args = ap.parse_args()
@@ -362,6 +369,13 @@ def main() -> int:
         "failed": [{"check": n, "detail": d} for n, d in FAILED],
         "note": ("Engineering validation only. Not a result; must not be used "
                   "to revise any endpoint after performance is seen."),
+        "protocol": protocol.as_dict(),
+        # The preflight runs small and short on purpose, so it departs from
+        # the frozen settings and says so here rather than leaving a reader to
+        # infer it from the numbers.
+        "off_protocol": protocol.check_run_parameters(
+            img_size=args.img_size, num_classes=args.num_classes,
+            k_slices=args.k_slices, epochs_max=args.epochs),
     }
     (args.out / "preflight.json").write_text(json.dumps(report, indent=2),
                                               encoding="utf-8")

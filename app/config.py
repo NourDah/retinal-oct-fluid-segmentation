@@ -105,7 +105,17 @@ ACCUM_STEPS = _int_override("ACCUM_STEPS_OVERRIDE", _accum_steps)
 # is kept only so pre-migration checkpoints remain loadable.
 NUM_CLASSES = _int_override("NUM_CLASSES", 4)
 CLASS_NAMES = class_names(NUM_CLASSES)
-LEARNING_RATE = float(os.environ.get("LEARNING_RATE", "1e-4"))
+# Adam learning rate. 1e-3, as declared in the Phase 1 protocol's frozen
+# training implementation. This file said 1e-4 until Amendment 1 (13 October
+# 2026) -- the protocol carried both values, 1e-4 in its scope table and 1e-3
+# in the later frozen-implementation section, and the two experiments
+# disagreed accordingly: the cross-validation sweep read this constant while
+# scripts/leakage_experiment.py hard-defaulted to 1e-3. The frozen section
+# wins because it is the later and more specific declaration, and because the
+# convergence diagnostic the amended epoch budget rests on was measured at
+# 1e-3; adopting 1e-4 would have left that budget resting on evidence from a
+# learning rate no longer in use. See docs/protocol_amendments.md.
+LEARNING_RATE = float(os.environ.get("LEARNING_RATE", "1e-3"))
 
 print(f"[config] COMPUTE_MODE={COMPUTE_MODE} ENCODER_NAME={ENCODER_NAME} "
       f"IMG_SIZE={IMG_SIZE} CHANNELS={CHANNELS} BATCH_SIZE={BATCH_SIZE} "

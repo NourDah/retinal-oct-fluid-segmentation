@@ -460,3 +460,32 @@ def _update_metadata(version_dir: Path, **fields) -> None:
     metadata.update(fields)
     with open(meta_path, "w") as f:
         json.dump(metadata, f, indent=2)
+
+
+def score_state(state, dataset, *, compute_mode: str, encoder_name: str,
+                 k_slices: int, num_classes: int, device: torch.device,
+                 batch_size: int):
+    """Score a FIXED set of weights on a dataset, and nothing else.
+
+    Both experiments end by scoring a selected checkpoint on data that took no
+    part in selecting it -- the outer held-out patient in the cross-validation
+    sweep, the leaky and clean sets in the slice-leakage experiment. They used
+    to do it through separate code, which is a poor arrangement for the one
+    measurement the thesis reports: two scoring paths can disagree about batch
+    handling or eval mode and the difference would look like a result.
+
+    The weights are already fixed when they arrive here. Nothing in this
+    function can change them, which is the property that makes the data flow
+    one-way and makes it obvious in review if anything ever tries to feed a
+    score back into selection.
+
+    Returns ``(macro_dice, per_class_by_name)`` -- the same pair the training
+    loop's own validation pass returns, so the two are directly comparable.
+    """
+    model = build_model(compute_mode, encoder_name, k_slices=k_slices,
+                         num_classes=num_classes, pretrained=False)
+    model.load_state_dict(state)
+    model.to(device)
+    model.eval()
+    loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
+    return _evaluate(model, loader, device, num_classes)

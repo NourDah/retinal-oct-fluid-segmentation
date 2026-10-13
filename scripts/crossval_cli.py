@@ -29,7 +29,9 @@ for debugging only; figures produced that way must not be quoted.
 
 RESUME
 ------
-The sweep is projected at 51-127 hours on this host. Results are appended to
+At the amended 100-epoch cap the 90 fits project to roughly 78 hours on this
+host, against the 31 hours the superseded 40-epoch cap projected; patience 15
+means a run that plateaus costs well under the cap. Results are appended to
 the CSV after every fit, and a restart skips (arm, seed, fold) combinations
 already present, so a crash costs at most one fit.
 
@@ -48,7 +50,7 @@ USAGE
 -----
     python scripts/crossval_cli.py --data-root data/duke_dme --arms 2D,2.5D
     python scripts/crossval_cli.py --data-root data/duke_dme --arms 2D:resnet50 --seeds 3
-    python scripts/crossval_cli.py --data-root data/duke_dme --epochs 40 --patience 8
+    python scripts/crossval_cli.py --data-root data/duke_dme --epochs 100 --patience 15
 """
 from __future__ import annotations
 
@@ -66,11 +68,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import torch  # noqa: E402
 
 from app import config as app_config  # noqa: E402
+from training import protocol  # noqa: E402
 from training.datasets import build_dataset  # noqa: E402
 from training.splits import (describe_split, grouped_kfold,  # noqa: E402
                               grouped_nested_kfold)
 from training.losses import compute_class_weights  # noqa: E402
-from training.train_loop import train_on_split  # noqa: E402
+from training.train_loop import score_state, train_on_split  # noqa: E402
 from utils.memory import MemoryTracker  # noqa: E402
 
 RESULT_SENTINEL = "__FIT_RESULT__"
@@ -106,25 +109,20 @@ def _score_held_out(best_state, test_ds, *, mode: str, encoder_name: str,
     This is the experiment's endpoint and the only moment the test patient is
     read. The weights passed in are already fixed: they were chosen by the
     inner validation patient, and nothing about this call can change them.
-    Keeping the scoring in its own function is deliberate -- it makes the
-    one-way flow visible, and makes it obvious in review if anything ever
+    Keeping the scoring in its own named function is deliberate -- it makes
+    the one-way flow visible, and makes it obvious in review if anything ever
     tries to feed a test score back into selection.
 
-    Returns ``(macro_dice, per_class_by_name)``, the same pair the training
-    loop's own validation pass returns, so the two are directly comparable.
+    The body is training.train_loop.score_state, shared with the slice-leakage
+    experiment so the two cannot disagree about how a fixed checkpoint is
+    scored. The name is kept because the protocol names it.
+
+    Returns ``(macro_dice, per_class_by_name)``.
     """
-    from torch.utils.data import DataLoader
-
-    from training.model_factory import build_model
-    from training.train_loop import _evaluate
-
-    model = build_model(mode, encoder_name, k_slices=k_slices,
-                        num_classes=num_classes, pretrained=False)
-    model.load_state_dict(best_state)
-    model.to(device)
-    model.eval()
-    loader = DataLoader(test_ds, batch_size=batch_size, shuffle=False)
-    return _evaluate(model, loader, device, num_classes)
+    return score_state(best_state, test_ds, compute_mode=mode,
+                        encoder_name=encoder_name, k_slices=k_slices,
+                        num_classes=num_classes, device=device,
+                        batch_size=batch_size)
 
 
 def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
@@ -178,7 +176,7 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
             train_ds, inner_val_ds, epochs=epochs, compute_mode=mode,
             encoder_name=encoder_name, k_slices=k_slices, img_size=img_size,
             batch_size=batch_size, accum_steps=accum_steps,
-            learning_rate=app_config.LEARNING_RATE, num_classes=num_classes,
+            learning_rate=protocol.LEARNING_RATE, num_classes=num_classes,
             device=device, pretrained=pretrained, memory=memory,
             on_epoch=on_epoch, early_stop=lambda: state["stop_at"] is not None,
             keep_best_state=True,
@@ -264,16 +262,24 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                       formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data-root", type=Path, default=Path("data/duke_dme"))
-    parser.add_argument("--arms", default="2D,2.5D",
-                        help="Comma-separated arms, each MODE or MODE:ENCODER.")
+    parser.add_argument("--arms", default=protocol.ARMS_SPEC,
+                        help="Comma-separated arms, each MODE or MODE:ENCODER. "
+                             "Default: the protocol's three arms.")
     parser.add_argument("--folds", type=int, default=None,
                         help="Number of folds; default leave-one-group-out.")
-    parser.add_argument("--seeds", type=int, default=1)
-    parser.add_argument("--base-seed", type=int, default=42)
-    parser.add_argument("--epochs", type=int, default=40, help="Hard epoch cap.")
-    parser.add_argument("--patience", type=int, default=8,
-                        help="Stop after this many epochs without improvement.")
-    parser.add_argument("--min-epochs", type=int, default=15,
+    parser.add_argument("--seeds", type=int, default=len(protocol.SEEDS))
+    parser.add_argument("--base-seed", type=int, default=protocol.SEEDS[0])
+    # Amendment 1, 13 October 2026: 40 / 8 / 15 raised to 100 / 15 / 20. The
+    # convergence diagnostic showed macro Dice still swinging by up to 0.49
+    # between epochs 30 and 40, so the old cap was stopping runs mid-descent
+    # and the arm comparison would have measured where each arm happened to
+    # be when the budget ran out. docs/protocol_amendments.md.
+    parser.add_argument("--epochs", type=int, default=protocol.EPOCHS_MAX,
+                        help="Hard epoch cap.")
+    parser.add_argument("--patience", type=int, default=protocol.PATIENCE,
+                        help="Stop after this many epochs without improvement "
+                             "in inner-validation Dice.")
+    parser.add_argument("--min-epochs", type=int, default=protocol.MIN_EPOCHS,
                         help="Never stop before this epoch.")
     parser.add_argument("--batch-size", type=int, default=None)
     parser.add_argument("--img-size", type=int, default=None)
@@ -290,15 +296,25 @@ def main() -> None:
     parser.add_argument("--fold", type=int, default=None, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
-    img_size = args.img_size or app_config.IMG_SIZE
-    batch_size = args.batch_size or app_config.BATCH_SIZE
-    num_classes = args.num_classes or app_config.NUM_CLASSES
-    accum_steps = app_config.ACCUM_STEPS
+    # From training/protocol.py, NOT from app/config.py. The application
+    # config adapts to the host -- on this machine it yields 128 px and a
+    # 4-class head -- and an experiment whose parameters depend on the machine
+    # is not frozen. See the module docstring in training/protocol.py.
+    img_size = args.img_size or protocol.IMG_SIZE
+    batch_size = args.batch_size or protocol.BATCH_SIZE
+    num_classes = args.num_classes or protocol.NUM_CLASSES
+    accum_steps = protocol.ACCUM_STEPS
     pretrained = not args.no_pretrained
+
+    off_protocol = protocol.check_run_parameters(
+        img_size=img_size, batch_size=batch_size, num_classes=num_classes,
+        accum_steps=accum_steps, epochs_max=args.epochs,
+        patience=args.patience, min_epochs=args.min_epochs,
+        pretrained=pretrained)
 
     common = dict(data_root=args.data_root, img_size=img_size, batch_size=batch_size,
                    accum_steps=accum_steps, num_classes=num_classes,
-                   k_slices=app_config.K_SLICES, epochs=args.epochs,
+                   k_slices=protocol.K_SLICES, epochs=args.epochs,
                    patience=args.patience, min_epochs=args.min_epochs,
                    pretrained=pretrained, n_folds=args.folds)
 
@@ -318,7 +334,7 @@ def main() -> None:
 
     # Fold count comes from the data, so ask the dataset once.
     probe = build_dataset(arms[0][0], args.data_root, img_size=img_size,
-                           k_slices=app_config.K_SLICES, num_classes=num_classes)
+                           k_slices=protocol.K_SLICES, num_classes=num_classes)
     n_folds = len(list(grouped_nested_kfold(probe, n_folds=args.folds,
                                       seed=args.base_seed, root=args.data_root)))
     del probe
@@ -330,6 +346,13 @@ def main() -> None:
 
     print(f"Sweep: {len(arms)} arm(s) x {args.seeds} seed(s) x {n_folds} fold(s) "
           f"= {len(grid)} fits")
+    print(f"  {protocol.summary()}")
+    if off_protocol:
+        # Deliberate off-protocol runs are legitimate for debugging. What is
+        # not legitimate is letting one be mistaken later for a result, so it
+        # is announced here and stamped into the sidecar.
+        print("  *** OFF PROTOCOL -- these fits are NOT reportable: "
+              + "; ".join(off_protocol))
     print(f"  epochs<= {args.epochs}, patience {args.patience}, min {args.min_epochs}")
     print(f"  img {img_size}, batch {batch_size}x{accum_steps}, classes {num_classes}, "
           f"device {app_config.DEVICE}")
@@ -383,8 +406,14 @@ def main() -> None:
         completed += 1
 
         print(f"    {row.pop('_split', '')}")
-        print(f"    dice={row['val_dice']} peak={row['host_peak_mb']} MB "
-              f"epochs={row['epochs_run']}"
+        # test_dice is the endpoint, inner_val_dice the selection signal.
+        # Both are printed because the gap between them is the live check that
+        # selection is not drifting away from the held-out patient; this line
+        # read row['val_dice'], a key no row has carried since the split
+        # became nested, so the sweep died with a KeyError on its first
+        # completed fit.
+        print(f"    test_dice={row['test_dice']} (inner_val={row['inner_val_dice']}) "
+              f"peak={row['host_peak_mb']} MB epochs={row['epochs_run']}"
               f"{' (early stop)' if row['stopped_early'] else ''} "
               f"({row['seconds']:.0f}s)", flush=True)
 
@@ -395,6 +424,8 @@ def main() -> None:
         "data_root": str(args.data_root),
         "arms": [f"{m}:{e}" if e else m for m, e in arms],
         "folds": n_folds, "seeds": args.seeds, "base_seed": args.base_seed,
+        "protocol": protocol.as_dict(),
+        "off_protocol": off_protocol,
         "epochs_cap": args.epochs, "patience": args.patience,
         "min_epochs": args.min_epochs, "img_size": img_size,
         "batch_size": batch_size, "accum_steps": accum_steps,
