@@ -160,13 +160,24 @@ def run_one(dataset, volumes, unique, held_out: str, args, device) -> dict:
     def on_epoch(epoch, avg_loss, val_dice, val_per_class, mem):
         if val_dice is None:
             return
-        if val_dice > state["best"] + 1e-6:
+        improved = val_dice > state["best"] + 1e-6
+        if improved:
             state["best"], state["since"] = val_dice, 0
         else:
             state["since"] += 1
         if (epoch >= args.min_epochs and state["since"] >= args.patience
                 and state["stop_at"] is None):
             state["stop_at"] = epoch
+        # The convergence curve, which is the reason this budget was raised in
+        # the first place -- printed as it happens so a long run can be seen
+        # to be converging rather than merely running. The inner-validation
+        # Dice is the selection signal and admissible to watch; neither
+        # endpoint is computed here, so nothing on this line can inform a
+        # choice about the leaky or the clean set.
+        if epoch % 10 == 0 or improved:
+            mark = "  *" if improved else f"  ({state['since']} since best)"
+            print(f"      epoch {epoch:>3}  loss {avg_loss:.4f}  "
+                  f"inner-val {val_dice:.4f}{mark}", flush=True)
 
     torch.manual_seed(args.seed)
     started = time.time()
