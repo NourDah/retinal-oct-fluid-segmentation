@@ -1,0 +1,50 @@
+{
+  "generated_utc": "2026-10-14T17:50:38+00:00",
+  "data_root": "data\\duke_dme",
+  "arms": [
+    "2D:resnet18"
+  ],
+  "folds": 10,
+  "seeds": 3,
+  "base_seed": 42,
+  "protocol": {
+    "protocol_revision": 37,
+    "protocol_revision_date": "2026-10-13",
+    "img_size": 256,
+    "num_classes": 2,
+    "k_slices": 3,
+    "pretrained": true,
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "accum_steps": 2,
+    "effective_batch_size": 8,
+    "epochs_max": 100,
+    "min_epochs": 20,
+    "patience": 15,
+    "selection_tolerance": 1e-06,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "2D:resnet18",
+      "2.5D:resnet18",
+      "2D:resnet50"
+    ]
+  },
+  "off_protocol": [],
+  "epochs_cap": 100,
+  "patience": 15,
+  "min_epochs": 20,
+  "img_size": 256,
+  "batch_size": 4,
+  "accum_steps": 2,
+  "num_classes": 2,
+  "device": "cpu",
+  "pretrained": true,
+  "isolated_per_fit": true,
+  "fits_completed_this_run": 4,
+  "fits_failed": 0,
+  "wall_clock_seconds": 2560.3
+}

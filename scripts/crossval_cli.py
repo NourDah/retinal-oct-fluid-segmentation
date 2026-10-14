@@ -177,7 +177,7 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
             encoder_name=encoder_name, k_slices=k_slices, img_size=img_size,
             batch_size=batch_size, accum_steps=accum_steps,
             learning_rate=protocol.LEARNING_RATE, num_classes=num_classes,
-            device=device, pretrained=pretrained, memory=memory,
+            device=device, pretrained=pretrained, seed=seed, memory=memory,
             on_epoch=on_epoch, early_stop=lambda: state["stop_at"] is not None,
             keep_best_state=True,
         )

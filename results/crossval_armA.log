@@ -1,0 +1,10 @@
+[gpu] No GPU detected (torch.cuda unavailable and nvidia-smi not found/failed). Falling back to CPU-safe 2D settings.
+[gpu] GPU_VRAM_GB=None COMPUTE_MODE=2D ENCODER_NAME=resnet18 DEVICE=cpu SOURCE=none
+[config] COMPUTE_MODE=2D ENCODER_NAME=resnet18 IMG_SIZE=128 CHANNELS=1 BATCH_SIZE=4 ACCUM_STEPS=2 K_SLICES=3 DEVICE=cpu NUM_CLASSES=4 (background/IRF/SRF/PED)
+Sweep: 1 arm(s) x 3 seed(s) x 10 fold(s) = 30 fits
+  protocol rev 37 (2026-10-13): 256px, 2-class, lr 0.001, batch 4x2, <=100 epochs (patience 15, min 20), seeds [42, 43, 44]
+  epochs<= 100, patience 15, min 20
+  img 256, batch 4x2, classes 2, device cpu
+  isolation: one process per fit
+
+[2D:resnet18] seed=42 fold=1/10 ...

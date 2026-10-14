@@ -56,6 +56,7 @@ def train_on_split(
     num_classes: int,
     device: torch.device,
     pretrained: bool = True,
+    seed: Optional[int] = None,
     memory: Optional[MemoryTracker] = None,
     on_epoch=None,
     on_best=None,
@@ -86,13 +87,36 @@ def train_on_split(
             loop ends when it returns True. The stopping RULE lives in the
             caller, so the protocol can declare it (patience, minimum epochs)
             without this function knowing anything about it.
+        seed: makes the fit reproducible -- weight initialisation and data
+            order both become functions of it. Omitted, the run draws on
+            whatever the process RNG happens to hold, which is not the same
+            twice. See the seeding note in the body.
 
     Returns:
         ``{"history", "best_epoch", "best_dice", "best_per_class",
         "best_state", "memory"}``.
     """
+    # REPRODUCIBILITY. The protocol declares that the seed governs fold
+    # assignment, inner-patient choice, weight initialisation AND data order.
+    # Until 14 October 2026 only the first two were true: nothing in the sweep
+    # path ever seeded the torch RNG, so the decoder's initial weights and the
+    # order the batches arrived in came from whatever state the interpreter
+    # started with -- different in every subprocess, and every fit runs in its
+    # own. Two fits at the same (arm, seed, fold) differed by up to 0.117 Dice,
+    # which is larger than any difference the arms are being compared for.
+    if seed is not None:
+        torch.manual_seed(seed)
+    # The training loader gets its OWN generator rather than drawing on the
+    # global RNG. Otherwise the data order would depend on how many draws model
+    # construction happened to consume first, and resnet18 and resnet50 do not
+    # consume the same number -- so two arms at the same (arm, seed, fold)
+    # would see their batches in different orders, confounding the architecture
+    # difference the pairing exists to isolate.
+    shuffle_generator = (torch.Generator().manual_seed(seed)
+                          if seed is not None else None)
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True,
-                               num_workers=0, drop_last=False)
+                               num_workers=0, drop_last=False,
+                               generator=shuffle_generator)
     val_loader = DataLoader(val_ds, batch_size=batch_size, shuffle=False,
                              num_workers=0) if val_ds is not None else None
 

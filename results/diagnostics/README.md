@@ -39,3 +39,45 @@ batch 4, lr 1e-3.
 The files are preserved byte-for-byte as they were written. The `config` block
 inside the JSON records the superseded parameters, so what produced them is
 recoverable from the file itself.
+
+## `crossval_armA_unseeded.*`
+
+Arm A, 2D / ResNet-18, all 30 fits (3 seeds x 10 folds), Duke, 14 October 2026.
+Discarded the same day, before Arm B started, because the fits were not
+reproducible.
+
+`scripts/crossval_cli.py` never seeded the torch RNG. The protocol declares
+that the seed governs fold assignment, inner-patient choice, weight
+initialisation and data order; only the first two were true in code, because
+the split and the class weights take the seed explicitly while the decoder's
+initial weights and the batch order came from whatever state each subprocess
+started with. Every fit runs in its own process, so every fit drew a different
+one.
+
+Re-running four fits at an identical `(arm, seed, fold)` gave test Dice of
+0.4159 against 0.4281, 0.5843 against 0.4671, 0.4014 against 0.3829 and 0.2400
+against 0.1549 -- a spread of up to 0.117, which is larger than any difference
+the arms are being compared for. After the fix the same fit repeated
+bit-for-bit.
+
+**May be cited for:**
+
+- The magnitude of run-to-run variation under unseeded initialisation, if the
+  thesis discusses reproducibility. It is a measurement of that, and the only
+  one in the project.
+- Per-epoch wall-clock on a quiet machine: 15.99 s/epoch over 26 fits, with a
+  spread of 0.9 s. Timing does not depend on the seeding bug.
+- The effect of concurrent load on wall-clock. The first four fits of the
+  original run overlapped a running dev server and browser and averaged 22.78
+  s/epoch against 15.99 for the 26 that did not, a 42% inflation, with the
+  range widening from 0.9 to 9.8 s/epoch. Those four were re-run before the
+  seeding bug was found, and that re-run is what exposed it.
+
+**May not be cited for:**
+
+- Any Dice value, per-patient or aggregate. The pairing H1 depends on assumes
+  two arms at the same (seed, fold) differ only in architecture; these rows
+  also carry a random initialisation and a random batch order.
+- Peak memory. The figures are probably sound -- memory is measured per
+  process and does not depend on the seed -- but they came from fits that
+  cannot be reproduced, so the replacement run supplies them instead.
