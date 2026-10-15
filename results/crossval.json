@@ -1,8 +1,8 @@
 {
-  "generated_utc": "2026-10-14T22:59:53+00:00",
+  "generated_utc": "2026-10-15T05:18:29+00:00",
   "data_root": "data\\duke_dme",
   "arms": [
-    "2D:resnet18"
+    "2.5D:resnet18"
   ],
   "folds": 10,
   "seeds": 3,
@@ -46,5 +46,5 @@
   "isolated_per_fit": true,
   "fits_completed_this_run": 30,
   "fits_failed": 0,
-  "wall_clock_seconds": 18252.6
+  "wall_clock_seconds": 22659.6
 }

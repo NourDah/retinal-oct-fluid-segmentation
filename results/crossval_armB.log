@@ -1,0 +1,108 @@
+[gpu] No GPU detected (torch.cuda unavailable and nvidia-smi not found/failed). Falling back to CPU-safe 2D settings.
+[gpu] GPU_VRAM_GB=None COMPUTE_MODE=2D ENCODER_NAME=resnet18 DEVICE=cpu SOURCE=none
+[config] COMPUTE_MODE=2D ENCODER_NAME=resnet18 IMG_SIZE=128 CHANNELS=1 BATCH_SIZE=4 ACCUM_STEPS=2 K_SLICES=3 DEVICE=cpu NUM_CLASSES=4 (background/IRF/SRF/PED)
+Sweep: 1 arm(s) x 3 seed(s) x 10 fold(s) = 30 fits
+  protocol rev 37 (2026-10-13): 256px, 2-class, lr 0.001, batch 4x2, <=100 epochs (patience 15, min 20), seeds [42, 43, 44]
+  epochs<= 100, patience 15, min 20
+  img 256, batch 4x2, classes 2, device cpu
+  isolation: one process per fit
+  resuming: 30 fit(s) already in results\crossval.csv
+
+[2.5D:resnet18] seed=42 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.42053351050187526 (inner_val=0.5877472476601145) peak=979.4 MB epochs=46 (early stop) (973s)
+[2.5D:resnet18] seed=42 fold=2/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.5877472476601145 (inner_val=0.42053351050187526) peak=1011.2 MB epochs=46 (early stop) (883s)
+[2.5D:resnet18] seed=42 fold=3/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.3780814591577064 (inner_val=0.4338144367301992) peak=1003.2 MB epochs=50 (early stop) (983s)
+[2.5D:resnet18] seed=42 fold=4/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=2.417209755695827e-09 (inner_val=0.5142828664549255) peak=1004.0 MB epochs=22 (early stop) (430s)
+[2.5D:resnet18] seed=42 fold=5/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.6401453859309308 (inner_val=0.6981050600867119) peak=1003.1 MB epochs=34 (early stop) (658s)
+[2.5D:resnet18] seed=42 fold=6/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.8010335917386108 (inner_val=0.6175609123159688) peak=1004.4 MB epochs=44 (early stop) (845s)
+[2.5D:resnet18] seed=42 fold=7/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.6599701428627576 (inner_val=0.5769391557874771) peak=1002.0 MB epochs=43 (early stop) (830s)
+[2.5D:resnet18] seed=42 fold=8/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.6493336584396441 (inner_val=0.7828548321964071) peak=1004.3 MB epochs=49 (early stop) (942s)
+[2.5D:resnet18] seed=42 fold=9/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.5143168594007569 (inner_val=0.6789431706991192) peak=1002.8 MB epochs=30 (early stop) (577s)
+[2.5D:resnet18] seed=42 fold=10/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.5810004944236443 (inner_val=0.6334587629867272) peak=1002.4 MB epochs=42 (early stop) (814s)
+[2.5D:resnet18] seed=43 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.07805326225228322 (inner_val=0.43414289522986116) peak=1000.2 MB epochs=61 (early stop) (1176s)
+[2.5D:resnet18] seed=43 fold=2/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.36540432427596575 (inner_val=0.509359142699481) peak=1000.9 MB epochs=23 (early stop) (452s)
+[2.5D:resnet18] seed=43 fold=3/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.5670009383418337 (inner_val=0.6618307120622106) peak=1004.3 MB epochs=20 (early stop) (384s)
+[2.5D:resnet18] seed=43 fold=4/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.7601880877836917 (inner_val=0.582540658982888) peak=1005.0 MB epochs=33 (early stop) (634s)
+[2.5D:resnet18] seed=43 fold=5/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.615004779716836 (inner_val=0.4135642408257865) peak=999.1 MB epochs=29 (early stop) (560s)
+[2.5D:resnet18] seed=43 fold=6/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.42039697509356183 (inner_val=0.6340428714962322) peak=1004.4 MB epochs=43 (early stop) (826s)
+[2.5D:resnet18] seed=43 fold=7/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.5300279256800928 (inner_val=0.5855207716235035) peak=1003.4 MB epochs=45 (early stop) (867s)
+[2.5D:resnet18] seed=43 fold=8/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.28383700855234345 (inner_val=0.638863889825599) peak=1004.3 MB epochs=45 (early stop) (864s)
+[2.5D:resnet18] seed=43 fold=9/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.6784260377731139 (inner_val=0.7814187972711049) peak=1004.3 MB epochs=41 (early stop) (805s)
+[2.5D:resnet18] seed=43 fold=10/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.4966479960025841 (inner_val=0.43346981067990614) peak=1005.1 MB epochs=69 (early stop) (1328s)
+[2.5D:resnet18] seed=44 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.6702786561033703 (inner_val=0.5581613621329803) peak=1000.0 MB epochs=37 (early stop) (710s)
+[2.5D:resnet18] seed=44 fold=2/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5932587714908871 (inner_val=0.44350043506529224) peak=1002.7 MB epochs=23 (early stop) (445s)
+[2.5D:resnet18] seed=44 fold=3/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5411357930237106 (inner_val=0.8029090909162578) peak=1005.1 MB epochs=44 (early stop) (847s)
+[2.5D:resnet18] seed=44 fold=4/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5063521065628565 (inner_val=0.7026043062667182) peak=999.4 MB epochs=23 (early stop) (443s)
+[2.5D:resnet18] seed=44 fold=5/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5806670534269233 (inner_val=0.58936539800092) peak=1000.2 MB epochs=35 (early stop) (674s)
+[2.5D:resnet18] seed=44 fold=6/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5303500939196301 (inner_val=0.6203649786372396) peak=1004.9 MB epochs=40 (early stop) (783s)
+[2.5D:resnet18] seed=44 fold=7/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.4251079935437075 (inner_val=0.608564016753678) peak=1004.3 MB epochs=35 (early stop) (677s)
+[2.5D:resnet18] seed=44 fold=8/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.45627337040910426 (inner_val=0.6521177114051935) peak=999.9 MB epochs=37 (early stop) (714s)
+[2.5D:resnet18] seed=44 fold=9/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.15010141584578607 (inner_val=0.6900995956786521) peak=1001.8 MB epochs=36 (early stop) (707s)
+[2.5D:resnet18] seed=44 fold=10/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.7116165719044836 (inner_val=0.5709661425325739) peak=1002.0 MB epochs=28 (early stop) (549s)
+
+Completed 30 fit(s), 0 failed, in 6.29 h
+Rows appended to results\crossval.csv
+Run parameters in results\crossval.json
+
+Pair rows across arms by (seed, fold) and aggregate to per-patient
+Dice before testing; folds share training subjects, so fold-level
+observations are not independent.
