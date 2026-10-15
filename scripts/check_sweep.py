@@ -104,15 +104,31 @@ def check_arm(rows: list[dict], arm: str, *, n_seeds: int, n_folds: int,
         f"{frozen['img_size']} px, {frozen['num_classes']} classes, "
         f"batch {frozen['batch_size']}x{frozen['accum_steps']}, K {frozen['k_slices']}")
 
-    # Wall-clock contamination. A quiet machine gives a very tight per-epoch
-    # cost -- Arm A ran 30 fits inside a 0.5 s/epoch spread -- so a wide spread
-    # means something else was competing for the host, and the protocol
-    # requires discarding timing taken that way.
-    per_epoch = [float(r["seconds"]) / int(r["epochs_run"]) for r in rows]
-    spread = max(per_epoch) - min(per_epoch)
-    chk("wall-clock uncontaminated", spread < 3.0,
-        f"{statistics.mean(per_epoch):.2f} s/epoch, spread {spread:.2f}, "
-        f"sd {statistics.stdev(per_epoch):.3f}")
+    # Wall-clock contamination, judged per fit against the arm's own median.
+    #
+    # The first version compared the arm's RANGE against a fixed 3 s and was
+    # wrong twice over. The threshold does not scale: arm C costs 2.2 times
+    # arm A per epoch, so its absolute spread is naturally wider, and arm C
+    # duly "failed" at a spread of 8.18 s while 29 of its 30 fits sat inside a
+    # 5% band. And a range test condemns a whole arm for one bad fit instead of
+    # naming it, which is useless -- the actionable answer is which fit to
+    # re-run, since a contaminated fit needs only its wall-clock replaced.
+    #
+    # A fit more than 15% above its arm's median was competing with something
+    # for the host. On a quiet machine the fits cluster far tighter than that:
+    # arms A and B had no fit outside the band at all, and arm C's 29 clean
+    # fits spanned 5.2%.
+    per_epoch = {(r["seed"], r["fold"]): float(r["seconds"]) / int(r["epochs_run"])
+                 for r in rows}
+    median = statistics.median(per_epoch.values())
+    slow = {k: v for k, v in per_epoch.items() if v > median * 1.15}
+    clean = [v for v in per_epoch.values() if v <= median * 1.15]
+    chk("wall-clock uncontaminated", not slow,
+        f"median {median:.2f} s/epoch, {len(clean)} fit(s) within 15% of it "
+        f"spanning {max(clean) - min(clean):.2f} s"
+        + ("" if not slow else "; SLOW: " + ", ".join(
+            f"seed {s} fold {f} at {v:.2f} (+{100 * (v / median - 1):.0f}%)"
+            for (s, f), v in sorted(slow.items(), key=lambda kv: -kv[1]))))
 
     return out
 

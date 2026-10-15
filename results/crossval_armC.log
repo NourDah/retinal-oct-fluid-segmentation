@@ -1,0 +1,158 @@
+[gpu] No GPU detected (torch.cuda unavailable and nvidia-smi not found/failed). Falling back to CPU-safe 2D settings.
+[gpu] GPU_VRAM_GB=None COMPUTE_MODE=2D ENCODER_NAME=resnet18 DEVICE=cpu SOURCE=none
+[config] COMPUTE_MODE=2D ENCODER_NAME=resnet18 IMG_SIZE=128 CHANNELS=1 BATCH_SIZE=4 ACCUM_STEPS=2 K_SLICES=3 DEVICE=cpu NUM_CLASSES=4 (background/IRF/SRF/PED)
+Sweep: 1 arm(s) x 3 seed(s) x 10 fold(s) = 30 fits
+  protocol rev 37 (2026-10-13): 256px, 2-class, lr 0.001, batch 4x2, <=100 epochs (patience 15, min 20), seeds [42, 43, 44]
+  epochs<= 100, patience 15, min 20
+  img 256, batch 4x2, classes 2, device cpu
+  isolation: one process per fit
+  resuming: 60 fit(s) already in results\crossval.csv
+
+[2D:resnet50] seed=42 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.43475596867501093 (inner_val=0.5824999468884261) peak=1475.9 MB epochs=40 (early stop) (1392s)
+[2D:resnet50] seed=42 fold=2/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.5554011281150852 (inner_val=0.5214181987622893) peak=1730.0 MB epochs=39 (early stop) (1335s)
+[2D:resnet50] seed=42 fold=3/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.3197825264359803 (inner_val=0.5230764027569058) peak=1735.9 MB epochs=39 (early stop) (1333s)
+[2D:resnet50] seed=42 fold=4/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.2885962595324686 (inner_val=0.6029846779577951) peak=1730.3 MB epochs=22 (early stop) (766s)
+[2D:resnet50] seed=42 fold=5/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.646700152871408 (inner_val=0.7021831328428007) peak=1733.4 MB epochs=23 (early stop) (787s)
+[2D:resnet50] seed=42 fold=6/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.38689993113763604 (inner_val=0.6852017647702978) peak=1731.3 MB epochs=33 (early stop) (1134s)
+[2D:resnet50] seed=42 fold=7/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.47544946017721673 (inner_val=0.5930383962606034) peak=1732.2 MB epochs=43 (early stop) (1471s)
+[2D:resnet50] seed=42 fold=8/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.6816519511689004 (inner_val=0.8041907514521607) peak=1729.9 MB epochs=28 (early stop) (955s)
+[2D:resnet50] seed=42 fold=9/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.619324829441125 (inner_val=0.6126651662958594) peak=1728.5 MB epochs=21 (early stop) (736s)
+[2D:resnet50] seed=42 fold=10/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    test_dice=0.5694816795216447 (inner_val=0.6278743736038611) peak=1731.1 MB epochs=34 (early stop) (1166s)
+[2D:resnet50] seed=43 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.23595760110866668 (inner_val=0.6469679654053464) peak=1728.5 MB epochs=34 (early stop) (1438s)
+[2D:resnet50] seed=43 fold=2/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.5570262686159245 (inner_val=0.5728750768486822) peak=1728.3 MB epochs=30 (early stop) (1068s)
+[2D:resnet50] seed=43 fold=3/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.6581342036460339 (inner_val=0.6511315743330878) peak=1729.6 MB epochs=26 (early stop) (905s)
+[2D:resnet50] seed=43 fold=4/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.3940129469881063 (inner_val=0.6103015703868103) peak=1723.6 MB epochs=28 (early stop) (973s)
+[2D:resnet50] seed=43 fold=5/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.6097640799725489 (inner_val=0.5049965323074271) peak=1736.7 MB epochs=37 (early stop) (1319s)
+[2D:resnet50] seed=43 fold=6/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.4243955464946601 (inner_val=0.6382407854096065) peak=1731.4 MB epochs=42 (early stop) (1464s)
+[2D:resnet50] seed=43 fold=7/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.5483926999433466 (inner_val=0.6239103902054545) peak=1728.4 MB epochs=28 (early stop) (996s)
+[2D:resnet50] seed=43 fold=8/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.5860523024610589 (inner_val=0.6774345167403347) peak=1730.2 MB epochs=43 (early stop) (1493s)
+[2D:resnet50] seed=43 fold=9/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.47811625284566733 (inner_val=0.8142201834933402) peak=1724.6 MB epochs=26 (early stop) (903s)
+[2D:resnet50] seed=43 fold=10/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.5229666518732078 (inner_val=0.5165108716646069) peak=1722.1 MB epochs=36 (early stop) (1293s)
+[2D:resnet50] seed=44 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.6555022800535699 (inner_val=0.587550645179738) peak=1726.3 MB epochs=38 (early stop) (1311s)
+[2D:resnet50] seed=44 fold=2/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.6579211285194118 (inner_val=0.6702368111782009) peak=1726.2 MB epochs=26 (early stop) (897s)
+[2D:resnet50] seed=44 fold=3/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5118517769199541 (inner_val=0.8056872037985532) peak=1728.0 MB epochs=23 (early stop) (792s)
+[2D:resnet50] seed=44 fold=4/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.40676204341671723 (inner_val=0.65485732347161) peak=1730.6 MB epochs=34 (early stop) (1201s)
+[2D:resnet50] seed=44 fold=5/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5779698763211863 (inner_val=0.6119049436840894) peak=1736.1 MB epochs=27 (early stop) (947s)
+[2D:resnet50] seed=44 fold=6/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.5425248250137401 (inner_val=0.6367709747166849) peak=1736.7 MB epochs=39 (early stop) (1351s)
+[2D:resnet50] seed=44 fold=7/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.4076746328951168 (inner_val=0.618430723596178) peak=1728.9 MB epochs=37 (early stop) (1302s)
+[2D:resnet50] seed=44 fold=8/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.618510600693711 (inner_val=0.6783972463973438) peak=1728.5 MB epochs=42 (early stop) (1448s)
+[2D:resnet50] seed=44 fold=9/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.07659115664828021 (inner_val=0.6982277989133946) peak=1726.4 MB epochs=22 (early stop) (760s)
+[2D:resnet50] seed=44 fold=10/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 44)
+    test_dice=0.7432376196527992 (inner_val=0.5956023845854165) peak=1729.2 MB epochs=50 (early stop) (1713s)
+
+Completed 30 fit(s), 0 failed, in 9.69 h
+Rows appended to results\crossval.csv
+Run parameters in results\crossval.json
+
+Pair rows across arms by (seed, fold) and aggregate to per-patient
+Dice before testing; folds share training subjects, so fold-level
+observations are not independent.
+[gpu] No GPU detected (torch.cuda unavailable and nvidia-smi not found/failed). Falling back to CPU-safe 2D settings.
+[gpu] GPU_VRAM_GB=None COMPUTE_MODE=2D ENCODER_NAME=resnet18 DEVICE=cpu SOURCE=none
+[config] COMPUTE_MODE=2D ENCODER_NAME=resnet18 IMG_SIZE=128 CHANNELS=1 BATCH_SIZE=4 ACCUM_STEPS=2 K_SLICES=3 DEVICE=cpu NUM_CLASSES=4 (background/IRF/SRF/PED)
+Sweep: 1 arm(s) x 3 seed(s) x 10 fold(s) = 30 fits
+  protocol rev 37 (2026-10-13): 256px, 2-class, lr 0.001, batch 4x2, <=100 epochs (patience 15, min 20), seeds [42, 43, 44]
+  epochs<= 100, patience 15, min 20
+  img 256, batch 4x2, classes 2, device cpu
+  isolation: one process per fit
+  resuming: 89 fit(s) already in results\crossval.csv
+
+[2D:resnet50] seed=42 fold=1/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=2/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=3/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=4/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=5/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=6/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=7/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=8/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=9/10 -- skipped (done)
+[2D:resnet50] seed=42 fold=10/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 43)
+    test_dice=0.23595760110866668 (inner_val=0.6469679654053464) peak=1525.9 MB epochs=34 (early stop) (1205s)
+[2D:resnet50] seed=43 fold=2/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=3/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=4/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=5/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=6/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=7/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=8/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=9/10 -- skipped (done)
+[2D:resnet50] seed=43 fold=10/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=1/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=2/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=3/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=4/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=5/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=6/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=7/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=8/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=9/10 -- skipped (done)
+[2D:resnet50] seed=44 fold=10/10 -- skipped (done)
+
+Completed 1 fit(s), 0 failed, in 0.34 h
+Rows appended to results\crossval.csv
+Run parameters in results\crossval.json
+
+Pair rows across arms by (seed, fold) and aggregate to per-patient
+Dice before testing; folds share training subjects, so fold-level
+observations are not independent.
