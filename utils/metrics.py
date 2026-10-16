@@ -116,3 +116,74 @@ def logits_to_labels(logits: ArrayLike, threshold: float = 0.5) -> np.ndarray:
     if arr.ndim >= 2 and arr.shape[1] >= 2:
         return arr.argmax(axis=1)
     return (arr.squeeze(1) >= threshold).astype(np.int64)
+
+
+def pooled_dice(pairs, num_classes: int,
+                 include_background: bool = False) -> tuple:
+    """Volumetric Dice over a whole patient: ONE ratio from accumulated sums.
+
+    This is the protocol's primary aggregation from slices to a patient:
+
+        2 * |A and B| / (|A| + |B|)
+
+    with the intersection and the two set sizes accumulated across every one
+    of the patient's annotated slices before the division, rather than a Dice
+    computed per slice (or per batch) and then averaged.
+
+    WHY IT IS NOT THE MEAN OF PER-SLICE SCORES
+    ------------------------------------------
+    Three reasons, all in the frozen specification. It is the quantity the
+    clinical measurement corresponds to, since a clinician reads fluid burden
+    over an eye rather than an average of slice-wise agreements. It weights a
+    slice by its lesion size, instead of giving a slice holding four fluid
+    pixels the same vote as one holding four thousand. And it has no
+    undefined-slice problem: an empty slice contributes zero to both the
+    numerator and the denominator rather than needing a skip rule.
+
+    It also cannot be computed by averaging anything, which is why this
+    function takes every slice at once. The sweep recorded the mean of
+    per-BATCH macro Dice for its first ninety fits -- a third statistic,
+    lying between pooled and slice-wise and varying with the batch size, so
+    that changing the batch size would have changed the reported endpoint.
+    That is the same defect the project already corrected for fluid volume,
+    where counting on the model's square grid made the measurement a function
+    of a training hyperparameter.
+
+    Args:
+        pairs: iterable of ``(pred_labels, target_labels)`` integer label
+            arrays, each of any leading shape. Every slice of the patient.
+        include_background: background is excluded from the macro average by
+            default, as everywhere else in this project -- it is above 99% of
+            pixels and would dominate.
+
+    Returns:
+        ``(macro, per_class)``. ``macro`` is the mean over the foreground
+        classes whose pooled Dice is defined, or ``None`` if none is. A class
+        absent from both prediction and target across the WHOLE patient gives
+        ``None`` rather than 1.0 or 0.0: the protocol excludes such a patient
+        from the mean and reports the exclusion as a count, because scoring it
+        perfect rewards a model for finding nothing where there was nothing.
+    """
+    inter = {c: 0 for c in range(num_classes)}
+    size_pred = {c: 0 for c in range(num_classes)}
+    size_true = {c: 0 for c in range(num_classes)}
+
+    for pred, target in pairs:
+        pred = np.asarray(pred)
+        target = np.asarray(target)
+        for c in range(num_classes):
+            pc = pred == c
+            tc = target == c
+            inter[c] += int(np.logical_and(pc, tc).sum())
+            size_pred[c] += int(pc.sum())
+            size_true[c] += int(tc.sum())
+
+    per_class = {}
+    for c in range(num_classes):
+        denominator = size_pred[c] + size_true[c]
+        per_class[c] = (2.0 * inter[c] / denominator) if denominator else None
+
+    start = 0 if include_background else 1
+    values = [v for c, v in per_class.items() if c >= start and v is not None]
+    macro = float(sum(values) / len(values)) if values else None
+    return macro, per_class

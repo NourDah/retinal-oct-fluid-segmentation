@@ -48,3 +48,12 @@ users.json
 .idea/
 .DS_Store
 Thumbs.db
+
+# Held-out predictions and targets from the sweep. Saved on the supervisor's
+# instruction of 15 October 2026 so any metric can be recomputed without
+# retraining -- but NOT committed: the `target` arrays are Chiu et al.'s
+# grader annotations, so committing them would redistribute the Duke labels
+# the moment this repository gains a remote. They must still be preserved and
+# backed up OUTSIDE git, which the protocol's "archive all run-level outputs"
+# already requires.
+results/predictions/

@@ -286,3 +286,46 @@ def observed_label_set(root: Path, max_masks: int = 400) -> dict:
         "masks_read": len(sample),
         "complete": len(sample) == total,
     }
+
+
+def item_identifiers(dataset) -> list:
+    """``(volume_id, slice_index)`` per item, following Subsets to their base.
+
+    The held-out predictions are saved alongside these, on the supervisor's
+    instruction of 15 October 2026, so that any present or future metric can
+    be recomputed without retraining. Saving the arrays alone would not
+    achieve that: a stack of eleven masks with no record of which patient or
+    which B-scan each came from cannot be re-aggregated per patient, matched
+    against a different annotator, or inspected for a named failure case.
+
+    ``item_volume_ids`` in training/splits.py answers a narrower question --
+    the volume of every item in a whole dataset, for splitting -- and does not
+    follow Subsets. The fold's test set IS a Subset, so it needs this.
+    """
+    from torch.utils.data import Subset
+
+    base = dataset
+    mapping = None
+    while isinstance(base, Subset):
+        mapping = (list(base.indices) if mapping is None
+                    else [base.indices[i] for i in mapping])
+        base = base.dataset
+
+    # 2D index entries are (volume, slice_idx); 2.5D are
+    # (volume, centre_idx, n_slices) -- the centre slice is the one scored.
+    index = getattr(base, "index", None)
+    if index is not None:
+        entries = index if mapping is None else [index[i] for i in mapping]
+        return [(str(e[0]), int(e[1])) for e in entries]
+
+    # 3D: one item per volume, so there is no slice index to record.
+    volumes = getattr(base, "volumes", None)
+    if volumes is not None:
+        chosen = volumes if mapping is None else [volumes[i] for i in mapping]
+        return [(str(v), -1) for v in chosen]
+
+    raise TypeError(
+        f"{type(base).__name__} exposes neither .index nor .volumes, so its "
+        f"items cannot be identified and predictions saved from it could not "
+        f"be traced back to a patient."
+    )

@@ -193,14 +193,26 @@ def run_one(dataset, volumes, unique, held_out: str, args, device) -> dict:
     )
 
     # Both endpoints, once, from the selected weights.
-    leaky, leaky_per_class = score_state(
+    # Pooled aggregation on BOTH sides, which the experiment's own logic
+    # requires: the two scores must differ in nothing but the data they are
+    # computed on, so they cannot differ in their statistic either. The clean
+    # set is one patient, so pooled is exactly the protocol's per-patient
+    # endpoint; the leaky set is slices drawn from eight patients, where
+    # pooling over its own slices is the matching construction rather than a
+    # per-patient quantity. Stated here because it is a choice, not a
+    # deduction. Until 15 October 2026 both sides used the mean of per-batch
+    # macro Dice, which is neither declared statistic.
+    leaky_scored = score_state(
         result["best_state"], leaky_ds, compute_mode=args.mode,
         encoder_name=args.encoder, k_slices=protocol.K_SLICES,
         num_classes=args.num_classes, device=device, batch_size=args.batch_size)
-    clean, clean_per_class = score_state(
+    clean_scored = score_state(
         result["best_state"], clean_ds, compute_mode=args.mode,
         encoder_name=args.encoder, k_slices=protocol.K_SLICES,
         num_classes=args.num_classes, device=device, batch_size=args.batch_size)
+    leaky, clean = leaky_scored["pooled"], clean_scored["pooled"]
+    leaky_per_class = leaky_scored["pooled_per_class"]
+    clean_per_class = clean_scored["pooled_per_class"]
 
     # macro_dice returns None when neither the prediction nor the target holds
     # any foreground -- a correctly empty set, which says nothing about
@@ -218,6 +230,12 @@ def run_one(dataset, volumes, unique, held_out: str, args, device) -> dict:
         "clean_dice": None if clean is None else round(clean, 4),
         "leaky_dice_per_class": leaky_per_class,
         "clean_dice_per_class": clean_per_class,
+        # The two secondary statistics, recorded so the superseded result
+        # (which reported the batch mean) stays comparable with this one.
+        "leaky_dice_slice_mean": leaky_scored["slice_mean"],
+        "clean_dice_slice_mean": clean_scored["slice_mean"],
+        "leaky_dice_batch_mean": leaky_scored["batch_mean"],
+        "clean_dice_batch_mean": clean_scored["batch_mean"],
         "optimism_absolute": None if gap is None else round(gap, 4),
         "optimism_relative_pct": round(gap / clean * 100, 2)
         if gap is not None and clean else None,

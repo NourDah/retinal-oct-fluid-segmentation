@@ -35,6 +35,7 @@ import torch  # noqa: E402
 
 from training.losses import MulticlassDiceCELoss, compute_class_weights  # noqa: E402
 from utils.metrics import (dice_coefficient, iou_score, logits_to_labels,  # noqa: E402
+                            pooled_dice,
                             macro_dice, per_class_dice)
 
 PASSED, FAILED = [], []
@@ -201,6 +202,91 @@ def main() -> None:
     check("background down-weighted below 1", bool(w[0] < 1.0), True)
     check("absent class gets finite weight, not inf", bool(torch.isfinite(w[3])), True)
     check("all weights positive", bool((w > 0).all()), True)
+
+    # ---- pooled (volumetric) Dice: the frozen primary endpoint ----------
+    #
+    # Required by the supervisor before the corrected sweep may run: show
+    # that pooled Dice does not depend on the evaluation batch size, and that
+    # it equals a direct calculation over the patient's concatenated masks.
+    #
+    # The endpoint it replaces failed exactly this test. The mean of
+    # per-batch macro Dice changes when the batch size changes, because the
+    # batches it averages over change, so the reported endpoint was a
+    # function of a training hyperparameter rather than of the segmentation.
+    print()
+    print("  pooled (volumetric) Dice -- the frozen primary endpoint")
+
+    # A patient of 11 slices with deliberately uneven lesion sizes: a large
+    # lesion segmented well, several small ones segmented badly, and three
+    # genuinely empty slices, which is the shape of a real Duke patient.
+    slices = []
+    big_p = square((1, 32, 32), 1, (0, 20, 0, 20))      # 400 px predicted
+    big_t = square((1, 32, 32), 1, (0, 20, 0, 18))      # 360 px true
+    slices.append((big_p, big_t))
+    for shift in range(5):                               # five small lesions
+        p_small = square((1, 32, 32), 1, (shift, shift + 2, 0, 2))
+        t_small = square((1, 32, 32), 1, (shift + 8, shift + 10, 0, 2))
+        slices.append((p_small, t_small))                # disjoint -> 0 each
+    for _ in range(5):                                   # five empty slices
+        empty = np.zeros((1, 32, 32), dtype=np.int64)
+        slices.append((empty, empty))
+
+    # Direct calculation over the concatenated masks, written out longhand so
+    # it shares no code with the implementation under test.
+    all_pred = np.concatenate([p for p, _ in slices])
+    all_true = np.concatenate([t for _, t in slices])
+    intersection = int(np.logical_and(all_pred == 1, all_true == 1).sum())
+    direct = 2.0 * intersection / (int((all_pred == 1).sum())
+                                    + int((all_true == 1).sum()))
+    pooled, _ = pooled_dice(slices, 2)
+    check("pooled Dice matches a direct calculation over concatenated masks",
+          pooled, direct, tol=1e-12)
+
+    # Batch-size invariance: regroup the same slices into batches of 1, 2, 3,
+    # 4 and 11 and the pooled figure must not move at all.
+    def regroup(pairs, size):
+        preds = np.concatenate([p for p, _ in pairs])
+        trues = np.concatenate([t for _, t in pairs])
+        return [(preds[i:i + size], trues[i:i + size])
+                for i in range(0, len(preds), size)]
+
+    for size in (1, 2, 3, 4, 11):
+        value, _ = pooled_dice(regroup(slices, size), 2)
+        check(f"pooled Dice invariant at evaluation batch size {size}",
+              value, pooled, tol=1e-12)
+
+    # The statistic it replaces is NOT invariant -- demonstrated rather than
+    # asserted, so the reason for the re-run is in the test suite.
+    batch_means = {}
+    for size in (1, 4, 11):
+        scores = [macro_dice(p, t, 2) for p, t in regroup(slices, size)]
+        scores = [v for v in scores if v is not None]
+        batch_means[size] = sum(scores) / len(scores)
+    check("mean of per-batch Dice DOES move with batch size (the bug)",
+          abs(batch_means[1] - batch_means[4]) > 1e-6, True)
+    print(f"         batch 1 -> {batch_means[1]:.4f}, batch 4 -> "
+          f"{batch_means[4]:.4f}, batch 11 -> {batch_means[11]:.4f}; "
+          f"pooled -> {pooled:.4f} at every size")
+
+    # Lesion-size weighting: pooled must not equal the mean of per-slice Dice
+    # on this patient, since that is the property the protocol chose it for.
+    slice_scores = [macro_dice(p, t, 2) for p, t in slices]
+    slice_scores = [v for v in slice_scores if v is not None]
+    slice_mean = sum(slice_scores) / len(slice_scores)
+    check("pooled weights by lesion size, so it differs from the slice mean",
+          abs(pooled - slice_mean) > 0.01, True)
+
+    # Empty-vs-empty over a whole patient is undefined, never 1.0.
+    all_empty = [(np.zeros((1, 8, 8), dtype=np.int64),
+                  np.zeros((1, 8, 8), dtype=np.int64))] * 3
+    value, _ = pooled_dice(all_empty, 2)
+    check("a patient with no true and no predicted fluid gives None", value, None)
+
+    # A false positive on an empty patient must cost something.
+    fp = [(square((1, 8, 8), 1, (0, 2, 0, 2)),
+           np.zeros((1, 8, 8), dtype=np.int64))]
+    value, _ = pooled_dice(fp, 2)
+    check("predicted fluid where there is none scores 0.0, not None", value, 0.0)
 
     print()
     print("=" * 70)

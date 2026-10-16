@@ -82,7 +82,15 @@ CSV_COLUMNS = [
     "arm", "compute_mode", "encoder_name", "seed", "fold", "n_folds",
     "val_groups", "n_items_train", "n_items_val",
     "best_epoch", "epochs_run", "stopped_early",
-    "test_dice", "inner_val_dice", "inner_val_groups", "n_items_inner_val",
+    # test_dice_pooled is THE endpoint: the protocol's pooled (volumetric)
+    # per-patient Dice. The other two are recorded beside it because the
+    # superseded sweep reported the batch mean, and a reader comparing the
+    # archives must be able to see the difference rather than trust a claim
+    # about it. They are named explicitly so no column called simply
+    # "test_dice" can be ambiguous about which statistic it holds again.
+    "test_dice_pooled", "test_dice_slice_mean", "test_dice_batch_mean",
+    "n_test_slices", "n_test_slices_scored",
+    "inner_val_dice", "inner_val_groups", "n_items_inner_val",
     "selection_degenerate",
     "host_peak_mb", "host_delta_mb", "host_peak_os_mb", "cuda_peak_mb",
     "batch_size", "accum_steps", "effective_batch_size",
@@ -103,7 +111,8 @@ def parse_arm(spec: str) -> tuple[str, str | None]:
 
 
 def _score_held_out(best_state, test_ds, *, mode: str, encoder_name: str,
-                     k_slices: int, num_classes: int, device, batch_size: int):
+                     k_slices: int, num_classes: int, device, batch_size: int,
+                     save_predictions=None):
     """Evaluate the SELECTED checkpoint on the outer held-out patient.
 
     This is the experiment's endpoint and the only moment the test patient is
@@ -117,19 +126,21 @@ def _score_held_out(best_state, test_ds, *, mode: str, encoder_name: str,
     experiment so the two cannot disagree about how a fixed checkpoint is
     scored. The name is kept because the protocol names it.
 
-    Returns ``(macro_dice, per_class_by_name)``.
+    Returns the dict score_state builds: the pooled endpoint, the two
+    secondary statistics, and the per-class breakdown of each.
     """
     return score_state(best_state, test_ds, compute_mode=mode,
                         encoder_name=encoder_name, k_slices=k_slices,
                         num_classes=num_classes, device=device,
-                        batch_size=batch_size)
+                        batch_size=batch_size,
+                        save_predictions=save_predictions)
 
 
 def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
                  data_root: Path, img_size: int, batch_size: int, accum_steps: int,
                  num_classes: int, k_slices: int, epochs: int, patience: int,
                  min_epochs: int, pretrained: bool, n_folds: int | None,
-                 isolated: bool) -> dict:
+                 isolated: bool, predictions_dir: Path | None = None) -> dict:
     """Train one (arm, seed, fold) and return its row. Writes no checkpoint."""
     device = torch.device(app_config.DEVICE)
     dataset = build_dataset(mode, data_root, img_size=img_size,
@@ -185,10 +196,13 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
         # Score the SELECTED checkpoint on the outer held-out patient. This is
         # the only time the test patient is touched, and the weights are fixed
         # before it happens.
-        test_dice, test_per_class = _score_held_out(
+        scored = _score_held_out(
             result["best_state"], test_ds, mode=mode, encoder_name=encoder_name,
             k_slices=k_slices, num_classes=num_classes, device=device,
-            batch_size=batch_size)
+            batch_size=batch_size,
+            save_predictions=(predictions_dir /
+                               f"{mode}_{encoder_name}_s{seed}_f{fold}.npz")
+            if predictions_dir is not None else None)
     finally:
         memory.stop()
 
@@ -212,7 +226,11 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
         # it so the two can never be confused in the results CSV -- the gap
         # between them is itself informative about how far selection was
         # overfitting the inner patient.
-        "test_dice": test_dice,
+        "test_dice_pooled": scored["pooled"],
+        "test_dice_slice_mean": scored["slice_mean"],
+        "test_dice_batch_mean": scored["batch_mean"],
+        "n_test_slices": scored["n_slices"],
+        "n_test_slices_scored": scored["n_slices_scored"],
         "inner_val_dice": result["best_dice"],
         "inner_val_groups": "|".join(report.inner_val_groups),
         "n_items_inner_val": report.n_items_inner_val,
@@ -232,7 +250,7 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
         "seconds": round(seconds, 1),
         "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
-    for name, value in (test_per_class or {}).items():
+    for name, value in (scored["pooled_per_class"] or {}).items():
         row[f"dice_{name}"] = value
     for name, value in (result["best_per_class"] or {}).items():
         row[f"inner_dice_{name}"] = value
@@ -286,6 +304,11 @@ def main() -> None:
     parser.add_argument("--num-classes", type=int, default=None)
     parser.add_argument("--no-pretrained", action="store_true")
     parser.add_argument("--out", type=Path, default=Path("results/crossval.csv"))
+    parser.add_argument("--predictions-dir", type=Path,
+                        default=Path("results/predictions"),
+                        help="Where to save each fit's held-out predictions, so "
+                             "any statistic can be recomputed without retraining. "
+                             "Pass an empty string to disable.")
     parser.add_argument("--in-process", action="store_true",
                         help="DEBUG ONLY. Runs every fit in this process, which makes "
                              "peak-memory figures incomparable across arms.")
@@ -312,11 +335,14 @@ def main() -> None:
         patience=args.patience, min_epochs=args.min_epochs,
         pretrained=pretrained)
 
+    predictions_dir = args.predictions_dir if str(args.predictions_dir) else None
+
     common = dict(data_root=args.data_root, img_size=img_size, batch_size=batch_size,
                    accum_steps=accum_steps, num_classes=num_classes,
                    k_slices=protocol.K_SLICES, epochs=args.epochs,
                    patience=args.patience, min_epochs=args.min_epochs,
-                   pretrained=pretrained, n_folds=args.folds)
+                   pretrained=pretrained, n_folds=args.folds,
+                   predictions_dir=predictions_dir)
 
     # ---- worker: one fit, JSON to stdout -------------------------------
     if args.worker:
@@ -383,7 +409,8 @@ def main() -> None:
                    "--data-root", str(args.data_root), "--img-size", str(img_size),
                    "--batch-size", str(batch_size), "--num-classes", str(num_classes),
                    "--epochs", str(args.epochs), "--patience", str(args.patience),
-                   "--min-epochs", str(args.min_epochs)]
+                   "--min-epochs", str(args.min_epochs),
+                   "--predictions-dir", str(args.predictions_dir or "")]
             if args.folds is not None:
                 cmd += ["--folds", str(args.folds)]
             if args.no_pretrained:
@@ -412,7 +439,8 @@ def main() -> None:
         # read row['val_dice'], a key no row has carried since the split
         # became nested, so the sweep died with a KeyError on its first
         # completed fit.
-        print(f"    test_dice={row['test_dice']} (inner_val={row['inner_val_dice']}) "
+        print(f"    pooled={row['test_dice_pooled']} "
+              f"(inner_val={row['inner_val_dice']}) "
               f"peak={row['host_peak_mb']} MB epochs={row['epochs_run']}"
               f"{' (early stop)' if row['stopped_early'] else ''} "
               f"({row['seconds']:.0f}s)", flush=True)

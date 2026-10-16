@@ -488,7 +488,7 @@ def _update_metadata(version_dir: Path, **fields) -> None:
 
 def score_state(state, dataset, *, compute_mode: str, encoder_name: str,
                  k_slices: int, num_classes: int, device: torch.device,
-                 batch_size: int):
+                 batch_size: int, save_predictions=None) -> dict:
     """Score a FIXED set of weights on a dataset, and nothing else.
 
     Both experiments end by scoring a selected checkpoint on data that took no
@@ -503,13 +503,101 @@ def score_state(state, dataset, *, compute_mode: str, encoder_name: str,
     one-way and makes it obvious in review if anything ever tries to feed a
     score back into selection.
 
-    Returns ``(macro_dice, per_class_by_name)`` -- the same pair the training
-    loop's own validation pass returns, so the two are directly comparable.
+    THREE STATISTICS, AND WHY ALL THREE ARE RECORDED
+    ------------------------------------------------
+    ``pooled`` is the protocol's primary endpoint: one Dice over the union of
+    all the patient's slices (utils.metrics.pooled_dice). ``slice_mean`` is
+    the declared secondary. ``batch_mean`` is the mean of per-batch macro Dice
+    -- what the first ninety fits recorded by mistake, kept because the
+    superseded results have to remain comparable with the corrected ones, and
+    because a reader comparing the two archives should be able to see the
+    difference rather than take it on trust.
+
+    The predictions themselves are saved when ``save_predictions`` is given,
+    together with the targets and the identifiers -- the volume and slice
+    index of every scored item. Correcting this endpoint cost a full re-run of
+    all ninety fits precisely because the sweep wrote no predictions and no
+    checkpoints, so recomputing a statistic meant retraining. Roughly 65 MB
+    for the whole sweep buys the ability to compute any future statistic
+    without a single further fit. The identifiers are what make that true: a
+    stack of masks with no record of which patient and which B-scan each came
+    from cannot be re-aggregated per patient or traced to a failure case.
     """
+    import numpy as np
+
+    from training.datasets import item_identifiers
+    from utils.metrics import pooled_dice
+
     model = build_model(compute_mode, encoder_name, k_slices=k_slices,
                          num_classes=num_classes, pretrained=False)
     model.load_state_dict(state)
     model.to(device)
     model.eval()
     loader = DataLoader(dataset, batch_size=batch_size, shuffle=False)
-    return _evaluate(model, loader, device, num_classes)
+
+    names = class_names(num_classes)
+    pairs = []
+    batch_scores = []
+    class_sums = {c: 0.0 for c in range(num_classes)}
+    class_counts = {c: 0 for c in range(num_classes)}
+
+    with torch.no_grad():
+        for images, targets in loader:
+            with autocast(device.type, enabled=(device.type == "cuda")):
+                logits = model(images.to(device))
+            pred = logits_to_labels(logits)
+            true = targets.detach().cpu().numpy()
+            pairs.append((pred, true))
+
+            batch = macro_dice(pred, true, num_classes)
+            if batch is not None:
+                batch_scores.append(batch)
+            for c, value in per_class_dice(pred, true, num_classes).items():
+                if value is not None:
+                    class_sums[c] += value
+                    class_counts[c] += 1
+
+    pooled, pooled_per_class = pooled_dice(pairs, num_classes)
+
+    slice_scores = []
+    for pred, true in pairs:
+        for i in range(pred.shape[0]):
+            value = macro_dice(pred[i:i + 1], true[i:i + 1], num_classes)
+            if value is not None:
+                slice_scores.append(value)
+
+    if save_predictions is not None:
+        identifiers = item_identifiers(dataset)
+        pred_stack = np.concatenate([p.astype(np.uint8) for p, _ in pairs])
+        if len(identifiers) != len(pred_stack):
+            raise RuntimeError(
+                f"{len(identifiers)} identifier(s) for {len(pred_stack)} scored "
+                f"item(s): the predictions could not be attributed to patients, "
+                f"so they are not saved rather than saved unattributable.")
+        save_predictions = Path(save_predictions)
+        save_predictions.parent.mkdir(parents=True, exist_ok=True)
+        np.savez_compressed(
+            save_predictions,
+            pred=pred_stack,
+            target=np.concatenate([t.astype(np.uint8) for _, t in pairs]),
+            volume_id=np.array([v for v, _ in identifiers]),
+            slice_index=np.array([i for _, i in identifiers], dtype=np.int32),
+            num_classes=np.array(num_classes),
+            compute_mode=np.array(compute_mode),
+            encoder_name=np.array(encoder_name))
+
+    return {
+        "pooled": pooled,
+        "pooled_per_class": {names[c]: (round(v, 6) if v is not None else None)
+                              for c, v in pooled_per_class.items()},
+        "slice_mean": (float(sum(slice_scores) / len(slice_scores))
+                        if slice_scores else None),
+        "batch_mean": (float(sum(batch_scores) / len(batch_scores))
+                        if batch_scores else None),
+        "batch_per_class": {
+            names[c]: (round(class_sums[c] / class_counts[c], 4)
+                        if class_counts[c] else None)
+            for c in range(num_classes)},
+        "n_slices": int(sum(p.shape[0] for p, _ in pairs)),
+        "n_slices_scored": len(slice_scores),
+    }
