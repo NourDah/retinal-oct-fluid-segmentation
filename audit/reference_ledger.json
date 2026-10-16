@@ -1,10 +1,10 @@
 {
-  "generated_utc": "2026-10-16T22:09:41.196355+00:00",
+  "generated_utc": "2026-10-16T22:12:04.118056+00:00",
   "verified_on": "2026-10-08",
-  "n_references": 35,
+  "n_references": 41,
   "counts": {
     "bib": {
-      "verified": 27,
+      "verified": 33,
       "corrected": 7,
       "unsupported": 1
     },
@@ -13,7 +13,7 @@
       "unsupported": 2,
       "corrected": 3,
       "n/a": 1,
-      "pending": 17
+      "pending": 23
     }
   },
   "entries": [
@@ -575,6 +575,102 @@
       "claim": "pending",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
       "notes": "Cited for the state of reproducibility reporting in AI research, supporting the thesis's decision to publish a frozen protocol, an amendment log and an environment lock rather than a method description alone. Bibliographic record verified against Crossref by exact DOI.",
+      "action": "verify the content claim when the sentence citing it is written"
+    },
+    {
+      "key": "Paszke2019",
+      "as_cited": "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., Bai, J., & Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. Advances in Neural Information Processing Systems, 32. https://doi.org/10.48550/arXiv.1912.01703",
+      "bib": "verified",
+      "doi": "10.48550/arXiv.1912.01703",
+      "authors_verified": "21 authors, Paszke A. through Chintala S.; full list read from the NeurIPS 2019 proceedings page, and the DOI record confirmed at DataCite because arXiv DOIs are not registered with Crossref",
+      "venue_verified": "Advances in Neural Information Processing Systems 32 (NeurIPS 2019)",
+      "dataset_device": "n/a -- software reference",
+      "task": "n/a -- software",
+      "architecture": "the training framework",
+      "metrics": "n/a",
+      "claim": "pending",
+      "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
+      "notes": "Version 2.13.0+cpu, as pinned in requirements-freeze.txt and recorded in every results row. Cited in Chapter III for the framework, and relevant to H2 because peak resident memory is measured on its allocator's behaviour -- the instrument repeat found an identical fit reporting 1585.9 and 1729.9 MB.",
+      "action": "verify the content claim when the sentence citing it is written"
+    },
+    {
+      "key": "Harris2020",
+      "as_cited": "Harris, C. R., Millman, K. J., van der Walt, S. J., Gommers, R., Virtanen, P., Cournapeau, D., Wieser, E., Taylor, J., Berg, S., Smith, N. J., Kern, R., Picus, M., Hoyer, S., van Kerkwijk, M. H., Brett, M., Haldane, A., del Rio, J. F., Wiebe, M., Peterson, P., ... Oliphant, T. E. (2020). Array programming with NumPy. Nature, 585(7825), 357-362. https://doi.org/10.1038/s41586-020-2649-2",
+      "bib": "verified",
+      "doi": "10.1038/s41586-020-2649-2",
+      "authors_verified": "26 authors, Harris C. R. through Oliphant T. E.",
+      "venue_verified": "Nature, 585(7825), 357-362",
+      "dataset_device": "n/a -- software reference",
+      "task": "n/a -- software",
+      "architecture": "array computation",
+      "metrics": "n/a",
+      "claim": "pending",
+      "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
+      "notes": "Version 2.5.1. Cited in Chapter III. The pooled Dice endpoint is accumulated with it, and the mask arrays saved per fit are its .npz format.",
+      "action": "verify the content claim when the sentence citing it is written"
+    },
+    {
+      "key": "Virtanen2020",
+      "as_cited": "Virtanen, P., Gommers, R., Oliphant, T. E., Haberland, M., Reddy, T., Cournapeau, D., Burovski, E., Peterson, P., Weckesser, W., Bright, J., van der Walt, S. J., Brett, M., Wilson, J., Millman, K. J., Mayorov, N., Nelson, A. R. J., Jones, E., Kern, R., Larson, E., ... Vazquez-Baeza, Y. (2020). SciPy 1.0: Fundamental algorithms for scientific computing in Python. Nature Methods, 17(3), 261-272. https://doi.org/10.1038/s41592-019-0686-2",
+      "bib": "verified",
+      "doi": "10.1038/s41592-019-0686-2",
+      "authors_verified": "112 authors, Virtanen P. through Vazquez-Baeza Y.",
+      "venue_verified": "Nature Methods, 17(3), 261-272",
+      "dataset_device": "n/a -- software reference",
+      "task": "n/a -- software",
+      "architecture": "scientific computing",
+      "metrics": "n/a",
+      "claim": "pending",
+      "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
+      "notes": "Version 1.18.1. Cited for the BCa interval's normal quantiles in scripts/analysis_arms.py. The percentile interval, which the protocol makes primary, needs nothing from it.",
+      "action": "verify the content claim when the sentence citing it is written"
+    },
+    {
+      "key": "FastAPI2018",
+      "as_cited": "Ramirez, S. (2018). FastAPI (Version 0.141.1) [Computer software]. https://fastapi.tiangolo.com",
+      "bib": "verified",
+      "doi": "n/a -- software, no DOI assigned",
+      "authors_verified": "Sebastian Ramirez, sole author of record for the project",
+      "venue_verified": "Computer software; version 0.141.1 from requirements-freeze.txt",
+      "dataset_device": "n/a -- software reference",
+      "task": "n/a -- software",
+      "architecture": "the application's HTTP layer",
+      "metrics": "n/a",
+      "claim": "pending",
+      "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
+      "notes": "Cited in Chapter III for the API layer. Its dependency injection is what carries the governance: require_role(ROLE_ADMIN) on POST /train and on POST /api/gpu-info/override is where the admin restriction is actually enforced, rather than in the templates that hide the controls.",
+      "action": "verify the content claim when the sentence citing it is written"
+    },
+    {
+      "key": "Jinja2",
+      "as_cited": "Ronacher, A. (2008). Jinja (Version 3.1.6) [Computer software]. Pallets. https://palletsprojects.com/p/jinja/",
+      "bib": "verified",
+      "doi": "n/a -- software, no DOI assigned",
+      "authors_verified": "Armin Ronacher, original author; maintained by the Pallets project",
+      "venue_verified": "Computer software; version 3.1.6 from requirements-freeze.txt",
+      "dataset_device": "n/a -- software reference",
+      "task": "n/a -- software",
+      "architecture": "server-side HTML templating",
+      "metrics": "n/a",
+      "claim": "pending",
+      "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
+      "notes": "Cited in Chapter III for the server-rendered views. The role-conditional blocks that hide the training cards from a clinician are its conditionals, which is why the thesis has to state that the hiding is presentation and the enforcement is in the route.",
+      "action": "verify the content claim when the sentence citing it is written"
+    },
+    {
+      "key": "Bootstrap5",
+      "as_cited": "Bootstrap team. (2011). Bootstrap (Version 5.3.3) [Computer software]. https://getbootstrap.com",
+      "bib": "verified",
+      "doi": "n/a -- software, no DOI assigned",
+      "authors_verified": "Project-level authorship; no individual author is claimed by the project. Version read from the CDN URL in templates/base.html",
+      "venue_verified": "Computer software; version 5.3.3, with Bootstrap Icons 1.11.3",
+      "dataset_device": "n/a -- software reference",
+      "task": "n/a -- software",
+      "architecture": "the CSS framework and grid",
+      "metrics": "n/a",
+      "claim": "pending",
+      "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
+      "notes": "Cited in Chapter III for the interface's layout and components. Relevant beyond decoration: the overlay viewer's readability problem was a CSS max-height in the project's own stylesheet overriding the framework's img-fluid, and the print stylesheet added for the clinical report is written against its classes.",
       "action": "verify the content claim when the sentence citing it is written"
     }
   ],
