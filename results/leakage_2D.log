@@ -20,7 +20,7 @@ Holding out: 10 volume(s)
       epoch  20  loss 0.3597  inner-val 0.2164  (3 since best)
       epoch  30  loss 0.2737  inner-val 0.2452  (13 since best)
     inner-val 0.8039 at epoch 17/32 (early stop)  [inner patient: Subject_07]
-    -> leaky 0.6862  clean 0.5153  optimism +0.1709  (584s)
+    -> leaky 0.6904  clean 0.7903  optimism -0.0999  (450s)
 
 [2/10] held out: Subject_02
       epoch   1  loss 0.7395  inner-val 0.1265  *
@@ -32,7 +32,7 @@ Holding out: 10 volume(s)
       epoch  20  loss 0.3247  inner-val 0.3969  (5 since best)
       epoch  30  loss 0.2404  inner-val 0.3905  (15 since best)
     inner-val 0.5982 at epoch 15/30 (early stop)  [inner patient: Subject_03]
-    -> leaky 0.7573  clean 0.6088  optimism +0.1485  (521s)
+    -> leaky 0.7778  clean 0.6261  optimism +0.1518  (409s)
 
 [3/10] held out: Subject_03
       epoch   1  loss 0.7430  inner-val 0.0577  *
@@ -45,7 +45,7 @@ Holding out: 10 volume(s)
       epoch  30  loss 0.2789  inner-val 0.5701  (5 since best)
       epoch  40  loss 0.2234  inner-val 0.5757  (15 since best)
     inner-val 0.6249 at epoch 25/40 (early stop)  [inner patient: Subject_10]
-    -> leaky 0.5614  clean 0.4345  optimism +0.1269  (559s)
+    -> leaky 0.7862  clean 0.6518  optimism +0.1344  (503s)
 
 [4/10] held out: Subject_04
       epoch   1  loss 0.7499  inner-val 0.0290  *
@@ -62,7 +62,7 @@ Holding out: 10 volume(s)
       epoch  32  loss 0.2728  inner-val 0.6495  *
       epoch  40  loss 0.2949  inner-val 0.5235  (8 since best)
     inner-val 0.6495 at epoch 32/47 (early stop)  [inner patient: Subject_10]
-    -> leaky 0.5066  clean 0.5235  optimism -0.0169  (624s)
+    -> leaky 0.7616  clean 0.5764  optimism +0.1852  (588s)
 
 [5/10] held out: Subject_05
       epoch   1  loss 0.7466  inner-val 0.0000  *
@@ -81,7 +81,7 @@ Holding out: 10 volume(s)
       epoch  42  loss 0.1747  inner-val 0.8262  *
       epoch  50  loss 0.3094  inner-val 0.1829  (8 since best)
     inner-val 0.8262 at epoch 42/57 (early stop)  [inner patient: Subject_07]
-    -> leaky 0.7039  clean 0.6766  optimism +0.0273  (761s)
+    -> leaky 0.7944  clean 0.7509  optimism +0.0435  (716s)
 
 [6/10] held out: Subject_06
       epoch   1  loss 0.7446  inner-val 0.0000  *
@@ -94,7 +94,7 @@ Holding out: 10 volume(s)
       epoch  20  loss 0.3210  inner-val 0.2695  (2 since best)
       epoch  30  loss 0.2688  inner-val 0.2633  (12 since best)
     inner-val 0.8179 at epoch 18/33 (early stop)  [inner patient: Subject_07]
-    -> leaky 0.7056  clean 0.6411  optimism +0.0645  (439s)
+    -> leaky 0.8021  clean 0.681  optimism +0.1211  (415s)
 
 [7/10] held out: Subject_07
       epoch   1  loss 0.7446  inner-val 0.0000  *
@@ -113,7 +113,7 @@ Holding out: 10 volume(s)
       epoch  40  loss 0.2136  inner-val 0.6062  (5 since best)
       epoch  50  loss 0.2275  inner-val 0.5614  (15 since best)
     inner-val 0.6753 at epoch 35/50 (early stop)  [inner patient: Subject_06]
-    -> leaky 0.7262  clean 0.7939  optimism -0.0677  (662s)
+    -> leaky 0.7979  clean 0.7939  optimism +0.0039  (630s)
 
 [8/10] held out: Subject_08
       epoch   1  loss 0.7525  inner-val 0.0000  *
@@ -131,7 +131,7 @@ Holding out: 10 volume(s)
       epoch  40  loss 0.2170  inner-val 0.4909  (3 since best)
       epoch  50  loss 0.2948  inner-val 0.5626  (13 since best)
     inner-val 0.634 at epoch 37/52 (early stop)  [inner patient: Subject_01]
-    -> leaky 0.5194  clean 0.5166  optimism +0.0028  (686s)
+    -> leaky 0.6597  clean 0.6169  optimism +0.0427  (653s)
 
 [9/10] held out: Subject_09
       epoch   1  loss 0.7378  inner-val 0.0382  *
@@ -152,7 +152,7 @@ Holding out: 10 volume(s)
       epoch  40  loss 0.2266  inner-val 0.5924  (2 since best)
       epoch  50  loss 0.2699  inner-val 0.4713  (12 since best)
     inner-val 0.667 at epoch 38/53 (early stop)  [inner patient: Subject_06]
-    -> leaky 0.5421  clean 0.2839  optimism +0.2582  (705s)
+    -> leaky 0.7857  clean 0.4002  optimism +0.3855  (661s)
 
 [10/10] held out: Subject_10
       epoch   1  loss 0.7499  inner-val 0.0228  *
@@ -170,31 +170,31 @@ Holding out: 10 volume(s)
       epoch  40  loss 0.2949  inner-val 0.4172  (5 since best)
       epoch  50  loss 0.2443  inner-val 0.5416  (15 since best)
     inner-val 0.5959 at epoch 35/50 (early stop)  [inner patient: Subject_04]
-    -> leaky 0.4887  clean 0.613  optimism -0.1244  (662s)
+    -> leaky 0.7761  clean 0.646  optimism +0.1301  (624s)
 
 ==============================================================================
   SLICE-LEAKAGE OPTIMISM  --  mode=2D, 10 held-out volume(s)
 ==============================================================================
   held out          inner    leaky    clean   optimism   epochs
-  Subject_01       0.8039   0.6862   0.5153    +0.1709       32
-  Subject_02       0.5982   0.7573   0.6088    +0.1485       30
-  Subject_03       0.6249   0.5614   0.4345    +0.1269       40
-  Subject_04       0.6495   0.5066   0.5235    -0.0169       47
-  Subject_05       0.8262   0.7039   0.6766    +0.0273       57
-  Subject_06       0.8179   0.7056   0.6411    +0.0645       33
-  Subject_07       0.6753   0.7262   0.7939    -0.0677       50
-  Subject_08       0.6340   0.5194   0.5166    +0.0028       52
-  Subject_09       0.6670   0.5421   0.2839    +0.2582       53
-  Subject_10       0.5959   0.4887   0.6130    -0.1244       50
+  Subject_01       0.8039   0.6904   0.7903    -0.0999       32
+  Subject_02       0.5982   0.7778   0.6261    +0.1518       30
+  Subject_03       0.6249   0.7862   0.6518    +0.1344       40
+  Subject_04       0.6495   0.7616   0.5764    +0.1852       47
+  Subject_05       0.8262   0.7944   0.7509    +0.0435       57
+  Subject_06       0.8179   0.8021   0.6810    +0.1211       33
+  Subject_07       0.6753   0.7979   0.7939    +0.0039       50
+  Subject_08       0.6340   0.6597   0.6169    +0.0427       52
+  Subject_09       0.6670   0.7857   0.4002    +0.3855       53
+  Subject_10       0.5959   0.7761   0.6460    +0.1301       50
 ------------------------------------------------------------------------------
-  mean                      0.6197   0.5607    +0.0590
-  median                    0.6238   0.5661    +0.0459
-  min / max                                 -0.1244 / +0.2582
-  sd                                            0.1176
+  mean                      0.7632   0.6533    +0.1098
+  median                    0.7817   0.6489    +0.1256
+  min / max                                 -0.0999 / +0.3855
+  sd                                            0.1285
 ==============================================================================
 
-  The leaky score was optimistic in 7 of 10 cases.
-  Mean optimism: +0.0590 Dice.
+  The leaky score was optimistic in 9 of 10 cases.
+  Mean optimism: +0.1098 Dice.
 
   This is the amount by which a slice-level validation score would
   overstate performance on a genuinely new patient. It is the reason
