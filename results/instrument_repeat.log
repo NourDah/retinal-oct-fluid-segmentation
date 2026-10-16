@@ -1,0 +1,40 @@
+==============================================================================
+  INSTRUMENT REPEAT -- measuring the measurement, not the arms
+==============================================================================
+  protocol rev 37 (2026-10-13): 256px, 2-class, lr 0.001, batch 4x2, <=100 epochs (patience 15, min 20), seeds [42, 43, 44]
+  5 repeat(s) x 3 arm(s), interleaved, seed 42 fold 0
+  no predictions written; the sweep's archive is not touched
+
+  [1/15] repeat 1, 2D:resnet18 ... peak 996.1 MB, 16.92 s/epoch
+  [2/15] repeat 1, 2.5D:resnet18 ... peak 1005.1 MB, 19.41 s/epoch
+  [3/15] repeat 1, 2D:resnet50 ... peak 1728.4 MB, 34.35 s/epoch
+  [4/15] repeat 2, 2D:resnet18 ... peak 995.7 MB, 15.47 s/epoch
+  [5/15] repeat 2, 2.5D:resnet18 ... peak 1007.1 MB, 19.65 s/epoch
+  [6/15] repeat 2, 2D:resnet50 ... peak 1585.9 MB, 34.45 s/epoch
+  [7/15] repeat 3, 2D:resnet18 ... peak 1001.4 MB, 15.52 s/epoch
+  [8/15] repeat 3, 2.5D:resnet18 ... peak 1004.0 MB, 19.31 s/epoch
+  [9/15] repeat 3, 2D:resnet50 ... peak 1728.7 MB, 34.44 s/epoch
+  [10/15] repeat 4, 2D:resnet18 ... peak 997.7 MB, 15.39 s/epoch
+  [11/15] repeat 4, 2.5D:resnet18 ... peak 1003.4 MB, 19.17 s/epoch
+  [12/15] repeat 4, 2D:resnet50 ... peak 1729.9 MB, 34.33 s/epoch
+  [13/15] repeat 5, 2D:resnet18 ... peak 998.1 MB, 15.99 s/epoch
+  [14/15] repeat 5, 2.5D:resnet18 ... peak 1003.7 MB, 19.23 s/epoch
+  [15/15] repeat 5, 2D:resnet50 ... peak 1728.3 MB, 34.39 s/epoch
+
+==============================================================================
+  arm                peak MB: median             range   s/epoch: median           range
+------------------------------------------------------------------------------
+  2D:resnet18                  997.7    995.7 - 1001.4             15.52   15.39 - 16.92
+  2.5D:resnet18               1004.0   1003.4 - 1007.1             19.31   19.16 - 19.65
+  2D:resnet50                 1728.4   1585.9 - 1729.9             34.38   34.33 - 34.45
+==============================================================================
+
+  [PASS] 2D:resnet18: pooled Dice and selected epoch identical across all 5 repeats
+  [PASS] 2.5D:resnet18: pooled Dice and selected epoch identical across all 5 repeats
+  [PASS] 2D:resnet50: pooled Dice and selected epoch identical across all 5 repeats
+
+  Report peak memory as the median with this range. The range is the
+  instrument's own variation on an unchanged fit, so a difference
+  between arms smaller than it cannot be attributed to the arms.
+
+  15 fit(s) in 4.19 h -> results\instrument_repeat.csv

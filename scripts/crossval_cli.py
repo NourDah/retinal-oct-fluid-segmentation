@@ -304,11 +304,15 @@ def main() -> None:
     parser.add_argument("--num-classes", type=int, default=None)
     parser.add_argument("--no-pretrained", action="store_true")
     parser.add_argument("--out", type=Path, default=Path("results/crossval.csv"))
-    parser.add_argument("--predictions-dir", type=Path,
-                        default=Path("results/predictions"),
+    # Deliberately a string, not a Path. Path("") is Path("."), whose str()
+    # is "." and therefore truthy, so an empty value passed as a Path would
+    # have quietly enabled saving INTO THE REPOSITORY ROOT rather than
+    # disabling it -- which is what scripts/instrument_repeat.py asks for when
+    # it re-runs fits whose predictions are already archived.
+    parser.add_argument("--predictions-dir", default="results/predictions",
                         help="Where to save each fit's held-out predictions, so "
                              "any statistic can be recomputed without retraining. "
-                             "Pass an empty string to disable.")
+                             "Pass an empty string to disable saving.")
     parser.add_argument("--in-process", action="store_true",
                         help="DEBUG ONLY. Runs every fit in this process, which makes "
                              "peak-memory figures incomparable across arms.")
@@ -335,7 +339,8 @@ def main() -> None:
         patience=args.patience, min_epochs=args.min_epochs,
         pretrained=pretrained)
 
-    predictions_dir = args.predictions_dir if str(args.predictions_dir) else None
+    predictions_dir = (Path(args.predictions_dir)
+                        if args.predictions_dir.strip() else None)
 
     common = dict(data_root=args.data_root, img_size=img_size, batch_size=batch_size,
                    accum_steps=accum_steps, num_classes=num_classes,
