@@ -1,0 +1,193 @@
+{
+  "generated_utc": "2026-10-17T12:28:17+00:00",
+  "purpose": "Declared post-hoc exploration of the CALIBRATION HALF only: what a sensitivity-weighted operating point would give. Not an H5 result.",
+  "authority": "Author's instruction, 17 October 2026; pending the supervisor's confirmation that a labelled calibration-only figure is admissible.",
+  "not_a_result": [
+    "Every figure is calibration performance: the operating point is chosen on the same 50 volumes whose performance at it is reported, so every figure is optimistic by construction.",
+    "These figures are comparable with the locked rule's calibration J of 0.68 and with nothing else. They are NOT comparable with the held-out J of 0.40 and are NOT an improvement on it.",
+    "No held-out score exists or will be computed at any threshold other than the locked one. The held-out half has had the single look the protocol allows.",
+    "The confidence intervals hold the cut fixed and therefore do not correct for the cut having been chosen on the same data; the true uncertainty is wider.",
+    "The calibration half is the more severe half (oedema median peak area 2,732 px against 1,858 px on the held-out half), so a cut fitted on it sits high relative to a representative cohort."
+  ],
+  "statistic": "peak single-B-scan IRF area in px, native grid",
+  "units": "px2",
+  "protocol": {
+    "protocol_revision": 37,
+    "protocol_revision_date": "2026-10-13",
+    "img_size": 256,
+    "num_classes": 2,
+    "k_slices": 3,
+    "pretrained": true,
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "accum_steps": 2,
+    "effective_batch_size": 8,
+    "epochs_max": 100,
+    "min_epochs": 20,
+    "patience": 15,
+    "selection_tolerance": 1e-06,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "2D:resnet18",
+      "2.5D:resnet18",
+      "2D:resnet50"
+    ]
+  },
+  "locked_threshold_px2": 1908.0,
+  "locked_threshold_record_sha256": "805b4b725ce58941dae867546cdd6f0917b9778ba5ebc157f4b9ebaaa71ecdf2",
+  "held_out_untouched": true,
+  "held_out_n_excluded": 50,
+  "calibration_set": {
+    "n": 50,
+    "n_positive": 25,
+    "n_negative": 25
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261017,
+    "unit": "volume, resampled within class, cut held fixed"
+  },
+  "operating_points": [
+    {
+      "label": "Youden's J (the locked H5 rule)",
+      "rule": "youden",
+      "target_sensitivity": null,
+      "rule_out_cut_px2": 1908.0,
+      "rule_in_cut_px2": 1908.0,
+      "borderline_band_px2": 0.0,
+      "metrics": {
+        "sensitivity": 0.68,
+        "specificity": 1.0,
+        "precision": 1.0,
+        "youden_j": 0.68
+      },
+      "confusion": {
+        "tp": 17,
+        "fp": 0,
+        "fn": 8,
+        "tn": 25
+      },
+      "sensitivity_ci": {
+        "ci_lower": 0.48,
+        "ci_upper": 0.84
+      },
+      "specificity_ci": {
+        "ci_lower": 1.0,
+        "ci_upper": 1.0
+      },
+      "rationale": "The frozen rule, approved 17 October 2026. Shown as the reference row; its held-out score is the H5 result."
+    },
+    {
+      "label": "Target sensitivity 0.80",
+      "rule": "sensitivity",
+      "target_sensitivity": 0.8,
+      "rule_out_cut_px2": 1142.0,
+      "rule_in_cut_px2": 1142.0,
+      "borderline_band_px2": 0.0,
+      "metrics": {
+        "sensitivity": 0.8,
+        "specificity": 0.8,
+        "precision": 0.8,
+        "youden_j": 0.6
+      },
+      "confusion": {
+        "tp": 20,
+        "fp": 5,
+        "fn": 5,
+        "tn": 20
+      },
+      "sensitivity_ci": {
+        "ci_lower": 0.64,
+        "ci_upper": 0.96
+      },
+      "specificity_ci": {
+        "ci_lower": 0.64,
+        "ci_upper": 0.96
+      },
+      "rationale": "A screening rule missing one oedema eye in five is the weakest operating point worth tabulating; included as the lower anchor of the trade-off rather than as a candidate.",
+      "boundary_report": {
+        "cut": 1142.0,
+        "sensitivity": 0.8,
+        "specificity": 0.8,
+        "precision": 0.8,
+        "youden_j": 0.6
+      }
+    },
+    {
+      "label": "Target sensitivity 0.90",
+      "rule": "sensitivity",
+      "target_sensitivity": 0.9,
+      "rule_out_cut_px2": 814.0,
+      "rule_in_cut_px2": 814.0,
+      "borderline_band_px2": 0.0,
+      "metrics": {
+        "sensitivity": 0.92,
+        "specificity": 0.72,
+        "precision": 0.7667,
+        "youden_j": 0.64
+      },
+      "confusion": {
+        "tp": 23,
+        "fp": 7,
+        "fn": 2,
+        "tn": 18
+      },
+      "sensitivity_ci": {
+        "ci_lower": 0.8,
+        "ci_upper": 1.0
+      },
+      "specificity_ci": {
+        "ci_lower": 0.52,
+        "ci_upper": 0.88
+      },
+      "rationale": "The operating point Tsuboi et al. (2023) tabulate for the same kind of rule, which makes it the comparable target in the literature; they report 34.0% specificity at it.",
+      "boundary_report": {
+        "cut": 814.0,
+        "sensitivity": 0.92,
+        "specificity": 0.72,
+        "precision": 0.7667,
+        "youden_j": 0.64
+      }
+    },
+    {
+      "label": "Target sensitivity 0.95",
+      "rule": "sensitivity",
+      "target_sensitivity": 0.95,
+      "rule_out_cut_px2": 500.0,
+      "rule_in_cut_px2": 500.0,
+      "borderline_band_px2": 0.0,
+      "metrics": {
+        "sensitivity": 0.96,
+        "specificity": 0.6,
+        "precision": 0.7059,
+        "youden_j": 0.56
+      },
+      "confusion": {
+        "tp": 24,
+        "fp": 10,
+        "fn": 1,
+        "tn": 15
+      },
+      "sensitivity_ci": {
+        "ci_lower": 0.88,
+        "ci_upper": 1.0
+      },
+      "specificity_ci": {
+        "ci_lower": 0.4,
+        "ci_upper": 0.8
+      },
+      "rationale": "The target the protocol originally carried and withdrew on 13 October 2026 for having been set without clinical rationale, prevalence or a confidence bound. Tabulated here to show what it would have cost, not to reinstate it.",
+      "boundary_report": {
+        "cut": 500.0,
+        "sensitivity": 0.96,
+        "specificity": 0.6,
+        "precision": 0.7059,
+        "youden_j": 0.56
+      }
+    }
+  ]
+}
