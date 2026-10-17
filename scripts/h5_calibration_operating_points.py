@@ -1,5 +1,10 @@
-"""What a sensitivity-weighted operating point would give -- ON THE CALIBRATION
-HALF ONLY. This is not an H5 result and cannot be read as one.
+"""Exploratory calibration-set sensitivity analysis for H5.
+
+What a sensitivity-weighted operating point would give ON THE CALIBRATION
+HALF ONLY. This is not an H5 result and cannot be read as one. The locked
+Youden threshold is the sole confirmatory rule, by the supervisor's direction
+of 17 October 2026, and no alternative threshold is to be evaluated on the
+held-out cohort.
 
 WHY THIS EXISTS
 ---------------
@@ -83,9 +88,10 @@ TARGETS = [
     (0.80, "A screening rule missing one oedema eye in five is the weakest "
            "operating point worth tabulating; included as the lower anchor of "
            "the trade-off rather than as a candidate."),
-    (0.90, "The operating point Tsuboi et al. (2023) tabulate for the same "
-           "kind of rule, which makes it the comparable target in the "
-           "literature; they report 34.0% specificity at it."),
+    (0.90, "The conventional screening target in this literature, and the "
+           "one most often tabulated where a fluid measurement is carried "
+           "through to a decision. No figure from any other study is "
+           "reproduced or compared here."),
     (0.95, "The target the protocol originally carried and withdrew on 13 "
            "October 2026 for having been set without clinical rationale, "
            "prevalence or a confidence bound. Tabulated here to show what it "
@@ -173,7 +179,7 @@ def main() -> int:
              for r in calibration]
 
     print("=" * 78)
-    print("  SENSITIVITY-WEIGHTED OPERATING POINTS -- CALIBRATION HALF ONLY")
+    print("  EXPLORATORY CALIBRATION-SET SENSITIVITY ANALYSIS")
     print("=" * 78)
     print("  These are CALIBRATION figures. They are not the H5 result and are")
     print("  NOT comparable with the held-out sensitivity of 0.44. The held-out")
@@ -280,12 +286,16 @@ def main() -> int:
 
     record = {
         "generated_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "purpose": "Declared post-hoc exploration of the CALIBRATION HALF "
-                    "only: what a sensitivity-weighted operating point would "
-                    "give. Not an H5 result.",
-        "authority": "Author's instruction, 17 October 2026; pending the "
-                      "supervisor's confirmation that a labelled "
-                      "calibration-only figure is admissible.",
+        "purpose": "Exploratory calibration-set sensitivity analysis: what a "
+                    "sensitivity-weighted operating point would give on the "
+                    "CALIBRATION HALF only. Not an H5 result. The locked "
+                    "Youden threshold is the sole confirmatory H5 rule.",
+        "authority": "Supervisor's direction, 17 October 2026: the table may "
+                      "be reported if labelled clearly as an exploratory "
+                      "calibration-set sensitivity analysis, with the locked "
+                      "Youden threshold remaining the only confirmatory H5 "
+                      "rule and no alternative threshold evaluated on the "
+                      "held-out cohort.",
         "not_a_result": [
             "Every figure is calibration performance: the operating point is "
             "chosen on the same 50 volumes whose performance at it is "

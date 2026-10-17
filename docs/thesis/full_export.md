@@ -488,7 +488,9 @@ The closest published precedent, however, is Tsuboi et al. (2023), and it is clo
 
 What the reviewed literature does not contain is such a calibration confirmed on data held apart from the data that produced it. In Tsuboi et al. the 0.031 mm³ cut is the Youden-optimal threshold computed on all 139 eyes, and the sensitivity and specificity reported at it are the sensitivity and specificity of those same 139 eyes; the paper describes no development-and-confirmation split, and its limitations section — which names four others and calls for multi-centre validation — does not raise the optimism that follows from selecting an operating point on the data it is then scored against. The rest of the literature stops earlier still. The segmentation literature reports Dice and derives no finding from it. The classification literature reports accuracy on a label that does not support management. De Fauw et al. close the distance with a learned model at a cost most clinics cannot meet. And nowhere in the reviewed literature is a calibration of this kind reported together with the resource cost of the model that produced it.
 
-The correspondence with H5 is close enough to be worth stating precisely, because it settles which of this study's figures is the comparable one. Both studies select their operating point by Youden's J. The J of 0.58 that Tsuboi et al. report is, in this study's own taxonomy, a calibration figure: the separation achieved at a cut chosen on the very eyes on which it is measured. The number of this study's that belongs beside it is therefore its calibration-half J of 0.68, not its held-out J of 0.40. This is emphatically not a claim of superiority, and the two figures are not comparable as performance: the endpoint there is treatment-required oedema among eyes that already have it, the endpoint here is the presence of disease against controls; the statistic there is a volume in cubic millimetres from a device with known voxel spacing, the statistic here is a single-B-scan area in pixels because spacing could not be recovered. What the pairing establishes is narrower and more useful. The distance between 0.68 and 0.40 is the quantity this thesis is in a position to report and its closest comparator's design cannot expose — and it is the same quantity H4 measures, for checkpoint selection instead of threshold selection. Read together, the two make a single argument: selection performed on the data that is subsequently reported inflates whatever is reported, whether the thing selected is a checkpoint, an endpoint, or a threshold.
+The contribution this study can claim against that precedent is therefore narrower than a better number, and more durable for being narrow. Tsuboi et al. establish that thresholding an automatically measured fluid quantity to reach a clinical decision is feasible and clinically motivated. What their design does not supply — and what no work this review found supplies — is independent confirmation of such a threshold: an operating point fixed on one set of eyes and then evaluated, once, on eyes deliberately held back from its selection. That confirmation step is this study's contribution on the clinical side, as the measured accuracy–resource frontier is its contribution on the engineering side.
+
+No numerical comparison between the two studies is drawn here, and none would be sound. The endpoints differ: treatment-required oedema among eyes that already have it, against the presence of disease versus controls. The cohorts differ in centre, device and selection. And the statistic differs — a volume in cubic millimetres from a system with known voxel spacing, against a single-B-scan area in pixels, because this cohort's spacing could not be recovered. Their work establishes that fluid-based thresholding exists and is pursued; it is not a benchmark against which this study's figures can be set.
 
 This is the gap H5 addresses, and the thesis is candid about the scale at which it does so. The validation cohort here is one hundred volumes from a single centre, acquired on one device family, measured in pixel units because physical spacing could not be recovered. That is not a clinical validation study and is not presented as one. It is a demonstration that the calibration step can be specified, frozen and evaluated honestly — which is a methodological contribution, and a precondition for the clinical study that would follow.
 
@@ -1004,7 +1006,7 @@ The rule is **not clinically useful as stated**, and that is the honest conclusi
 
 Youden's J was 0.68 on the calibration half and 0.40 held out; sensitivity fell from 0.68 to 0.44 while specificity held at 0.96.
 
-Had the threshold been calibrated and reported on the same volumes — the error the frozen split exists to prevent — H5 would have been written up at nearly twice its true discriminative power. This is the same lesson H4 delivers on the training side, arriving independently on the calibration side, and together they are the methodological core of this thesis.
+Had the threshold been calibrated and reported on the same volumes — the error the frozen split exists to prevent — H5 would have been written up at nearly twice the value it reached on eyes held back from its selection. That held-out value is not itself a clean estimate of discriminative power — the two halves differ in measured severity, as §4-7-6 sets out — but it is the only one of the two obtained without the rule being judged on the data that chose it. This is the same lesson H4 delivers on the training side, arriving independently on the calibration side, and together they are the methodological core of this thesis.
 
 #### 4-7-6- Part of the drop is a covariate difference, not optimism
 
@@ -1015,11 +1017,32 @@ The two halves are not equally diseased as measured, and this must be reported r
 | Oedema, median peak area | 2732 px² | 1858 px² |
 | Control, median peak area | 410 px² | 296 px² |
 
-The held-out oedema volumes carry visibly less measured fluid. The cut of 1908 px² sits just above their median, which is arithmetically why more than half of them fall below it and the sensitivity is low.
+The held-out oedema volumes carry visibly less measured fluid, and the locked cut of 1908 px² sits just above their median, so more than half of them fall below it. Threshold placement and this shift in case severity are therefore both likely to have contributed to the low sensitivity.
+
+They are not established as its only causes, and this study cannot establish that they are. Segmentation error on the held-out volumes cannot be excluded, because the cohort carries no pixel masks against which the segmentation itself could be checked; nor can other differences between the two halves that were not measured — acquisition settings, field of view, image quality, or disease features not captured by peak fluid area. What can be said is that the two halves differ in measured severity, that the cut falls where it does relative to that difference, and that both facts point in the direction the result took.
 
 The frozen split was stratified by class alone, so it could not balance severity — and severity could not have been measured before the model existed to measure it. The imbalance is reported rather than corrected, for the reason the protocol gives: re-rolling a frozen split until its covariates oblige is the habit freezing exists to prevent. A declared secondary analysis stratified by measured burden is listed in Chapter V as future work, but it cannot be run on this split without breaking the single-look rule.
 
-#### 4-7-7- What H5 does not show
+#### 4-7-7- Exploratory calibration-set sensitivity analysis
+
+The locked Youden threshold is the only confirmatory rule in H5. No alternative threshold has been evaluated on the held-out cohort, and none will be: that cohort has had the single reading the protocol allows, and selecting an operating point against the data meant to judge it is the error the split exists to prevent.
+
+What can be asked without spending data is narrower. On the calibration half alone, where fitting was always permitted, what does the trade-off look like at operating points other than Youden's? The table below answers that and nothing else. It is an exploratory calibration-set sensitivity analysis, included on the supervisor's direction of 17 October 2026, and it is not a result.
+
+| Operating point | Cut (px²) | Sensitivity | Specificity | Precision | Youden's J |
+| --- | --- | --- | --- | --- | --- |
+| Youden's J — the locked rule | 1908 | 0.68 | 1.00 | 1.00 | 0.68 |
+| Target sensitivity 0.80 | 1142 | 0.80 | 0.80 | 0.80 | 0.60 |
+| Target sensitivity 0.90 | 814 | 0.92 | 0.72 | 0.77 | 0.64 |
+| Target sensitivity 0.95 | 500 | 0.96 | 0.60 | 0.71 | 0.56 |
+
+Sensitivity can be bought on this half: it rises from 0.68 to 0.92 as the cut falls from 1908 px² to 814 px², at a cost in specificity from 1.00 to 0.72.
+
+Four constraints govern how far that reading goes. Every figure is calibration performance, chosen and measured on the same fifty volumes, and optimistic by construction for that reason. The confidence intervals recorded with it hold the cut fixed, so they do not account for the cut having been selected on the same data, and the true uncertainty is wider than they show. The calibration half is the more severely affected of the two, so a cut fitted on it would be expected to sit high for a representative cohort. And the table cannot say how any of these operating points would behave on unseen eyes.
+
+That last question needs a cohort this study does not have. It is listed in Chapter V among the lines for further work, together with the observation that a sensitivity-weighted rule would require a stated prevalence and a clinical rationale for its asymmetry, neither of which this study is in a position to declare.
+
+#### 4-7-8- What H5 does not show
 
 Stated in advance by the protocol and repeated here because it is the part most easily lost in summary. H5 is **not segmentation validation**. The validation cohort carries one diagnosis per volume and no pixel masks, so no Dice, no boundary error and no segmentation accuracy of any kind is computable on it. What was evaluated is narrower: whether a decision rule applied to predicted intraretinal fluid separates the selected oedema volumes from the selected control volumes in this cohort.
 

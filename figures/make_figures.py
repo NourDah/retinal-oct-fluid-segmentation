@@ -829,9 +829,10 @@ def figure_paired_h1() -> str:
                      f"annotated pixels), the two human graders agree on it at "
                      f"Dice {grader:.4f} — the second lowest of the ten — and "
                      f"{scored_by} lowest on it. Dice is a ratio, so a small "
-                     f"absolute error on a small target is a large relative one: "
-                     f"this patient marks the floor of what the endpoint can "
-                     f"measure, not the failure of one architecture.",
+                     f"absolute error on a small target is a large relative one, "
+                     f"and this patient sits near the floor of what the endpoint "
+                     f"can resolve. Whether the 2.5D arm also segments it worse "
+                     f"cannot be separated from that on this cohort.",
                      910, 12, "normal", INK)[0])
     return svg(W, H, "".join(b))
 
@@ -1046,9 +1047,13 @@ def figure_h5_calibration() -> str:
                      "Every point on these curves is calibration performance, "
                      "chosen and measured on the same fifty volumes, and is "
                      "therefore optimistic. The locked rule scores J = 0.68 "
-                     "here and J = 0.40 on the held-out half; that gap is the "
-                     "optimism, measured. No held-out score exists at any "
-                     "other threshold.", 900, 12.5, "normal", INK)[0])
+                     "here and J = 0.40 on the held-out half. Threshold "
+                     "placement and a shift in case severity between the two "
+                     "halves both plausibly contribute to that gap; this study "
+                     "cannot separate them, and cannot exclude segmentation "
+                     "error, because the cohort carries no masks. No held-out "
+                     "score exists at any other threshold.",
+                     900, 12.5, "normal", INK)[0])
     return svg(W, H, "".join(b))
 
 FIGURES = {

@@ -1,7 +1,7 @@
 {
-  "generated_utc": "2026-10-17T12:28:17+00:00",
-  "purpose": "Declared post-hoc exploration of the CALIBRATION HALF only: what a sensitivity-weighted operating point would give. Not an H5 result.",
-  "authority": "Author's instruction, 17 October 2026; pending the supervisor's confirmation that a labelled calibration-only figure is admissible.",
+  "generated_utc": "2026-10-17T14:42:33+00:00",
+  "purpose": "Exploratory calibration-set sensitivity analysis: what a sensitivity-weighted operating point would give on the CALIBRATION HALF only. Not an H5 result. The locked Youden threshold is the sole confirmatory H5 rule.",
+  "authority": "Supervisor's direction, 17 October 2026: the table may be reported if labelled clearly as an exploratory calibration-set sensitivity analysis, with the locked Youden threshold remaining the only confirmatory H5 rule and no alternative threshold evaluated on the held-out cohort.",
   "not_a_result": [
     "Every figure is calibration performance: the operating point is chosen on the same 50 volumes whose performance at it is reported, so every figure is optimistic by construction.",
     "These figures are comparable with the locked rule's calibration J of 0.68 and with nothing else. They are NOT comparable with the held-out J of 0.40 and are NOT an improvement on it.",
@@ -144,7 +144,7 @@
         "ci_lower": 0.52,
         "ci_upper": 0.88
       },
-      "rationale": "The operating point Tsuboi et al. (2023) tabulate for the same kind of rule, which makes it the comparable target in the literature; they report 34.0% specificity at it.",
+      "rationale": "The conventional screening target in this literature, and the one most often tabulated where a fluid measurement is carried through to a decision. No figure from any other study is reproduced or compared here.",
       "boundary_report": {
         "cut": 814.0,
         "sensitivity": 0.92,
