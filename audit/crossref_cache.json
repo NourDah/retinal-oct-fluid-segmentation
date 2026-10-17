@@ -1,0 +1,2425 @@
+{
+  "10.1364/BOE.6.001172": {
+    "authors": [
+      {
+        "family": "Chiu",
+        "given": "Stephanie J."
+      },
+      {
+        "family": "Allingham",
+        "given": "Michael J."
+      },
+      {
+        "family": "Mettu",
+        "given": "Priyatham S."
+      },
+      {
+        "family": "Cousins",
+        "given": "Scott W."
+      },
+      {
+        "family": "Izatt",
+        "given": "Joseph A."
+      },
+      {
+        "family": "Farsiu",
+        "given": "Sina"
+      }
+    ],
+    "title": "Kernel regression based segmentation of optical coherence tomography images with diabetic macular edema",
+    "container": "Biomedical Optics Express",
+    "volume": "6",
+    "issue": "4",
+    "page": "1172",
+    "type": "journal-article",
+    "year": 2015,
+    "publisher": "Optica Publishing Group"
+  },
+  "10.1038/s41591-018-0107-6": {
+    "authors": [
+      {
+        "family": "De Fauw",
+        "given": "Jeffrey"
+      },
+      {
+        "family": "Ledsam",
+        "given": "Joseph R."
+      },
+      {
+        "family": "Romera-Paredes",
+        "given": "Bernardino"
+      },
+      {
+        "family": "Nikolov",
+        "given": "Stanislav"
+      },
+      {
+        "family": "Tomasev",
+        "given": "Nenad"
+      },
+      {
+        "family": "Blackwell",
+        "given": "Sam"
+      },
+      {
+        "family": "Askham",
+        "given": "Harry"
+      },
+      {
+        "family": "Glorot",
+        "given": "Xavier"
+      },
+      {
+        "family": "O’Donoghue",
+        "given": "Brendan"
+      },
+      {
+        "family": "Visentin",
+        "given": "Daniel"
+      },
+      {
+        "family": "van den Driessche",
+        "given": "George"
+      },
+      {
+        "family": "Lakshminarayanan",
+        "given": "Balaji"
+      },
+      {
+        "family": "Meyer",
+        "given": "Clemens"
+      },
+      {
+        "family": "Mackinder",
+        "given": "Faith"
+      },
+      {
+        "family": "Bouton",
+        "given": "Simon"
+      },
+      {
+        "family": "Ayoub",
+        "given": "Kareem"
+      },
+      {
+        "family": "Chopra",
+        "given": "Reena"
+      },
+      {
+        "family": "King",
+        "given": "Dominic"
+      },
+      {
+        "family": "Karthikesalingam",
+        "given": "Alan"
+      },
+      {
+        "family": "Hughes",
+        "given": "Cían O."
+      },
+      {
+        "family": "Raine",
+        "given": "Rosalind"
+      },
+      {
+        "family": "Hughes",
+        "given": "Julian"
+      },
+      {
+        "family": "Sim",
+        "given": "Dawn A."
+      },
+      {
+        "family": "Egan",
+        "given": "Catherine"
+      },
+      {
+        "family": "Tufail",
+        "given": "Adnan"
+      },
+      {
+        "family": "Montgomery",
+        "given": "Hugh"
+      },
+      {
+        "family": "Hassabis",
+        "given": "Demis"
+      },
+      {
+        "family": "Rees",
+        "given": "Geraint"
+      },
+      {
+        "family": "Back",
+        "given": "Trevor"
+      },
+      {
+        "family": "Khaw",
+        "given": "Peng T."
+      },
+      {
+        "family": "Suleyman",
+        "given": "Mustafa"
+      },
+      {
+        "family": "Cornebise",
+        "given": "Julien"
+      },
+      {
+        "family": "Keane",
+        "given": "Pearse A."
+      },
+      {
+        "family": "Ronneberger",
+        "given": "Olaf"
+      }
+    ],
+    "title": "Clinically applicable deep learning for diagnosis and referral in retinal disease",
+    "container": "Nature Medicine",
+    "volume": "24",
+    "issue": "9",
+    "page": "1342-1350",
+    "type": "journal-article",
+    "year": 2018,
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "10.1016/j.cell.2018.02.010": {
+    "authors": [
+      {
+        "family": "Kermany",
+        "given": "Daniel S."
+      },
+      {
+        "family": "Goldbaum",
+        "given": "Michael"
+      },
+      {
+        "family": "Cai",
+        "given": "Wenjia"
+      },
+      {
+        "family": "Valentim",
+        "given": "Carolina C.S."
+      },
+      {
+        "family": "Liang",
+        "given": "Huiying"
+      },
+      {
+        "family": "Baxter",
+        "given": "Sally L."
+      },
+      {
+        "family": "McKeown",
+        "given": "Alex"
+      },
+      {
+        "family": "Yang",
+        "given": "Ge"
+      },
+      {
+        "family": "Wu",
+        "given": "Xiaokang"
+      },
+      {
+        "family": "Yan",
+        "given": "Fangbing"
+      },
+      {
+        "family": "Dong",
+        "given": "Justin"
+      },
+      {
+        "family": "Prasadha",
+        "given": "Made K."
+      },
+      {
+        "family": "Pei",
+        "given": "Jacqueline"
+      },
+      {
+        "family": "Ting",
+        "given": "Magdalene Y.L."
+      },
+      {
+        "family": "Zhu",
+        "given": "Jie"
+      },
+      {
+        "family": "Li",
+        "given": "Christina"
+      },
+      {
+        "family": "Hewett",
+        "given": "Sierra"
+      },
+      {
+        "family": "Dong",
+        "given": "Jason"
+      },
+      {
+        "family": "Ziyar",
+        "given": "Ian"
+      },
+      {
+        "family": "Shi",
+        "given": "Alexander"
+      },
+      {
+        "family": "Zhang",
+        "given": "Runze"
+      },
+      {
+        "family": "Zheng",
+        "given": "Lianghong"
+      },
+      {
+        "family": "Hou",
+        "given": "Rui"
+      },
+      {
+        "family": "Shi",
+        "given": "William"
+      },
+      {
+        "family": "Fu",
+        "given": "Xin"
+      },
+      {
+        "family": "Duan",
+        "given": "Yaou"
+      },
+      {
+        "family": "Huu",
+        "given": "Viet A.N."
+      },
+      {
+        "family": "Wen",
+        "given": "Cindy"
+      },
+      {
+        "family": "Zhang",
+        "given": "Edward D."
+      },
+      {
+        "family": "Zhang",
+        "given": "Charlotte L."
+      },
+      {
+        "family": "Li",
+        "given": "Oulan"
+      },
+      {
+        "family": "Wang",
+        "given": "Xiaobo"
+      },
+      {
+        "family": "Singer",
+        "given": "Michael A."
+      },
+      {
+        "family": "Sun",
+        "given": "Xiaodong"
+      },
+      {
+        "family": "Xu",
+        "given": "Jie"
+      },
+      {
+        "family": "Tafreshi",
+        "given": "Ali"
+      },
+      {
+        "family": "Lewis",
+        "given": "M. Anthony"
+      },
+      {
+        "family": "Xia",
+        "given": "Huimin"
+      },
+      {
+        "family": "Zhang",
+        "given": "Kang"
+      }
+    ],
+    "title": "Identifying Medical Diagnoses and Treatable Diseases by Image-Based Deep Learning",
+    "container": "Cell",
+    "volume": "172",
+    "issue": "5",
+    "page": "1122-1131.e9",
+    "type": "journal-article",
+    "year": 2018,
+    "publisher": "Elsevier BV"
+  },
+  "10.1109/TMI.2019.2901398": {
+    "authors": [
+      {
+        "family": "Bogunovic",
+        "given": "Hrvoje"
+      },
+      {
+        "family": "Venhuizen",
+        "given": "Freerk"
+      },
+      {
+        "family": "Klimscha",
+        "given": "Sophie"
+      },
+      {
+        "family": "Apostolopoulos",
+        "given": "Stefanos"
+      },
+      {
+        "family": "Bab-Hadiashar",
+        "given": "Alireza"
+      },
+      {
+        "family": "Bagci",
+        "given": "Ulas"
+      },
+      {
+        "family": "Beg",
+        "given": "Mirza Faisal"
+      },
+      {
+        "family": "Bekalo",
+        "given": "Loza"
+      },
+      {
+        "family": "Chen",
+        "given": "Qiang"
+      },
+      {
+        "family": "Ciller",
+        "given": "Carlos"
+      },
+      {
+        "family": "Gopinath",
+        "given": "Karthik"
+      },
+      {
+        "family": "Gostar",
+        "given": "Amirali K."
+      },
+      {
+        "family": "Jeon",
+        "given": "Kiwan"
+      },
+      {
+        "family": "Ji",
+        "given": "Zexuan"
+      },
+      {
+        "family": "Kang",
+        "given": "Sung Ho"
+      },
+      {
+        "family": "Koozekanani",
+        "given": "Dara D."
+      },
+      {
+        "family": "Lu",
+        "given": "Donghuan"
+      },
+      {
+        "family": "Morley",
+        "given": "Dustin"
+      },
+      {
+        "family": "Parhi",
+        "given": "Keshab K."
+      },
+      {
+        "family": "Park",
+        "given": "Hyoung Suk"
+      },
+      {
+        "family": "Rashno",
+        "given": "Abdolreza"
+      },
+      {
+        "family": "Sarunic",
+        "given": "Marinko"
+      },
+      {
+        "family": "Shaikh",
+        "given": "Saad"
+      },
+      {
+        "family": "Sivaswamy",
+        "given": "Jayanthi"
+      },
+      {
+        "family": "Tennakoon",
+        "given": "Ruwan"
+      },
+      {
+        "family": "Yadav",
+        "given": "Shivin"
+      },
+      {
+        "family": "De Zanet",
+        "given": "Sandro"
+      },
+      {
+        "family": "Waldstein",
+        "given": "Sebastian M."
+      },
+      {
+        "family": "Gerendas",
+        "given": "Bianca S."
+      },
+      {
+        "family": "Klaver",
+        "given": "Caroline"
+      },
+      {
+        "family": "Sanchez",
+        "given": "Clara I."
+      },
+      {
+        "family": "Schmidt-Erfurth",
+        "given": "Ursula"
+      }
+    ],
+    "title": "RETOUCH: The Retinal OCT Fluid Detection and Segmentation Benchmark and Challenge",
+    "container": "IEEE Transactions on Medical Imaging",
+    "volume": "38",
+    "issue": "8",
+    "page": "1858-1874",
+    "type": "journal-article",
+    "year": 2019,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "10.1364/BOE.9.001545": {
+    "authors": [
+      {
+        "family": "Venhuizen",
+        "given": "Freerk G."
+      },
+      {
+        "family": "van Ginneken",
+        "given": "Bram"
+      },
+      {
+        "family": "Liefers",
+        "given": "Bart"
+      },
+      {
+        "family": "van Asten",
+        "given": "Freekje"
+      },
+      {
+        "family": "Schreur",
+        "given": "Vivian"
+      },
+      {
+        "family": "Fauser",
+        "given": "Sascha"
+      },
+      {
+        "family": "Hoyng",
+        "given": "Carel"
+      },
+      {
+        "family": "Theelen",
+        "given": "Thomas"
+      },
+      {
+        "family": "Sánchez",
+        "given": "Clara I."
+      }
+    ],
+    "title": "Deep learning approach for the detection and quantification of intraretinal cystoid fluid in multivendor optical coherence tomography",
+    "container": "Biomedical Optics Express",
+    "volume": "9",
+    "issue": "4",
+    "page": "1545",
+    "type": "journal-article",
+    "year": 2018,
+    "publisher": "Optica Publishing Group"
+  },
+  "10.1007/978-3-031-25066-8_9": {
+    "authors": [
+      {
+        "family": "Cao",
+        "given": "Hu"
+      },
+      {
+        "family": "Wang",
+        "given": "Yueyue"
+      },
+      {
+        "family": "Chen",
+        "given": "Joy"
+      },
+      {
+        "family": "Jiang",
+        "given": "Dongsheng"
+      },
+      {
+        "family": "Zhang",
+        "given": "Xiaopeng"
+      },
+      {
+        "family": "Tian",
+        "given": "Qi"
+      },
+      {
+        "family": "Wang",
+        "given": "Manning"
+      }
+    ],
+    "title": "Swin-Unet: Unet-Like Pure Transformer for Medical Image Segmentation",
+    "container": "Lecture Notes in Computer Science",
+    "volume": null,
+    "issue": null,
+    "page": "205-218",
+    "type": "book-chapter",
+    "year": 2023,
+    "publisher": "Springer Nature Switzerland"
+  },
+  "10.1109/TIM.2023.3329106": {
+    "authors": [
+      {
+        "family": "Wang",
+        "given": "Haoran"
+      },
+      {
+        "family": "Guo",
+        "given": "Xinyu"
+      },
+      {
+        "family": "Song",
+        "given": "Kaiwen"
+      },
+      {
+        "family": "Sun",
+        "given": "Mingyang"
+      },
+      {
+        "family": "Shao",
+        "given": "Yanbin"
+      },
+      {
+        "family": "Xue",
+        "given": "Songfeng"
+      },
+      {
+        "family": "Zhang",
+        "given": "Hongwei"
+      },
+      {
+        "family": "Zhang",
+        "given": "Tianyu"
+      }
+    ],
+    "title": "OCTFormer: An Efficient Hierarchical Transformer Network Specialized for Retinal Optical Coherence Tomography Image Recognition",
+    "container": "IEEE Transactions on Instrumentation and Measurement",
+    "volume": "72",
+    "issue": null,
+    "page": "1-17",
+    "type": "journal-article",
+    "year": 2023,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "10.3389/fmed.2025.1660920": {
+    "authors": [
+      {
+        "family": "Yang",
+        "given": "Jikun"
+      },
+      {
+        "family": "Hsu",
+        "given": "Chaoliang"
+      },
+      {
+        "family": "Wang",
+        "given": "Jing"
+      },
+      {
+        "family": "Wu",
+        "given": "Bin"
+      },
+      {
+        "family": "Lu",
+        "given": "Yuanyuan"
+      },
+      {
+        "family": "Ding",
+        "given": "Yuxi"
+      },
+      {
+        "family": "Zhao",
+        "given": "Zhenbo"
+      },
+      {
+        "family": "Tang",
+        "given": "Kaili"
+      },
+      {
+        "family": "Lu",
+        "given": "Feng"
+      },
+      {
+        "family": "Ma",
+        "given": "Liwei"
+      }
+    ],
+    "title": "HyReti-Net: hybrid retinal diseases classification and diagnosis network using optical coherence tomography",
+    "container": "Frontiers in Medicine",
+    "volume": "12",
+    "issue": null,
+    "page": null,
+    "type": "journal-article",
+    "year": 2025,
+    "publisher": "Frontiers Media SA"
+  },
+  "10.1007/s11517-021-02321-1": {
+    "authors": [
+      {
+        "family": "Yoo",
+        "given": "Tae Keun"
+      },
+      {
+        "family": "Choi",
+        "given": "Joon Yul"
+      },
+      {
+        "family": "Kim",
+        "given": "Hong Kyu"
+      }
+    ],
+    "title": "Feasibility study to improve deep learning in OCT diagnosis of rare retinal diseases with few-shot classification",
+    "container": "Medical & Biological Engineering & Computing",
+    "volume": "59",
+    "issue": "2",
+    "page": "401-415",
+    "type": "journal-article",
+    "year": 2021,
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "10.1038/s41598-023-41362-4": {
+    "authors": [
+      {
+        "family": "Leandro",
+        "given": "Inferrera"
+      },
+      {
+        "family": "Lorenzo",
+        "given": "Borsatti"
+      },
+      {
+        "family": "Aleksandar",
+        "given": "Miladinovic"
+      },
+      {
+        "family": "Dario",
+        "given": "Marangoni"
+      },
+      {
+        "family": "Rosa",
+        "given": "Giglio"
+      },
+      {
+        "family": "Agostino",
+        "given": "Accardo"
+      },
+      {
+        "family": "Daniele",
+        "given": "Tognetto"
+      }
+    ],
+    "title": "OCT-based deep-learning models for the identification of retinal key signs",
+    "container": "Scientific Reports",
+    "volume": "13",
+    "issue": "1",
+    "page": null,
+    "type": "journal-article",
+    "year": 2023,
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "10.1109/ICSINTESA62455.2024.10747941": {
+    "authors": [
+      {
+        "family": "Al-Amiry",
+        "given": "Shibly Hameed"
+      },
+      {
+        "family": "Al-Juboori",
+        "given": "Ali Mohsin"
+      }
+    ],
+    "title": "OCTm: Custom Deep Learning Model for Diagnosing Retinal Diseases",
+    "container": "2024 4th International Conference of Science and Information Technology in Smart Administration (ICSINTESA)",
+    "volume": null,
+    "issue": null,
+    "page": "639-643",
+    "type": "proceedings-article",
+    "year": 2024,
+    "publisher": "IEEE"
+  },
+  "10.1109/HITE63532.2024.10777173": {
+    "authors": [
+      {
+        "family": "Shahzadi",
+        "given": "Zahra"
+      },
+      {
+        "family": "Zubair",
+        "given": "Muhammad"
+      }
+    ],
+    "title": "Multiclass Classification of Retinal Disorders Using Optical Coherence Tomography Images",
+    "container": "2024 Horizons of Information Technology and Engineering (HITE)",
+    "volume": null,
+    "issue": null,
+    "page": "1-6",
+    "type": "proceedings-article",
+    "year": 2024,
+    "publisher": "IEEE"
+  },
+  "10.17694/bajece.1715185": {
+    "authors": [
+      {
+        "family": "Memiş",
+        "given": "Hasan"
+      },
+      {
+        "family": "Acar",
+        "given": "Emrullah"
+      }
+    ],
+    "title": "Development of a New Computational System Supported by Artificial Intelligence for Detection of Real-Time Retinal Diseases",
+    "container": "Balkan Journal of Electrical and Computer Engineering",
+    "volume": "13",
+    "issue": "3",
+    "page": "346-354",
+    "type": "journal-article",
+    "year": 2025,
+    "publisher": "Balkan Journal of Electrical & Computer Engineering (BAJECE)"
+  },
+  "10.1109/ACCESS.2026.3680450": {
+    "authors": [
+      {
+        "family": "Muchuchuti",
+        "given": "Stewart"
+      },
+      {
+        "family": "Viriri",
+        "given": "Serestina"
+      }
+    ],
+    "title": "Hybrid Few-Shot Learning With Attention for Multi-Disease and Out-of-Distribution Detection in Retinal Imaging",
+    "container": "IEEE Access",
+    "volume": "14",
+    "issue": null,
+    "page": "58210-58233",
+    "type": "journal-article",
+    "year": 2026,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "10.1038/s41592-020-01008-z": {
+    "authors": [
+      {
+        "family": "Isensee",
+        "given": "Fabian"
+      },
+      {
+        "family": "Jaeger",
+        "given": "Paul F."
+      },
+      {
+        "family": "Kohl",
+        "given": "Simon A. A."
+      },
+      {
+        "family": "Petersen",
+        "given": "Jens"
+      },
+      {
+        "family": "Maier-Hein",
+        "given": "Klaus H."
+      }
+    ],
+    "title": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
+    "container": "Nature Methods",
+    "volume": "18",
+    "issue": "2",
+    "page": "203-211",
+    "type": "journal-article",
+    "year": 2020,
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "10.1109/TMI.2017.2780115": {
+    "authors": [
+      {
+        "family": "Rasti",
+        "given": "Reza"
+      },
+      {
+        "family": "Rabbani",
+        "given": "Hossein"
+      },
+      {
+        "family": "Mehridehnavi",
+        "given": "Alireza"
+      },
+      {
+        "family": "Hajizadeh",
+        "given": "Fedra"
+      }
+    ],
+    "title": "Macular OCT Classification Using a Multi-Scale Convolutional Neural Network Ensemble",
+    "container": "IEEE Transactions on Medical Imaging",
+    "volume": "37",
+    "issue": "4",
+    "page": "1024-1034",
+    "type": "journal-article",
+    "year": 2018,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "10.1126/science.1957169": {
+    "authors": [
+      {
+        "family": "Huang",
+        "given": "David"
+      },
+      {
+        "family": "Swanson",
+        "given": "Eric A."
+      },
+      {
+        "family": "Lin",
+        "given": "Charles P."
+      },
+      {
+        "family": "Schuman",
+        "given": "Joel S."
+      },
+      {
+        "family": "Stinson",
+        "given": "William G."
+      },
+      {
+        "family": "Chang",
+        "given": "Warren"
+      },
+      {
+        "family": "Hee",
+        "given": "Michael R."
+      },
+      {
+        "family": "Flotte",
+        "given": "Thomas"
+      },
+      {
+        "family": "Gregory",
+        "given": "Kenton"
+      },
+      {
+        "family": "Puliafito",
+        "given": "Carmen A."
+      },
+      {
+        "family": "Fujimoto",
+        "given": "James G."
+      }
+    ],
+    "title": "Optical Coherence Tomography",
+    "container": "Science",
+    "volume": "254",
+    "issue": "5035",
+    "page": "1178-1181",
+    "type": "journal-article",
+    "year": 1991,
+    "publisher": "American Association for the Advancement of Science (AAAS)"
+  },
+  "10.1088/0034-4885/66/2/204": {
+    "authors": [
+      {
+        "family": "Fercher",
+        "given": "A F"
+      },
+      {
+        "family": "Drexler",
+        "given": "W"
+      },
+      {
+        "family": "Hitzenberger",
+        "given": "C K"
+      },
+      {
+        "family": "Lasser",
+        "given": "T"
+      }
+    ],
+    "title": "Optical coherence tomography - principles and applications",
+    "container": "Reports on Progress in Physics",
+    "volume": "66",
+    "issue": "2",
+    "page": "239-303",
+    "type": "journal-article",
+    "year": 2003,
+    "publisher": "IOP Publishing"
+  },
+  "10.1117/1.1482379": {
+    "authors": [
+      {
+        "family": "Wojtkowski",
+        "given": "Maciej"
+      },
+      {
+        "family": "Leitgeb",
+        "given": "Rainer"
+      },
+      {
+        "family": "Kowalczyk",
+        "given": "Andrzej"
+      },
+      {
+        "family": "Bajraszewski",
+        "given": "Tomasz"
+      },
+      {
+        "family": "Fercher",
+        "given": "Adolf F."
+      }
+    ],
+    "title": "In vivo human retinal imaging by Fourier domain optical coherence tomography",
+    "container": "Journal of Biomedical Optics",
+    "volume": "7",
+    "issue": "03",
+    "page": "457-463",
+    "type": "journal-article",
+    "year": 2002,
+    "publisher": "SPIE-Intl Soc Optical Eng"
+  },
+  "10.1117/1.429925": {
+    "authors": [
+      {
+        "family": "Schmitt",
+        "given": "Joseph M."
+      },
+      {
+        "family": "Xiang",
+        "given": "S. H."
+      },
+      {
+        "family": "Yung",
+        "given": "Kin M."
+      }
+    ],
+    "title": "Speckle in optical coherence tomography",
+    "container": "Journal of Biomedical Optics",
+    "volume": "4",
+    "issue": "01",
+    "page": "95-105",
+    "type": "journal-article",
+    "year": 1999,
+    "publisher": "SPIE-Intl Soc Optical Eng"
+  },
+  "10.1016/j.ophtha.2014.02.023": {
+    "authors": [
+      {
+        "family": "Staurenghi",
+        "given": "Giovanni"
+      },
+      {
+        "family": "Sadda",
+        "given": "Srinivas"
+      },
+      {
+        "family": "Chakravarthy",
+        "given": "Usha"
+      },
+      {
+        "family": "Spaide",
+        "given": "Richard F."
+      }
+    ],
+    "title": "Proposed Lexicon for Anatomic Landmarks in Normal Posterior Segment Spectral-Domain Optical Coherence Tomography",
+    "container": "Ophthalmology",
+    "volume": "121",
+    "issue": "8",
+    "page": "1572-1578",
+    "type": "journal-article",
+    "year": 2014,
+    "publisher": "Elsevier BV"
+  },
+  "10.2337/dc11-1909": {
+    "authors": [
+      {
+        "family": "Yau",
+        "given": "Joanne W.Y."
+      },
+      {
+        "family": "Rogers",
+        "given": "Sophie L."
+      },
+      {
+        "family": "Kawasaki",
+        "given": "Ryo"
+      },
+      {
+        "family": "Lamoureux",
+        "given": "Ecosse L."
+      },
+      {
+        "family": "Kowalski",
+        "given": "Jonathan W."
+      },
+      {
+        "family": "Bek",
+        "given": "Toke"
+      },
+      {
+        "family": "Chen",
+        "given": "Shih-Jen"
+      },
+      {
+        "family": "Dekker",
+        "given": "Jacqueline M."
+      },
+      {
+        "family": "Fletcher",
+        "given": "Astrid"
+      },
+      {
+        "family": "Grauslund",
+        "given": "Jakob"
+      },
+      {
+        "family": "Haffner",
+        "given": "Steven"
+      },
+      {
+        "family": "Hamman",
+        "given": "Richard F."
+      },
+      {
+        "family": "Ikram",
+        "given": "M. Kamran"
+      },
+      {
+        "family": "Kayama",
+        "given": "Takamasa"
+      },
+      {
+        "family": "Klein",
+        "given": "Barbara E.K."
+      },
+      {
+        "family": "Klein",
+        "given": "Ronald"
+      },
+      {
+        "family": "Krishnaiah",
+        "given": "Sannapaneni"
+      },
+      {
+        "family": "Mayurasakorn",
+        "given": "Korapat"
+      },
+      {
+        "family": "O’Hare",
+        "given": "Joseph P."
+      },
+      {
+        "family": "Orchard",
+        "given": "Trevor J."
+      },
+      {
+        "family": "Porta",
+        "given": "Massimo"
+      },
+      {
+        "family": "Rema",
+        "given": "Mohan"
+      },
+      {
+        "family": "Roy",
+        "given": "Monique S."
+      },
+      {
+        "family": "Sharma",
+        "given": "Tarun"
+      },
+      {
+        "family": "Shaw",
+        "given": "Jonathan"
+      },
+      {
+        "family": "Taylor",
+        "given": "Hugh"
+      },
+      {
+        "family": "Tielsch",
+        "given": "James M."
+      },
+      {
+        "family": "Varma",
+        "given": "Rohit"
+      },
+      {
+        "family": "Wang",
+        "given": "Jie Jin"
+      },
+      {
+        "family": "Wang",
+        "given": "Ningli"
+      },
+      {
+        "family": "West",
+        "given": "Sheila"
+      },
+      {
+        "family": "Xu",
+        "given": "Liang"
+      },
+      {
+        "family": "Yasuda",
+        "given": "Miho"
+      },
+      {
+        "family": "Zhang",
+        "given": "Xinzhi"
+      },
+      {
+        "family": "Mitchell",
+        "given": "Paul"
+      },
+      {
+        "family": "Wong",
+        "given": "Tien Y."
+      },
+      {
+        "family": "",
+        "given": ""
+      }
+    ],
+    "title": "Global Prevalence and Major Risk Factors of Diabetic Retinopathy",
+    "container": "Diabetes Care",
+    "volume": "35",
+    "issue": "3",
+    "page": "556-564",
+    "type": "journal-article",
+    "year": 2012,
+    "publisher": "American Diabetes Association"
+  },
+  "10.1016/j.ophtha.2021.04.027": {
+    "authors": [
+      {
+        "family": "Teo",
+        "given": "Zhen Ling"
+      },
+      {
+        "family": "Tham",
+        "given": "Yih-Chung"
+      },
+      {
+        "family": "Yu",
+        "given": "Marco"
+      },
+      {
+        "family": "Chee",
+        "given": "Miao Li"
+      },
+      {
+        "family": "Rim",
+        "given": "Tyler Hyungtaek"
+      },
+      {
+        "family": "Cheung",
+        "given": "Ning"
+      },
+      {
+        "family": "Bikbov",
+        "given": "Mukharram M."
+      },
+      {
+        "family": "Wang",
+        "given": "Ya Xing"
+      },
+      {
+        "family": "Tang",
+        "given": "Yating"
+      },
+      {
+        "family": "Lu",
+        "given": "Yi"
+      },
+      {
+        "family": "Wong",
+        "given": "Ian Y."
+      },
+      {
+        "family": "Ting",
+        "given": "Daniel Shu Wei"
+      },
+      {
+        "family": "Tan",
+        "given": "Gavin Siew Wei"
+      },
+      {
+        "family": "Jonas",
+        "given": "Jost B."
+      },
+      {
+        "family": "Sabanayagam",
+        "given": "Charumathi"
+      },
+      {
+        "family": "Wong",
+        "given": "Tien Yin"
+      },
+      {
+        "family": "Cheng",
+        "given": "Ching-Yu"
+      }
+    ],
+    "title": "Global Prevalence of Diabetic Retinopathy and Projection of Burden through 2045",
+    "container": "Ophthalmology",
+    "volume": "128",
+    "issue": "11",
+    "page": "1580-1591",
+    "type": "journal-article",
+    "year": 2021,
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.ophtha.2015.03.024": {
+    "authors": [
+      {
+        "family": "Das",
+        "given": "Arup"
+      },
+      {
+        "family": "McGuire",
+        "given": "Paul G."
+      },
+      {
+        "family": "Rangasamy",
+        "given": "Sampathkumar"
+      }
+    ],
+    "title": "Diabetic Macular Edema: Pathophysiology and Novel Therapeutic Targets",
+    "container": "Ophthalmology",
+    "volume": "122",
+    "issue": "7",
+    "page": "1375-1394",
+    "type": "journal-article",
+    "year": 2015,
+    "publisher": "Elsevier BV"
+  },
+  "10.1056/nejmoa1414264": {
+    "authors": [
+      {
+        "family": "",
+        "given": ""
+      }
+    ],
+    "title": "Aflibercept, Bevacizumab, or Ranibizumab for Diabetic Macular Edema",
+    "container": "New England Journal of Medicine",
+    "volume": "372",
+    "issue": "13",
+    "page": "1193-1203",
+    "type": "journal-article",
+    "year": 2015,
+    "publisher": "Massachusetts Medical Society"
+  },
+  "10.1001/jamaophthalmol.2015.5346": {
+    "authors": [
+      {
+        "family": "Bressler",
+        "given": "Susan B."
+      },
+      {
+        "family": "Ayala",
+        "given": "Allison R."
+      },
+      {
+        "family": "Bressler",
+        "given": "Neil M."
+      },
+      {
+        "family": "Melia",
+        "given": "Michele"
+      },
+      {
+        "family": "Qin",
+        "given": "Haijing"
+      },
+      {
+        "family": "Ferris",
+        "given": "Frederick L."
+      },
+      {
+        "family": "Flaxel",
+        "given": "Christina J."
+      },
+      {
+        "family": "Friedman",
+        "given": "Scott M."
+      },
+      {
+        "family": "Glassman",
+        "given": "Adam R."
+      },
+      {
+        "family": "Jampol",
+        "given": "Lee M."
+      },
+      {
+        "family": "Rauser",
+        "given": "Michael E."
+      },
+      {
+        "family": "",
+        "given": ""
+      }
+    ],
+    "title": "Persistent Macular Thickening After Ranibizumab Treatment for Diabetic Macular Edema With Vision Impairment",
+    "container": "JAMA Ophthalmology",
+    "volume": "134",
+    "issue": "3",
+    "page": "278",
+    "type": "journal-article",
+    "year": 2016,
+    "publisher": "American Medical Association (AMA)"
+  },
+  "10.1007/978-3-319-24574-4_28": {
+    "authors": [
+      {
+        "family": "Ronneberger",
+        "given": "Olaf"
+      },
+      {
+        "family": "Fischer",
+        "given": "Philipp"
+      },
+      {
+        "family": "Brox",
+        "given": "Thomas"
+      }
+    ],
+    "title": "U-Net: Convolutional Networks for Biomedical Image Segmentation",
+    "container": "Lecture Notes in Computer Science",
+    "volume": null,
+    "issue": null,
+    "page": "234-241",
+    "type": "book-chapter",
+    "year": 2015,
+    "publisher": "Springer International Publishing"
+  },
+  "10.1109/cvpr.2016.90": {
+    "authors": [
+      {
+        "family": "He",
+        "given": "Kaiming"
+      },
+      {
+        "family": "Zhang",
+        "given": "Xiangyu"
+      },
+      {
+        "family": "Ren",
+        "given": "Shaoqing"
+      },
+      {
+        "family": "Sun",
+        "given": "Jian"
+      }
+    ],
+    "title": "Deep Residual Learning for Image Recognition",
+    "container": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": null,
+    "issue": null,
+    "page": "770-778",
+    "type": "proceedings-article",
+    "year": 2016,
+    "publisher": "IEEE"
+  },
+  "10.2307/1932409": {
+    "authors": [
+      {
+        "family": "Dice",
+        "given": "Lee R."
+      }
+    ],
+    "title": "Measures of the Amount of Ecologic Association Between Species",
+    "container": "Ecology",
+    "volume": "26",
+    "issue": "3",
+    "page": "297-302",
+    "type": "journal-article",
+    "year": 1945,
+    "publisher": "Wiley"
+  },
+  "10.1186/s12880-015-0068-x": {
+    "authors": [
+      {
+        "family": "Taha",
+        "given": "Abdel Aziz"
+      },
+      {
+        "family": "Hanbury",
+        "given": "Allan"
+      }
+    ],
+    "title": "Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool",
+    "container": "BMC Medical Imaging",
+    "volume": "15",
+    "issue": "1",
+    "page": null,
+    "type": "journal-article",
+    "year": 2015,
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "10.1016/j.patter.2023.100804": {
+    "authors": [
+      {
+        "family": "Kapoor",
+        "given": "Sayash"
+      },
+      {
+        "family": "Narayanan",
+        "given": "Arvind"
+      }
+    ],
+    "title": "Leakage and the reproducibility crisis in machine-learning-based science",
+    "container": "Patterns",
+    "volume": "4",
+    "issue": "9",
+    "page": "100804",
+    "type": "journal-article",
+    "year": 2023,
+    "publisher": "Elsevier BV"
+  },
+  "10.1609/aaai.v32i1.11503": {
+    "authors": [
+      {
+        "family": "Gundersen",
+        "given": "Odd Erik"
+      },
+      {
+        "family": "Kjensmo",
+        "given": "Sigbjørn"
+      }
+    ],
+    "title": "State of the Art: Reproducibility in Artificial Intelligence",
+    "container": "Proceedings of the AAAI Conference on Artificial Intelligence",
+    "volume": "32",
+    "issue": "1",
+    "page": null,
+    "type": "journal-article",
+    "year": 2018,
+    "publisher": "Association for the Advancement of Artificial Intelligence (AAAI)"
+  },
+  "10.1109/tmi.2022.3228285": {
+    "authors": [
+      {
+        "family": "Rasti",
+        "given": "Reza"
+      },
+      {
+        "family": "Biglari",
+        "given": "Armin"
+      },
+      {
+        "family": "Rezapourian",
+        "given": "Mohammad"
+      },
+      {
+        "family": "Yang",
+        "given": "Ziyun"
+      },
+      {
+        "family": "Farsiu",
+        "given": "Sina"
+      }
+    ],
+    "title": "RetiFluidNet: A Self-Adaptive and Multi-Attention Deep Convolutional Network for Retinal OCT Fluid Segmentation",
+    "container": "IEEE Transactions on Medical Imaging",
+    "volume": "42",
+    "issue": "5",
+    "page": "1413-1423",
+    "type": "journal-article",
+    "year": 2023,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "10.1177/24741264231164846": {
+    "authors": [
+      {
+        "family": "Tsuboi",
+        "given": "Kotaro"
+      },
+      {
+        "family": "You",
+        "given": "Qi Sheng"
+      },
+      {
+        "family": "Guo",
+        "given": "Yukun"
+      },
+      {
+        "family": "Wang",
+        "given": "Jie"
+      },
+      {
+        "family": "Flaxel",
+        "given": "Christina J."
+      },
+      {
+        "family": "Bailey",
+        "given": "Steven T."
+      },
+      {
+        "family": "Huang",
+        "given": "David"
+      },
+      {
+        "family": "Jia",
+        "given": "Yali"
+      },
+      {
+        "family": "Hwang",
+        "given": "Thomas S."
+      }
+    ],
+    "title": "Automated Macular Fluid Volume As a Treatment Indicator for Diabetic Macular Edema",
+    "container": "Journal of VitreoRetinal Diseases",
+    "volume": "7",
+    "issue": "3",
+    "page": "226-231",
+    "type": "journal-article",
+    "year": 2023,
+    "publisher": "SAGE Publications"
+  },
+  "10.1364/boe.599609": {
+    "authors": [
+      {
+        "family": "Kim",
+        "given": "Hyunwoo"
+      },
+      {
+        "family": "Kim",
+        "given": "Heesuk"
+      },
+      {
+        "family": "Lee",
+        "given": "Chaewon"
+      },
+      {
+        "family": "Choi",
+        "given": "Wungrak"
+      },
+      {
+        "family": "Hyun",
+        "given": "Jae-Sang"
+      }
+    ],
+    "title": "Retinal layer segmentation in OCT images with a 2.5D cross-slice feature fusion module for glaucoma assessment",
+    "container": "Biomedical Optics Express",
+    "volume": "17",
+    "issue": "7",
+    "page": "3576",
+    "type": "journal-article",
+    "year": 2026,
+    "publisher": "Optica Publishing Group"
+  },
+  "10.1109/tip.2022.3148814": {
+    "authors": [
+      {
+        "family": "He",
+        "given": "Xingxin"
+      },
+      {
+        "family": "Fang",
+        "given": "Leyuan"
+      },
+      {
+        "family": "Tan",
+        "given": "Mingkui"
+      },
+      {
+        "family": "Chen",
+        "given": "Xiangdong"
+      }
+    ],
+    "title": "Intra- and Inter-Slice Contrastive Learning for Point Supervised OCT Fluid Segmentation",
+    "container": "IEEE Transactions on Image Processing",
+    "volume": "31",
+    "issue": null,
+    "page": "1870-1881",
+    "type": "journal-article",
+    "year": 2022,
+    "publisher": "Institute of Electrical and Electronics Engineers (IEEE)"
+  },
+  "10.1002/mp.15618": {
+    "authors": [
+      {
+        "family": "Jiang",
+        "given": "Zhe"
+      },
+      {
+        "family": "Huang",
+        "given": "Zhiyu"
+      },
+      {
+        "family": "You",
+        "given": "Yunfei"
+      },
+      {
+        "family": "Geng",
+        "given": "Mufeng"
+      },
+      {
+        "family": "Meng",
+        "given": "Xiangxi"
+      },
+      {
+        "family": "Qiu",
+        "given": "Bin"
+      },
+      {
+        "family": "Zhu",
+        "given": "Lei"
+      },
+      {
+        "family": "Gao",
+        "given": "Mengdi"
+      },
+      {
+        "family": "Wang",
+        "given": "Jing"
+      },
+      {
+        "family": "Zhou",
+        "given": "Chuanqing"
+      },
+      {
+        "family": "Ren",
+        "given": "Qiushi"
+      },
+      {
+        "family": "Lu",
+        "given": "Yanye"
+      }
+    ],
+    "title": "Rethinking the neighborhood information for deep learning‐based optical coherence tomography angiography",
+    "container": "Medical Physics",
+    "volume": "49",
+    "issue": "6",
+    "page": "3705-3716",
+    "type": "journal-article",
+    "year": 2022,
+    "publisher": "Wiley"
+  },
+  "10.1016/j.compbiomed.2023.107214": {
+    "authors": [
+      {
+        "family": "López-Varela",
+        "given": "Emilio"
+      },
+      {
+        "family": "Barreira",
+        "given": "Noelia"
+      },
+      {
+        "family": "Pascual",
+        "given": "Nuria Olivier"
+      },
+      {
+        "family": "Castillo",
+        "given": "Maria Rosa Arroyo"
+      },
+      {
+        "family": "Penedo",
+        "given": "Manuel G."
+      }
+    ],
+    "title": "Generation of synthetic intermediate slices in 3D OCT cubes for improving pathology detection and monitoring",
+    "container": "Computers in Biology and Medicine",
+    "volume": "163",
+    "issue": null,
+    "page": "107214",
+    "type": "journal-article",
+    "year": 2023,
+    "publisher": "Elsevier BV"
+  },
+  "10.1016/j.compbiomed.2024.108143": {
+    "authors": [
+      {
+        "family": "Fang",
+        "given": "Jing"
+      },
+      {
+        "family": "Xing",
+        "given": "Aoyu"
+      },
+      {
+        "family": "Chen",
+        "given": "Ying"
+      },
+      {
+        "family": "Zhou",
+        "given": "Fang"
+      }
+    ],
+    "title": "SeqCorr-EUNet: A sequence correction dual-flow network for segmentation and quantification of anterior segment OCT image",
+    "container": "Computers in Biology and Medicine",
+    "volume": "171",
+    "issue": null,
+    "page": "108143",
+    "type": "journal-article",
+    "year": 2024,
+    "publisher": "Elsevier BV"
+  },
+  "10.3310/hta18690": {
+    "authors": [
+      {
+        "family": "Mowatt",
+        "given": "Graham"
+      },
+      {
+        "family": "Hernández",
+        "given": "Rodolfo"
+      },
+      {
+        "family": "Castillo",
+        "given": "Mayret"
+      },
+      {
+        "family": "Lois",
+        "given": "Noemi"
+      },
+      {
+        "family": "Elders",
+        "given": "Andrew"
+      },
+      {
+        "family": "Fraser",
+        "given": "Cynthia"
+      },
+      {
+        "family": "Aremu",
+        "given": "Olatunde"
+      },
+      {
+        "family": "Amoaku",
+        "given": "Winfried"
+      },
+      {
+        "family": "Burr",
+        "given": "Jennifer"
+      },
+      {
+        "family": "Lotery",
+        "given": "Andrew"
+      },
+      {
+        "family": "Ramsay",
+        "given": "Craig"
+      },
+      {
+        "family": "Azuara-Blanco",
+        "given": "Augusto"
+      }
+    ],
+    "title": "Optical coherence tomography for the diagnosis, monitoring and guiding of treatment for neovascular age-related macular degeneration: a systematic review and economic evaluation",
+    "container": "Health Technology Assessment",
+    "volume": "18",
+    "issue": "69",
+    "page": "1-254",
+    "type": "journal-article",
+    "year": 2014,
+    "publisher": "National Institute for Health and Care Research"
+  },
+  "10.1001/archopht.1985.01050120030015": {
+    "authors": [],
+    "title": "Photocoagulation for Diabetic Macular Edema",
+    "container": "Archives of Ophthalmology",
+    "volume": "103",
+    "issue": "12",
+    "page": "1796",
+    "type": "journal-article",
+    "year": 1985,
+    "publisher": "American Medical Association (AMA)"
+  },
+  "10.1038/s41586-020-2649-2": {
+    "authors": [
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "van der Walt",
+        "given": "Stéfan J."
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Taylor",
+        "given": "Julian"
+      },
+      {
+        "family": "Berg",
+        "given": "Sebastian"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Picus",
+        "given": "Matti"
+      },
+      {
+        "family": "Hoyer",
+        "given": "Stephan"
+      },
+      {
+        "family": "van Kerkwijk",
+        "given": "Marten H."
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Haldane",
+        "given": "Allan"
+      },
+      {
+        "family": "del Río",
+        "given": "Jaime Fernández"
+      },
+      {
+        "family": "Wiebe",
+        "given": "Mark"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Gérard-Marchant",
+        "given": "Pierre"
+      },
+      {
+        "family": "Sheppard",
+        "given": "Kevin"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Abbasi",
+        "given": "Hameer"
+      },
+      {
+        "family": "Gohlke",
+        "given": "Christoph"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      }
+    ],
+    "title": "Array programming with NumPy",
+    "container": "Nature",
+    "volume": "585",
+    "issue": "7825",
+    "page": "357-362",
+    "type": "journal-article",
+    "year": 2020,
+    "publisher": "Springer Science and Business Media LLC"
+  },
+  "10.1038/s41592-019-0686-2": {
+    "authors": [
+      {
+        "family": "Virtanen",
+        "given": "Pauli"
+      },
+      {
+        "family": "Gommers",
+        "given": "Ralf"
+      },
+      {
+        "family": "Oliphant",
+        "given": "Travis E."
+      },
+      {
+        "family": "Haberland",
+        "given": "Matt"
+      },
+      {
+        "family": "Reddy",
+        "given": "Tyler"
+      },
+      {
+        "family": "Cournapeau",
+        "given": "David"
+      },
+      {
+        "family": "Burovski",
+        "given": "Evgeni"
+      },
+      {
+        "family": "Peterson",
+        "given": "Pearu"
+      },
+      {
+        "family": "Weckesser",
+        "given": "Warren"
+      },
+      {
+        "family": "Bright",
+        "given": "Jonathan"
+      },
+      {
+        "family": "van der Walt",
+        "given": "Stéfan J."
+      },
+      {
+        "family": "Brett",
+        "given": "Matthew"
+      },
+      {
+        "family": "Wilson",
+        "given": "Joshua"
+      },
+      {
+        "family": "Millman",
+        "given": "K. Jarrod"
+      },
+      {
+        "family": "Mayorov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Nelson",
+        "given": "Andrew R. J."
+      },
+      {
+        "family": "Jones",
+        "given": "Eric"
+      },
+      {
+        "family": "Kern",
+        "given": "Robert"
+      },
+      {
+        "family": "Larson",
+        "given": "Eric"
+      },
+      {
+        "family": "Carey",
+        "given": "C J"
+      },
+      {
+        "family": "Polat",
+        "given": "İlhan"
+      },
+      {
+        "family": "Feng",
+        "given": "Yu"
+      },
+      {
+        "family": "Moore",
+        "given": "Eric W."
+      },
+      {
+        "family": "VanderPlas",
+        "given": "Jake"
+      },
+      {
+        "family": "Laxalde",
+        "given": "Denis"
+      },
+      {
+        "family": "Perktold",
+        "given": "Josef"
+      },
+      {
+        "family": "Cimrman",
+        "given": "Robert"
+      },
+      {
+        "family": "Henriksen",
+        "given": "Ian"
+      },
+      {
+        "family": "Quintero",
+        "given": "E. A."
+      },
+      {
+        "family": "Harris",
+        "given": "Charles R."
+      },
+      {
+        "family": "Archibald",
+        "given": "Anne M."
+      },
+      {
+        "family": "Ribeiro",
+        "given": "Antônio H."
+      },
+      {
+        "family": "Pedregosa",
+        "given": "Fabian"
+      },
+      {
+        "family": "van Mulbregt",
+        "given": "Paul"
+      },
+      {
+        "family": "",
+        "given": ""
+      },
+      {
+        "family": "Vijaykumar",
+        "given": "Aditya"
+      },
+      {
+        "family": "Bardelli",
+        "given": "Alessandro Pietro"
+      },
+      {
+        "family": "Rothberg",
+        "given": "Alex"
+      },
+      {
+        "family": "Hilboll",
+        "given": "Andreas"
+      },
+      {
+        "family": "Kloeckner",
+        "given": "Andreas"
+      },
+      {
+        "family": "Scopatz",
+        "given": "Anthony"
+      },
+      {
+        "family": "Lee",
+        "given": "Antony"
+      },
+      {
+        "family": "Rokem",
+        "given": "Ariel"
+      },
+      {
+        "family": "Woods",
+        "given": "C. Nathan"
+      },
+      {
+        "family": "Fulton",
+        "given": "Chad"
+      },
+      {
+        "family": "Masson",
+        "given": "Charles"
+      },
+      {
+        "family": "Häggström",
+        "given": "Christian"
+      },
+      {
+        "family": "Fitzgerald",
+        "given": "Clark"
+      },
+      {
+        "family": "Nicholson",
+        "given": "David A."
+      },
+      {
+        "family": "Hagen",
+        "given": "David R."
+      },
+      {
+        "family": "Pasechnik",
+        "given": "Dmitrii V."
+      },
+      {
+        "family": "Olivetti",
+        "given": "Emanuele"
+      },
+      {
+        "family": "Martin",
+        "given": "Eric"
+      },
+      {
+        "family": "Wieser",
+        "given": "Eric"
+      },
+      {
+        "family": "Silva",
+        "given": "Fabrice"
+      },
+      {
+        "family": "Lenders",
+        "given": "Felix"
+      },
+      {
+        "family": "Wilhelm",
+        "given": "Florian"
+      },
+      {
+        "family": "Young",
+        "given": "G."
+      },
+      {
+        "family": "Price",
+        "given": "Gavin A."
+      },
+      {
+        "family": "Ingold",
+        "given": "Gert-Ludwig"
+      },
+      {
+        "family": "Allen",
+        "given": "Gregory E."
+      },
+      {
+        "family": "Lee",
+        "given": "Gregory R."
+      },
+      {
+        "family": "Audren",
+        "given": "Hervé"
+      },
+      {
+        "family": "Probst",
+        "given": "Irvin"
+      },
+      {
+        "family": "Dietrich",
+        "given": "Jörg P."
+      },
+      {
+        "family": "Silterra",
+        "given": "Jacob"
+      },
+      {
+        "family": "Webber",
+        "given": "James T"
+      },
+      {
+        "family": "Slavič",
+        "given": "Janko"
+      },
+      {
+        "family": "Nothman",
+        "given": "Joel"
+      },
+      {
+        "family": "Buchner",
+        "given": "Johannes"
+      },
+      {
+        "family": "Kulick",
+        "given": "Johannes"
+      },
+      {
+        "family": "Schönberger",
+        "given": "Johannes L."
+      },
+      {
+        "family": "de Miranda Cardoso",
+        "given": "José Vinícius"
+      },
+      {
+        "family": "Reimer",
+        "given": "Joscha"
+      },
+      {
+        "family": "Harrington",
+        "given": "Joseph"
+      },
+      {
+        "family": "Rodríguez",
+        "given": "Juan Luis Cano"
+      },
+      {
+        "family": "Nunez-Iglesias",
+        "given": "Juan"
+      },
+      {
+        "family": "Kuczynski",
+        "given": "Justin"
+      },
+      {
+        "family": "Tritz",
+        "given": "Kevin"
+      },
+      {
+        "family": "Thoma",
+        "given": "Martin"
+      },
+      {
+        "family": "Newville",
+        "given": "Matthew"
+      },
+      {
+        "family": "Kümmerer",
+        "given": "Matthias"
+      },
+      {
+        "family": "Bolingbroke",
+        "given": "Maximilian"
+      },
+      {
+        "family": "Tartre",
+        "given": "Michael"
+      },
+      {
+        "family": "Pak",
+        "given": "Mikhail"
+      },
+      {
+        "family": "Smith",
+        "given": "Nathaniel J."
+      },
+      {
+        "family": "Nowaczyk",
+        "given": "Nikolai"
+      },
+      {
+        "family": "Shebanov",
+        "given": "Nikolay"
+      },
+      {
+        "family": "Pavlyk",
+        "given": "Oleksandr"
+      },
+      {
+        "family": "Brodtkorb",
+        "given": "Per A."
+      },
+      {
+        "family": "Lee",
+        "given": "Perry"
+      },
+      {
+        "family": "McGibbon",
+        "given": "Robert T."
+      },
+      {
+        "family": "Feldbauer",
+        "given": "Roman"
+      },
+      {
+        "family": "Lewis",
+        "given": "Sam"
+      },
+      {
+        "family": "Tygier",
+        "given": "Sam"
+      },
+      {
+        "family": "Sievert",
+        "given": "Scott"
+      },
+      {
+        "family": "Vigna",
+        "given": "Sebastiano"
+      },
+      {
+        "family": "Peterson",
+        "given": "Stefan"
+      },
+      {
+        "family": "More",
+        "given": "Surhud"
+      },
+      {
+        "family": "Pudlik",
+        "given": "Tadeusz"
+      },
+      {
+        "family": "Oshima",
+        "given": "Takuya"
+      },
+      {
+        "family": "Pingel",
+        "given": "Thomas J."
+      },
+      {
+        "family": "Robitaille",
+        "given": "Thomas P."
+      },
+      {
+        "family": "Spura",
+        "given": "Thomas"
+      },
+      {
+        "family": "Jones",
+        "given": "Thouis R."
+      },
+      {
+        "family": "Cera",
+        "given": "Tim"
+      },
+      {
+        "family": "Leslie",
+        "given": "Tim"
+      },
+      {
+        "family": "Zito",
+        "given": "Tiziano"
+      },
+      {
+        "family": "Krauss",
+        "given": "Tom"
+      },
+      {
+        "family": "Upadhyay",
+        "given": "Utkarsh"
+      },
+      {
+        "family": "Halchenko",
+        "given": "Yaroslav O."
+      },
+      {
+        "family": "Vázquez-Baeza",
+        "given": "Yoshiki"
+      }
+    ],
+    "title": "SciPy 1.0: fundamental algorithms for scientific computing in Python",
+    "container": "Nature Methods",
+    "volume": "17",
+    "issue": "3",
+    "page": "261-272",
+    "type": "journal-article",
+    "year": 2020,
+    "publisher": "Springer Science and Business Media LLC"
+  }
+}

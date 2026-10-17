@@ -305,6 +305,12 @@ def main() -> int:
     ap.add_argument("--doc", type=Path, default=None,
                     help="A saved Claude Docs read of the chapters, rendered "
                          "instead of the local markdown sources.")
+    ap.add_argument("--references", type=Path, default=None,
+                    help="A generated reference list to append as a final "
+                         "section. Produced by scripts/make_references.py from "
+                         "the verification ledger, and appended here rather "
+                         "than pasted into the chapter source so that it "
+                         "cannot drift from the ledger it comes from.")
     ap.add_argument("--shell", type=Path,
                     default=Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Segmentation Thesis Protocol.docx"),
                     help="A valid .docx whose styles, numbering and theme are reused.")
@@ -317,6 +323,7 @@ def main() -> int:
         blocks = [render_doc_xml(xml)]
         files = [args.doc]
         words = len(re.sub(r"<[^>]+>", " ", xml).split())
+        words += _append_references(args, blocks, files)
         return finish(args, blocks, files, words)
 
     files = sorted(args.src.glob("ch*.md"))
@@ -332,7 +339,22 @@ def main() -> int:
         words += len(re.sub(r"[#>|*`\[\]-]", " ", text).split())
         blocks.append(render(text))
 
+    words += _append_references(args, blocks, files)
     return finish(args, blocks, files, words)
+
+
+def _append_references(args, blocks, files) -> int:
+    """Append the generated reference list, if one was given. Returns words."""
+    if args.references is None:
+        return 0
+    if not args.references.exists():
+        raise SystemExit(
+            f"{args.references} does not exist. Generate it first with "
+            f"python scripts/make_references.py")
+    text = args.references.read_text(encoding="utf-8")
+    blocks.append(render(text))
+    files.append(args.references)
+    return len(re.sub(r"[#>|*`\[\]-]", " ", text).split())
 
 
 def finish(args, blocks, files, words) -> int:
