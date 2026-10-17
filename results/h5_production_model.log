@@ -1,0 +1,48 @@
+[gpu] No GPU detected (torch.cuda unavailable and nvidia-smi not found/failed). Falling back to CPU-safe 2D settings.
+[gpu] GPU_VRAM_GB=None COMPUTE_MODE=2D ENCODER_NAME=resnet18 DEVICE=cpu SOURCE=none
+[config] COMPUTE_MODE=2D ENCODER_NAME=resnet18 IMG_SIZE=128 CHANNELS=1 BATCH_SIZE=4 ACCUM_STEPS=2 K_SLICES=3 DEVICE=cpu NUM_CLASSES=4 (background/IRF/SRF/PED)
+============================================================================
+  H5 PRODUCTION MODEL -- all ten Duke patients, no held-back patient
+============================================================================
+  arm        2D:resnet18  (supervisor-approved baseline, 17 Oct 2026)
+  protocol rev 37 (2026-10-13): 256px, 2-class, lr 0.001, batch 4x2, <=100 epochs (patience 15, min 20), seeds [42, 43, 44]
+  patients   10: Subject_01, Subject_02, Subject_03, Subject_04, Subject_05, Subject_06, Subject_07, Subject_08, Subject_09, Subject_10
+  items      110 annotated B-scans, all in training
+  epochs     24
+             median selected epoch across 30 Arm A fits
+             distribution [7, 8, 10, 11, 12, 15] ... [34, 34, 42]
+  selection  none -- no inner-validation patient exists when all ten train
+
+      epoch   1/24  loss 0.7035
+      epoch   2/24  loss 0.6068
+      epoch   3/24  loss 0.5643
+      epoch   4/24  loss 0.5318
+      epoch   5/24  loss 0.5049
+      epoch   6/24  loss 0.4812
+      epoch   7/24  loss 0.4596
+      epoch   8/24  loss 0.4363
+      epoch   9/24  loss 0.4197
+      epoch  10/24  loss 0.3946
+      epoch  11/24  loss 0.3747
+      epoch  12/24  loss 0.3604
+      epoch  13/24  loss 0.3417
+      epoch  14/24  loss 0.3274
+      epoch  15/24  loss 0.3277
+      epoch  16/24  loss 0.3231
+      epoch  17/24  loss 0.3048
+      epoch  18/24  loss 0.2997
+      epoch  19/24  loss 0.2872
+      epoch  20/24  loss 0.2800
+      epoch  21/24  loss 0.2713
+      epoch  22/24  loss 0.2625
+      epoch  23/24  loss 0.2612
+      epoch  24/24  loss 0.2521
+
+  trained in 9.3 min, peak 919.9 MB
+  wrote models\h5_production\v1\checkpoint.pt
+       sha256 92f35645467d1619b107579195c4bd66...
+  wrote models\h5_production\v1\metadata.json
+
+  All ten Duke patients are recorded as training groups, so the
+  application will report any Duke volume shown through this model
+  as seen in training. The Noor cohort is unseen by construction.

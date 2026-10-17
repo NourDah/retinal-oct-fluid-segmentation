@@ -1,0 +1,516 @@
+{
+  "evaluated_utc": "2026-10-17T07:51:57+00:00",
+  "purpose": "The H5 result: the locked threshold applied once to the Noor held-out half.",
+  "threshold_px2": 1908.0,
+  "rule": "youden",
+  "threshold_locked_utc": "2026-10-17T07:50:36+00:00",
+  "threshold_record_sha256": "805b4b725ce58941dae867546cdd6f0917b9778ba5ebc157f4b9ebaaa71ecdf2",
+  "statistic": "peak single-B-scan IRF area in px, native grid",
+  "units": "px2",
+  "model": {
+    "arm": "2D:resnet18",
+    "epochs": 24,
+    "checkpoint_sha256": "92f35645467d1619b107579195c4bd66a7fa6feaa3e72229139b6a421624e156",
+    "training_groups": [
+      "Subject_01",
+      "Subject_02",
+      "Subject_03",
+      "Subject_04",
+      "Subject_05",
+      "Subject_06",
+      "Subject_07",
+      "Subject_08",
+      "Subject_09",
+      "Subject_10"
+    ]
+  },
+  "protocol": {
+    "protocol_revision": 37,
+    "protocol_revision_date": "2026-10-13",
+    "img_size": 256,
+    "num_classes": 2,
+    "k_slices": 3,
+    "pretrained": true,
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "accum_steps": 2,
+    "effective_batch_size": 8,
+    "epochs_max": 100,
+    "min_epochs": 20,
+    "patience": 15,
+    "selection_tolerance": 1e-06,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "2D:resnet18",
+      "2.5D:resnet18",
+      "2D:resnet50"
+    ]
+  },
+  "n_volumes": 50,
+  "n_positive": 25,
+  "n_negative": 25,
+  "confusion": {
+    "tp": 11,
+    "fp": 1,
+    "fn": 14,
+    "tn": 24
+  },
+  "metrics": {
+    "sensitivity": 0.44,
+    "specificity": 0.96,
+    "precision": 0.9167,
+    "accuracy": 0.7,
+    "youden_j": 0.4
+  },
+  "confidence_intervals": {
+    "sensitivity": {
+      "ci_lower": 0.24,
+      "ci_upper": 0.64,
+      "resamples": 10000
+    },
+    "specificity": {
+      "ci_lower": 0.88,
+      "ci_upper": 1.0,
+      "resamples": 10000
+    },
+    "precision": {
+      "ci_lower": 0.75,
+      "ci_upper": 1.0,
+      "resamples": 10000
+    },
+    "accuracy": {
+      "ci_lower": 0.6,
+      "ci_upper": 0.8,
+      "resamples": 10000
+    },
+    "youden_j": {
+      "ci_lower": 0.2,
+      "ci_upper": 0.6,
+      "resamples": 10000
+    }
+  },
+  "bootstrap": {
+    "resamples": 10000,
+    "seed": 20261017,
+    "unit": "volume, resampled within class so every resample retains both classes"
+  },
+  "calibration_performance_for_comparison": {
+    "sensitivity": 0.68,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "note": "On the calibration half, where the cut was chosen. Not the H5 result and not to be reported as one."
+  },
+  "per_volume": [
+    {
+      "anon_id": "NOOR-DME-004",
+      "peak_slice_area_px": 1654,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-006",
+      "peak_slice_area_px": 1850,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-008",
+      "peak_slice_area_px": 1128,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-009",
+      "peak_slice_area_px": 942,
+      "n_slices": 60,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-010",
+      "peak_slice_area_px": 3620,
+      "n_slices": 58,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-012",
+      "peak_slice_area_px": 6532,
+      "n_slices": 24,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-013",
+      "peak_slice_area_px": 3090,
+      "n_slices": 18,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-015",
+      "peak_slice_area_px": 3632,
+      "n_slices": 18,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-016",
+      "peak_slice_area_px": 4464,
+      "n_slices": 25,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-017",
+      "peak_slice_area_px": 1914,
+      "n_slices": 18,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-021",
+      "peak_slice_area_px": 1896,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-022",
+      "peak_slice_area_px": 2184,
+      "n_slices": 18,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-024",
+      "peak_slice_area_px": 1366,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-026",
+      "peak_slice_area_px": 1598,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-030",
+      "peak_slice_area_px": 790,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-031",
+      "peak_slice_area_px": 484,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-033",
+      "peak_slice_area_px": 1858,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-036",
+      "peak_slice_area_px": 2864,
+      "n_slices": 24,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-038",
+      "peak_slice_area_px": 1012,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-039",
+      "peak_slice_area_px": 882,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-040",
+      "peak_slice_area_px": 2838,
+      "n_slices": 18,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-043",
+      "peak_slice_area_px": 3780,
+      "n_slices": 18,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-045",
+      "peak_slice_area_px": 2978,
+      "n_slices": 18,
+      "called": "positive",
+      "label": "DME",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-DME-046",
+      "peak_slice_area_px": 1520,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-DME-048",
+      "peak_slice_area_px": 1152,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "DME",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-NORMAL-007",
+      "peak_slice_area_px": 1106,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-008",
+      "peak_slice_area_px": 0,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-010",
+      "peak_slice_area_px": 2346,
+      "n_slices": 19,
+      "called": "positive",
+      "label": "NORMAL",
+      "correct": false
+    },
+    {
+      "anon_id": "NOOR-NORMAL-011",
+      "peak_slice_area_px": 624,
+      "n_slices": 61,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-013",
+      "peak_slice_area_px": 296,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-015",
+      "peak_slice_area_px": 296,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-020",
+      "peak_slice_area_px": 458,
+      "n_slices": 60,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-021",
+      "peak_slice_area_px": 214,
+      "n_slices": 60,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-022",
+      "peak_slice_area_px": 506,
+      "n_slices": 60,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-023",
+      "peak_slice_area_px": 396,
+      "n_slices": 59,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-028",
+      "peak_slice_area_px": 28,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-029",
+      "peak_slice_area_px": 128,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-030",
+      "peak_slice_area_px": 46,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-031",
+      "peak_slice_area_px": 0,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-032",
+      "peak_slice_area_px": 788,
+      "n_slices": 59,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-033",
+      "peak_slice_area_px": 68,
+      "n_slices": 59,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-034",
+      "peak_slice_area_px": 544,
+      "n_slices": 19,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-036",
+      "peak_slice_area_px": 256,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-043",
+      "peak_slice_area_px": 574,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-044",
+      "peak_slice_area_px": 256,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-045",
+      "peak_slice_area_px": 1410,
+      "n_slices": 18,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-046",
+      "peak_slice_area_px": 176,
+      "n_slices": 59,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-047",
+      "peak_slice_area_px": 538,
+      "n_slices": 60,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-049",
+      "peak_slice_area_px": 36,
+      "n_slices": 30,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    },
+    {
+      "anon_id": "NOOR-NORMAL-050",
+      "peak_slice_area_px": 852,
+      "n_slices": 24,
+      "called": "negative",
+      "label": "NORMAL",
+      "correct": true
+    }
+  ],
+  "reporting_constraints": [
+    "Exploratory: pixel units, physical spacing unrecoverable.",
+    "Acquisition heterogeneity attenuates the estimates by an unknown amount; they are not clean estimates.",
+    "Not segmentation validation: this cohort has no pixel masks, so no Dice or boundary error is computable on it.",
+    "The finding is a thresholded measurement of segmented fluid, reported as fluid present and consistent with oedema, never as a diagnosis."
+  ],
+  "forced_rerun": false
+}

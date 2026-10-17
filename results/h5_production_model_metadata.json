@@ -1,0 +1,271 @@
+{
+  "purpose": "H5 only: the segmentation model whose output the derived finding is thresholded on. Not a cross-validation result and not comparable with the arms.",
+  "created_utc": "2026-10-17T07:44:28+00:00",
+  "arm": "2D:resnet18",
+  "compute_mode": "2D",
+  "encoder_name": "resnet18",
+  "approved_by": "supervisor, 17 October 2026 -- Arm A as the predesignated baseline, to avoid post-hoc model selection",
+  "protocol": {
+    "protocol_revision": 37,
+    "protocol_revision_date": "2026-10-13",
+    "img_size": 256,
+    "num_classes": 2,
+    "k_slices": 3,
+    "pretrained": true,
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "accum_steps": 2,
+    "effective_batch_size": 8,
+    "epochs_max": 100,
+    "min_epochs": 20,
+    "patience": 15,
+    "selection_tolerance": 1e-06,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "2D:resnet18",
+      "2.5D:resnet18",
+      "2D:resnet50"
+    ]
+  },
+  "epochs": 24,
+  "epoch_rule": "median selected epoch across the arm's 30 cross-validation fits; no inner-validation set exists when all ten patients train, so the frozen selection rule has nothing to run on and the count is fixed in advance instead",
+  "epoch_distribution": [
+    7,
+    8,
+    10,
+    11,
+    12,
+    15,
+    16,
+    19,
+    21,
+    23,
+    23,
+    23,
+    23,
+    24,
+    24,
+    24,
+    24,
+    24,
+    26,
+    26,
+    27,
+    27,
+    27,
+    28,
+    31,
+    31,
+    32,
+    34,
+    34,
+    42
+  ],
+  "epochs_overridden": false,
+  "selection": "none -- final epoch kept; flagged degenerate by the training loop, which is correct here",
+  "selection_degenerate": true,
+  "training_groups": [
+    "Subject_01",
+    "Subject_02",
+    "Subject_03",
+    "Subject_04",
+    "Subject_05",
+    "Subject_06",
+    "Subject_07",
+    "Subject_08",
+    "Subject_09",
+    "Subject_10"
+  ],
+  "validation_groups": [],
+  "n_items_train": 110,
+  "data_root": "data\\duke_dme",
+  "seed": 42,
+  "class_weights": [
+    0.1673,
+    1.8327
+  ],
+  "memory": {
+    "host_baseline_mb": 281.4,
+    "host_peak_mb": 919.9,
+    "host_delta_mb": 638.5,
+    "host_peak_os_mb": 920.5,
+    "cuda_peak_mb": null,
+    "measured": true
+  },
+  "seconds": 559.6,
+  "checkpoint_sha256": "92f35645467d1619b107579195c4bd66a7fa6feaa3e72229139b6a421624e156",
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.7035,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 909.5
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.6068,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 916.1
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5643,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 916.1
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5318,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 916.1
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.5049,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 916.1
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.4812,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 916.1
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4596,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4363,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.4197,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.3946,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 11,
+      "train_loss": 0.3747,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 12,
+      "train_loss": 0.3604,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 13,
+      "train_loss": 0.3417,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 14,
+      "train_loss": 0.3274,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 15,
+      "train_loss": 0.3277,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 16,
+      "train_loss": 0.3231,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 17,
+      "train_loss": 0.3048,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 18,
+      "train_loss": 0.2997,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 19,
+      "train_loss": 0.2872,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 20,
+      "train_loss": 0.28,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 21,
+      "train_loss": 0.2713,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 22,
+      "train_loss": 0.2625,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 23,
+      "train_loss": 0.2612,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    },
+    {
+      "epoch": 24,
+      "train_loss": 0.2521,
+      "val_dice": null,
+      "val_dice_per_class": null,
+      "host_peak_mb": 919.9
+    }
+  ]
+}

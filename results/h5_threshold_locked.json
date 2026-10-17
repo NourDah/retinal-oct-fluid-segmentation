@@ -1,0 +1,467 @@
+{
+  "locked_utc": "2026-10-17T07:50:36+00:00",
+  "purpose": "The frozen H5 decision threshold. Locked before the held-out half was scored.",
+  "rule": "youden",
+  "rule_approved_by": "supervisor, 17 October 2026",
+  "target_sensitivity": null,
+  "statistic": "peak single-B-scan IRF area in px, native grid",
+  "units": "px2",
+  "threshold_px2": 1908.0,
+  "positive_min_px2": 1908.0,
+  "single_cut": true,
+  "youden_j": 0.68,
+  "calibration_performance": {
+    "sensitivity": 0.68,
+    "specificity": 1.0,
+    "precision": 1.0,
+    "note": "On the calibration half, where the cut was chosen. Not the H5 result and not to be reported as one."
+  },
+  "calibration_set": {
+    "n": 50,
+    "n_positive": 25,
+    "n_negative": 25,
+    "anon_ids": [
+      "NOOR-DME-001",
+      "NOOR-DME-002",
+      "NOOR-DME-003",
+      "NOOR-DME-005",
+      "NOOR-DME-007",
+      "NOOR-DME-011",
+      "NOOR-DME-014",
+      "NOOR-DME-018",
+      "NOOR-DME-019",
+      "NOOR-DME-020",
+      "NOOR-DME-023",
+      "NOOR-DME-025",
+      "NOOR-DME-027",
+      "NOOR-DME-028",
+      "NOOR-DME-029",
+      "NOOR-DME-032",
+      "NOOR-DME-034",
+      "NOOR-DME-035",
+      "NOOR-DME-037",
+      "NOOR-DME-041",
+      "NOOR-DME-042",
+      "NOOR-DME-044",
+      "NOOR-DME-047",
+      "NOOR-DME-049",
+      "NOOR-DME-050",
+      "NOOR-NORMAL-001",
+      "NOOR-NORMAL-002",
+      "NOOR-NORMAL-003",
+      "NOOR-NORMAL-004",
+      "NOOR-NORMAL-005",
+      "NOOR-NORMAL-006",
+      "NOOR-NORMAL-009",
+      "NOOR-NORMAL-012",
+      "NOOR-NORMAL-014",
+      "NOOR-NORMAL-016",
+      "NOOR-NORMAL-017",
+      "NOOR-NORMAL-018",
+      "NOOR-NORMAL-019",
+      "NOOR-NORMAL-024",
+      "NOOR-NORMAL-025",
+      "NOOR-NORMAL-026",
+      "NOOR-NORMAL-027",
+      "NOOR-NORMAL-035",
+      "NOOR-NORMAL-037",
+      "NOOR-NORMAL-038",
+      "NOOR-NORMAL-039",
+      "NOOR-NORMAL-040",
+      "NOOR-NORMAL-041",
+      "NOOR-NORMAL-042",
+      "NOOR-NORMAL-048"
+    ]
+  },
+  "held_out_set": {
+    "n": 50,
+    "scored": false,
+    "note": "Excluded from this script before any label was joined. To be scored exactly once, by scripts/h5_evaluate.py."
+  },
+  "model": {
+    "arm": "2D:resnet18",
+    "epochs": 24,
+    "checkpoint_sha256": "92f35645467d1619b107579195c4bd66a7fa6feaa3e72229139b6a421624e156",
+    "training_groups": [
+      "Subject_01",
+      "Subject_02",
+      "Subject_03",
+      "Subject_04",
+      "Subject_05",
+      "Subject_06",
+      "Subject_07",
+      "Subject_08",
+      "Subject_09",
+      "Subject_10"
+    ]
+  },
+  "protocol": {
+    "protocol_revision": 37,
+    "protocol_revision_date": "2026-10-13",
+    "img_size": 256,
+    "num_classes": 2,
+    "k_slices": 3,
+    "pretrained": true,
+    "learning_rate": 0.001,
+    "batch_size": 4,
+    "accum_steps": 2,
+    "effective_batch_size": 8,
+    "epochs_max": 100,
+    "min_epochs": 20,
+    "patience": 15,
+    "selection_tolerance": 1e-06,
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "arms": [
+      "2D:resnet18",
+      "2.5D:resnet18",
+      "2D:resnet50"
+    ]
+  },
+  "split_manifest_sha256": "27491625e7e553335b80278f97a2cc63251141f3a8cd3b420865ab888de8a6a7",
+  "measurements_sha256": "3fc9ebc653aa56d302069f49b816aa1fbd5a9be096dc541c9805ccbe42888c5b",
+  "provenance": "Noor calibration half, 50 volumes, peak single-B-scan IRF area in px on the native grid; model 2D:resnet18 checkpoint 92f35645467d1619; Youden's J, approved by the supervisor 17 October 2026; calibrated 2026-10-17",
+  "sweep": [
+    {
+      "cut": 0.0,
+      "sensitivity": 1.0,
+      "specificity": 0.12,
+      "precision": 0.5319,
+      "youden_j": 0.12
+    },
+    {
+      "cut": 58.0,
+      "sensitivity": 1.0,
+      "specificity": 0.16,
+      "precision": 0.5435,
+      "youden_j": 0.16
+    },
+    {
+      "cut": 66.0,
+      "sensitivity": 1.0,
+      "specificity": 0.2,
+      "precision": 0.5556,
+      "youden_j": 0.2
+    },
+    {
+      "cut": 84.0,
+      "sensitivity": 1.0,
+      "specificity": 0.24,
+      "precision": 0.5682,
+      "youden_j": 0.24
+    },
+    {
+      "cut": 104.0,
+      "sensitivity": 1.0,
+      "specificity": 0.28,
+      "precision": 0.5814,
+      "youden_j": 0.28
+    },
+    {
+      "cut": 180.0,
+      "sensitivity": 1.0,
+      "specificity": 0.32,
+      "precision": 0.5952,
+      "youden_j": 0.32
+    },
+    {
+      "cut": 264.0,
+      "sensitivity": 1.0,
+      "specificity": 0.36,
+      "precision": 0.6098,
+      "youden_j": 0.36
+    },
+    {
+      "cut": 288.0,
+      "sensitivity": 1.0,
+      "specificity": 0.4,
+      "precision": 0.625,
+      "youden_j": 0.4
+    },
+    {
+      "cut": 374.0,
+      "sensitivity": 1.0,
+      "specificity": 0.44,
+      "precision": 0.641,
+      "youden_j": 0.44
+    },
+    {
+      "cut": 386.0,
+      "sensitivity": 0.96,
+      "specificity": 0.44,
+      "precision": 0.6316,
+      "youden_j": 0.4
+    },
+    {
+      "cut": 390.0,
+      "sensitivity": 0.96,
+      "specificity": 0.48,
+      "precision": 0.6486,
+      "youden_j": 0.44
+    },
+    {
+      "cut": 410.0,
+      "sensitivity": 0.96,
+      "specificity": 0.52,
+      "precision": 0.6667,
+      "youden_j": 0.48
+    },
+    {
+      "cut": 428.0,
+      "sensitivity": 0.96,
+      "specificity": 0.56,
+      "precision": 0.6857,
+      "youden_j": 0.52
+    },
+    {
+      "cut": 500.0,
+      "sensitivity": 0.96,
+      "specificity": 0.6,
+      "precision": 0.7059,
+      "youden_j": 0.56
+    },
+    {
+      "cut": 518.0,
+      "sensitivity": 0.92,
+      "specificity": 0.6,
+      "precision": 0.697,
+      "youden_j": 0.52
+    },
+    {
+      "cut": 580.0,
+      "sensitivity": 0.92,
+      "specificity": 0.64,
+      "precision": 0.7188,
+      "youden_j": 0.56
+    },
+    {
+      "cut": 608.0,
+      "sensitivity": 0.92,
+      "specificity": 0.68,
+      "precision": 0.7419,
+      "youden_j": 0.6
+    },
+    {
+      "cut": 814.0,
+      "sensitivity": 0.92,
+      "specificity": 0.72,
+      "precision": 0.7667,
+      "youden_j": 0.64
+    },
+    {
+      "cut": 902.0,
+      "sensitivity": 0.88,
+      "specificity": 0.72,
+      "precision": 0.7586,
+      "youden_j": 0.6
+    },
+    {
+      "cut": 924.0,
+      "sensitivity": 0.88,
+      "specificity": 0.76,
+      "precision": 0.7857,
+      "youden_j": 0.64
+    },
+    {
+      "cut": 1002.0,
+      "sensitivity": 0.84,
+      "specificity": 0.76,
+      "precision": 0.7778,
+      "youden_j": 0.6
+    },
+    {
+      "cut": 1132.0,
+      "sensitivity": 0.84,
+      "specificity": 0.8,
+      "precision": 0.8077,
+      "youden_j": 0.64
+    },
+    {
+      "cut": 1142.0,
+      "sensitivity": 0.8,
+      "specificity": 0.8,
+      "precision": 0.8,
+      "youden_j": 0.6
+    },
+    {
+      "cut": 1374.0,
+      "sensitivity": 0.76,
+      "specificity": 0.8,
+      "precision": 0.7917,
+      "youden_j": 0.56
+    },
+    {
+      "cut": 1462.0,
+      "sensitivity": 0.76,
+      "specificity": 0.84,
+      "precision": 0.8261,
+      "youden_j": 0.6
+    },
+    {
+      "cut": 1536.0,
+      "sensitivity": 0.72,
+      "specificity": 0.84,
+      "precision": 0.8182,
+      "youden_j": 0.56
+    },
+    {
+      "cut": 1556.0,
+      "sensitivity": 0.68,
+      "specificity": 0.84,
+      "precision": 0.8095,
+      "youden_j": 0.52
+    },
+    {
+      "cut": 1590.0,
+      "sensitivity": 0.68,
+      "specificity": 0.88,
+      "precision": 0.85,
+      "youden_j": 0.56
+    },
+    {
+      "cut": 1640.0,
+      "sensitivity": 0.68,
+      "specificity": 0.92,
+      "precision": 0.8947,
+      "youden_j": 0.6
+    },
+    {
+      "cut": 1776.0,
+      "sensitivity": 0.68,
+      "specificity": 0.96,
+      "precision": 0.9444,
+      "youden_j": 0.64
+    },
+    {
+      "cut": 1908.0,
+      "sensitivity": 0.68,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.68
+    },
+    {
+      "cut": 1926.0,
+      "sensitivity": 0.64,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.64
+    },
+    {
+      "cut": 2044.0,
+      "sensitivity": 0.6,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.6
+    },
+    {
+      "cut": 2224.0,
+      "sensitivity": 0.56,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.56
+    },
+    {
+      "cut": 2332.0,
+      "sensitivity": 0.52,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.52
+    },
+    {
+      "cut": 2732.0,
+      "sensitivity": 0.48,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.48
+    },
+    {
+      "cut": 2740.0,
+      "sensitivity": 0.44,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.44
+    },
+    {
+      "cut": 2930.0,
+      "sensitivity": 0.4,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.4
+    },
+    {
+      "cut": 3346.0,
+      "sensitivity": 0.36,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.36
+    },
+    {
+      "cut": 3414.0,
+      "sensitivity": 0.32,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.32
+    },
+    {
+      "cut": 3418.0,
+      "sensitivity": 0.28,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.28
+    },
+    {
+      "cut": 3688.0,
+      "sensitivity": 0.24,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.24
+    },
+    {
+      "cut": 3902.0,
+      "sensitivity": 0.2,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.2
+    },
+    {
+      "cut": 3988.0,
+      "sensitivity": 0.16,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.16
+    },
+    {
+      "cut": 4604.0,
+      "sensitivity": 0.12,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.12
+    },
+    {
+      "cut": 5532.0,
+      "sensitivity": 0.08,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.08
+    },
+    {
+      "cut": 5774.0,
+      "sensitivity": 0.04,
+      "specificity": 1.0,
+      "precision": 1.0,
+      "youden_j": 0.04
+    },
+    {
+      "cut": 6628.0,
+      "sensitivity": 0.0,
+      "specificity": 1.0,
+      "precision": 0.0,
+      "youden_j": 0.0
+    }
+  ],
+  "forced_overwrite": false,
+  "record_sha256": "805b4b725ce58941dae867546cdd6f0917b9778ba5ebc157f4b9ebaaa71ecdf2"
+}

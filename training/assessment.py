@@ -262,7 +262,9 @@ def calibrate_thresholds(
     volumes: Sequence[float],
     labels: Sequence[int],
     units: str = "px3",
-    target_sensitivity: float = 0.95,
+    rule: str = "youden",
+    target_sensitivity: Optional[float] = None,
+    sensitivity_rationale: str = "",
     min_slices: int = DEFAULT_MIN_SLICES,
     provenance: str = "",
 ) -> Tuple[Thresholds, Dict]:
@@ -283,11 +285,36 @@ def calibrate_thresholds(
       borderline band, which is referred for human review rather than being
       forced into a binary call.
 
+    THE 0.95 SENSITIVITY DEFAULT IS GONE, DELIBERATELY
+    --------------------------------------------------
+    This function used to default to ``target_sensitivity=0.95``. The protocol
+    withdrew that target on the supervisor's instruction: it had been set
+    without clinical rationale, prevalence or a confidence bound, so the
+    sensitivity achieved is to be estimated and reported rather than asserted
+    in advance. A default left in place would have reinstated it silently on
+    the next call -- which is exactly what nearly happened.
+
+    ``rule`` therefore selects the operating point explicitly:
+
+    * ``"youden"`` (default) maximises Youden's J, sensitivity + specificity
+      - 1. It is symmetric, so it cannot be accused of having been tuned
+      toward either error, and it needs no clinical asymmetry to be declared.
+      Approved for H5 by the supervisor on 17 October 2026.
+    * ``"sensitivity"`` keeps the old screening-asymmetry behaviour, but
+      ``target_sensitivity`` and ``sensitivity_rationale`` both become
+      required: a target without a stated reason is the thing that was
+      withdrawn.
+
     Args:
         volumes: measured fluid volume per case.
         labels: 1 if the case is positive for the condition, else 0.
         units: unit of ``volumes``; stored so a mismatch is caught later.
-        target_sensitivity: minimum sensitivity the negative boundary must hold.
+        rule: "youden" or "sensitivity"; see above.
+        target_sensitivity: required by, and only valid with, the
+            "sensitivity" rule.
+        sensitivity_rationale: the clinical justification for that target.
+            Required with it, because the absence of one is why the old
+            default was withdrawn.
         min_slices: carried through to the resulting Thresholds.
         provenance: free text -- dataset, split, date, who ran it.
 
@@ -296,6 +323,29 @@ def calibrate_thresholds(
         and specificity at each boundary plus the candidate sweep, so the
         choice can be audited rather than taken on trust.
     """
+    if rule not in ("youden", "sensitivity"):
+        raise ValueError(
+            f"rule must be 'youden' or 'sensitivity', got {rule!r}."
+        )
+    if rule == "youden" and target_sensitivity is not None:
+        raise ValueError(
+            "target_sensitivity is meaningless under the Youden rule, which "
+            "weights sensitivity and specificity equally. Pass "
+            "rule='sensitivity' if a target is intended, with its rationale."
+        )
+    if rule == "sensitivity":
+        if target_sensitivity is None:
+            raise ValueError(
+                "rule='sensitivity' requires target_sensitivity. There is no "
+                "default: the previous default of 0.95 was withdrawn for "
+                "having been set without clinical rationale, prevalence or a "
+                "confidence bound."
+            )
+        if not sensitivity_rationale.strip():
+            raise ValueError(
+                "rule='sensitivity' requires sensitivity_rationale. A target "
+                "without a stated reason is precisely what was withdrawn."
+            )
     if len(volumes) != len(labels):
         raise ValueError(
             f"volumes and labels must be the same length, got {len(volumes)} and {len(labels)}"
@@ -329,24 +379,38 @@ def calibrate_thresholds(
             "precision": round(precision, 4),
         })
 
-    # Rule-out boundary: the highest cut that still holds target sensitivity.
-    eligible = [s for s in sweep if s["sensitivity"] >= target_sensitivity]
-    if not eligible:
-        best = max(sweep, key=lambda s: s["sensitivity"])
-        raise ValueError(
-            f"No threshold reaches the target sensitivity of {target_sensitivity:.2f}; "
-            f"the best achievable is {best['sensitivity']:.2f} at cut {best['cut']}. "
-            f"Lower the target or improve the segmentation model."
-        )
-    negative_point = max(eligible, key=lambda s: s["cut"])
+    for entry in sweep:
+        entry["youden_j"] = round(entry["sensitivity"] + entry["specificity"] - 1, 4)
 
-    # Rule-in boundary: among cuts holding the sensitivity target, the one
-    # with the best precision; ties break towards the lower cut so the
-    # borderline band stays as narrow as the data supports.
-    positive_point = max(eligible, key=lambda s: (s["precision"], -s["cut"]))
-
-    negative_max = float(negative_point["cut"])
-    positive_min = float(max(positive_point["cut"], negative_max))
+    if rule == "youden":
+        # The cut maximising sensitivity + specificity - 1. Ties break towards
+        # the LOWER cut, which is the more sensitive of two equally good
+        # operating points -- stated here so the tie rule is not silently
+        # decided by whatever order the candidates happen to arrive in.
+        chosen = max(sweep, key=lambda s_: (s_["youden_j"], -s_["cut"]))
+        negative_point = positive_point = chosen
+        # A single cut, so there is no borderline band: every case is called
+        # either way. The band exists for the screening rule, where the gap
+        # between rule-out and rule-in is referred for human review.
+        negative_max = positive_min = float(chosen["cut"])
+    else:
+        # Rule-out boundary: the highest cut that still holds the target.
+        eligible = [s_ for s_ in sweep if s_["sensitivity"] >= target_sensitivity]
+        if not eligible:
+            best = max(sweep, key=lambda s_: s_["sensitivity"])
+            raise ValueError(
+                f"No threshold reaches the target sensitivity of "
+                f"{target_sensitivity:.2f}; the best achievable is "
+                f"{best['sensitivity']:.2f} at cut {best['cut']}. Lower the "
+                f"target or improve the segmentation model."
+            )
+        negative_point = max(eligible, key=lambda s_: s_["cut"])
+        # Rule-in boundary: among cuts holding the target, the one with the
+        # best precision; ties break towards the lower cut so the borderline
+        # band stays as narrow as the data supports.
+        positive_point = max(eligible, key=lambda s_: (s_["precision"], -s_["cut"]))
+        negative_max = float(negative_point["cut"])
+        positive_min = float(max(positive_point["cut"], negative_max))
 
     thresholds = Thresholds(
         negative_max=negative_max,
@@ -361,7 +425,10 @@ def calibrate_thresholds(
         "n_cases": len(volumes),
         "n_positive": len(positives),
         "n_negative": len(negatives),
+        "rule": rule,
         "target_sensitivity": target_sensitivity,
+        "sensitivity_rationale": sensitivity_rationale or None,
+        "youden_j_at_chosen_cut": negative_point.get("youden_j"),
         "negative_boundary": negative_point,
         "positive_boundary": positive_point,
         "borderline_band": [negative_max, positive_min],
