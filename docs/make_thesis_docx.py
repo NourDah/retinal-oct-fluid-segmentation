@@ -206,6 +206,82 @@ def render(text: str) -> str:
     return "".join(out)
 
 
+def render_doc_xml(xml: str) -> str:
+    """Render a Claude Docs export, reusing the same formatting helpers.
+
+    The chapters are authored in a doc so the supervisor can read and comment
+    on them; this turns that doc into the .docx the faculty requires. Two
+    conversions happen here and nowhere else: the doc's heading levels become
+    the manual's heading hierarchy, and a chapter heading starts a new page.
+
+    The doc's own h1 is its title, which the title page replaces, so it is
+    skipped. h2 is a chapter, h3 a section (1-1-), h4 a subsection (1-1-1-).
+    """
+    import re as _re
+    from xml.sax.saxutils import unescape as _unescape
+
+    def text_of(chunk: str) -> str:
+        """Inline content with the doc's own markup turned into ours."""
+        out = []
+        for m in _re.finditer(r"<text\b[^>]*>(.*?)</text>|<date\b[^>]*value='([^']*)'[^>]*/>"
+                               r"|<mention\b[^>]*name='([^']*)'[^>]*/>", chunk, _re.S):
+            body, date_value, mention = m.groups()
+            if date_value:
+                out.append(date_value)
+                continue
+            if mention:
+                out.append(mention)
+                continue
+            inner = body
+            # The doc nests formatting INSIDE the text element.
+            for tag, mark in (("bold", "**"), ("italic", "*"), ("code", "`")):
+                wrap = _re.match(rf"\s*<{tag}\b[^>]*>(.*)</{tag}>\s*$", inner, _re.S)
+                if wrap:
+                    inner = mark + _re.sub(r"<[^>]+>", "", wrap.group(1)) + mark
+                    break
+            else:
+                inner = _re.sub(r"<[^>]+>", "", inner)
+            out.append(_unescape(inner))
+        return "".join(out)
+
+    body_xml = _re.search(r"<doc\b[^>]*>(.*)</doc>", xml, _re.S).group(1)
+    blocks, first_body = [], True
+    chapters = 0
+    for match in _re.finditer(
+            r"<(paragraph|table|list|blockquote)\b[^>]*>.*?</\1>", body_xml, _re.S):
+        chunk, tag = match.group(0), match.group(1)
+        level = _re.search(r"heading='(\d)'", chunk)
+        if tag == "paragraph" and level:
+            depth = int(level.group(1))
+            if depth == 1:
+                continue                      # the doc's title; the title page replaces it
+            label = text_of(chunk)
+            is_chapter = depth == 2
+            if is_chapter:
+                chapters += 1
+            blocks.append(heading(label, min(depth - 1, 2),
+                                   page_break=is_chapter and chapters > 1))
+            first_body = True
+        elif tag == "paragraph":
+            blocks.append(body(text_of(chunk), first=first_body))
+            first_body = False
+        elif tag == "blockquote":
+            for para in _re.findall(r"<paragraph\b[^>]*>.*?</paragraph>", chunk, _re.S):
+                blocks.append(quote(text_of(para)))
+        elif tag == "list":
+            numbered = "kind='ordered'" in chunk
+            for item in _re.findall(r"<listItem\b[^>]*>.*?</listItem>", chunk, _re.S):
+                blocks.append(bullet(text_of(item), numbered=numbered))
+        elif tag == "table":
+            rows = []
+            for row in _re.findall(r"<row\b[^>]*>.*?</row>", chunk, _re.S):
+                rows.append([text_of(cell) for cell in
+                              _re.findall(r"<cell\b[^>]*>.*?</cell>", row, _re.S)])
+            if rows:
+                blocks.append(table(rows))
+    return "".join(blocks)
+
+
 def footer_part() -> str:
     """Page number, bottom-centre, as the manual requires."""
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
@@ -226,10 +302,22 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     ap.add_argument("--chapters", nargs="*", default=None,
                     help="Chapter numbers to include; default all found.")
+    ap.add_argument("--doc", type=Path, default=None,
+                    help="A saved Claude Docs read of the chapters, rendered "
+                         "instead of the local markdown sources.")
     ap.add_argument("--shell", type=Path,
                     default=Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Segmentation Thesis Protocol.docx"),
                     help="A valid .docx whose styles, numbering and theme are reused.")
     args = ap.parse_args()
+
+    if args.doc is not None:
+        import json as _json
+        payload = _json.loads(args.doc.read_text(encoding="utf-8"))
+        xml = payload["data"]["xml"] if "data" in payload else payload["xml"]
+        blocks = [render_doc_xml(xml)]
+        files = [args.doc]
+        words = len(re.sub(r"<[^>]+>", " ", xml).split())
+        return finish(args, blocks, files, words)
 
     files = sorted(args.src.glob("ch*.md"))
     if args.chapters:
@@ -244,6 +332,10 @@ def main() -> int:
         words += len(re.sub(r"[#>|*`\[\]-]", " ", text).split())
         blocks.append(render(text))
 
+    return finish(args, blocks, files, words)
+
+
+def finish(args, blocks, files, words) -> int:
     document = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                 '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
                 'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
