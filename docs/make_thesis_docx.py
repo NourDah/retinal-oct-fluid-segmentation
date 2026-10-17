@@ -50,7 +50,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape
 
 SOURCE_DIR = Path("docs/thesis")
-OUT = Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Thesis - chapters I-III.docx")
+OUT = Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Thesis - full draft.docx")
 
 # A4 = 11906 x 16838 twentieths of a point; 2.54 cm = 1440.
 PAGE = ('<w:pgSz w:w="11906" w:h="16838"/>'
@@ -305,6 +305,12 @@ def main() -> int:
     ap.add_argument("--doc", type=Path, default=None,
                     help="A saved Claude Docs read of the chapters, rendered "
                          "instead of the local markdown sources.")
+    ap.add_argument("--export", type=Path, default=None,
+                    help="A Markdown export of the Claude Doc, rendered whole. "
+                         "Preferred over --doc: a plain read of the doc is "
+                         "paginated and silently truncates a document this "
+                         "long, which once produced a Word file missing the "
+                         "end of Chapter IV and the whole of Chapter V.")
     ap.add_argument("--references", type=Path, default=None,
                     help="A generated reference list to append as a final "
                          "section. Produced by scripts/make_references.py from "
@@ -315,6 +321,14 @@ def main() -> int:
                     default=Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Segmentation Thesis Protocol.docx"),
                     help="A valid .docx whose styles, numbering and theme are reused.")
     args = ap.parse_args()
+
+    if args.export is not None:
+        text = normalise_export(args.export.read_text(encoding="utf-8"))
+        blocks = [render(text)]
+        files = [args.export]
+        words = len(re.sub(r"[#>|*`\[\]-]", " ", text).split())
+        words += _append_references(args, blocks, files)
+        return finish(args, blocks, files, words)
 
     if args.doc is not None:
         import json as _json
@@ -341,6 +355,50 @@ def main() -> int:
 
     words += _append_references(args, blocks, files)
     return finish(args, blocks, files, words)
+
+
+def normalise_export(text: str) -> str:
+    """Docs-export Markdown into the dialect `render` reads.
+
+    Three differences, all mechanical. The export nests every heading one
+    level deeper than the chapter sources do, because the whole thesis sits
+    beneath a single document title. It escapes brackets and a few other
+    characters as HTML entities. And a figure is a plain sentence ending
+    "-- insert figures/NAME.svg", which `render` would set as body text
+    rather than as a bordered placeholder with its caption beneath.
+
+    Why this path exists at all: reading the doc through the ordinary read is
+    paginated, and a document this long comes back marked incomplete. Rendering
+    from one of those reads produced a Word file that ended in the middle of
+    Chapter IV, with Chapter V missing entirely and nothing in the output
+    saying so.
+    """
+    text = (text.replace("&#91;", "[").replace("&#93;", "]")
+            .replace("&amp;", "&")
+            .replace(chr(92) + "[", "[").replace(chr(92) + "]", "]"))
+
+    heading = re.compile(r"^(#{2,6}) ")
+    byline = re.compile(r"^\w{3} \d{1,2}, \d{4} . @")
+    figure = re.compile(r"^(Figure [\d-]+\.\s*.+?)\s*[\u2014\u2013-]+\s*"
+                        r"insert (?:figures/)?(\S+\.svg)\s*$")
+
+    out: list[str] = []
+    seen_title = False
+    for line in text.split(chr(10)):
+        # The document title and the Docs byline are chrome, not thesis text:
+        # the title page itself is the first thing in the front matter.
+        if not seen_title and line.startswith("# "):
+            seen_title = True
+            continue
+        if byline.match(line.strip()):
+            continue
+        if heading.match(line):
+            line = line[1:]                      # one level shallower
+        found = figure.match(line)
+        if found:
+            line = f"[FIG {found.group(2)} | {found.group(1).strip()}]"
+        out.append(line)
+    return chr(10).join(out)
 
 
 def _append_references(args, blocks, files) -> int:
