@@ -76,11 +76,23 @@ The faculty's own wording, as the model thesis reproduces it.
 
 ### Page iii — Acknowledgments
 
-&#91; TO BE WRITTEN BY THE AUTHOR. This page is yours and should not be drafted for you. The supervisor, readers and reviewer are the conventional first mentions; the Duke and Noor cohort authors are worth naming, since the study would not exist without their having published their data. \]
+*\[ Draft. The names in brackets are to be filled, and the closing paragraph replaced with your own. \]*
+
+This thesis owes its shape to my supervisor, \[ NAME \], whose insistence that the protocol be frozen before any experiment ran is the reason its results can be defended at all. The decisions that mattered most here were not mine. To raise the epoch budget rather than let an arbitrary cap decide an outcome. To rerun ninety fits, at considerable cost in time, once the primary endpoint proved to depend on the evaluation batch size. To select the clinical threshold by a rule that could not be accused of having been tuned toward either kind of error. To document a literature search rather than assert a gap, which cost this review one of its claims and left the rest stronger. Each of those corrections made the work harder and better, in that order.
+
+I thank \[ NAME \] and \[ NAME \] for serving as reader and reviewer, and for the time that reading a thesis of this length properly demands.
+
+This study could not have been carried out at all without two groups of researchers who published their data for other people to use. Chiu, Allingham, Mettu, Cousins, Izatt and Farsiu released the Duke diabetic macular oedema cohort together with two independent graders' annotations — which is the only reason the agreement achievable on this task could be measured here rather than assumed. Rasti, Rabbani, Mehridehnavi and Hajizadeh released the Noor Eye Hospital cohort, which this study has repurposed for a question its authors did not set. Neither group gained anything by making their work reusable, and that willingness is the quiet condition on which research of this kind depends.
+
+I thank the Faculty of Economics and Business Administration at the Lebanese University for a programme in which a management information systems thesis could be a measurement study, and for a structure of supervision that caught three errors no output of mine would have revealed.
+
+&#91; Closing paragraph — family, friends, anyone who carried the parts of this year that do not appear in any chapter. This one should be yours. \]
 
 ### Page iv — Dedication
 
-&#91; TO BE WRITTEN BY THE AUTHOR. \]
+*\[ Draft, and a placeholder only: a dedication written by somebody else is not a dedication. Replace it. \]*
+
+> To my family, who carried the parts of this year that appear in none of these chapters.
 
 ### Page v — Title page, short form
 
@@ -94,7 +106,7 @@ The faculty's own wording, as the model thesis reproduces it.
 
 Generated from the chapter headings, with dotted leaders and page numbers, listing the front matter in roman numerals and the chapters and appendices in arabic. The model thesis runs its contents across six pages and includes the appendices down to their sub-items.
 
-It carries **no separate list of tables or list of figures**. The model thesis has neither, and the contents page covers both, so the two pages I had budgeted for them are not needed — though this document has 17 tables and 8 figures against her smaller count, so they remain worth adding if the committee expects them.
+It carries **no separate list of tables or list of figures**. The model thesis has neither, and the contents page covers both, so the two pages I had budgeted for them are not needed — though this document has 21 tables and 9 figures against her smaller count, so they remain worth adding if the committee expects them.
 
 ### Abstract, résumé and keywords
 
