@@ -134,7 +134,7 @@ LEDGER: list[dict] = [
         "task": "classification (CNV, DME, drusen, normal)",
         "architecture": "ImageNet-pretrained **Inception-v3**, transfer learning",
         "metrics": "96.6% accuracy, 97.8% sensitivity, 97.4% specificity, AUC 99.9%",
-        "claim": "unsupported",
+        "claim": "corrected",
         "review_says": ("transfer learning via fine-tuned **VGG16** models achieving "
                          ">96% accuracy"),
         "notes": ("The architecture is wrong. Kermany et al. used Inception-v3 pretrained "
@@ -144,8 +144,7 @@ LEDGER: list[dict] = [
                    "correct (96.6%). The same error is repeated in the summary table, "
                    "which lists 'VGG16 / Custom CNN' for this row. Page range should carry "
                    "the .e9 extent."),
-        "action": ("Replace 'VGG16' with 'Inception-v3' in section 2.2 AND in the summary "
-                    "table row 'Standard CNNs'."),
+        "action": "Done, and verified against the rendered thesis on 18 October 2026. The architecture is named as Inception-v3 in three places -- the body of 2-4-1, the Kermany row of Table 2-4, and entry P022 of the screening table -- and the string VGG16 appears nowhere in the document.",
     },
     {
         "key": "Bogunovic2019",
@@ -174,10 +173,7 @@ LEDGER: list[dict] = [
                    "cell is unsupported. It also reports robustness to speckle, the "
                    "opposite of what a 'vendor dependency / speckle sensitivity' framing "
                    "implies."),
-        "action": ("Delete 'high VRAM footprint' from the summary-table 'Major Limitation' "
-                    "cell for the Segmentation Models row, or move it to the gap analysis "
-                    "where it is this thesis's own observation and not attributed to any "
-                    "cited paper."),
+        "action": "Done, and verified against the rendered thesis on 18 October 2026. The summary-table cell now records that the paper makes no statement about memory or VRAM, and 2-4-3 says so explicitly, attributing the earlier memory claim to this review rather than to the paper.",
     },
     {
         "key": "Venhuizen2018",
@@ -241,13 +237,7 @@ LEDGER: list[dict] = [
                    "retinal fluid segmentation in optical coherence tomography images "
                    "using a cascade of ENets', bioRxiv 10.1101/2021.09.24.461713 -- a "
                    "preprint, not a peer-reviewed article."),
-        "action": ("REMOVE this reference. If the ENet-cascade content is wanted, cite "
-                    "Loizillon et al. (2021) and label it a preprint; a narrative review "
-                    "may cite a preprint, but it must say so. Otherwise replace with a "
-                    "peer-reviewed multi-class fluid segmentation paper -- e.g. Rasti et "
-                    "al. (2023), RetiFluidNet, IEEE TMI 42(5), 1413-1423, "
-                    "10.1109/TMI.2022.3228285, which is genuinely by this group and "
-                    "genuinely on this topic."),
+        "action": "Done -- removed. The reference appears nowhere in the thesis; the sentence that cited it was rewritten around Rasti et al. (2023), which exists and is verified. Both verdicts stay unsupported: removing a reference that does not exist does not make it exist. Verified 18 October 2026.",
     },
     {
         "key": "Cao2022",
@@ -440,8 +430,7 @@ LEDGER: list[dict] = [
                    "supported directly: every model performed better on preprocessed "
                    "than on original data. The OctNET naming collision with Sunija et "
                    "al. (2021) stands and is worth disambiguating if the name is kept."),
-        "action": ("Bibliographic fields already corrected. Optionally disambiguate "
-                    "the OCTNet name from Sunija et al. (2021)."),
+        "action": "Done. Bibliographic fields corrected, and the disambiguation proved unnecessary: the name OCTNet is not used anywhere in the thesis, so there is nothing to confuse with Sunija et al. (2021). Verified 18 October 2026.",
     },
     {
         "key": "Memis2025",
@@ -501,9 +490,7 @@ LEDGER: list[dict] = [
                    "this reference list. It is the nearest published work to what Phase "
                    "1 measures, although it is a FLOP count for a classifier rather than "
                    "a memory measurement for a segmentation model."),
-        "action": ("Bibliographic fields already corrected. Consider citing the 26.8% "
-                    "GFLOPs figure in the gap analysis as the nearest prior work on the "
-                    "resource axis -- the author's call, as the gap analysis is theirs."),
+        "action": "Done. Bibliographic fields corrected, and the 26.8% GFLOPs figure is cited in Table 2-4 and discussed in 4-8-2 as the nearest prior work on the resource axis. Verified 18 October 2026.",
     },
     {
         "key": "Isensee2021",

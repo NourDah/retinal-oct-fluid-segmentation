@@ -106,7 +106,83 @@ I thank the Faculty of Economics and Business Administration at the Lebanese Uni
 
 Generated from the chapter headings, with dotted leaders and page numbers, listing the front matter in roman numerals and the chapters and appendices in arabic. The model thesis runs its contents across six pages and includes the appendices down to their sub-items.
 
-It carries **no separate list of tables or list of figures**. The model thesis has neither, and the contents page covers both, so the two pages I had budgeted for them are not needed — though this document has 21 tables and 9 figures against her smaller count, so they remain worth adding if the committee expects them.
+The model thesis carries **no separate list of tables or list of figures**, and its contents page covers both. This document carries 21 tables and 9 figures against her smaller count, so both lists are included here on the supervisor's instruction. They follow the contents page.
+
+### List of tables
+
+Page numbers are inserted at typesetting, from Word's caption index rather than by hand, so that a table moved during final layout cannot leave a stale entry behind.
+
+Table 2-1. The six database queries, and what each returned.
+
+Table 2-2. Screening summary: the principal sources retained.
+
+Table 2-3. Segmentation and pipeline literature.
+
+Table 2-4. Classification literature, and the saturation it shows.
+
+Table 2-5. The four gaps, and the research questions that address them.
+
+Table 3-1. The stage gates in detail: each stage, its gate criterion, and the failure it blocks.
+
+Table 3-2. The two cohorts, and the role each can play.
+
+Table 3-3. The three arms, and what each one tests.
+
+Table 4-1. Engineering completion checks on the ninety-fit sweep.
+
+Table 4-2. Fits discarded under the protocol's invalidation list, and what each discard cost.
+
+Table 4-3. Pooled per-patient intraretinal fluid Dice, by arm.
+
+Table 4-4. Paired comparisons between arms, with percentile and BCa intervals.
+
+Table 4-5. Seed variability within each arm.
+
+Table 4-6. The instrument repeat: five identical fits per arm, interleaved.
+
+Table 4-7. The accuracy–resource frontier.
+
+Table 4-8. Leakage: the same weights scored under both splitting protocols.
+
+Table 4-9. Peak single-B-scan fluid area by class, calibration half.
+
+Table 4-10. The held-out result, read once.
+
+Table 4-11. Measured disease severity in the two validation halves.
+
+Table 4-12. Exploratory calibration-set sensitivity analysis.
+
+Table 4-13. Summary of hypothesis outcomes.
+
+Table A-1. The frozen parameters.
+
+Table B-1. Amendment 1: the epoch budget before and after.
+
+Table C-1. Verification verdict counts.
+
+Table C-2. Entries requiring correction, withdrawal or action.
+
+### List of figures
+
+All nine figures are vector drawings generated from the result files by a single script, so a re-analysis regenerates them rather than leaving a figure disagreeing with the table beside it.
+
+Figure 3-1. Data lineage: from the two source archives to the reported endpoints.
+
+Figure 3-2. The stage gates, and what each one blocks.
+
+Figure 3-3. Lesion burden across the ten Duke patients, spanning a twenty-fold range.
+
+Figure 3-4. The one variable H1 changes: the input window of the 2.5D arm.
+
+Figure 3-5. Nested leave-one-patient-out, and the leak it closes.
+
+Figure 4-1. Per-patient paired differences for H1, with every paired interval.
+
+Figure 4-2. The accuracy–resource frontier.
+
+Figure 4-3. The same ten sets of weights scored under both splitting protocols.
+
+Figure 4-4. The calibration-half trade-off between sensitivity and specificity.
 
 ### Abstract, résumé and keywords
 
@@ -241,6 +317,8 @@ The search was executed on 17 October 2026 and is recorded in full — every que
 
 **Design.** Six queries, each aimed at a specific claim this chapter makes rather than at the field as a whole. This is a structured search in support of stated claims, not a systematic review, and that distinction governs what its results are allowed to support.
 
+**Table 2-1. The six database queries, and what each returned.**
+
 | Query | Target | Europe PMC | PubMed | Screened |
 | --- | --- | --- | --- | --- |
 | Q1 | Fluid segmentation in OCT | 237 | 232 | No |
@@ -266,11 +344,13 @@ These criteria describe the corpus as it stands and can be verified against the 
 
 **Conditionally included, and labelled.** Preprints are admissible in a narrative review but are identified as preprints wherever cited, because a preprint has not been refereed and a reader is entitled to know. One reference in the corpus is a preprint and says so.
 
-**Verification, applied to every retained reference.** Authors, title, year, venue, volume, pages and identifier were each checked against the primary publication or the registration agency's own record rather than against a search result. Bibliographic correctness and the correctness of what the review claims about a paper were recorded separately, because they fail separately: a citation can be bibliographically perfect and attached to a claim the paper does not make. The ledger holds 49 references. Of these, 41 were bibliographically verified as first written and 7 required correction; one could not be located in any form and was removed, as §2-4-3 describes, leaving 48 retained. Of the content claims assessed, 3 required correction and 2 were found unsupported and withdrawn. Seven references were added on 17 October 2026 from the search recorded in §2-1-1, and appear as P036 to P042 below; one of them obliged this chapter to narrow a gap claim, which §2-5 states and explains.
+**Verification, applied to every retained reference.** Authors, title, year, venue, volume, pages and identifier were each checked against the primary publication or the registration agency's own record rather than against a search result. Bibliographic correctness and the correctness of what the review claims about a paper were recorded separately, because they fail separately: a citation can be bibliographically perfect and attached to a claim the paper does not make. The ledger holds 49 references. Of these, 41 were bibliographically verified as first written and 7 required correction; one could not be located in any form and was removed, as §2-4-3 describes, leaving 48 retained. Of the content claims assessed, 3 required correction and 2 were found unsupported and withdrawn. Seven references were added on 17 October 2026 from the search recorded in §2-1-1, and appear as P036 to P042 below; one of them obliged this chapter to narrow a gap claim, which §2-5 states and explains. Appendix C carries the verdict counts and every entry that required a correction, a withdrawal or an outstanding action; the complete ledger, with its verification note for each of the 49 entries, is retained electronically.
 
 ### 2-1-3- Screening summary table
 
 The table summarises the principal sources marked Keep after screening. Complete bibliographic entries appear in the References section.
+
+**Table 2-2. Screening summary: the principal sources retained.**
 
 | ID | Authors (year) | Theme | Relevance | Use in thesis |
 | --- | --- | --- | --- | --- |
@@ -453,7 +533,7 @@ Infrastructure for reproducible medical imaging workflows has matured in paralle
 
 #### 2-4-5- Summary of the architectural literature
 
-**Table 2-1. Segmentation and pipeline literature.** Every field is taken from the verification ledger, where it was recorded against the primary publication rather than an abstract or a secondary source.
+**Table 2-3. Segmentation and pipeline literature.** Every field is taken from the verification ledger, where it was recorded against the primary publication rather than an abstract or a secondary source.
 
 | Study | Method | Data and device | Reported | Principal limitation for this study |
 | --- | --- | --- | --- | --- |
@@ -467,7 +547,7 @@ Infrastructure for reproducible medical imaging workflows has matured in paralle
 | Rasti et al. (2023) | Self-adaptive, multi-attention convolutional network | Public fluid benchmarks including RETOUCH | Dice and related segmentation measures | Resource cost not reported |
 | De Fauw et al. (2018) | Two stage: 3D segmentation network then 3D classification network | Moorfields cohort, Topcon 3D OCT, with a Spectralis transfer set | Referral accuracy matching retina specialists | Three-dimensional cost; the decision is learned, not a stated rule |
 
-**Table 2-2. Classification literature, and the saturation it shows.** The accuracies below are the reason this study measures fluid rather than predicting a label.
+**Table 2-4. Classification literature, and the saturation it shows.** The accuracies below are the reason this study measures fluid rather than predicting a label.
 
 | Study | Method | Data | Reported accuracy |
 | --- | --- | --- | --- |
@@ -542,6 +622,8 @@ The last of those provisions was not foresight. It was added only after the endp
 
 Four gaps emerge from the review, and they map onto the research questions.
 
+**Table 2-5. The four gaps, and the research questions that address them.**
+
 | Gap | What the literature does | What is missing | Addressed by |
 | --- | --- | --- | --- |
 | Quantification | Classification saturated above 99%; segmentation reports Dice; one study publishes a calibrated fluid-volume threshold with its sensitivity and specificity | A calibration confirmed on data held apart from the data that chose it, and reported alongside the resource cost of the model producing it | RQ4 / H5 |
@@ -569,7 +651,7 @@ Figure 3-1. Data lineage: from the two source archives to the reported endpoints
 
 #### 3-2-1- A frozen protocol, and why
 
-The design commitment that governs everything else is that the protocol was frozen before any experiment ran. A document of some twelve thousand words fixes the hypotheses and their wording, the endpoints and how they are aggregated, the splitting scheme, the loss, the model-selection rule, the image and batch sizes, the seeds, the statistical plan, and an explicit list of circumstances that would require a result to be discarded rather than reported. It was signed off by the supervisor on 12 October 2026, and from that point nothing in it changed silently.
+The design commitment that governs everything else is that the protocol was frozen before any experiment ran. A document of some twelve thousand words fixes the hypotheses and their wording, the endpoints and how they are aggregated, the splitting scheme, the loss, the model-selection rule, the image and batch sizes, the seeds, the statistical plan, and an explicit list of circumstances that would require a result to be discarded rather than reported. It was signed off by the supervisor on 12 October 2026, and from that point nothing in it changed silently. Appendix A reproduces its frozen parameters and its rules; the complete document is retained electronically rather than printed here, and this chapter carries only what a reader needs to follow the argument.
 
 The reason is the one the reproducibility literature gives (Gundersen & Kjensmo, 2018; Kapoor & Narayanan, 2023). Once a result is visible, no choice of endpoint, threshold, split or selection rule made afterwards can be shown to be independent of it, and a choice that cannot be shown independent cannot be defended. Freezing converts those choices from opinions into commitments.
 
@@ -578,6 +660,8 @@ The reason is the one the reproducibility literature gives (Gundersen & Kjensmo,
 The work proceeded through gates, each closing before the next stage began, and each blocking one specific way the result could have been wrong without anyone noticing.
 
 Figure 3-2. The stage gates, and what each one blocks. A gate passed after the stage it guards is not a gate. — insert figures/fig-governance.svg
+
+**Table 3-1. The stage gates in detail: each stage, its gate criterion, and the failure it blocks.**
 
 | Stage | Gate | What it blocks |
 | --- | --- | --- |
@@ -592,7 +676,7 @@ Figure 3-2. The stage gates, and what each one blocks. A gate passed after the s
 
 A frozen protocol must still be able to change when it is wrong, and the mechanism matters. Two kinds of change are distinguished, and both are dated and recorded with the superseded text preserved.
 
-An **amendment** changes what the study will do and requires the supervisor's authority. One was made. On 13 October 2026, after a convergence diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, the epoch budget was raised from a maximum of 40 with patience 8 and a minimum of 15, to a maximum of 100 with patience 15 and a minimum of 20. The same amendment resolved three internal inconsistencies: a learning rate given as 1e-4 in one section and 1e-3 in another, the phase to which H5 belonged, and a stale entry in the application mapping. The amendment was necessary rather than cautious: under the corrected implementation one arm selected epoch 42 and another epoch 54, neither of which the old cap could have reached.
+An **amendment** changes what the study will do and requires the supervisor's authority. One was made. On 13 October 2026, after a convergence diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, the epoch budget was raised from a maximum of 40 with patience 8 and a minimum of 15, to a maximum of 100 with patience 15 and a minimum of 20. The same amendment resolved three internal inconsistencies: a learning rate given as 1e-4 in one section and 1e-3 in another, the phase to which H5 belonged, and a stale entry in the application mapping. The amendment was necessary rather than cautious: under the corrected implementation one arm selected epoch 42 and another epoch 54, neither of which the old cap could have reached. Appendix B records that amendment in full — the authority it was made under, the state of the experiments when it was made, the three inconsistencies it resolved, the divergences found while implementing it, and the explicit list of what it did not change — together with the factual corrections, which carry no supervisory authority but are dated and preserve the superseded wording.
 
 A **factual correction** changes a statement about what was measured and leaves the design untouched. Two were made, both concerning peak memory, and both are recorded with the original wording intact.
 
@@ -609,6 +693,8 @@ The third was the endpoint defect described in §2-6-1: a mean of per-batch scor
 ### 3-3- Data
 
 #### 3-3-1- Two cohorts, two roles
+
+**Table 3-2. The two cohorts, and the role each can play.**
 
 |  | Duke / Chiu (2015) | Noor Eye Hospital |
 | --- | --- | --- |
@@ -678,6 +764,8 @@ The application names a clinical condition, and until the H5 threshold is calibr
 Both arms are U-Nets with ImageNet-pretrained residual encoders, identical but for what the encoder receives. The 2D arm takes a single B-scan. The 2.5D arm takes a window of 2K+1 = 7 contiguous B-scans stacked as channels and is supervised only on the annotated centre slice, with the window clamped at volume boundaries so that no window crosses from one patient's volume into another's.
 
 Figure 3-4. The one variable H1 changes: the 2.5D arm receives seven contiguous B-scans as input channels and is supervised on the centre slice alone. — insert figures/fig-25d-input.svg
+
+**Table 3-3. The three arms, and what each one tests.**
 
 | Arm | Mode | Encoder | Tests |
 | --- | --- | --- | --- |
@@ -786,6 +874,8 @@ Four reading rules were fixed before any result existed, and they are restated h
 
 The experiment is ninety fits: three arms by three seeds by ten folds, each in its own process, 24.0 hours of continuous compute. Every arm passed every structural check before any accuracy figure was read.
 
+**Table 4-1. Engineering completion checks on the ninety-fit sweep.**
+
 | Check | Result |
 | --- | --- |
 | Fits completed | 90 of 90, none failed |
@@ -802,6 +892,8 @@ Two figures from this table are worth drawing out. No run reached the epoch cap,
 #### 4-2-1- What was discarded, and why
 
 The protocol's invalidation list was applied rather than merely declared, and the discards are part of the result.
+
+**Table 4-2. Fits discarded under the protocol's invalidation list, and what each discard cost.**
 
 | Discarded | Reason | Cost |
 | --- | --- | --- |
@@ -824,6 +916,8 @@ The instrument repeat adds a fourth confirmation: five repeats of one identical 
 
 Pooled volumetric intraretinal fluid Dice per patient, averaged across the three seeds, with the paired difference in the final column.
 
+**Table 4-3. Pooled per-patient intraretinal fluid Dice, by arm.**
+
 | Patient | 2D R-18 | 2.5D R-18 | 2D R-50 | 2.5D − 2D |
 | --- | --- | --- | --- | --- |
 | Subject\_01 | 0.7531 | 0.7840 | 0.7788 | +0.0309 |
@@ -842,6 +936,8 @@ The spread across patients is the first thing to notice: from 0.33 to 0.75 in th
 
 #### 4-3-2- The paired comparison
 
+**Table 4-4. Paired comparisons between arms, with percentile and BCa intervals.**
+
 | Comparison | Mean difference | 95% percentile CI | 95% BCa CI | Favours | SD |
 | --- | --- | --- | --- | --- | --- |
 | 2D − 2.5D | +0.0125 | \[−0.0326, +0.0661\] | \[−0.0260, +0.0812\] | 2D in 5 of 10 | 0.0844 |
@@ -857,6 +953,8 @@ Figure 4-1. Per-patient paired differences for H1, which split five to five, wit
 #### 4-3-3- Seed variability dwarfs the architectural effect
 
 This is the most consequential observation in the chapter, and it was predicted before the experiments ran.
+
+**Table 4-5. Seed variability within each arm.**
 
 | Arm | Median seed spread | Largest seed spread |
 | --- | --- | --- |
@@ -886,6 +984,8 @@ That second effect produced a spurious result which is worth recording as a caut
 
 The supervisor therefore authorised an instrument repeat: five repeats of one identical fit per arm, **interleaved** A–B–C rather than arm by arm, so that each arm is measured across the same thermal range and arm order cannot become part of the result.
 
+**Table 4-6. The instrument repeat: five identical fits per arm, interleaved.**
+
 | Arm | Peak resident memory, median (range) | Per-epoch cost, median (range) |
 | --- | --- | --- |
 | A — 2D R-18 | 997.7 MB (995.7 – 1001.4) | 15.52 s (15.39 – 16.92) |
@@ -914,6 +1014,8 @@ ResNet-50 costs +122% per epoch over 2D ResNet-18, consistent with its depth.
 
 #### 4-4-4- The frontier
 
+**Table 4-7. The accuracy–resource frontier.**
+
 | Arm | Per-patient Dice | Peak memory | Per-epoch cost |
 | --- | --- | --- | --- |
 | A — 2D R-18 | 0.5927 | 997.7 MB | 15.52 s |
@@ -941,6 +1043,8 @@ One observation does generalise, and it is the infeasibility of the three-dimens
 #### 4-6-1- Result
 
 Ten held-out patients, each with a leaky evaluation set drawn from the eight training patients' slices and a clean set that is the held-out patient itself, both scored from the same selected checkpoint.
+
+**Table 4-8. Leakage: the same weights scored under both splitting protocols.**
 
 | Statistic | Estimate | 95% CI |
 | --- | --- | --- |
@@ -987,6 +1091,8 @@ All 2,689 B-scans of the 100 in-scope volumes were measured in a single blind pa
 
 #### 4-7-3- Calibration, on the calibration half alone
 
+**Table 4-9. Peak single-B-scan fluid area by class, calibration half.**
+
 |  | Median peak area | Range |
 | --- | --- | --- |
 | Oedema (n = 25) | 2732 px² | 386 – 6628 |
@@ -999,6 +1105,8 @@ The threshold, the rule, the calibration set's identifiers, the model checkpoint
 Figure 4-4. The calibration-half trade-off between sensitivity and specificity. The Youden cut falls exactly at the top of the control range, which buys perfect specificity and leaves no margin once the held-out cases prove milder. — insert figures/fig-h5-calibration.svg
 
 #### 4-7-4- The held-out result, read once
+
+**Table 4-10. The held-out result, read once.**
 
 |  | Estimate | 95% CI |
 | --- | --- | --- |
@@ -1024,6 +1132,8 @@ Had the threshold been calibrated and reported on the same volumes — the error
 
 The two halves are not equally diseased as measured, and this must be reported rather than absorbed into the optimism figure.
 
+**Table 4-11. Measured disease severity in the two validation halves.**
+
 |  | Calibration | Held out |
 | --- | --- | --- |
 | Oedema, median peak area | 2732 px² | 1858 px² |
@@ -1040,6 +1150,8 @@ The frozen split was stratified by class alone, so it could not balance severity
 The locked Youden threshold is the only confirmatory rule in H5. No alternative threshold has been evaluated on the held-out cohort, and none will be: that cohort has had the single reading the protocol allows, and selecting an operating point against the data meant to judge it is the error the split exists to prevent.
 
 What can be asked without spending data is narrower. On the calibration half alone, where fitting was always permitted, what does the trade-off look like at operating points other than Youden's? The table below answers that and nothing else. It is an exploratory calibration-set sensitivity analysis, included on the supervisor's direction of 17 October 2026, and it is not a result.
+
+**Table 4-12. Exploratory calibration-set sensitivity analysis.** Calibration performance only; not an H5 result.
 
 | Operating point | Cut (px²) | Sensitivity | Specificity | Precision | Youden's J |
 | --- | --- | --- | --- | --- | --- |
@@ -1063,6 +1175,8 @@ The measurement is in pixel units because the cohort's physical voxel spacing co
 ### 4-8- Discussion
 
 #### 4-8-1- Summary of outcomes
+
+**Table 4-13. Summary of hypothesis outcomes.**
 
 |  | Hypothesis | Outcome | Evidence |
 | --- | --- | --- | --- |

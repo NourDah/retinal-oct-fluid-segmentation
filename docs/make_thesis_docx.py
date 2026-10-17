@@ -47,6 +47,8 @@ import re
 import sys
 import zipfile
 from pathlib import Path
+
+PLAIN = r"[#>|*`\[\]-]"
 from xml.sax.saxutils import escape
 
 SOURCE_DIR = Path("docs/thesis")
@@ -317,6 +319,13 @@ def main() -> int:
                          "the verification ledger, and appended here rather "
                          "than pasted into the chapter source so that it "
                          "cannot drift from the ledger it comes from.")
+    ap.add_argument("--appendices", type=Path, default=None,
+                    help="Generated appendices, rendered after the "
+                         "references. Produced by "
+                         "scripts/make_appendices.py from the protocol "
+                         "module, the amendment log and the ledger, so "
+                         "a concise appendix cannot drift from the "
+                         "artefact it condenses.")
     ap.add_argument("--shell", type=Path,
                     default=Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Segmentation Thesis Protocol.docx"),
                     help="A valid .docx whose styles, numbering and theme are reused.")
@@ -328,6 +337,7 @@ def main() -> int:
         files = [args.export]
         words = len(re.sub(r"[#>|*`\[\]-]", " ", text).split())
         words += _append_references(args, blocks, files)
+        words += _append_appendices(args, blocks, files)
         return finish(args, blocks, files, words)
 
     if args.doc is not None:
@@ -338,6 +348,7 @@ def main() -> int:
         files = [args.doc]
         words = len(re.sub(r"<[^>]+>", " ", xml).split())
         words += _append_references(args, blocks, files)
+        words += _append_appendices(args, blocks, files)
         return finish(args, blocks, files, words)
 
     files = sorted(args.src.glob("ch*.md"))
@@ -354,6 +365,7 @@ def main() -> int:
         blocks.append(render(text))
 
     words += _append_references(args, blocks, files)
+    words += _append_appendices(args, blocks, files)
     return finish(args, blocks, files, words)
 
 
@@ -399,6 +411,25 @@ def normalise_export(text: str) -> str:
             line = f"[FIG {found.group(2)} | {found.group(1).strip()}]"
         out.append(line)
     return chr(10).join(out)
+
+
+def _append_appendices(args, blocks, files) -> int:
+    """Append the generated appendices, after the references.
+
+    After, because the citation style this thesis follows places the
+    reference list before any appendix, and because an appendix condensing
+    the protocol is read by someone who has already met the citations.
+    """
+    if args.appendices is None:
+        return 0
+    if not args.appendices.exists():
+        raise SystemExit(
+            f"{args.appendices} does not exist. Generate it first with "
+            f"python scripts/make_appendices.py")
+    text = args.appendices.read_text(encoding="utf-8")
+    blocks.append(render(text))
+    files.append(args.appendices)
+    return len(re.sub(PLAIN, " ", text).split())
 
 
 def _append_references(args, blocks, files) -> int:
