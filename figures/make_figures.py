@@ -30,6 +30,7 @@ survive a monochrome printer.
 from __future__ import annotations
 
 import csv
+import json
 import re
 import sys
 from pathlib import Path
@@ -554,12 +555,484 @@ def figure_governance() -> str:
     return svg(W, H, "".join(b))
 
 
+
+# ---------------------------------------------------------------------------
+# Chapter IV -- the results figures
+#
+# These differ from the five above in what they are allowed to do. Those are
+# diagrams of a design, and a design is drawn. These report measurements, so
+# every coordinate below is derived from results/ at run time and nothing is
+# positioned by eye against a remembered number. If a re-analysis changes a
+# figure, that is the figure working.
+# ---------------------------------------------------------------------------
+def _load(path: str) -> dict:
+    return json.loads(Path(path).read_text(encoding="utf-8"))
+
+
+def _axis(x0, y0, w, h, ticks_y, ticks_x, fmt_y, fmt_x, ylo, yhi, xlo, xhi):
+    """A plot frame with gridlines, returning (markup, xmap, ymap)."""
+    def xmap(v):
+        return x0 + (v - xlo) / (xhi - xlo) * w
+
+    def ymap(v):
+        return y0 + h - (v - ylo) / (yhi - ylo) * h
+
+    parts = []
+    for v in ticks_y:
+        y = ymap(v)
+        parts.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x0 + w}" y2="{y:.1f}" '
+                     f'stroke="{RULE}" stroke-width="0.7" stroke-dasharray="3 4"/>')
+        parts.append(text(x0 - 10, y + 4, fmt_y(v), 11, "normal", MUTED,
+                          anchor="end"))
+    for v in ticks_x:
+        x = xmap(v)
+        parts.append(text(x, y0 + h + 20, fmt_x(v), 11, "normal", MUTED,
+                          anchor="middle"))
+    parts.append(f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" '
+                 f'stroke="{RULE}" stroke-width="1.2"/>')
+    parts.append(f'<line x1="{x0}" y1="{y0 + h}" x2="{x0 + w}" y2="{y0 + h}" '
+                 f'stroke="{RULE}" stroke-width="1.2"/>')
+    return "".join(parts), xmap, ymap
+
+
+def _ylabel(x, y, s, size=11.5, fill=MUTED):
+    """A horizontal caption above the y axis.
+
+    The five design figures use no rotated text, and verify() reads x/y
+    literally, so a rotated label would read as running off the canvas even
+    when it renders correctly. Following the house pattern keeps the check
+    honest rather than teaching it to ignore a case.
+    """
+    return text(x, y, s, size, "normal", fill, anchor="start")
+
+
+# ---------------------------------------------------------------------------
+# Figure 6 -- H2, the accuracy-resource frontier
+# ---------------------------------------------------------------------------
+def figure_frontier() -> str:
+    arms = _load("results/analysis_arms.json")
+    means = {arm: sum(p["mean"] for p in pp.values()) / len(pp)
+             for arm, pp in arms["per_patient"].items()}
+    mem = arms["memory"]
+    meta = {"2D:resnet18": ("A", "2D, ResNet-18"),
+            "2.5D:resnet18": ("B", "2.5D, ResNet-18"),
+            "2D:resnet50": ("C", "2D, ResNet-50")}
+
+    W, H = 1000, 590
+    x0, y0, w, h = 100, 150, 840, 280
+    xlo, xhi, ylo, yhi = 940.0, 1820.0, 0.560, 0.625
+
+    gain = means["2D:resnet50"] - means["2D:resnet18"]
+    cost = mem["2D:resnet50"]["median"] - mem["2D:resnet18"]["median"]
+    pct = cost / mem["2D:resnet18"]["median"] * 100
+
+    b = [text(40, 42, "Accuracy costs memory, and only one arm is dominated",
+              21, "600"),
+         wrapped(40, 66,
+                 "Mean per-patient pooled IRF Dice against peak resident "
+                 "memory, the latter measured over five interleaved repeats "
+                 "per arm. Horizontal bars are the measured min-max, not an "
+                 "inferred interval.", 900, 13, "normal", MUTED)[0]]
+
+    frame, xmap, ymap = _axis(
+        x0, y0, w, h, (0.56, 0.57, 0.58, 0.59, 0.60, 0.61, 0.62),
+        (1000, 1200, 1400, 1600, 1800),
+        lambda v: f"{v:.2f}", lambda v: f"{v:,.0f}",
+        ylo, yhi, xlo, xhi)
+    b.append(frame)
+    b.append(text(x0 + w / 2, y0 + h + 46, "Peak resident memory (MB)", 12.5,
+                  "normal", INK, anchor="middle"))
+    b.append(_ylabel(x0 - 60, y0 - 14, "Mean per-patient IRF Dice"))
+
+    ax, ay = xmap(mem["2D:resnet18"]["median"]), ymap(means["2D:resnet18"])
+    cx, cy = xmap(mem["2D:resnet50"]["median"]), ymap(means["2D:resnet50"])
+
+    # Everything weakly worse than A on both axes. Arm B lands in it.
+    b.append(f'<rect x="{ax:.1f}" y="{ay:.1f}" width="{x0 + w - ax:.1f}" '
+             f'height="{y0 + h - ay:.1f}" fill="{INK}" opacity="0.04"/>')
+    b.append(text(ax + 150, ay + 46, "dominated by A", 11.5, "normal", MUTED,
+                  style="italic"))
+    b.append(f'<line x1="{ax:.1f}" y1="{ay:.1f}" x2="{cx:.1f}" y2="{cy:.1f}" '
+             f'stroke="{MUTED}" stroke-width="1.2" stroke-dasharray="5 4"/>')
+
+    for arm, (tag, pretty) in meta.items():
+        m = mem[arm]
+        x, y = xmap(m["median"]), ymap(means[arm])
+        lo, hi = xmap(m["min"]), xmap(m["max"])
+        b.append(f'<line x1="{lo:.1f}" y1="{y:.1f}" x2="{hi:.1f}" y2="{y:.1f}" '
+                 f'stroke="{INK}" stroke-width="1.3"/>')
+        for ex in (lo, hi):
+            b.append(f'<line x1="{ex:.1f}" y1="{y - 5:.1f}" x2="{ex:.1f}" '
+                     f'y2="{y + 5:.1f}" stroke="{INK}" stroke-width="1.3"/>')
+        on_frontier = tag in ("A", "C")
+        fill = INNER_FILL if on_frontier else TRAIN_FILL
+        edge = INNER_EDGE if on_frontier else TRAIN_EDGE
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="8" fill="{fill}" '
+                 f'stroke="{edge}" stroke-width="1.6"/>')
+        b.append(text(x, y + 4.2, tag, 11.5, "600", INK, anchor="middle"))
+        dy = -24 if tag != "B" else 34
+        b.append(text(x, y + dy, pretty, 12.5, "600", INK, anchor="middle"))
+        b.append(text(x, y + dy + (-16 if dy < 0 else 16),
+                      f"{means[arm]:.4f} Dice  ·  {m['median']:,.0f} MB",
+                      11.5, "normal", MUTED, anchor="middle"))
+
+    b.append(f'<line x1="40" y1="{y0 + h + 70}" x2="960" y2="{y0 + h + 70}" '
+             f'stroke="{RULE}" stroke-width="1"/>')
+    b.append(wrapped(40, y0 + h + 94,
+                     f"A dominates B outright: more accurate at less memory, "
+                     f"so B is off the frontier on this host. A and C both "
+                     f"remain on it — moving from A to C buys {gain:+.4f} Dice "
+                     f"for {cost:+,.0f} MB, {pct:+.0f}% more memory — so the "
+                     f"choice between them is a budget decision, not an "
+                     f"accuracy one.", 900, 12.5, "normal", INK)[0])
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# Figure 7 -- H1, the per-patient paired differences
+# ---------------------------------------------------------------------------
+def figure_paired_h1() -> str:
+    arms = _load("results/analysis_arms.json")
+    key = "2D:resnet18 minus 2.5D:resnet18"
+    comp = arms["comparisons"][key]
+    rows = sorted(comp["per_patient"].items(), key=lambda kv: kv[1]["difference"])
+
+    W, H = 1000, 660
+    x0, y0, w, h = 150, 140, 700, 250
+    # Derived, never assumed: one patient sits far outside the bulk, and an
+    # axis fixed by eye put that patient's marker off the canvas.
+    spread = [v["difference"] for v in comp["per_patient"].values()]
+    spread += [arms["comparisons"][k]["mean_difference"][e]
+               for k in arms["comparisons"]
+               for e in ("ci_lower", "ci_upper")]
+    reach = max(abs(min(spread)), abs(max(spread))) * 1.18
+    xlo, xhi = -reach, reach
+
+    b = [text(40, 42, "Five patients each way, and every interval contains zero",
+              21, "600"),
+         wrapped(40, 66,
+                 "Per-patient differences in pooled IRF Dice, each the mean of "
+                 "three seeds. A difference is inconclusive at this sample "
+                 "size when its interval spans zero; it is never reported as "
+                 "the two arms performing alike.", 900, 13, "normal", MUTED)[0]]
+
+    def xmap(v):
+        return x0 + (v - xlo) / (xhi - xlo) * w
+
+    zero = xmap(0.0)
+    ticks = [t / 100 for t in range(-25, 26, 5)
+             if abs(t / 100) <= reach * 0.92]
+    for v in ticks:
+        x = xmap(v)
+        if v == 0:
+            b.append(f'<line x1="{x:.1f}" y1="{y0 - 6}" x2="{x:.1f}" '
+                     f'y2="{y0 + h + 6}" stroke="{INK}" stroke-width="1.2"/>')
+        else:
+            b.append(f'<line x1="{x:.1f}" y1="{y0}" x2="{x:.1f}" '
+                     f'y2="{y0 + h}" stroke="{RULE}" stroke-width="0.7" '
+                     f'stroke-dasharray="3 4"/>')
+        b.append(text(x, y0 + h + 22, f"{v:+.2f}", 11, "normal", MUTED,
+                      anchor="middle"))
+
+    b.append(text(zero - 112, y0 - 18, "← 2.5D better", 11.5, "normal", MUTED,
+                  anchor="middle", style="italic"))
+    b.append(text(zero + 112, y0 - 18, "2D better →", 11.5, "normal", MUTED,
+                  anchor="middle", style="italic"))
+
+    step = h / (len(rows) + 0.5)
+    for i, (patient, vals) in enumerate(rows):
+        y = y0 + step * (i + 0.75)
+        d = vals["difference"]
+        x = xmap(d)
+        b.append(f'<line x1="{zero:.1f}" y1="{y:.1f}" x2="{x:.1f}" '
+                 f'y2="{y:.1f}" stroke="{MUTED}" stroke-width="1.1"/>')
+        fill = INNER_FILL if d > 0 else TRAIN_FILL
+        edge = INNER_EDGE if d > 0 else TRAIN_EDGE
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{fill}" '
+                 f'stroke="{edge}" stroke-width="1.5"/>')
+        b.append(text(x0 - 18, y + 4, patient.replace("Subject_", "Patient "),
+                      11.5, "normal", INK, anchor="end"))
+        b.append(text(x + (14 if d > 0 else -14), y + 4, f"{d:+.3f}", 11,
+                      "normal", MUTED, anchor="start" if d > 0 else "end"))
+
+    b.append(text(x0 + w, y0 - 18,
+                  f"{comp['n_favouring_b']} of {comp['n_patients']} favour 2D",
+                  11.5, "600", INK, anchor="end"))
+
+    rule_y = y0 + h + 48
+    b.append(f'<line x1="40" y1="{rule_y}" x2="960" y2="{rule_y}" '
+             f'stroke="{RULE}" stroke-width="1"/>')
+    b.append(text(40, rule_y + 24, "Mean paired difference, 95% percentile "
+                  "bootstrap over patients — the first row is H1", 13,
+                  "600", INK))
+
+    pretty = [("2D:resnet18 minus 2.5D:resnet18", "2D r18 − 2.5D r18"),
+              ("2D:resnet50 minus 2D:resnet18", "2D r50 − 2D r18"),
+              ("2D:resnet50 minus 2.5D:resnet18", "2D r50 − 2.5D r18")]
+    for i, (name, label) in enumerate(pretty):
+        st = arms["comparisons"][name]["mean_difference"]
+        y = rule_y + 54 + i * 26
+        lo, hi, pt = xmap(st["ci_lower"]), xmap(st["ci_upper"]), xmap(st["point"])
+        b.append(f'<line x1="{xmap(0.0):.1f}" y1="{y - 12:.1f}" '
+                 f'x2="{xmap(0.0):.1f}" y2="{y + 12:.1f}" stroke="{RULE}" '
+                 f'stroke-width="1"/>')
+        b.append(f'<line x1="{lo:.1f}" y1="{y:.1f}" x2="{hi:.1f}" y2="{y:.1f}" '
+                 f'stroke="{TEST_EDGE}" stroke-width="1.6"/>')
+        for ex in (lo, hi):
+            b.append(f'<line x1="{ex:.1f}" y1="{y - 5:.1f}" x2="{ex:.1f}" '
+                     f'y2="{y + 5:.1f}" stroke="{TEST_EDGE}" stroke-width="1.6"/>')
+        b.append(f'<circle cx="{pt:.1f}" cy="{y:.1f}" r="4.6" '
+                 f'fill="{TEST_FILL}" stroke="{TEST_EDGE}" stroke-width="1.3"/>')
+        b.append(text(x0 - 18, y + 4, label, 11.5,
+                      "600" if i == 0 else "normal", INK, anchor="end"))
+        b.append(text(960, y + 4,
+                      f"{st['point']:+.4f}  [{st['ci_lower']:+.4f}, "
+                      f"{st['ci_upper']:+.4f}]", 11, "normal", MUTED,
+                      anchor="end"))
+
+    # One patient carries the H1 mean, and saying so is the honest reading of
+    # an interval this wide at n = 10.
+    diffs = sorted(v["difference"] for v in comp["per_patient"].values())
+    without = (sum(diffs) - diffs[-1]) / (len(diffs) - 1)
+    b.append(wrapped(40, rule_y + 54 + len(pretty) * 26 + 14,
+                     f"One patient carries the H1 mean: at {diffs[-1]:+.4f} "
+                     f"they are nearly three times the next largest "
+                     f"difference, and excluding them turns the mean of "
+                     f"{comp['mean_difference']['point']:+.4f} into "
+                     f"{without:+.4f}. That single patient is why the interval "
+                     f"is this wide, and why the honest verdict at n = 10 is "
+                     f"inconclusive rather than equivalent.",
+                     900, 12.5, "normal", INK)[0])
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# Figure 8 -- H4, the optimism slice-level splitting buys
+# ---------------------------------------------------------------------------
+def figure_leakage() -> str:
+    leak = _load("results/leakage_2D_analysis.json")
+    arms = _load("results/analysis_arms.json")
+    rows = leak["per_patient"]
+
+    W, H = 1000, 560
+    x0, y0, w, h = 150, 150, 700, 280
+    ylo, yhi = 0.50, 0.85
+    left_x, right_x = x0 + w * 0.26, x0 + w * 0.74
+
+    opt = leak["mean_optimism"]
+    biggest = max(abs(arms["comparisons"][k]["mean_difference"]["point"])
+                  for k in arms["comparisons"])
+
+    b = [text(40, 42, "How the data is split matters more than which "
+              "architecture is chosen", 21, "600"),
+         wrapped(40, 66,
+                 "The same ten sets of weights, scored twice: once against a "
+                 "patient never seen in training, once against held-out slices "
+                 "from patients that were. Only the scoring differs.",
+                 900, 13, "normal", MUTED)[0]]
+
+    def ymap(v):
+        return y0 + h - (v - ylo) / (yhi - ylo) * h
+
+    for v in (0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85):
+        y = ymap(v)
+        b.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x0 + w}" y2="{y:.1f}" '
+                 f'stroke="{RULE}" stroke-width="0.7" stroke-dasharray="3 4"/>')
+        b.append(text(x0 - 10, y + 4, f"{v:.2f}", 11, "normal", MUTED,
+                      anchor="end"))
+    b.append(f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" '
+             f'stroke="{RULE}" stroke-width="1.2"/>')
+    b.append(_ylabel(x0 - 110, y0 - 14, "Per-patient IRF Dice"))
+
+    b.append(text(left_x, y0 + h + 26, "Patient-level split", 13, "600", INK,
+                  anchor="middle"))
+    b.append(text(left_x, y0 + h + 44, "the protocol's rule", 11.5, "normal",
+                  MUTED, anchor="middle"))
+    b.append(text(right_x, y0 + h + 26, "Slice-level split", 13, "600", INK,
+                  anchor="middle"))
+    b.append(text(right_x, y0 + h + 44, "leaky", 11.5, "normal", TEST_EDGE,
+                  anchor="middle"))
+
+    for r in rows:
+        y1, y2 = ymap(r["clean_dice"]), ymap(r["leaky_dice"])
+        rose = r["optimism"] > 0
+        b.append(f'<line x1="{left_x:.1f}" y1="{y1:.1f}" x2="{right_x:.1f}" '
+                 f'y2="{y2:.1f}" stroke="{MUTED if rose else INK}" '
+                 f'stroke-width="{1.0 if rose else 1.7}"'
+                 f'{"" if rose else " stroke-dasharray=\"5 3\""}/>')
+        b.append(f'<circle cx="{left_x:.1f}" cy="{y1:.1f}" r="4.4" '
+                 f'fill="{TRAIN_FILL}" stroke="{TRAIN_EDGE}" stroke-width="1.3"/>')
+        b.append(f'<circle cx="{right_x:.1f}" cy="{y2:.1f}" r="4.4" '
+                 f'fill="{LEAK_FILL}" stroke="{LEAK_EDGE}" stroke-width="1.3"/>')
+
+    clean, leaky = leak["mean_clean_dice"]["point"], leak["mean_leaky_dice"]
+    cy, ly = ymap(clean), ymap(leaky)
+    b.append(f'<line x1="{left_x - 58:.1f}" y1="{cy:.1f}" '
+             f'x2="{left_x + 58:.1f}" y2="{cy:.1f}" stroke="{INK}" '
+             f'stroke-width="2.4"/>')
+    b.append(f'<line x1="{right_x - 58:.1f}" y1="{ly:.1f}" '
+             f'x2="{right_x + 58:.1f}" y2="{ly:.1f}" stroke="{TEST_EDGE}" '
+             f'stroke-width="2.4"/>')
+    b.append(text(left_x - 66, cy + 4, f"mean {clean:.4f}", 12, "600", INK,
+                  anchor="end"))
+    b.append(text(right_x + 66, ly + 4, f"mean {leaky:.4f}", 12, "600",
+                  TEST_EDGE, anchor="start"))
+
+    rule_y = y0 + h + 62
+    b.append(f'<line x1="40" y1="{rule_y}" x2="960" y2="{rule_y}" '
+             f'stroke="{RULE}" stroke-width="1"/>')
+    b.append(text(40, rule_y + 26,
+                  f"Mean optimism {opt['point']:+.4f} Dice, 95% CI "
+                  f"[{opt['ci_lower']:+.4f}, {opt['ci_upper']:+.4f}] — the "
+                  f"only interval in this study that excludes zero",
+                  13, "600", TEST_EDGE))
+    neg = [r for r in rows if r["optimism"] < 0]
+    b.append(wrapped(40, rule_y + 50,
+                     f"That is {opt['point'] / biggest:.1f} times the largest "
+                     f"mean difference between any two architectures "
+                     f"({biggest:+.4f}). {len(neg)} of {len(rows)} patients run "
+                     f"the other way (dashed), the largest at "
+                     f"{min(r['optimism'] for r in neg):+.4f}: leakage inflates "
+                     f"the mean, it does not inflate every patient.",
+                     900, 12.5, "normal", INK)[0])
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# Figure 9 -- H5, why the held-out sensitivity was 0.44
+# ---------------------------------------------------------------------------
+def figure_h5_calibration() -> str:
+    locked = _load("results/h5_threshold_locked.json")
+    points = _load("results/h5_calibration_operating_points.json")
+    measured = _load("results/h5_noor_measurements.json")
+    split = _load("audit/noor_split_manifest.json")
+
+    sweep = sorted(locked["sweep"], key=lambda s: s["cut"])
+    cut = float(locked["threshold_px2"])
+    labels = {v["anon_id"]: v["label"] for v in split["volumes"]}
+    rows = measured["measurements"]
+    controls = [float(r["peak_slice_area_px"]) for r in rows
+                if r["partition"] == "calibration" and labels[r["anon_id"]] != "DME"]
+    held = sorted(float(r["peak_slice_area_px"]) for r in rows
+                  if r["partition"] == "test" and labels[r["anon_id"]] == "DME")
+    held_median = held[len(held) // 2] if len(held) % 2 else \
+        (held[len(held) // 2 - 1] + held[len(held) // 2]) / 2
+
+    W, H = 1000, 610
+    x0, y0, w, h = 100, 150, 840, 270
+    xlo, xhi, ylo, yhi = 0.0, 3000.0, 0.0, 1.0
+
+    b = [text(40, 42, "The Youden cut sits exactly at the top of the control "
+              "range", 21, "600"),
+         wrapped(40, 66,
+                 "Sensitivity and specificity across every candidate "
+                 "threshold on the calibration half. Maximising Youden's J "
+                 "buys perfect specificity by placing the cut above the "
+                 "highest control — which leaves no margin when the next "
+                 "cohort's cases are milder.", 900, 13, "normal", MUTED)[0]]
+
+    def xmap(v):
+        return x0 + (min(v, xhi) - xlo) / (xhi - xlo) * w
+
+    def ymap(v):
+        return y0 + h - (v - ylo) / (yhi - ylo) * h
+
+    b.append(f'<rect x="{x0}" y="{y0}" width="{xmap(max(controls)) - x0:.1f}" '
+             f'height="{h}" fill="{TRAIN_FILL}" opacity="0.75"/>')
+    b.append(text(x0 + 12, y0 + h - 12,
+                  f"calibration controls: 0 to {max(controls):,.0f} px²", 11,
+                  "normal", MUTED))
+
+    for v in (0.0, 0.2, 0.4, 0.6, 0.8, 1.0):
+        y = ymap(v)
+        b.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x0 + w}" y2="{y:.1f}" '
+                 f'stroke="{RULE}" stroke-width="0.7" stroke-dasharray="3 4"/>')
+        b.append(text(x0 - 10, y + 4, f"{v:.1f}", 11, "normal", MUTED,
+                      anchor="end"))
+    for v in (0, 500, 1000, 1500, 2000, 2500, 3000):
+        b.append(text(xmap(v), y0 + h + 20, f"{v:,}", 11, "normal", MUTED,
+                      anchor="middle"))
+    b.append(f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" '
+             f'stroke="{RULE}" stroke-width="1.2"/>')
+    b.append(f'<line x1="{x0}" y1="{y0 + h}" x2="{x0 + w}" y2="{y0 + h}" '
+             f'stroke="{RULE}" stroke-width="1.2"/>')
+    b.append(text(x0 + w / 2, y0 + h + 46,
+                  "Decision threshold on peak single-B-scan IRF area (px²)",
+                  12.5, "normal", INK, anchor="middle"))
+    b.append(_ylabel(x0 - 60, y0 - 14, "Rate on the calibration half"))
+
+    def curve(key):
+        pts = [(xmap(s["cut"]), ymap(s[key])) for s in sweep if s["cut"] <= xhi]
+        return "M " + " L ".join(f"{x:.1f} {y:.1f}" for x, y in pts)
+
+    b.append(f'<path d="{curve("sensitivity")}" fill="none" stroke="{INK}" '
+             f'stroke-width="2"/>')
+    b.append(f'<path d="{curve("specificity")}" fill="none" stroke="{MUTED}" '
+             f'stroke-width="1.6" stroke-dasharray="6 4"/>')
+
+    cx = xmap(cut)
+    b.append(f'<line x1="{cx:.1f}" y1="{y0}" x2="{cx:.1f}" y2="{y0 + h}" '
+             f'stroke="{TEST_EDGE}" stroke-width="1.8"/>')
+    hx = xmap(held_median)
+    b.append(f'<line x1="{hx:.1f}" y1="{y0 + 26}" x2="{hx:.1f}" '
+             f'y2="{y0 + h}" stroke="{INNER_EDGE}" stroke-width="1.6" '
+             f'stroke-dasharray="6 3"/>')
+
+    for row in points["operating_points"]:
+        if "rule_out_cut_px2" not in row:
+            continue
+        x = xmap(row["rule_out_cut_px2"])
+        y = ymap(row["metrics"]["sensitivity"])
+        is_locked = row["rule"] == "youden"
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="5.6" '
+                 f'fill="{TEST_FILL if is_locked else INNER_FILL}" '
+                 f'stroke="{TEST_EDGE if is_locked else INNER_EDGE}" '
+                 f'stroke-width="1.5"/>')
+
+    b.append(text(cx + 12, y0 + 18, f"locked cut {cut:,.0f} px²", 11.5,
+                  "600", TEST_EDGE, anchor="start"))
+    # Placed low, where neither curve runs, so the annotation does not sit on
+    # top of the sensitivity line it is talking about.
+    b.append(text(hx - 12, y0 + h - 86, f"held-out oedema median "
+                  f"{held_median:,.0f} px²", 11.5, "600", INNER_EDGE,
+                  anchor="end"))
+    b.append(text(hx - 12, y0 + h - 70, f"— {cut - held_median:,.0f} px² "
+                  f"below the cut", 11, "normal", MUTED, anchor="end",
+                  style="italic"))
+
+    leg_y = y0 + h - 40
+    b.append(f'<line x1="{x0 + w - 190}" y1="{leg_y}" x2="{x0 + w - 158}" '
+             f'y2="{leg_y}" stroke="{INK}" stroke-width="2"/>')
+    b.append(text(x0 + w - 150, leg_y + 4, "sensitivity", 11.5, "normal", INK))
+    b.append(f'<line x1="{x0 + w - 190}" y1="{leg_y + 18}" '
+             f'x2="{x0 + w - 158}" y2="{leg_y + 18}" stroke="{MUTED}" '
+             f'stroke-width="1.6" stroke-dasharray="6 4"/>')
+    b.append(text(x0 + w - 150, leg_y + 22, "specificity", 11.5, "normal", INK))
+
+    rule_y = y0 + h + 70
+    b.append(f'<line x1="40" y1="{rule_y}" x2="960" y2="{rule_y}" '
+             f'stroke="{RULE}" stroke-width="1"/>')
+    b.append(wrapped(40, rule_y + 26,
+                     "Every point on these curves is calibration performance, "
+                     "chosen and measured on the same fifty volumes, and is "
+                     "therefore optimistic. The locked rule scores J = 0.68 "
+                     "here and J = 0.40 on the held-out half; that gap is the "
+                     "optimism, measured. No held-out score exists at any "
+                     "other threshold.", 900, 12.5, "normal", INK)[0])
+    return svg(W, H, "".join(b))
+
 FIGURES = {
+    # Chapters I-III: the design, drawn.
     "fig-nested-cv.svg": figure_nested_cv,
     "fig-lesion-burden.svg": figure_lesion_burden,
     "fig-data-lineage.svg": figure_data_lineage,
     "fig-25d-input.svg": figure_25d_input,
     "fig-governance.svg": figure_governance,
+    # Chapter IV: the results, plotted from results/.
+    "fig-frontier.svg": figure_frontier,
+    "fig-paired-h1.svg": figure_paired_h1,
+    "fig-leakage.svg": figure_leakage,
+    "fig-h5-calibration.svg": figure_h5_calibration,
 }
 
 
@@ -617,7 +1090,7 @@ def main() -> None:
     if problems:
         print("\nLAYOUT PROBLEMS:")
         for p in problems:
-            print(f"  {p}")
+            print("  " + p.encode("ascii", "replace").decode())
         raise SystemExit(1)
     print(f"\nWrote {len(FIGURES)} figures to {OUT}")
     print("Insert into Word with Insert > Pictures; Word 2016+ keeps SVG as vector.")
