@@ -1,0 +1,402 @@
+{
+  "NOOR-DME-001": {
+    "group": "NOOR-DME-001",
+    "partition": "calibration"
+  },
+  "NOOR-DME-002": {
+    "group": "NOOR-DME-002",
+    "partition": "calibration"
+  },
+  "NOOR-DME-003": {
+    "group": "NOOR-DME-003",
+    "partition": "calibration"
+  },
+  "NOOR-DME-004": {
+    "group": "NOOR-DME-004",
+    "partition": "test"
+  },
+  "NOOR-DME-005": {
+    "group": "NOOR-DME-005",
+    "partition": "calibration"
+  },
+  "NOOR-DME-006": {
+    "group": "NOOR-DME-006",
+    "partition": "test"
+  },
+  "NOOR-DME-007": {
+    "group": "NOOR-DME-007",
+    "partition": "calibration"
+  },
+  "NOOR-DME-008": {
+    "group": "NOOR-DME-008",
+    "partition": "test"
+  },
+  "NOOR-DME-009": {
+    "group": "NOOR-DME-009",
+    "partition": "test"
+  },
+  "NOOR-DME-010": {
+    "group": "NOOR-DME-010",
+    "partition": "test"
+  },
+  "NOOR-DME-011": {
+    "group": "NOOR-DME-011",
+    "partition": "calibration"
+  },
+  "NOOR-DME-012": {
+    "group": "NOOR-DME-012",
+    "partition": "test"
+  },
+  "NOOR-DME-013": {
+    "group": "NOOR-DME-013",
+    "partition": "test"
+  },
+  "NOOR-DME-014": {
+    "group": "NOOR-DME-014",
+    "partition": "calibration"
+  },
+  "NOOR-DME-015": {
+    "group": "NOOR-DME-015",
+    "partition": "test"
+  },
+  "NOOR-DME-016": {
+    "group": "NOOR-DME-016",
+    "partition": "test"
+  },
+  "NOOR-DME-017": {
+    "group": "NOOR-DME-017",
+    "partition": "test"
+  },
+  "NOOR-DME-018": {
+    "group": "NOOR-DME-018",
+    "partition": "calibration"
+  },
+  "NOOR-DME-019": {
+    "group": "NOOR-DME-019",
+    "partition": "calibration"
+  },
+  "NOOR-DME-020": {
+    "group": "NOOR-DME-020",
+    "partition": "calibration"
+  },
+  "NOOR-DME-021": {
+    "group": "NOOR-DME-021",
+    "partition": "test"
+  },
+  "NOOR-DME-022": {
+    "group": "NOOR-DME-022",
+    "partition": "test"
+  },
+  "NOOR-DME-023": {
+    "group": "NOOR-DME-023",
+    "partition": "calibration"
+  },
+  "NOOR-DME-024": {
+    "group": "NOOR-DME-024",
+    "partition": "test"
+  },
+  "NOOR-DME-025": {
+    "group": "NOOR-DME-025",
+    "partition": "calibration"
+  },
+  "NOOR-DME-026": {
+    "group": "NOOR-DME-026",
+    "partition": "test"
+  },
+  "NOOR-DME-027": {
+    "group": "NOOR-DME-027",
+    "partition": "calibration"
+  },
+  "NOOR-DME-028": {
+    "group": "NOOR-DME-028",
+    "partition": "calibration"
+  },
+  "NOOR-DME-029": {
+    "group": "NOOR-DME-029",
+    "partition": "calibration"
+  },
+  "NOOR-DME-030": {
+    "group": "NOOR-DME-030",
+    "partition": "test"
+  },
+  "NOOR-DME-031": {
+    "group": "NOOR-DME-031",
+    "partition": "test"
+  },
+  "NOOR-DME-032": {
+    "group": "NOOR-DME-032",
+    "partition": "calibration"
+  },
+  "NOOR-DME-033": {
+    "group": "NOOR-DME-033",
+    "partition": "test"
+  },
+  "NOOR-DME-034": {
+    "group": "NOOR-DME-034",
+    "partition": "calibration"
+  },
+  "NOOR-DME-035": {
+    "group": "NOOR-DME-035",
+    "partition": "calibration"
+  },
+  "NOOR-DME-036": {
+    "group": "NOOR-DME-036",
+    "partition": "test"
+  },
+  "NOOR-DME-037": {
+    "group": "NOOR-DME-037",
+    "partition": "calibration"
+  },
+  "NOOR-DME-038": {
+    "group": "NOOR-DME-038",
+    "partition": "test"
+  },
+  "NOOR-DME-039": {
+    "group": "NOOR-DME-039",
+    "partition": "test"
+  },
+  "NOOR-DME-040": {
+    "group": "NOOR-DME-040",
+    "partition": "test"
+  },
+  "NOOR-DME-041": {
+    "group": "NOOR-DME-041",
+    "partition": "calibration"
+  },
+  "NOOR-DME-042": {
+    "group": "NOOR-DME-042",
+    "partition": "calibration"
+  },
+  "NOOR-DME-043": {
+    "group": "NOOR-DME-043",
+    "partition": "test"
+  },
+  "NOOR-DME-044": {
+    "group": "NOOR-DME-044",
+    "partition": "calibration"
+  },
+  "NOOR-DME-045": {
+    "group": "NOOR-DME-045",
+    "partition": "test"
+  },
+  "NOOR-DME-046": {
+    "group": "NOOR-DME-046",
+    "partition": "test"
+  },
+  "NOOR-DME-047": {
+    "group": "NOOR-DME-047",
+    "partition": "calibration"
+  },
+  "NOOR-DME-048": {
+    "group": "NOOR-DME-048",
+    "partition": "test"
+  },
+  "NOOR-DME-049": {
+    "group": "NOOR-DME-049",
+    "partition": "calibration"
+  },
+  "NOOR-DME-050": {
+    "group": "NOOR-DME-050",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-001": {
+    "group": "NOOR-NORMAL-001",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-002": {
+    "group": "NOOR-NORMAL-002",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-003": {
+    "group": "NOOR-NORMAL-003",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-004": {
+    "group": "NOOR-NORMAL-004",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-005": {
+    "group": "NOOR-NORMAL-005",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-006": {
+    "group": "NOOR-NORMAL-006",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-007": {
+    "group": "NOOR-NORMAL-007",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-008": {
+    "group": "NOOR-NORMAL-008",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-009": {
+    "group": "NOOR-NORMAL-009",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-010": {
+    "group": "NOOR-NORMAL-010",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-011": {
+    "group": "NOOR-NORMAL-011",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-012": {
+    "group": "NOOR-NORMAL-012",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-013": {
+    "group": "NOOR-NORMAL-013",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-014": {
+    "group": "NOOR-NORMAL-014",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-015": {
+    "group": "NOOR-NORMAL-015",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-016": {
+    "group": "NOOR-NORMAL-016",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-017": {
+    "group": "NOOR-NORMAL-017",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-018": {
+    "group": "NOOR-NORMAL-018",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-019": {
+    "group": "NOOR-NORMAL-019",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-020": {
+    "group": "NOOR-NORMAL-020",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-021": {
+    "group": "NOOR-NORMAL-021",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-022": {
+    "group": "NOOR-NORMAL-022",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-023": {
+    "group": "NOOR-NORMAL-023",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-024": {
+    "group": "NOOR-NORMAL-024",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-025": {
+    "group": "NOOR-NORMAL-025",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-026": {
+    "group": "NOOR-NORMAL-026",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-027": {
+    "group": "NOOR-NORMAL-027",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-028": {
+    "group": "NOOR-NORMAL-028",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-029": {
+    "group": "NOOR-NORMAL-029",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-030": {
+    "group": "NOOR-NORMAL-030",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-031": {
+    "group": "NOOR-NORMAL-031",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-032": {
+    "group": "NOOR-NORMAL-032",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-033": {
+    "group": "NOOR-NORMAL-033",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-034": {
+    "group": "NOOR-NORMAL-034",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-035": {
+    "group": "NOOR-NORMAL-035",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-036": {
+    "group": "NOOR-NORMAL-036",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-037": {
+    "group": "NOOR-NORMAL-037",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-038": {
+    "group": "NOOR-NORMAL-038",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-039": {
+    "group": "NOOR-NORMAL-039",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-040": {
+    "group": "NOOR-NORMAL-040",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-041": {
+    "group": "NOOR-NORMAL-041",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-042": {
+    "group": "NOOR-NORMAL-042",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-043": {
+    "group": "NOOR-NORMAL-043",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-044": {
+    "group": "NOOR-NORMAL-044",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-045": {
+    "group": "NOOR-NORMAL-045",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-046": {
+    "group": "NOOR-NORMAL-046",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-047": {
+    "group": "NOOR-NORMAL-047",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-048": {
+    "group": "NOOR-NORMAL-048",
+    "partition": "calibration"
+  },
+  "NOOR-NORMAL-049": {
+    "group": "NOOR-NORMAL-049",
+    "partition": "test"
+  },
+  "NOOR-NORMAL-050": {
+    "group": "NOOR-NORMAL-050",
+    "partition": "test"
+  }
+}
