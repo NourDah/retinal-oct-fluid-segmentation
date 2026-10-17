@@ -942,6 +942,22 @@ LEDGER: list[dict] = [
         "notes": "Cited in Chapter III for the interface's layout and components. Relevant beyond decoration: the overlay viewer's readability problem was a CSS max-height in the project's own stylesheet overriding the framework's img-fluid, and the print stylesheet added for the clinical report is written against its classes.",
         "action": "verify the content claim when the sentence citing it is written",
     },
+    {
+        "key": "Rasti2023",
+        "as_cited": "Rasti, R., Biglari, A., Rezapourian, M., Yang, Z., & Farsiu, S. (2023). RetiFluidNet: A self-adaptive and multi-attention deep convolutional network for retinal OCT fluid segmentation. IEEE Transactions on Medical Imaging, 42(5), 1413-1423. https://doi.org/10.1109/TMI.2022.3228285",
+        "bib": "verified",
+        "doi": "10.1109/tmi.2022.3228285",
+        "authors_verified": "Rasti, R., Biglari, A., Rezapourian, M., Yang, Z., Farsiu, S.",
+        "venue_verified": "IEEE Transactions on Medical Imaging, 42(5), 1413-1423",
+        "dataset_device": "public retinal OCT fluid benchmarks including RETOUCH",
+        "task": "segmentation of retinal fluid compartments",
+        "architecture": "self-adaptive, multi-attention deep convolutional network",
+        "metrics": "Dice and related segmentation measures on public benchmarks",
+        "claim": "pending",
+        "review_says": "cited in section 2-4-3 as an architecture designed specifically for retinal fluid and evaluated against the RETOUCH benchmark",
+        "notes": "Added 17 October 2026, after an audit found Chapter II citing it while the ledger held no entry for it -- the same defect the ledger exists to catch, found in this study's own writing. It is NOT the replacement for Rabbani2021 in the sense of covering that entry's ENet-cascade content; it is a separate, real paper cited for a separate claim. Bibliographic record verified against Crossref by exact DOI, which also disambiguates it from Rasti2018, the Noor cohort's own classification paper, with which it shares a first author.",
+        "action": "verify the content claim against the sentence in 2-4-3 when the chapter is finalised; the claim that it evaluates on RETOUCH needs the paper's own evaluation section read, not its title",
+    },
 ]
 
 # Applies to the review as a whole rather than to a single reference.
