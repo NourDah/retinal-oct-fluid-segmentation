@@ -1,0 +1,1794 @@
+{
+  "searched_on": "2026-10-17",
+  "databases": [
+    "Europe PMC, searched via the REST API search endpoint",
+    "PubMed, searched via NCBI E-utilities esearch"
+  ],
+  "fields": "title and abstract",
+  "date_limits": "none",
+  "language": "English-language records as indexed",
+  "design": "structured search against the specific claims of Chapter II, not a systematic review",
+  "queries": [
+    {
+      "id": "Q1",
+      "label": "Fluid segmentation in OCT",
+      "supports": "that fluid segmentation in OCT is an established task with a substantial literature (2-4-2)",
+      "screened_in_full": false,
+      "europepmc_query": "(TITLE_ABS:\"optical coherence tomography\") AND (TITLE_ABS:\"fluid\") AND (TITLE_ABS:\"segmentation\")",
+      "europepmc_hits": 237,
+      "pubmed_query": "\"optical coherence tomography\"[TIAB] AND fluid[TIAB] AND segmentation[TIAB]",
+      "pubmed_hits": 232,
+      "records_retrieved": [
+        {
+          "title": "Evaluation of retinal layers following pars plana vitrectomy in idiopathic and diabetic epiretinal membrane",
+          "year": "2026",
+          "journal": "Clin Exp Optom",
+          "doi": "10.1080/08164622.2026.2714981",
+          "authors": "Aziz YN, Koca S, Sırakaya E, Özsaygılı C."
+        },
+        {
+          "title": "Diagnostic Performance of a Novel Optical Coherence Tomography-Derived Fractional Flow Reserve: A Prospective Multicenter Study",
+          "year": "2026",
+          "journal": "MedComm (2020)",
+          "doi": "10.1002/mco2.71015",
+          "authors": "Jin J, Chen D, Liu X, Zhou H, Guan X, Li P, Huang J, Zhang C, Yidilisi A, Zhang Y, Fang J, Zheng Y, Gao Q, Chen H, Xu Q, Wang J, Jiang J."
+        },
+        {
+          "title": "Dual-decoder multi-task network with graph attention mechanism for OCT retinal layer and fluid segmentation",
+          "year": "2026",
+          "journal": "BMC Ophthalmol",
+          "doi": "10.1186/s12886-026-05081-4",
+          "authors": "Dong X, Okuwobi IP."
+        },
+        {
+          "title": "Comprehensive 3D Optical Coherence Tomography Dataset for AMD and DME: Facilitating Deep-Learning-Based 3D Segmentation",
+          "year": "2026",
+          "journal": "Sci Data",
+          "doi": "10.1038/s41597-025-06497-1",
+          "authors": "Huang W, Qin L, Xu M, Zheng H, Gan Y, Pei S, Wu R, Liu Y, Zhong J, Ni G."
+        },
+        {
+          "title": "Retinal fluid segmentation in real-world OCT imaging of neovascular AMD using hybrid deep learning and graph-based optimization",
+          "year": "2026",
+          "journal": "Biomed Opt Express",
+          "doi": "10.1364/boe.599076",
+          "authors": "Chen Z, Bach B, Zhang H, Wahle A, Han IC, Boldt HC, Russell SR, Sonka M, Sohn EH."
+        },
+        {
+          "title": "One Size Fits All? Comparing Foundation and Task-specific Models for Retinal Fluid Segmentation",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.64898/2026.04.26.26351792",
+          "authors": "Sun X, You S, Sun S, Cai CX, Abraham J, Yen P, Zhang L."
+        },
+        {
+          "title": "Optical coherence tomography of the tympanic membrane and middle ear: clinical applications",
+          "year": "2026",
+          "journal": "Curr Opin Otolaryngol Head Neck Surg",
+          "doi": "10.1097/moo.0000000000001147",
+          "authors": "Azimzadeh JB, Applegate BE, Oghalai JS."
+        },
+        {
+          "title": "Performance of Artificial Intelligence Systems for Automated Segmentation and Quantification of Retinal Fluid and Pathology in Optical Coherence Tomography Scans: A Systematic Review and Meta-Analysis",
+          "year": "2026",
+          "journal": "Cureus",
+          "doi": "10.7759/cureus.108662",
+          "authors": "Awan B, Elsaigh M, Hesham Gamal M, Elbahnasawy SE, Badee M."
+        },
+        {
+          "title": "Multi-scale adaptive fusion network for retinal layer and fluid segmentation in optical coherence tomography B-scans",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-44006-5",
+          "authors": "Mani P, Ramachandran N, Sowmya V, Ravi V, Ramesh PV, Alahmadi TJ."
+        },
+        {
+          "title": "RVO-ME: A Dual-Task OCT Dataset for Segmentation and Detection of Macular Lesions in Retinal Vein Occlusion",
+          "year": "2026",
+          "journal": "Sci Data",
+          "doi": "10.1038/s41597-026-06695-5",
+          "authors": "Xiong F, Li G, Gao W, Gao Y, Zhu Y, Xia X, Ma L, Liu W, Hu Y."
+        },
+        {
+          "title": "Outer Retina Segmentation Slab Vascularization in Macular Telangiectasia Type 2: Multimodal Imaging Characterization and Development of an ORSS-V Scoring System",
+          "year": "2026",
+          "journal": "Retina",
+          "doi": "10.1097/iae.0000000000004899",
+          "authors": "Venkatesh R, Hande P, Prabhu V."
+        },
+        {
+          "title": "Deformable Models-Based Retinal OCT Layer Segmentation and Classification with Feature Analysis",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.64898/2026.07.20.739618",
+          "authors": "Leyba-Mesa MV, Ahmad B, Ray E, Patel A, Barkana BD."
+        },
+        {
+          "title": "TL-TransUNet: An Improved Lightweight Semantic Segmentation Model of Macular Edema Lesions in Retinal OCT Images",
+          "year": "2026",
+          "journal": "Big Data",
+          "doi": "10.1177/2167647x261429851",
+          "authors": "Gao Z, Yang Y, Wang J, Yue X."
+        },
+        {
+          "title": "Clinical application of automated optical coherence tomography angiography for retinal fluid segmentation: a study of real-world data",
+          "year": "2026",
+          "journal": "Quant Imaging Med Surg",
+          "doi": "10.21037/qims-2025-1-2602",
+          "authors": "Wei A, Zhou Y, Nie R, Huang Q, Du Z, Zhang H."
+        },
+        {
+          "title": "Retinal fingerprint pattern in central serous chorioretinopathy",
+          "year": "2026",
+          "journal": "Retina",
+          "doi": "10.1097/iae.0000000000004710",
+          "authors": "Burnasheva MA, Maltsev DS, Kulikov AN, Chhablani J."
+        },
+        {
+          "title": "Fluid-SegNet: Multi-dimensional loss-driven Y-Net with dilated convolutions for OCT B-scan fluid segmentation",
+          "year": "2025",
+          "journal": "Comput Med Imaging Graph",
+          "doi": "10.1016/j.compmedimag.2025.102613",
+          "authors": "Xue X, Du W, Hu Q, Miyake M, Sado K."
+        },
+        {
+          "title": "MAYOCTransformer: Masked-Attention for Yielding Comprehensive Semantic Segmentation of Retinal Optical Coherence Tomography Images using Transformer-based Neural Networks",
+          "year": "2025",
+          "journal": null,
+          "doi": "10.1101/2025.07.08.663601",
+          "authors": "Ye RZ, Krivit J, Reiter G, Iezzi R."
+        },
+        {
+          "title": "Structural-prior guided and feature-enhanced transformer with masked image modeling pretraining for retinal layers and fluid segmentation in macular edema OCT images",
+          "year": "2025",
+          "journal": "Biomed Opt Express",
+          "doi": "10.1364/boe.574769",
+          "authors": "Wang S, Feng S, Wang Z, Ji Z, Liu J, Chen W, Fu B, Liu R, Chen W, Dai Y, Li C."
+        },
+        {
+          "title": "An Efficient Retinal Fluid Segmentation Network Based on Large Receptive Field Context Capture for Optical Coherence Tomography Images",
+          "year": "2025",
+          "journal": "Entropy (Basel)",
+          "doi": "10.3390/e27010060",
+          "authors": "Qi H, Wang W, Dang H, Chen Y, Jia M, Wang X."
+        },
+        {
+          "title": "Early Intraretinal Fluid Reduction is Linked to Vision Gains in Patients with Diabetic Macular Edema",
+          "year": "2026",
+          "journal": "Ophthalmol Ther",
+          "doi": "10.1007/s40123-026-01504-z",
+          "authors": "Wang Y, Hibar DP, Sadda S, Lim JI, Chan CK, Tan GS, Talcott KE, Gibson K, Maunz A, Lu H, Albrecht T, Amador M, Litts KM."
+        },
+        {
+          "title": "Integrating Human Expertise With Artificial Intelligence (AI) Models for Optical Coherence Tomography (OCT) Retinal Fluid and Pathology Quantification: A Systematic Review",
+          "year": "2025",
+          "journal": "Cureus",
+          "doi": "10.7759/cureus.100223",
+          "authors": "Awan B, Elsaigh M, Hesham Gamal M, Elbahnasawy SE, Badee M."
+        },
+        {
+          "title": "RSAPower: Random Style Augmentation Driven Structure Perception Network for Generalized Retinal OCT Fluid Segmentation",
+          "year": "2025",
+          "journal": "IEEE Trans Med Imaging",
+          "doi": "10.1109/tmi.2025.3531496",
+          "authors": "Lu C, Guo Z, Zhang D, Mou L, Yuan J, Ma S, Chen D, Zhao Y, Xia K, Zhang J."
+        },
+        {
+          "title": "Global-Local Transformer Network for Automatic Retinal Pathological Fluid Segmentation in Optical Coherence Tomography Images",
+          "year": "2025",
+          "journal": "Comput Methods Programs Biomed",
+          "doi": "10.1016/j.cmpb.2025.108772",
+          "authors": "Li F, Wei H, Sheng X, Chen Y, Zou H, Huang S."
+        },
+        {
+          "title": "AMD-SD: An Optical Coherence Tomography Image Dataset for wet AMD Lesions Segmentation",
+          "year": "2024",
+          "journal": "Sci Data",
+          "doi": "10.1038/s41597-024-03844-6",
+          "authors": "Hu Y, Gao Y, Gao W, Luo W, Yang Z, Xiong F, Chen Z, Lin Y, Xia X, Yin X, Deng Y, Ma L, Li G."
+        },
+        {
+          "title": "AI-assisted analysis of early fluid dynamics following aflibercept 8 mg in treatment-naïve neovascular AMD",
+          "year": "2026",
+          "journal": "Eye (Lond)",
+          "doi": "10.1038/s41433-026-04319-1",
+          "authors": "Veritti D, Sarao V, Martin AA, Bonini F, Lanzetta P."
+        },
+        {
+          "title": "Joint segmentation of retinal layers and fluid lesions in optical coherence tomography with cross-dataset learning",
+          "year": "2025",
+          "journal": "Artif Intell Med",
+          "doi": "10.1016/j.artmed.2025.103096",
+          "authors": "Xu X, Wang H, Lu Y, Zhang H, Tan T, Xu F, Lei J."
+        },
+        {
+          "title": "Retinal hyper-reflective foci link retinal and cortical pathology in paediatric multiple sclerosis",
+          "year": "2026",
+          "journal": "Brain",
+          "doi": "10.1093/brain/awag235",
+          "authors": "Hay CM, Mahjoub A, Vidarsson L, Soltanieh S, Wagner M, El Naggar I, Stephens S, Khan N, Ertl-Wagner B, Ann Yeh E."
+        },
+        {
+          "title": "Segment Anything in Optical Coherence Tomography: SAM 2 for Volumetric Segmentation of Retinal Biomarkers",
+          "year": "2024",
+          "journal": "Bioengineering (Basel)",
+          "doi": "10.3390/bioengineering11090940",
+          "authors": "Kulyabin M, Zhdanov A, Pershin A, Sokolov G, Nikiforova A, Ronkin M, Borisov V, Maier A."
+        },
+        {
+          "title": "Integrating genetics, age and imaging to predict treatment outcomes in neovascular age-related macular degeneration: a proof-of-concept study",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-41931-3",
+          "authors": "Moghul I, Pontikos N, Sharma A, Liu T, Soomro T, Wagner SK, Silva AS, Zhang G, Naik G, Bagga P, Chan YW, Keane PA, Cipriani V, Sivaprasad S, Webster AR, Balaskas K."
+        },
+        {
+          "title": "Anti-VEGF Agents and the Inner Retina in nAMD: A Narrative Review of RNFL and Ganglion Cell Changes",
+          "year": "2026",
+          "journal": "Drug Des Devel Ther",
+          "doi": "10.2147/dddt.s591127",
+          "authors": "Tsiropoulos GN, Topouzis F, Amoaku W, Panos GD."
+        },
+        {
+          "title": "USING ARTIFICIAL INTELLIGENCE TO ASSESS MACULAR EDEMA TREATMENTS IN RETINITIS PIGMENTOSA",
+          "year": "2026",
+          "journal": "Retina",
+          "doi": "10.1097/iae.0000000000004636",
+          "authors": "Most JA, Walker EH, Le AD, Tran MD, Folk GA, Nagel ID, Borooah S."
+        },
+        {
+          "title": "Benchmarking diffusion models against state-of-the-art architectures for OCT fluid biomarker segmentation",
+          "year": "2025",
+          "journal": "PLoS One",
+          "doi": "10.1371/journal.pone.0335615",
+          "authors": "Du K, Doshi U, DiCenzo B, Jiang J, Wu E, Gadari A, Vupparaboina SC, Sadeghi E, Bollepalli SC, Sahel JA, Chhablani J, Vupparaboina KK."
+        },
+        {
+          "title": "Human versus Artificial Intelligence: Validation of a Deep Learning Model for Retinal Layer and Fluid Segmentation in Optical Coherence Tomography Images from Patients with Age-Related Macular Degeneration",
+          "year": "2024",
+          "journal": "Diagnostics (Basel)",
+          "doi": "10.3390/diagnostics14100975",
+          "authors": "Miranda M, Santos-Oliveira J, Mendonça AM, Sousa V, Melo T, Carneiro Â."
+        },
+        {
+          "title": "OCT biomarkers as predictors of treatment interval in neovascular age-related macular degeneration treated with intravitreal aflibercept using a treat-and-extend regimen",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-36751-4",
+          "authors": "Lee JH, Lee SY, Jang B, Kim YG, Yoon CK, Park UC, Park KH, Lee EK."
+        },
+        {
+          "title": "Automated measurement of macular neovascularization lesion size in nAMD using AI segmentation",
+          "year": "2026",
+          "journal": "Graefes Arch Clin Exp Ophthalmol",
+          "doi": "10.1007/s00417-025-07007-0",
+          "authors": "Vahldiek A, Heine L, Vahldiek B, Schröter J, Wolf JN, Swora M, Reissberg L, Pauleikhoff L, Kleesiek J, Pauleikhoff D."
+        },
+        {
+          "title": "Semi-supervised 3D retinal fluid segmentation via correlation mutual learning with global reasoning attention",
+          "year": "2024",
+          "journal": "Biomed Opt Express",
+          "doi": "10.1364/boe.541655",
+          "authors": "Cao K, Liu Y, Zeng X, Qin X, Wu R, Wan L, Deng B, Zhong J, Ni G, Liu Y."
+        },
+        {
+          "title": "Evaluation of deep learning models for anterior segment OCT image segmentation during scleral lens wear",
+          "year": "2026",
+          "journal": "Cont Lens Anterior Eye",
+          "doi": "10.1016/j.clae.2025.102484",
+          "authors": "Marin YG, Alonso-Caneiro D, Collins MJ, Vincent SJ."
+        },
+        {
+          "title": "Harmonizing Unets: Attention Fusion module in cascaded-Unets for low-quality OCT image fluid segmentation",
+          "year": "2024",
+          "journal": "Comput Biol Med",
+          "doi": "10.1016/j.compbiomed.2024.109223",
+          "authors": "Wu Z, Wu Q, Fang W, Ou W, Wang Q, Zhang L, Chen C, Wang Z, Li H."
+        },
+        {
+          "title": "FGSO_FractalNet: Fractional Group Search Optimizer-Enabled FractalNet for Diabetic Macular Edema Detection Using OCT Image",
+          "year": "2025",
+          "journal": "Microsc Res Tech",
+          "doi": "10.1002/jemt.70001",
+          "authors": "Kadakuntla K, Viraktamath SV."
+        },
+        {
+          "title": "Multidimensional Directionality-Enhanced Segmentation via large vision model",
+          "year": "2025",
+          "journal": "Med Image Anal",
+          "doi": "10.1016/j.media.2024.103395",
+          "authors": "Huang X, Yue C, Guo Y, Huang J, Jiang Z, Wang M, Xu Z, Zhang G, Liu J, Zhang T, Zheng Z, Zhang X, He H, Jiang S, Sun Y."
+        },
+        {
+          "title": "AI-Driven Optical Coherence Tomography Biomarkers for Choroidal Neovascularization Assessment in Punctate Inner Choroidopathy and Multifocal Choroiditis",
+          "year": "2026",
+          "journal": "Am J Ophthalmol",
+          "doi": "10.1016/j.ajo.2025.10.016",
+          "authors": "Ferro Desideri L, Gallardo M, Ott M, Schlaen A, Goldstein DA, Sen HN, Battaglia Parodi M, Dingerkus VLS, Sharon Y, Kramer M, Yu S, Boerner L, Kaufmann A, Blair J, de Zanet S, Tian M, Peronetti M, Miserocchi E, Cicinelli MV, Zinkernagel M, Munk MR."
+        },
+        {
+          "title": "Quantification of Optical Coherence Tomography Features in >3500 Patients with Inherited Retinal Disease Reveals Novel Genotype-Phenotype Associations",
+          "year": "2025",
+          "journal": null,
+          "doi": "10.1101/2025.07.03.25330767",
+          "authors": "Woof W, de Guimarães TAC, Al-Khuzaei S, Varela MD, Shah M, Naik G, Sen S, Bagga P, Mendes B, Chan YW, Lin S, Ghoshal B, Liefers B, Fu DJ, Georgiou M, da Silva AS, Nguyen Q, Liu Y, Sumodhee D, Fujinami-Yokokawa Y, Patel PJ, Furman J, Moghul I, Moosajee M, Sallum J, De Silva SR, Lorenz B, Herrmann P, Holz FG, Fujinami K, Webster AR, Mahroo OA, Downes SM, Madhusuhan S, Balaskas K, Michaelides M, Pontikos N."
+        },
+        {
+          "title": "A Review of Machine Learning Algorithms for Retinal Cyst Segmentation on Optical Coherence Tomography",
+          "year": "2023",
+          "journal": "Sensors (Basel)",
+          "doi": "10.3390/s23063144",
+          "authors": "Wei X, Sui R."
+        },
+        {
+          "title": "FNeXter: A Multi-Scale Feature Fusion Network Based on ConvNeXt and Transformer for Retinal OCT Fluid Segmentation",
+          "year": "2024",
+          "journal": "Sensors (Basel)",
+          "doi": "10.3390/s24082425",
+          "authors": "Niu Z, Deng Z, Gao W, Bai S, Gong Z, Chen C, Rong F, Li F, Ma L."
+        },
+        {
+          "title": "Dual site external validation of artificial intelligence-enabled treatment monitoring for neovascular age-related macular degeneration in England",
+          "year": "2025",
+          "journal": "Eye (Lond)",
+          "doi": "10.1038/s41433-025-04025-4",
+          "authors": "Hogg HDJ, Talks SJ, Engelmann J, Teare MD, Pogose M, Patel PJ, Balaskas K, Maniatopoulos G, Keane PA."
+        },
+        {
+          "title": "Segment Anything in OCT: SAM 2 for Volumetric Segmentation of Retinal Biomarkers",
+          "year": "2024",
+          "journal": null,
+          "doi": "10.20944/preprints202409.0703.v1",
+          "authors": "Kulyabin M, Zhdanov A, Pershin A, Sokolov G, Nikiforova A, Ronkin M, Borisov VI, Maier A."
+        },
+        {
+          "title": "Differences in Artificial Intelligence-Based Macular Fluid Parameters Between Clinical Stages of Diabetic Macular Edema and Their Relationship with Visual Acuity",
+          "year": "2025",
+          "journal": "J Clin Med",
+          "doi": "10.3390/jcm14031007",
+          "authors": "Mitamura M, Saito M, Hirooka K, Dong Z, Ando R, Kase S, Ishida S."
+        },
+        {
+          "title": "Longitudinal polarization diversity optical coherence tomography before and after photodynamic therapy in chronic central serous chorioretinopathy: a prospective clinical study",
+          "year": "2026",
+          "journal": "Int J Retina Vitreous",
+          "doi": "10.1186/s40942-026-00857-8",
+          "authors": "Khatami P, Islam MS, van Rijssen TJ, Rizzo M, Bastos IR, Recchia GM, Tavakoli A, Tafreshi F, Ju MJ, Navajas EV."
+        },
+        {
+          "title": "Loss-Modified Transformer-Based U-Net for Accurate Segmentation of Fluids in Optical Coherence Tomography Images of Retinal Diseases",
+          "year": "2023",
+          "journal": "J Med Signals Sens",
+          "doi": "10.4103/jmss.jmss_52_22",
+          "authors": "Darooei R, Nazari M, Kafieh R, Rabbani H."
+        },
+        {
+          "title": "Validation of a deep learning model for automatic detection and quantification of five OCT critical retinal features associated with neovascular age-related macular degeneration",
+          "year": "2024",
+          "journal": "Br J Ophthalmol",
+          "doi": "10.1136/bjo-2023-324647",
+          "authors": "Ricardi F, Oakley J, Russakoff D, Boscia G, Caselgrandi P, Gelormini F, Ghilardi A, Pintore G, Tibaldi T, Marolo P, Bandello F, Reibaldi M, Borrelli E."
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "label": "Thresholded fluid measurement to a clinical decision",
+      "supports": "the central gap claim: whether published work carries a fluid measurement through to a calibrated decision (2-4-4)",
+      "screened_in_full": true,
+      "europepmc_query": "(TITLE_ABS:\"optical coherence tomography\") AND (TITLE_ABS:\"fluid\") AND (TITLE_ABS:\"threshold\" OR TITLE_ABS:\"calibration\") AND (TITLE_ABS:\"sensitivity\" OR TITLE_ABS:\"specificity\")",
+      "europepmc_hits": 11,
+      "pubmed_query": "\"optical coherence tomography\"[TIAB] AND fluid[TIAB] AND (threshold[TIAB] OR calibration[TIAB]) AND (sensitivity[TIAB] OR specificity[TIAB])",
+      "pubmed_hits": 11,
+      "records_retrieved": [
+        {
+          "title": "Factors associated with macular oedema regression and visual outcomes after dexamethasone implant therapy in uveitic macular oedema",
+          "year": "2026",
+          "journal": "Clin Exp Optom",
+          "doi": "10.1080/08164622.2026.2714991",
+          "authors": "Çam F, Erdem HE, Celiker H."
+        },
+        {
+          "title": "The Evolution of Next-Generation Glucose Monitoring Systems: Developments from Conventional Diagnostics to Wearable and Continuous Sensing Platforms-A Narrative Review",
+          "year": "2026",
+          "journal": "Biosensors (Basel)",
+          "doi": "10.3390/bios16090525",
+          "authors": "Prabhu SN."
+        },
+        {
+          "title": "Interpretable machine learning to predict functional visual outcomes after the anti-VEGF loading phase for macular edema secondary to retinal vein occlusion: model development and temporal internal validation",
+          "year": "2026",
+          "journal": "Front Med (Lausanne)",
+          "doi": "10.3389/fmed.2026.1837014",
+          "authors": "Yu H, Teng J, Yao Z, Zhang Q, Liu T, Tao L."
+        },
+        {
+          "title": "Automated Macular Fluid Volume As a Treatment Indicator for Diabetic Macular Edema",
+          "year": "2023",
+          "journal": "J Vitreoretin Dis",
+          "doi": "10.1177/24741264231164846",
+          "authors": "Tsuboi K, You QS, Guo Y, Wang J, Flaxel CJ, Bailey ST, Huang D, Jia Y, Hwang TS."
+        },
+        {
+          "title": "Sensitivity and specificity of choroidal thickness measurement by EDI-OCT for central serous chorioretinopathy diagnosis",
+          "year": "2021",
+          "journal": "Int Ophthalmol",
+          "doi": "10.1007/s10792-020-01577-0",
+          "authors": "Orduña-Azcona J, Pérez-Fernández E, Guadilla AM, De Manuel-Triantafilo S, Modamio L, Gili P."
+        },
+        {
+          "title": "The prognostic role of optical coherence tomography in diabetic macular edema patients undergoing early dexamethasone implant shift",
+          "year": "2022",
+          "journal": "Eur J Ophthalmol",
+          "doi": "10.1177/11206721211019569",
+          "authors": "Uzel MM, Karahan E, Koroglu Canli M, Guler C."
+        },
+        {
+          "title": "Microperimetry in age-related macular degeneration: association with macular morphology assessed by optical coherence tomography",
+          "year": "2019",
+          "journal": "Br J Ophthalmol",
+          "doi": "10.1136/bjophthalmol-2018-313316",
+          "authors": "Roh M, Laíns I, Shin HJ, Park DH, Mach S, Vavvas DG, Kim IK, Miller JW, Husain D, Miller JB."
+        },
+        {
+          "title": "Choroidal Thickness in Birdshot Retinochoroiditis Over a 2-Year Period",
+          "year": "2019",
+          "journal": "Ophthalmologica",
+          "doi": "10.1159/000485665",
+          "authors": "Forte R, Aptel F, Thia-Soui-Tchong K, Salmon L, Mailhac A, Bouillet L, Chiquet C."
+        },
+        {
+          "title": "Optical coherence tomography for the diagnosis, monitoring and guiding of treatment for neovascular age-related macular degeneration: a systematic review and economic evaluation",
+          "year": "2014",
+          "journal": "Health Technol Assess",
+          "doi": "10.3310/hta18690",
+          "authors": "Mowatt G, Hernández R, Castillo M, Lois N, Elders A, Fraser C, Aremu O, Amoaku W, Burr J, Lotery A, Ramsay C, Azuara-Blanco A."
+        },
+        {
+          "title": "Functional and morphological results of treatment of macula-on and macula-off rhegmatogenous retinal detachment with pars plana vitrectomy and sulfur hexafluoride gas tamponade",
+          "year": "2019",
+          "journal": "BMC Ophthalmol",
+          "doi": "10.1186/s12886-019-1120-3",
+          "authors": "Borowicz D, Nowomiejska K, Nowakowska D, Brzozowska A, Toro MD, Avitabile T, Jünemann AG, Rejdak R."
+        },
+        {
+          "title": "Visual outcomes and anatomic changes after sub-threshold micropulse yellow laser (577-nm) treatment for chronic central serous chorioretinopathy: long-term follow-up",
+          "year": "2018",
+          "journal": "Eye (Lond)",
+          "doi": "10.1038/eye.2017.293",
+          "authors": "Arsan A, Kanar HS, Sonmez A."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "label": "Inter-slice context and 2.5D designs in OCT",
+      "supports": "that H1's comparison is a tested proposition in the literature rather than an arbitrary pairing (2-3, 2-4-2)",
+      "screened_in_full": true,
+      "europepmc_query": "(TITLE_ABS:\"optical coherence tomography\" OR TITLE_ABS:\"OCT\") AND (TITLE_ABS:\"2.5D\" OR TITLE_ABS:\"inter-slice\" OR TITLE_ABS:\"adjacent slices\" OR TITLE_ABS:\"pseudo-3D\")",
+      "europepmc_hits": 23,
+      "pubmed_query": "(\"optical coherence tomography\"[TIAB] OR OCT[TIAB]) AND (\"2.5D\"[TIAB] OR \"inter-slice\"[TIAB] OR \"adjacent slices\"[TIAB] OR \"pseudo-3D\"[TIAB])",
+      "pubmed_hits": 24,
+      "records_retrieved": [
+        {
+          "title": "EXPLORING NOVEL APPLICATIONS OF RETROMODE IMAGING IN ANGIOID STREAKS",
+          "year": "2026",
+          "journal": "Retin Cases Brief Rep",
+          "doi": "10.1097/icb.0000000000001844",
+          "authors": "Xompero C, Giordano P, Le HM, Amoroso F, Souied EH."
+        },
+        {
+          "title": "Retinal layer segmentation in OCT images with a 2.5D cross-slice feature fusion module for glaucoma assessment",
+          "year": "2026",
+          "journal": "Biomed Opt Express",
+          "doi": "10.1364/boe.599609",
+          "authors": "Kim H, Kim H, Lee C, Choi W, Hyun JS."
+        },
+        {
+          "title": "Physics-informed deep learning enables reliable and scalable organoid quantification for drug screening via OCT",
+          "year": "2026",
+          "journal": "NPJ Digit Med",
+          "doi": "10.1038/s41746-026-02847-4",
+          "authors": "Li B, Xu M, Bai Y, Liu Y, Liang X, Wang L."
+        },
+        {
+          "title": "PLUME-OCT: A quality control tool to enhance statistical power in the analysis of biomarkers from 3D biomedical datasets of OCT images",
+          "year": "2026",
+          "journal": "Comput Biol Med",
+          "doi": "10.1016/j.compbiomed.2025.111420",
+          "authors": "Milloz A, Molas G, Paychère Y, Bouillon A, Charbonnier M, Amiot V, Bardet J, Torrecillos F, Bontempi D, Presby D, Gurtler L, De Zanet S, Schlingemann R, Bergmann S, Vela SO, Bergin C, Meloni I, Tomasoni M."
+        },
+        {
+          "title": "Spatial-Aware Transformer-GRU Framework for Enhanced Glaucoma Diagnosis From 3D OCT Imaging",
+          "year": "2025",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2025.3550394",
+          "authors": "Ashtari-Majlan M, Masip D."
+        },
+        {
+          "title": "High-precision and non-invasive measurement of crestal bone level by optical coherence tomography",
+          "year": "2025",
+          "journal": "J Dent Sci",
+          "doi": "10.1016/j.jds.2024.09.005",
+          "authors": "Chang WT, Lyu DY, Lai YL, Yen JY, Chen YC, Lee SY."
+        },
+        {
+          "title": "Quantifying Explainability in OCT Segmentation of Macular Holes and Cysts: A SHAP-Based Coverage and Factor Contribution Analysis",
+          "year": "2025",
+          "journal": "Diagnostics (Basel)",
+          "doi": "10.3390/diagnostics16010097",
+          "authors": "Fırat İT, Fırat M, Tuncer T."
+        },
+        {
+          "title": "Retromode Infrared Scanning Laser Ophthalmoscopy in Vogt-Koyanagi-Harada Disease",
+          "year": "2025",
+          "journal": "Graefes Arch Clin Exp Ophthalmol",
+          "doi": "10.1007/s00417-024-06693-6",
+          "authors": "Yasuda S, Yoshida T, Suzuki Y, Sugahara Y, Lee J, Kamoi K, Horie S, Takase H, Ohno-Matsui K."
+        },
+        {
+          "title": "SeqCorr-EUNet: A sequence correction dual-flow network for segmentation and quantification of anterior segment OCT image",
+          "year": "2024",
+          "journal": "Comput Biol Med",
+          "doi": "10.1016/j.compbiomed.2024.108143",
+          "authors": "Fang J, Xing A, Chen Y, Zhou F."
+        },
+        {
+          "title": "Morphological Features of Full-Thickness Macular Holes Using Retromode Scanning Laser Ophthalmoscopy",
+          "year": "2022",
+          "journal": "Ophthalmic Surg Lasers Imaging Retina",
+          "doi": "10.3928/23258160-20220614-01",
+          "authors": "Savastano MC, Kilian RA, Savastano A, Caporossi T, Molle A, Ripa M, Bacherini D, Rizzo S."
+        },
+        {
+          "title": "Generation of synthetic intermediate slices in 3D OCT cubes for improving pathology detection and monitoring",
+          "year": "2023",
+          "journal": "Comput Biol Med",
+          "doi": "10.1016/j.compbiomed.2023.107214",
+          "authors": "López-Varela E, Barreira N, Pascual NO, Castillo MRA, Penedo MG."
+        },
+        {
+          "title": "Intra- and Inter-Slice Contrastive Learning for Point Supervised OCT Fluid Segmentation",
+          "year": "2022",
+          "journal": "IEEE Trans Image Process",
+          "doi": "10.1109/tip.2022.3148814",
+          "authors": "He X, Fang L, Tan M, Chen X."
+        },
+        {
+          "title": "A novel 3D segmentation approach for extracting retinal layers from optical coherence tomography images",
+          "year": "2021",
+          "journal": "Med Phys",
+          "doi": "10.1002/mp.14720",
+          "authors": "Sleman AA, Soliman A, Elsharkawy M, Giridharan G, Ghazal M, Sandhu H, Schaal S, Keynton R, Elmaghraby A, El-Baz A."
+        },
+        {
+          "title": "Artificial intelligence and optical coherence tomography for the automatic characterisation of human atherosclerotic plaques",
+          "year": "2021",
+          "journal": "EuroIntervention",
+          "doi": "10.4244/eij-d-20-01355",
+          "authors": "Chu M, Jia H, Gutiérrez-Chico JL, Maehara A, Ali ZA, Zeng X, He L, Zhao C, Matsumura M, Wu P, Zeng M, Kubo T, Xu B, Chen L, Yu B, Mintz GS, Wijns W, Holm NR, Tu S."
+        },
+        {
+          "title": "Automated classification of coronary plaque calcification in OCT pullbacks with 3D deep neural networks",
+          "year": "2020",
+          "journal": "J Biomed Opt",
+          "doi": "10.1117/1.jbo.25.9.095003",
+          "authors": "He C, Wang J, Yin Y, Li Z."
+        },
+        {
+          "title": "Rethinking the neighborhood information for deep learning-based optical coherence tomography angiography",
+          "year": "2022",
+          "journal": "Med Phys",
+          "doi": "10.1002/mp.15618",
+          "authors": "Jiang Z, Huang Z, You Y, Geng M, Meng X, Qiu B, Zhu L, Gao M, Wang J, Zhou C, Ren Q, Lu Y."
+        },
+        {
+          "title": "Self-supervised denoising of Nyquist-sampled volumetric images via deep learning",
+          "year": "2023",
+          "journal": "J Med Imaging (Bellingham)",
+          "doi": "10.1117/1.jmi.10.2.024005",
+          "authors": "Applegate MB, Kose K, Ghimire S, Rajadhyaksha M, Dy J."
+        },
+        {
+          "title": "Emmetropes and myopes differ little in their accommodation dynamics but strongly in their ciliary muscle morphology",
+          "year": "2019",
+          "journal": "Vision Res",
+          "doi": "10.1016/j.visres.2019.08.002",
+          "authors": "Wagner S, Zrenner E, Strasser T."
+        },
+        {
+          "title": "Automatic stent reconstruction in optical coherence tomography based on a deep convolutional model",
+          "year": "2020",
+          "journal": "Biomed Opt Express",
+          "doi": "10.1364/boe.390113",
+          "authors": "Wu P, Gutiérrez-Chico JL, Tauzin H, Yang W, Li Y, Yu W, Chu M, Guillon B, Bai J, Meneveau N, Wijns W, Tu S."
+        },
+        {
+          "title": "Myopia control in Mendelian forms of myopia",
+          "year": "2023",
+          "journal": "Ophthalmic Physiol Opt",
+          "doi": "10.1111/opo.13115",
+          "authors": "van der Sande E, Polling JR, Tideman JWL, Meester-Smoor MA, Thiadens AAHJ, Tan E, De Zeeuw CI, Hamelink R, Willuhn I, Verhoeven VJM, Winkelman BHJ, Klaver CCW."
+        },
+        {
+          "title": "Non-Destructive Evaluation of Regional Cell Density Within Tumor Aggregates Following Drug Treatment",
+          "year": "2022",
+          "journal": "J Vis Exp",
+          "doi": "10.3791/64030",
+          "authors": "Roberge CL, Wang L, Barroso M, Corr DT."
+        },
+        {
+          "title": "Comparison of postoperative refractive outcome in eyes undergoing combined phacovitrectomy vs cataract surgery following vitrectomy",
+          "year": "2020",
+          "journal": "Graefes Arch Clin Exp Ophthalmol",
+          "doi": "10.1007/s00417-019-04583-w",
+          "authors": "Tranos PG, Allan B, Balidis M, Vakalis A, Asteriades S, Anogeianakis G, Triantafilla M, Kozeis N, Stavrakas P."
+        },
+        {
+          "title": "The noninvasive retro-mode imaging of confocal scanning laser ophthalmoscopy in myopic maculopathy: a prospective observational study",
+          "year": "2014",
+          "journal": "Eye (Lond)",
+          "doi": "10.1038/eye.2014.139",
+          "authors": "Su Y, Zhang X, Wu K, Ji Y, Zuo C, Li M, Wen F."
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "label": "Resource cost reporting in medical image segmentation",
+      "supports": "that resource cost is discussed in the field, against which the review's claim is about how it is reported rather than whether it is mentioned (2-4-3)",
+      "screened_in_full": false,
+      "europepmc_query": "(TITLE_ABS:\"medical image segmentation\") AND (TITLE_ABS:\"memory\" OR TITLE_ABS:\"computational cost\" OR TITLE_ABS:\"resource-constrained\")",
+      "europepmc_hits": 192,
+      "pubmed_query": "\"medical image segmentation\"[TIAB] AND (memory[TIAB] OR \"computational cost\"[TIAB] OR \"resource-constrained\"[TIAB])",
+      "pubmed_hits": 206,
+      "records_retrieved": [
+        {
+          "title": "CRFTrans: A recursive vision transformer reformulating the mean-field inference in conditional random field for medical image segmentation",
+          "year": "2026",
+          "journal": "Neural Netw",
+          "doi": "10.1016/j.neunet.2026.109621",
+          "authors": "Gong Z, Qiu G, Chen X."
+        },
+        {
+          "title": "RV-mixer: Random Fourier and variance-guided global feature learning for medical image segmentation",
+          "year": "2026",
+          "journal": "Neural Netw",
+          "doi": "10.1016/j.neunet.2026.109540",
+          "authors": "Dong XF, Li G, Huang Q."
+        },
+        {
+          "title": "LightVM-SparseUNet: a lightweight medical image segmentation framework via Vision Mamba and sparse attention",
+          "year": "2026",
+          "journal": "Biomed Phys Eng Express",
+          "doi": "10.1088/2057-1976/ae8a58",
+          "authors": "Fan H, Xu K, Hou X, Pan B, Zhang M."
+        },
+        {
+          "title": "SparseQ: Jensen-Shannon Divergence Guided Query Sparsified-Attention with Convolutional Distilling for Medical Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2026.3733872",
+          "authors": "Saeed F, Rehman A, Chen J, Raza MU, Yahya K, Aldhyani THH, Ullah I."
+        },
+        {
+          "title": "Efficient medical image segmentation using RepSegNet lightweight reparameterized neural network",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-025-34973-6",
+          "authors": "Juraev R, Kim IM, Yun S, Kang JM."
+        },
+        {
+          "title": "Deconver: A Deconvolutional Network for Medical Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2025.3623381",
+          "authors": "Ashtari P, Noei S, Haredasht FN, Chen JH, Jurman G, Pizurica A, Van Huffel S."
+        },
+        {
+          "title": "Lightweight 2D Medical Image Segmentation Via a Decoder Using Linear Deformable Convolution and Multi-Scale Self-Attention",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2025.3583108",
+          "authors": "Zou L, Bu X, Jiang F, Wu Z, Sun L, Dashtipour K, Gogate M, Hussain A, Wang X."
+        },
+        {
+          "title": "Vision mamba augmented segment anything model for medical image segmentation",
+          "year": "2026",
+          "journal": "Med Phys",
+          "doi": "10.1002/mp.70492",
+          "authors": "Li Z, Zhao H, Yin F, Zheng L, Xu S, Tie J, Zhao P."
+        },
+        {
+          "title": "A multi-dimensional lightweight attention-enhanced model for medical image segmentation",
+          "year": "2025",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-025-32147-y",
+          "authors": "Shang M, Kim P."
+        },
+        {
+          "title": "RGShuffleNet: An Efficient Design for Medical Image Segmentation on Portable Devices",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2026.3663638",
+          "authors": "Cai Z, Luo J, Lai JH, Chen F."
+        },
+        {
+          "title": "Adaptive auxiliary task learning for medical image segmentation under scarce training data",
+          "year": "2026",
+          "journal": "Comput Med Imaging Graph",
+          "doi": "10.1016/j.compmedimag.2026.102814",
+          "authors": "Hu B, Zhang Y, Sun Y, Jackson P, Hofman MS, Chai R."
+        },
+        {
+          "title": "SRWKV: A Shape-Guided RWKV With Adaptive Receptive Fields for Efficient Medical Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE Trans Neural Netw Learn Syst",
+          "doi": "10.1109/tnnls.2026.3727882",
+          "authors": "Yu C, Li Y, Zhao Z, Zhang T."
+        },
+        {
+          "title": "Multi-Objective Once-for-All Neural Architecture Search for Medical Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE Trans Image Process",
+          "doi": "10.1109/tip.2026.3671022",
+          "authors": "Wei J, Xue B, Zhang M."
+        },
+        {
+          "title": "DIG-MambaNet: A Dual-Path Interactive Guided Mamba Network for Medical Image Segmentation",
+          "year": "2026",
+          "journal": "J Imaging",
+          "doi": "10.3390/jimaging12080343",
+          "authors": "Zhu Y, Yu T, Li H, Shu X."
+        },
+        {
+          "title": "DAUNet: A Lightweight UNet Variant with Deformable Convolutions and Parameter-Free Attention for Medical Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2026.3683980",
+          "authors": "Munir A, Jabbar MS, Khan S."
+        },
+        {
+          "title": "Lightweight Medical Image Segmentation with UNet Architecture",
+          "year": "2026",
+          "journal": "Stud Health Technol Inform",
+          "doi": "10.3233/shti260144",
+          "authors": "Yang Y, Zhang G, Post W, Dahlweid FM, Sun H, Li Z, Zheng B."
+        },
+        {
+          "title": "A hybrid CNN-Transformer network integrating multiscale spatially detailed features for medical image segmentation",
+          "year": "2026",
+          "journal": "PLoS One",
+          "doi": "10.1371/journal.pone.0345549",
+          "authors": "Li B, Zhou W, Li H."
+        },
+        {
+          "title": "A 23-µJ-per-Frame All-on-Chip TinyML U-Net Processor for Real-Time Autonomous Image Segmentation in Miniaturized Ultrasound Devices",
+          "year": "2026",
+          "journal": "IEEE Trans Biomed Circuits Syst",
+          "doi": "10.1109/tbcas.2026.3676752",
+          "authors": "Song Z, Guler U, Chandrakasan A."
+        },
+        {
+          "title": "SwiftMSeg: lightweight multi-scale local-global context modeling with transformer for medical image segmentation",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-56845-3",
+          "authors": "Rony JH, Hossain MS, Siddiqui FH."
+        },
+        {
+          "title": "MMSeg: Multi-scale Vision Mamba for Lightweight Generalizable Medical Image Segmentation",
+          "year": "2026",
+          "journal": "J Imaging Inform Med",
+          "doi": "10.1007/s10278-026-01868-5",
+          "authors": "Mo Y, Chen Y, Zhu K, Tang Z, Jin X."
+        },
+        {
+          "title": "LiteWaveRep-MedSAM: a lightweight medical image segmentation model based on wavelet transform and reparameterization",
+          "year": "2026",
+          "journal": "Biomed Phys Eng Express",
+          "doi": "10.1088/2057-1976/ae6e48",
+          "authors": "Liu L, Zhao C, Xu T, Xiong W, Zhang Y."
+        },
+        {
+          "title": "Dual-stage 3D medical image segmentation integrating learnable prompt generation and memory attention",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-51220-8",
+          "authors": "Liu F, Yang J, Zhang Y, Xing H, Yang J, Lu T, Wu F, Deng L."
+        },
+        {
+          "title": "DUCore: Dual Uncertainty-Guided Consistency and Regional Contrastive Learning for Semi-Supervised Medical Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2026.3658836",
+          "authors": "Assefa M, Naseer M, Gedamu K, Ganapathi II, Ali SS, Seghier ML, Damiani E, Werghi N."
+        },
+        {
+          "title": "DNUNet: A lightweight adaptive medical image segmentation network based on dual-path multilevel interactive convolution and norm sparse fusion module",
+          "year": "2026",
+          "journal": "Neural Netw",
+          "doi": "10.1016/j.neunet.2025.108230",
+          "authors": "Li S, Tang R, Zhang X, Yang S, Chen Y, Huang Z, Zhou Y."
+        },
+        {
+          "title": "ResTRANS3D hybrid framework for data-efficient 3D medical image segmentation",
+          "year": "2026",
+          "journal": "iScience",
+          "doi": "10.1016/j.isci.2026.115328",
+          "authors": "Sun Y, Chen W."
+        },
+        {
+          "title": "Improving medical image segmentation in pre-trained U-Nets using Shapley-guided pruning of adaptive skip-connection modules",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-59012-w",
+          "authors": "Benedykciuk E, Denkowski M, Wójcik GM."
+        },
+        {
+          "title": "A fused attention-based hybrid model for semi-supervised medical image segmentation",
+          "year": "2026",
+          "journal": "Biomed Eng Adv",
+          "doi": "10.1016/j.bea.2025.100203",
+          "authors": "Junayed MS, Nabavi S."
+        },
+        {
+          "title": "Boundary-enhanced sparse transformer for generalizable and accurate medical image segmentation",
+          "year": "2025",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-025-33686-0",
+          "authors": "Li C, Liu Q, Song J."
+        },
+        {
+          "title": "EVIT-UNET: U-NET LIKE EFFICIENT VISION TRANSFORMER FOR MEDICAL IMAGE SEGMENTATION ON MOBILE AND EDGE DEVICES",
+          "year": "2025",
+          "journal": "Proc IEEE Int Symp Biomed Imaging",
+          "doi": "10.1109/isbi60581.2025.10981108",
+          "authors": "Li X, Zhu W, Dong X, Dumitrascu OM, Wang Y."
+        },
+        {
+          "title": "MFR-UNet: A Medical Image Segmentation Network With Fused Multi-Scale Feature Refinement",
+          "year": "2026",
+          "journal": "IET Syst Biol",
+          "doi": "10.1049/syb2.70049",
+          "authors": "Wang S, Shi G, Sun S, Wang Y, Zhang Y, Li W, Zhao Y, Cheng X."
+        },
+        {
+          "title": "Annotation-efficient medical image segmentation via cross-latent graphs and vector-quantized memory",
+          "year": "2026",
+          "journal": "Med Image Anal",
+          "doi": "10.1016/j.media.2026.104145",
+          "authors": "Xu Y, Zhou M, Xu X, Fu H, Goh RSM, Liu Y, Cui L."
+        },
+        {
+          "title": "Efficient Medical Image Segmentation in Multisensor Imaging: A Survey in the Era of Mamba and Foundation Models",
+          "year": "2026",
+          "journal": "Sensors (Basel)",
+          "doi": "10.3390/s26082558",
+          "authors": "Shu X, Xiong Y, Ma Z, Zhang X, Yuan D."
+        },
+        {
+          "title": "Progressive growing of patch size: Curriculum learning for accelerated and improved medical image segmentation",
+          "year": "2026",
+          "journal": "Med Image Anal",
+          "doi": "10.1016/j.media.2026.104195",
+          "authors": "Fischer SM, Kiechle J, Daza L, Felsner L, Osuala R, Lang DM, Lekadir K, Peeken JC, Schnabel JA."
+        },
+        {
+          "title": "StrDiSeg: Adapter-Enhanced DINOv3 for Automated Ischemic Stroke Lesion Segmentation",
+          "year": "2026",
+          "journal": "Bioengineering (Basel)",
+          "doi": "10.3390/bioengineering13020133",
+          "authors": "Chen Q, Zhang D, Chen Y, Zhang S, Sun Y, Reis F, Li LM, Yuan L, Jin H, Qiu W."
+        },
+        {
+          "title": "PE-MedSAM2: Parameter-Efficient Adaptation of MedSAM2 for 2D Medical Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE Trans Biomed Eng",
+          "doi": "10.1109/tbme.2026.3731109",
+          "authors": "Yuan X, Yang Z, Guo Y, Kong F, Ma J."
+        },
+        {
+          "title": "Lightweight medical image segmentation network with multi-scale feature-guided fusion",
+          "year": "2024",
+          "journal": "Comput Biol Med",
+          "doi": "10.1016/j.compbiomed.2024.109204",
+          "authors": "Zhu Z, Yu K, Qi G, Cong B, Li Y, Li Z, Gao X."
+        },
+        {
+          "title": "Generalized post-training quantization for medical image segmentation foundation model",
+          "year": "2026",
+          "journal": "Med Image Anal",
+          "doi": "10.1016/j.media.2026.104287",
+          "authors": "Huang P, Zhang A, Yin P, Chen Y, Guo H, Yang Z, Wang N, Peng B, Hu S, Peng J, Hu J, Li X, Pan S, Li X, Wu X, Prabhakaran B, Zhu H, Wang X."
+        },
+        {
+          "title": "Retrieval-Augmented Few-Shot Medical Image Segmentation With Foundation Models",
+          "year": "2025",
+          "journal": "IEEE Trans Neural Netw Learn Syst",
+          "doi": "10.1109/tnnls.2025.3568479",
+          "authors": "Zhao L, Chen X, Chen EZ, Liu Y, Chen T, Sun S."
+        },
+        {
+          "title": "Cloud-to-Edge Deployment of Optimized nnU-Net for Ischemic Stroke Lesion Segmentation on Resource-Constrained Embedded Devices",
+          "year": "2026",
+          "journal": "Sensors (Basel)",
+          "doi": "10.3390/s26113322",
+          "authors": "Alcaraz-Ortiz D, Zapata-Pérez JF, Martinez-Alajarin J."
+        },
+        {
+          "title": "Zig-RiR: Zigzag RWKV-in-RWKV for Efficient Medical Image Segmentation",
+          "year": "2025",
+          "journal": "IEEE Trans Med Imaging",
+          "doi": "10.1109/tmi.2025.3561797",
+          "authors": "Chen T, Zhou X, Tan Z, Wu Y, Wang Z, Ye Z, Gong T, Chu Q, Yu N, Lu L."
+        },
+        {
+          "title": "CCE-Net: a lightweight context contrast enhancement network and its application in medical image segmentation",
+          "year": "2026",
+          "journal": "Biomed Phys Eng Express",
+          "doi": "10.1088/2057-1976/ae4108",
+          "authors": "Hou X, Wu Y."
+        },
+        {
+          "title": "Comprehensive evaluation of optimization algorithms for medical image segmentation",
+          "year": "2025",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-025-14261-z",
+          "authors": "Al-Najdawi NA, Al-Shawabkeh AF, Tedmori S, Ikhries II, Dorgham O."
+        },
+        {
+          "title": "MHS U-Net: Multi-scale hybrid subtraction network for medical image segmentation",
+          "year": "2025",
+          "journal": "Comput Biol Med",
+          "doi": "10.1016/j.compbiomed.2025.110431",
+          "authors": "Qian J, Li H, Liao S, Xiao Z, Li W, Li H."
+        },
+        {
+          "title": "TriCSART: Semi-Supervised Medical Image Segmentation With Triple-Level Contrastive Learning and Selective Active Re-Training",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2026.3665509",
+          "authors": "Gao S, Wang Y, Yang J, Ye M, Liu W, Yu Z."
+        },
+        {
+          "title": "HNOSeg-XS: Extremely Small Hartley Neural Operator for Efficient and Resolution-Robust 3D Image Segmentation",
+          "year": "2026",
+          "journal": "IEEE Trans Med Imaging",
+          "doi": "10.1109/tmi.2025.3588458",
+          "authors": "Wong KCL, Wang H, Syeda-Mahmood T."
+        },
+        {
+          "title": "MFDA-UNet: Medical Image Segmentation with Frequency-Decoupled Representation and Gated Cross-Scale Integration",
+          "year": "2026",
+          "journal": "Sensors (Basel)",
+          "doi": "10.3390/s26103183",
+          "authors": "Deng W, Wu C."
+        },
+        {
+          "title": "Differentiable Neural Architecture Search for medical image segmentation: A systematic review and field audit",
+          "year": "2026",
+          "journal": "Comput Med Imaging Graph",
+          "doi": "10.1016/j.compmedimag.2026.102713",
+          "authors": "Benedykciuk E, Denkowski M, Wójcik GM."
+        },
+        {
+          "title": "EF-VPT-Net: Enhanced Feature-Based Vision Patch Transformer Network for Accurate Brain Tumor Segmentation in Magnetic Resonance Imaging",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2025.3526976",
+          "authors": "Liu J, Bhatti UA, Zhang J, Zhang Y, Huang M."
+        },
+        {
+          "title": "Topology-Constrained Quantized nnUNet for Efficient and Anatomically Accurate 3D Tooth Segmentation",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.20944/preprints202605.0090.v1",
+          "authors": "Prasad P, Malhorta R."
+        },
+        {
+          "title": "UNet with self-adaptive Mamba-like attention and causal-resonance learning for medical image segmentation",
+          "year": "2025",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-025-28885-8",
+          "authors": "Qamar S, Fazil M, Ahmad P, Khan S, Zamani AT."
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "label": "Leakage and patient-level splitting",
+      "supports": "that H4 addresses a recognised methodological problem with a large literature (2-5)",
+      "screened_in_full": false,
+      "europepmc_query": "(TITLE_ABS:\"data leakage\" OR TITLE_ABS:\"patient-level\" OR TITLE_ABS:\"subject-wise\") AND (TITLE_ABS:\"deep learning\") AND (TITLE_ABS:\"medical imaging\" OR TITLE_ABS:\"segmentation\" OR TITLE_ABS:\"classification\")",
+      "europepmc_hits": 554,
+      "pubmed_query": "(\"data leakage\"[TIAB] OR \"patient-level\"[TIAB] OR \"subject-wise\"[TIAB]) AND \"deep learning\"[TIAB] AND (\"medical imaging\"[TIAB] OR segmentation[TIAB] OR classification[TIAB])",
+      "pubmed_hits": 594,
+      "records_retrieved": [
+        {
+          "title": "A Unified Deep Learning-Based Pipeline for Subject-Independent Five-Class EEG Classification Across Heterogeneous Neurological and Psychiatric Disorders: A Multi-Dataset Case Study",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.20944/preprints202607.1952.v1",
+          "authors": "Karimi Banrivand A, Ebrahimzadeh A."
+        },
+        {
+          "title": "Two-stage deep learning framework for magnetic resonance imaging-based detection of temporomandibular joint osteoarthritis",
+          "year": "2026",
+          "journal": "Oral Radiol",
+          "doi": "10.1007/s11282-026-00963-1",
+          "authors": "Tsai G, Park D, Orhan K, Ünsal G."
+        },
+        {
+          "title": "Deep learning-based automated detection and geometric severity assessment of open gingival embrasures in intraoral photographs: A multicentre study",
+          "year": "2026",
+          "journal": "J Dent",
+          "doi": "10.1016/j.jdent.2026.107055",
+          "authors": "Zhang R, Lei L, Han X, Tan L, Guan G, Huang Z, Mei L."
+        },
+        {
+          "title": "A Pulmonary Ultrasound Dataset for Tumor Segmentation and Classification",
+          "year": "2026",
+          "journal": "Sci Data",
+          "doi": "10.1038/s41597-026-07715-0",
+          "authors": "Jiang T, Wang Q, Liang G, Peng Z, Zhang S, Zhang Y, Chen W, Wei D, Tang J, Tang Q, He L."
+        },
+        {
+          "title": "A Comprehensive Benchmark of EEG-Based BCI Deep Learning Models for MCI and Dementia Classification",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.64898/2026.08.12.743255",
+          "authors": "Zaitsev V, Wei C."
+        },
+        {
+          "title": "Deep Learning Classification of Uveal Melanoma and Metastatic Carcinoma on Cytology Specimens: A Single-Center Experience",
+          "year": "2026",
+          "journal": "Invest Ophthalmol Vis Sci",
+          "doi": "10.1167/iovs.67.11.47",
+          "authors": "Jackson M, Kalirai H, Hussain R, Heimann H, Zheng Y, Coupland SE."
+        },
+        {
+          "title": "Explainable pulmonary fibrosis detection using edge-strengthened dilated holistic edge detection-based lung segmentation and ResNet-V2 classification",
+          "year": "2026",
+          "journal": "Front Artif Intell",
+          "doi": "10.3389/frai.2026.1858838",
+          "authors": "Mahapackialakshmi K, Jaffino G."
+        },
+        {
+          "title": "Enhancing EEG-Based Schizophrenia Diagnosis With Explainable Multi-Branch Deep Learning",
+          "year": "2026",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2025.3593647",
+          "authors": "Chang YH, Huang YN, Chou JL, Lin HC, Wei CS."
+        },
+        {
+          "title": "A Multitask Deep Learning Pipeline for Classifying Hypertrophic Cardiomyopathy and Hypertensive Heart Disease Based on Native T1 Mapping",
+          "year": "2026",
+          "journal": "J Imaging Inform Med",
+          "doi": "10.1007/s10278-026-02248-9",
+          "authors": "Zhu H, Qian Y, Yang X, Li X, Nie S, Wu L, Li XJ, Xie S."
+        },
+        {
+          "title": "Automated Root Canal Curvature Assessment From Periapical Radiographs Using Geometric and Deep Learning Features",
+          "year": "2026",
+          "journal": "Int Endod J",
+          "doi": "10.1111/iej.70281",
+          "authors": "Pachaiappan B, Poorni S, Srinivasan S, Nishanthine C, Srinivasan MR, Vinothkumar TS, Nagendrababu V, Dummer PMH."
+        },
+        {
+          "title": "Decoding the Myocardium: Tracer-Aware Deep Learning for Patient-Level Classification in Stress–Rest SPECT Myocardial Perfusion Imaging",
+          "year": "2026",
+          "journal": "Diagnostics (Basel)",
+          "doi": null,
+          "authors": "Samaras D, Tsivaka D, Vakalopoulou M, Papadimitroulas P, Angelidis G, Kilindris T, Valotassiou V, Psimadas D, Panagiotidis E, Georgoulias P, Tsougos I."
+        },
+        {
+          "title": "A two-stage deep learning model with segmentation-guided top-K slice selection for patient-level PAS prediction on MRI",
+          "year": "2026",
+          "journal": "BMC Med Imaging",
+          "doi": "10.1186/s12880-026-02536-4",
+          "authors": "Song C, Chen S, Ye W, Guo Y, Li Y."
+        },
+        {
+          "title": "A comprehensive review of deep learning applications in the segmentation and classification of skin cancer",
+          "year": "2026",
+          "journal": "Biomed Phys Eng Express",
+          "doi": "10.1088/2057-1976/ae74d6",
+          "authors": "Saleh N, Shaaban AR, Salaheldin AM."
+        },
+        {
+          "title": "An Explainable Multi-Scale Deep Learning Framework for Multi-Class Brain MRI Classification",
+          "year": "2026",
+          "journal": "Diagnostics (Basel)",
+          "doi": "10.3390/diagnostics16121791",
+          "authors": "Alshammari HH, Mahmood MA."
+        },
+        {
+          "title": "Explainable AI-based clinical decision support system for flatfoot classification using deep learning",
+          "year": "2026",
+          "journal": "Front Digit Health",
+          "doi": "10.3389/fdgth.2026.1852739",
+          "authors": "Vardhan VH, Rahul SG, Amirthalakshmi TM, Venkatasubramanian K."
+        },
+        {
+          "title": "A deep learning-based classification method for subclinical zonular laxity in AS-OCT images",
+          "year": "2026",
+          "journal": "Front Cell Dev Biol",
+          "doi": "10.3389/fcell.2026.1848716",
+          "authors": "Liu J, Zhang L, Lu S, Liang J, Teng H, Sun J, Wen K."
+        },
+        {
+          "title": "Surface EMG-Based Hand Gesture Recognition Using a Hybrid Multistream Deep Learning Architecture",
+          "year": "2026",
+          "journal": "Sensors (Basel)",
+          "doi": "10.3390/s26072281",
+          "authors": "Çelik Y, Can U."
+        },
+        {
+          "title": "The application of deep neural networks to the detection of lumbar hernias: results from the approaches based on convolutional networks and transformers",
+          "year": "2026",
+          "journal": "Front Radiol",
+          "doi": "10.3389/fradi.2026.1722312",
+          "authors": "Fernandes A, Rodriguez JPM, Moleirinho S, Trofimenko I, Guseva E, Martinovich A, de Oliveira Morais IM, Bisolo L, Mendes Gomes L, Machado J."
+        },
+        {
+          "title": "A deep learning approach for keratoconus detection using spatio-temporal features from corneal imaging",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-56383-y",
+          "authors": "Syta A, Chorągiewicz T, Gęca J, Karpiński R, Wróbel-Dudzińska D, Podkowiński A, Maciejewski M, Głuchowski D, Jonak KE, Rejdak R, Jonak K."
+        },
+        {
+          "title": "AI-Driven Automated Detection of Pleural Plaques on Chest CT Scans in Retired Asbestos-Exposed Workers",
+          "year": "2026",
+          "journal": "Diagnostics (Basel)",
+          "doi": "10.3390/diagnostics16162519",
+          "authors": "Petitpas Y, Benlala I, Baldacci F, Dournes G, Jaunas K, Clin B, Brochard P, Gislard A, Delva F, Lacourt A, Paris C, Laurent F, Pairon JC, Senneville BD."
+        },
+        {
+          "title": "[Value of a CT angiography-based deep learning model for differentiating SVS grade Ⅱ and grade Ⅲ blunt thoracic aortic injury: a retrospective multicenter staged study]",
+          "year": "2026",
+          "journal": "Zhonghua Wai Ke Za Zhi",
+          "doi": "10.3760/cma.j.cn112139-20260730-00329",
+          "authors": "Sun Y, Liang Y, Cao Y, Zhou BN, He HH, Yuan D, Zhou XH, Xiong J."
+        },
+        {
+          "title": "MSWA-ResNet: Multi-Scale Wavelet Attention for Patient-Level and Interpretable Breast Cancer Histopathology Classification",
+          "year": "2026",
+          "journal": "J Imaging",
+          "doi": "10.3390/jimaging12040176",
+          "authors": "Al Sukkar G, Rodan A, Sleit A."
+        },
+        {
+          "title": "A Multitask Deep Learning Approach for Tumor Segmentation and Morphological Quantification in Acral Melanoma Whole-Slide Images",
+          "year": "2026",
+          "journal": "J Imaging Inform Med",
+          "doi": "10.1007/s10278-026-01947-7",
+          "authors": "An X, Liu L, Liu M, Liu J."
+        },
+        {
+          "title": "Deep learning-based segmentation and detection of focal liver lesions on multi-sequence non-contrast MRI",
+          "year": "2026",
+          "journal": "Abdom Radiol (NY)",
+          "doi": "10.1007/s00261-026-05785-7",
+          "authors": "Zhang D, Wang K, Wu P, Li J, Zhang X, Wang X."
+        },
+        {
+          "title": "Enhancing Clinical Decision Support Through Explainable AI: A Comparative Study of CNN and Vision Transformer Models for Skull Fracture Detection in CT Scans",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.21203/rs.3.rs-10478728/v1",
+          "authors": "Ranmuthu RASA, Kodituwakku SR, Nawarathna LS."
+        },
+        {
+          "title": "Advancing cardiovascular screening: deep learning-based heart-sound classification using SMOTE and temporal modeling",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-45276-9",
+          "authors": "Ameen A, Eldesouky Fattoh I, Abd El-Hafeez T, Ahmed K."
+        },
+        {
+          "title": "A Vision Transformer-Based Deep Learning Framework for Patient-Level Classification of Acute Pancreatitis and Normal Pancreas Using Computed Tomography",
+          "year": "2026",
+          "journal": "Diagnostics (Basel)",
+          "doi": "10.3390/diagnostics16081152",
+          "authors": "Güneri G, Yazar EK, Yazar MF, Çorbacı K, Yıldırım MS, Dandıl E."
+        },
+        {
+          "title": "Automated Differentiation of Oral Red-White Lesions: An Interpretable Deep Learning Approach Combining Ensemble Architectures and Saliency Maps",
+          "year": "2026",
+          "journal": "Clin Exp Dent Res",
+          "doi": "10.1002/cre2.70420",
+          "authors": "Koochaki M, Mousavie A, Basirat M, Hendi A, Sadr H, Nazari M."
+        },
+        {
+          "title": "A deep learning framework for arrhythmia classification: mitigating data leakage and class imbalance in ECG analysis",
+          "year": "2026",
+          "journal": "J Med Eng Technol",
+          "doi": "10.1080/03091902.2026.2724902",
+          "authors": "Sani S, Mitra D, Banerjee P, Srivastava D."
+        },
+        {
+          "title": "Parkinson's disease classification using optimized attention-based deep learning from EEG signals with interpretable sub-band topography",
+          "year": "2026",
+          "journal": "Brain Inform",
+          "doi": "10.1186/s40708-026-00317-x",
+          "authors": "Rezaee K, Ghayoumi Zadeh H, Fayazi A."
+        },
+        {
+          "title": "Spectral CTPA-based multi-modal deep learning model for acute pulmonary embolism detection and segmentation",
+          "year": "2026",
+          "journal": "Eur J Radiol",
+          "doi": "10.1016/j.ejrad.2026.113248",
+          "authors": "Yu P, Xiao H, Wu P, Yue Y, Ma H, Shen H, Gao L, Sun Y, Ding W, Qi S, Hou Y."
+        },
+        {
+          "title": "CT-based deep learning for identifying sinonasal inverted papilloma: a single-center retrospective study",
+          "year": "2026",
+          "journal": "Eur Arch Otorhinolaryngol",
+          "doi": "10.1007/s00405-026-10648-4",
+          "authors": "Kozan G, Dedeoğlu S, Toprak SF, Ayral M, Can Ş, Türk Ö, Akdağ M."
+        },
+        {
+          "title": "Swin-TCN-XAI: A Hybrid End-to-End Framework for Explainable Multi-Class Brain Tumor MRI Classification",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.21203/rs.3.rs-10644934/v1",
+          "authors": "Sara U, Mamu M, HIRA MIK, HOSSAIN MS, Ahmed MK, Rashid MMU."
+        },
+        {
+          "title": "Deep learning-based arterial waveform analysis for predicting postoperative cerebrovascular events in pediatric patients with Moyamoya disease",
+          "year": "2026",
+          "journal": "PLoS One",
+          "doi": "10.1371/journal.pone.0350637",
+          "authors": "Park JB, Shin Y, Kim J, Kim YJ, Lee SB, Kim EH, Kim JW, Kim SK, Kim HS, Kim YG."
+        },
+        {
+          "title": "Deep learning driven early detection of lung cancer from CT images using transfer learning approaches",
+          "year": "2026",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-026-64739-7",
+          "authors": "Patange VV, Jadhav JB, Nalbalwar SL, Deshmukh PV."
+        },
+        {
+          "title": "Clinically Interpretable Deep Learning for Differentiating Vitiligo and Postinflammatory Hypopigmentation: Diagnostic Accuracy Study",
+          "year": "2026",
+          "journal": "JMIR Med Inform",
+          "doi": "10.2196/81942",
+          "authors": "Alzu'bi AA, Al Khateeb S, Elzaghmouri BM, Alshiyab DM, Abu Alasal S, Zhou L."
+        },
+        {
+          "title": "Decoding the microplastic crisis: Machine learning and deep learning in transforming data into ecological insight",
+          "year": "2026",
+          "journal": "Mar Pollut Bull",
+          "doi": "10.1016/j.marpolbul.2026.120378",
+          "authors": "Lee Y, Park JJC, Mo J, Kim HS, Lee JS."
+        },
+        {
+          "title": "Interpretable hybrid deep learning features of pectoralis on low-dose chest CT for detecting type 2 diabetes",
+          "year": "2026",
+          "journal": "Front Endocrinol (Lausanne)",
+          "doi": "10.3389/fendo.2026.1926903",
+          "authors": "Guo Y, Wang S, Lai J, Liu X, Lyu S, Chao H, Kong D, Wang X, Zhao Q."
+        },
+        {
+          "title": "Dual-Approach AI for Pediatric Supracondylar Fractures: Multiclass Radiograph Classification with Explainable AI and Diagnostic Meta-analysis of AI-Based Computational Approaches",
+          "year": "2026",
+          "journal": "Acad Radiol",
+          "doi": "10.1016/j.acra.2026.08.048",
+          "authors": "Lin CW, Setiawan F, Hikmahtiyar S, Lai PC, Kuan FC, Hsu KL, Lin WC, Chen PY, Huang MT, Lin CJ, Lee SY, Wu PT, Lin KC, Shih CA."
+        },
+        {
+          "title": "Person-Based Progression in Acute Myeloid Leukemia Classification: A Multi-View Convolutional Neural Network Approach",
+          "year": "2026",
+          "journal": "J Imaging Inform Med",
+          "doi": "10.1007/s10278-026-02371-7",
+          "authors": "Erdaş ÇB."
+        },
+        {
+          "title": "Swin Transformer Based Multi-Label Chest Disease Classification",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.21203/rs.3.rs-10932750/v1",
+          "authors": "Bakr A, Ullah A, Jabbar A."
+        },
+        {
+          "title": "DL-TUS: A Frequency-Aware Deep Learning Framework for Thyroid Nodule Classification in Ultrasound Images",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.21203/rs.3.rs-10434430/v1",
+          "authors": "Xiao L, Che Y, Li Z, Yang J, Chen D, Wang H."
+        },
+        {
+          "title": "Deep learning in acute ischemic stroke imaging: a systematic review of CT- and MRI-based segmentation, triage, and prognostic modeling",
+          "year": "2026",
+          "journal": "Neuroradiology",
+          "doi": "10.1007/s00234-026-04095-5",
+          "authors": "Kunduracioglu I, Ince S, Bayram B, Kilicarslan S, Veziroglu E, Pacal I."
+        },
+        {
+          "title": "Deep learning-based classification of gh-secreting pituitary neuroendocrine tumors granulation patterns using H&amp;E-stained histopathology",
+          "year": "2026",
+          "journal": "BMC Endocr Disord",
+          "doi": "10.1186/s12902-026-02393-w",
+          "authors": "Yan Z, Lin Y, Cen Q, Hu W, Wang Z, Feng Z, Guo J, Jiang X."
+        },
+        {
+          "title": "Automated chest X-ray disease screening using large language models and deep convolutional neural networks on the MIMIC-CXR dataset",
+          "year": "2026",
+          "journal": "Front Digit Health",
+          "doi": "10.3389/fdgth.2026.1883337",
+          "authors": "Zhang Q, Vasudev P, Li K, Kunz H."
+        },
+        {
+          "title": "Explainable Temporal Deep Learning for EEG-Based Depression Detection Using Resting-State Brain Dynamics",
+          "year": "2026",
+          "journal": "Int J Methods Psychiatr Res",
+          "doi": "10.1002/mpr.70088",
+          "authors": "Naeim M, Atadokht A."
+        },
+        {
+          "title": "REN: Anatomically-Informed Mixture-of-Experts for Interstitial Lung Disease Diagnosis",
+          "year": "2026",
+          "journal": "IEEE Trans Med Imaging",
+          "doi": "10.1109/tmi.2026.3704035",
+          "authors": "Peltekian AK, Aktas HE, Durak G, Grudzinski K, Bemiss BC, Richardson C, Dematte JE, Scott Budinger GR, Esposito AJ, Misharin A, Choudhary A, Agrawal A, Bagci U."
+        },
+        {
+          "title": "From voxels to models: a multi-center voxel-based morphometry study identifying robust biomarkers for deep learning classification of schizophrenia",
+          "year": "2026",
+          "journal": "Brain Imaging Behav",
+          "doi": "10.1007/s11682-026-01202-1",
+          "authors": "Adamu MJ, Qiang L, Nyatega CO."
+        },
+        {
+          "title": "Hierarchical Multimodal Fusion of Multi-Sequence MRI and Clinical Metadata for the Classification of Rotator Cuff Tears",
+          "year": "2026",
+          "journal": "J Clin Med",
+          "doi": "10.3390/jcm15145525",
+          "authors": "Aşık S, Yazıcı A, Aşçı M, Okumuşer İ."
+        },
+        {
+          "title": "Accuracy of a Deep Learning Model in Intracardiac Echocardiography",
+          "year": "2026",
+          "journal": "JACC Adv",
+          "doi": "10.1016/j.jacadv.2026.102867",
+          "authors": "Nair D, Winterfield J, Hsu JC, Gopinathannair R, Chinitz L, Pothineni NVK, Han FT, Dhakal BP, Barbhaiya C, Dave AS, Garcia F, Hyman MC, Dahlen T, Tanouye K, Yao J, Pawar S, Buckland J, Gilgur A, Elspas R, Gupta A, Sandler RA, Sokol JZ."
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "label": "Diabetic macular oedema and automated quantification",
+      "supports": "the clinical framing and the choice of DME as the condition (2-2, 2-4-4)",
+      "screened_in_full": false,
+      "europepmc_query": "(TITLE_ABS:\"diabetic macular edema\" OR TITLE_ABS:\"diabetic macular oedema\") AND (TITLE_ABS:\"deep learning\" OR TITLE_ABS:\"automated\") AND (TITLE_ABS:\"quantification\" OR TITLE_ABS:\"volume\")",
+      "europepmc_hits": 83,
+      "pubmed_query": "(\"diabetic macular edema\"[TIAB] OR \"diabetic macular oedema\"[TIAB]) AND (\"deep learning\"[TIAB] OR automated[TIAB]) AND (quantification[TIAB] OR volume[TIAB])",
+      "pubmed_hits": 81,
+      "records_retrieved": [
+        {
+          "title": "Automated Identification and Segmentation of Diabetic Macular Edema Subtypes Using Deep Learning",
+          "year": "2026",
+          "journal": "Transl Vis Sci Technol",
+          "doi": "10.1167/tvst.15.6.32",
+          "authors": "Yan M, Zhang X, Li R, Ding Q, Ye Y, Huang Z, Chen C, Zhang W, Tang L, Song Y."
+        },
+        {
+          "title": "Scan Density Matters: Reproducibility of AI-Derived OCT Biomarkers in Diabetic Macular Edema",
+          "year": "2026",
+          "journal": "Transl Vis Sci Technol",
+          "doi": "10.1167/tvst.15.5.12",
+          "authors": "Cocuzza M, Ziafati M, Lattanzio R, Midena E, Bandello F, Cicinelli MV, Current Research Directions in Ophthalmology Working Group ."
+        },
+        {
+          "title": "Early Intraretinal Fluid Reduction is Linked to Vision Gains in Patients with Diabetic Macular Edema",
+          "year": "2026",
+          "journal": "Ophthalmol Ther",
+          "doi": "10.1007/s40123-026-01504-z",
+          "authors": "Wang Y, Hibar DP, Sadda S, Lim JI, Chan CK, Tan GS, Talcott KE, Gibson K, Maunz A, Lu H, Albrecht T, Amador M, Litts KM."
+        },
+        {
+          "title": "Long term evolutions of hard exudates after anti-VEGF therapy for diabetic macular oedema",
+          "year": "2026",
+          "journal": "Eye (Lond)",
+          "doi": "10.1038/s41433-026-04408-1",
+          "authors": "Pak K, Yoon C, Sadda SR."
+        },
+        {
+          "title": "Human expert grading versus automated quantification of fluid volumes in nAMD, DME and BRVO",
+          "year": "2025",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-025-13019-x",
+          "authors": "Goldbach F, Gerendas BS, Leingang O, Alten T, Bampoulidis A, Brugger J, Bogunovic H, Sadeghipour A, Schmidt-Erfurth U."
+        },
+        {
+          "title": "Hard Exudates in Diabetic Macular Edema: Automated OCT Quantification and Longitudinal Response to Faricimab",
+          "year": "2026",
+          "journal": "Ophthalmol Sci",
+          "doi": "10.1016/j.xops.2026.101321",
+          "authors": "Scalabrin G, Perego F, Capobianco M, Veritti D, Borrelli E, Viggiano P, Boscia G, Bandello F, Lattanzio R, Cicinelli MV."
+        },
+        {
+          "title": "Phenotype-driven management of diabetic macular edema: multimodal imaging biomarkers and individualized therapy",
+          "year": "2026",
+          "journal": "Front Med (Lausanne)",
+          "doi": "10.3389/fmed.2026.1859928",
+          "authors": "You Z, Jiang L, Liu YR, Yang MM."
+        },
+        {
+          "title": "Early Effect of Intravitreal Faricimab on Hard Exudates in Diabetic Macular Oedema",
+          "year": "2026",
+          "journal": "Ophthalmol Ther",
+          "doi": "10.1007/s40123-026-01464-4",
+          "authors": "Kumar A, Gandhi B, Ghulakhszian A, Ometto G, Dinah C."
+        },
+        {
+          "title": "Correlation of point-wise retinal sensitivity with localized features of diabetic macular edema using deep learning",
+          "year": "2025",
+          "journal": "Can J Ophthalmol",
+          "doi": "10.1016/j.jcjo.2025.02.013",
+          "authors": "Stino H, Birner K, Steiner I, Hinterhuber L, Gumpinger M, Schürer-Waldheim S, Bogunovic H, Schmidt-Erfurth U, Reiter GS, Pollreisz A."
+        },
+        {
+          "title": "Anatomical and Systemic Predictors of Early Response to Subthreshold Micropulse Laser in Diabetic Macular Edema: A Retrospective Cohort Study",
+          "year": "2026",
+          "journal": "J Clin Med",
+          "doi": "10.3390/jcm15030955",
+          "authors": "Gagliardi OM, Gregori G, Muzi A, Mangoni L, Mogetta V, Chhablani J, Pompucci G, Rizzo C, Iannetta D, Mariotti C, Lupidi M."
+        },
+        {
+          "title": "Deep learning-based quantitative assessment inflammatory response of hyperreflective foci in diabetic macular edema",
+          "year": "2025",
+          "journal": "Photodiagnosis Photodyn Ther",
+          "doi": "10.1016/j.pdpdt.2025.104728",
+          "authors": "Ying J, Li H, Fu X, Zhang Y, Du Y, Wang T, Chen L, Yi Q."
+        },
+        {
+          "title": "One Size Fits All? Comparing Foundation and Task-specific Models for Retinal Fluid Segmentation",
+          "year": "2026",
+          "journal": null,
+          "doi": "10.64898/2026.04.26.26351792",
+          "authors": "Sun X, You S, Sun S, Cai CX, Abraham J, Yen P, Zhang L."
+        },
+        {
+          "title": "Comparative efficacy of aflibercept, bevacizumab, and ranibizumab on hard exudate resolution in diabetic macular edema",
+          "year": "2026",
+          "journal": "Can J Ophthalmol",
+          "doi": "10.1016/j.jcjo.2025.07.009",
+          "authors": "Pak K, Yoon C, Sadda SR."
+        },
+        {
+          "title": "Deep learning assisted fluid volume calculation for assessing anti-vascular endothelial growth factor effect in diabetic macular edema",
+          "year": "2024",
+          "journal": "Heliyon",
+          "doi": "10.1016/j.heliyon.2024.e29775",
+          "authors": "Jin Y, Yong S, Ke S, Zhang C, Liu Y, Wang J, Lu T, Sun Y, Wang H, Zhang J."
+        },
+        {
+          "title": "Anomaly Detection in Retinal OCT Images With Deep Learning-Based Knowledge Distillation",
+          "year": "2025",
+          "journal": "Transl Vis Sci Technol",
+          "doi": "10.1167/tvst.14.3.26",
+          "authors": "Aresta G, Araújo T, Schmidt-Erfurth U, Bogunovic H."
+        },
+        {
+          "title": "Automated evaluation of retinal hyperreflective foci changes in diabetic macular edema patients before and after intravitreal injection",
+          "year": "2023",
+          "journal": "Front Med (Lausanne)",
+          "doi": "10.3389/fmed.2023.1280714",
+          "authors": "Wang X, Zhang Y, Ma Y, Kwapong WR, Ying J, Lu J, Ma S, Yan Q, Yi Q, Zhao Y."
+        },
+        {
+          "title": "Innovations in Diabetic Macular Edema Management: A Comprehensive Review of Automated Quantification and Anti-vascular Endothelial Growth Factor Intervention",
+          "year": "2024",
+          "journal": "Cureus",
+          "doi": "10.7759/cureus.54752",
+          "authors": "Sharma S, Daigavane S, Shinde P."
+        },
+        {
+          "title": "Structural-prior guided and feature-enhanced transformer with masked image modeling pretraining for retinal layers and fluid segmentation in macular edema OCT images",
+          "year": "2025",
+          "journal": "Biomed Opt Express",
+          "doi": "10.1364/boe.574769",
+          "authors": "Wang S, Feng S, Wang Z, Ji Z, Liu J, Chen W, Fu B, Liu R, Chen W, Dai Y, Li C."
+        },
+        {
+          "title": "Development and validation of CNN-MLP models for predicting anti-VEGF therapy outcomes in diabetic macular edema",
+          "year": "2024",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-024-82007-4",
+          "authors": "Leng X, Shi R, Xu Z, Zhang H, Xu W, Zhu K, Lu X."
+        },
+        {
+          "title": "Validation of Inter-Reader Agreement/Consistency for Quantification of Ellipsoid Zone Integrity and Sub-RPE Compartmental Features Across Retinal Diseases",
+          "year": "2024",
+          "journal": "Diagnostics (Basel)",
+          "doi": "10.3390/diagnostics14212395",
+          "authors": "Bell J, Whitney J, Cetin H, Le T, Cardwell N, Srivasatava SK, Ehlers JP."
+        },
+        {
+          "title": "Intraretinal Hyper-Reflective Foci Are Almost Universally Present and Co-Localize With Intraretinal Fluid in Diabetic Macular Edema",
+          "year": "2024",
+          "journal": "Invest Ophthalmol Vis Sci",
+          "doi": "10.1167/iovs.65.5.26",
+          "authors": "von Schulthess EL, Maunz A, Chakravarthy U, Holekamp N, Pauleikhoff D, Patel K, Bachmeier I, Yu S, Cohen Y, Scherb MP, Jones IL, Gibson K, Willis JR, Glittenberg C, Singh RP, Fauser S."
+        },
+        {
+          "title": "Validation of an Automated Artificial Intelligence Algorithm for the Quantification of Major OCT Parameters in Diabetic Macular Edema",
+          "year": "2023",
+          "journal": "J Clin Med",
+          "doi": "10.3390/jcm12062134",
+          "authors": "Midena E, Toto L, Frizziero L, Covello G, Torresin T, Midena G, Danieli L, Pilotto E, Figus M, Mariotti C, Lupidi M."
+        },
+        {
+          "title": "SYSTEMATIC CORRELATION OF CENTRAL SUBFIELD THICKNESS WITH RETINAL FLUID VOLUMES QUANTIFIED BY DEEP LEARNING IN THE MAJOR EXUDATIVE MACULAR DISEASES",
+          "year": "2022",
+          "journal": "Retina",
+          "doi": "10.1097/iae.0000000000003385",
+          "authors": "Pawloff M, Bogunovic H, Gruber A, Michl M, Riedl S, Schmidt-Erfurth U."
+        },
+        {
+          "title": "An ensemble deep learning model for OCT Image Detection and Classification",
+          "year": "2024",
+          "journal": null,
+          "doi": "10.21203/rs.3.rs-4923941/v1",
+          "authors": "Wali A, Suhail Z, Naz S, Younas I."
+        },
+        {
+          "title": "Artificial Intelligence-Based Quantification of Central Macular Fluid Volume and VA Prediction for Diabetic Macular Edema Using OCT Images",
+          "year": "2023",
+          "journal": "Ophthalmol Ther",
+          "doi": "10.1007/s40123-023-00746-5",
+          "authors": "Ye X, Gao K, He S, Zhong X, Shen Y, Wang Y, Shao H, Shen L."
+        },
+        {
+          "title": "Effect of Faricimab versus Aflibercept on Hyperreflective Foci in Patients with Diabetic Macular Edema from the YOSEMITE/RHINE Trials",
+          "year": "2025",
+          "journal": "Ophthalmol Sci",
+          "doi": "10.1016/j.xops.2025.100798",
+          "authors": "Chakravarthy U, Chaudhary V, Sadda SR, Tan CS, Vujosevic S, Fauser S, Gibson K, Glittenberg C, Holekamp N, Lanza B, Maunz A, Willis JR, Singh RP."
+        },
+        {
+          "title": "Loss-Modified Transformer-Based U-Net for Accurate Segmentation of Fluids in Optical Coherence Tomography Images of Retinal Diseases",
+          "year": "2023",
+          "journal": "J Med Signals Sens",
+          "doi": "10.4103/jmss.jmss_52_22",
+          "authors": "Darooei R, Nazari M, Kafieh R, Rabbani H."
+        },
+        {
+          "title": "Application and progress of artificial intelligence technology in the segmentation of hyperreflective foci in OCT images for ophthalmic disease research",
+          "year": "2024",
+          "journal": "Int J Ophthalmol",
+          "doi": "10.18240/ijo.2024.06.20",
+          "authors": "Ying JN, Li H, Zhang YY, Li WD, Yi QY."
+        },
+        {
+          "title": "Automated Macular Fluid Volume As a Treatment Indicator for Diabetic Macular Edema",
+          "year": "2023",
+          "journal": "J Vitreoretin Dis",
+          "doi": "10.1177/24741264231164846",
+          "authors": "Tsuboi K, You QS, Guo Y, Wang J, Flaxel CJ, Bailey ST, Huang D, Jia Y, Hwang TS."
+        },
+        {
+          "title": "Biomedical Data Annotation: An OCT Imaging Case Study",
+          "year": "2023",
+          "journal": "J Ophthalmol",
+          "doi": "10.1155/2023/5747010",
+          "authors": "Anderson M, Sadiq S, Nahaboo Solim M, Barker H, Steel DH, Habib M, Obara B."
+        },
+        {
+          "title": "A new intelligent system based deep learning to detect DME and AMD in OCT images",
+          "year": "2024",
+          "journal": "Int Ophthalmol",
+          "doi": "10.1007/s10792-024-03115-8",
+          "authors": "Gueddena Y, Aboudi N, Zgolli H, Mabrouk S, Sidibe D, Tabia H, Khlifa N."
+        },
+        {
+          "title": "Comparison of Central Macular Fluid Volume With Central Subfield Thickness in Patients With Diabetic Macular Edema Using Optical Coherence Tomography Angiography",
+          "year": "2021",
+          "journal": "JAMA Ophthalmol",
+          "doi": "10.1001/jamaophthalmol.2021.1275",
+          "authors": "You QS, Tsuboi K, Guo Y, Wang J, Flaxel CJ, Bailey ST, Huang D, Jia Y, Hwang TS."
+        },
+        {
+          "title": "Predicting OCT biological marker localization from weak annotations",
+          "year": "2023",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-023-47019-6",
+          "authors": "Tejero JG, Neila PM, Kurmann T, Gallardo M, Zinkernagel M, Wolf S, Sznitman R."
+        },
+        {
+          "title": "Optical Coherence Tomography (OCT) Image Classification for Retinal Disease Using a Random Forest Classifier",
+          "year": "2024",
+          "journal": null,
+          "doi": "10.21203/rs.3.rs-4551679/v1",
+          "authors": "Wali A, Suhail Z, Sipani A."
+        },
+        {
+          "title": "Validation and Clinical Applicability of Whole-Volume Automated Segmentation of Optical Coherence Tomography in Retinal Disease Using Deep Learning",
+          "year": "2021",
+          "journal": "JAMA Ophthalmol",
+          "doi": "10.1001/jamaophthalmol.2021.2273",
+          "authors": "Wilson M, Chopra R, Wilson MZ, Cooper C, MacWilliams P, Liu Y, Wulczyn E, Florea D, Hughes CO, Karthikesalingam A, Khalid H, Vermeirsch S, Nicholson L, Keane PA, Balaskas K, Kelly CJ."
+        },
+        {
+          "title": "Vessel Density as a Biomarker for progression of Diabetic Macular Edema: An Optical Coherence Tomography Angiography Study",
+          "year": "2022",
+          "journal": null,
+          "doi": "10.21203/rs.3.rs-2172477/v1",
+          "authors": "ELShafie M, ali m, waly m, elshehawy a."
+        },
+        {
+          "title": "Retinal optical coherence tomography image analysis by a restricted Boltzmann machine",
+          "year": "2022",
+          "journal": "Biomed Opt Express",
+          "doi": "10.1364/boe.458753",
+          "authors": "Ezhei M, Plonka G, Rabbani H."
+        },
+        {
+          "title": "Three-dimensional diabetic macular edema thickness maps based on fluid segmentation and fovea detection using deep learning",
+          "year": "2022",
+          "journal": "Int J Ophthalmol",
+          "doi": "10.18240/ijo.2022.03.19",
+          "authors": "Xu JJ, Zhou Y, Wei QJ, Li K, Li ZP, Yu T, Zhao JC, Ding DY, Li XR, Wang GZ, Dai H."
+        },
+        {
+          "title": "Quantification of Fluid Resolution and Visual Acuity Gain in Patients With Diabetic Macular Edema Using Deep Learning: A Post Hoc Analysis of a Randomized Clinical Trial",
+          "year": "2020",
+          "journal": "JAMA Ophthalmol",
+          "doi": "10.1001/jamaophthalmol.2020.2457",
+          "authors": "Roberts PK, Vogl WD, Gerendas BS, Glassman AR, Bogunovic H, Jampol LM, Schmidt-Erfurth UM."
+        },
+        {
+          "title": "Performance of a Machine-Learning Computational Image Analysis Algorithm in Retinal Fluid Quantification for Patients With Diabetic Macular Edema and Retinal Vein Occlusions",
+          "year": "2022",
+          "journal": "Ophthalmic Surg Lasers Imaging Retina",
+          "doi": "10.3928/23258160-20220215-02",
+          "authors": "Song W, Kaakour AH, Kalur A, Muste JC, Iyer AI, Valentim CCS, Singh RP."
+        },
+        {
+          "title": "A Multitask Deep-Learning System to Classify Diabetic Macular Edema for Different Optical Coherence Tomography Devices: A Multicenter Analysis",
+          "year": "2021",
+          "journal": "Diabetes Care",
+          "doi": "10.2337/dc20-3064",
+          "authors": "Tang F, Wang X, Ran AR, Chan CKM, Ho M, Yip W, Young AL, Lok J, Szeto S, Chan J, Yip F, Wong R, Tang Z, Yang D, Ng DS, Chen LJ, Brelén M, Chu V, Li K, Lai THT, Tan GS, Ting DSW, Huang H, Chen H, Ma JH, Tang S, Leng T, Kakavand S, Mannil SS, Chang RT, Liew G, Gopinath B, Lai TYY, Pang CP, Scanlon PH, Wong TY, Tham CC, Chen H, Heng PA, Cheung CY."
+        },
+        {
+          "title": "Automated Quantification of Photoreceptor alteration in macular disease using Optical Coherence Tomography and Deep Learning",
+          "year": "2020",
+          "journal": "Sci Rep",
+          "doi": "10.1038/s41598-020-62329-9",
+          "authors": "Orlando JI, Gerendas BS, Riedl S, Grechenig C, Breger A, Ehler M, Waldstein SM, Bogunović H, Schmidt-Erfurth U."
+        },
+        {
+          "title": "Optical Coherence Tomography Angiography in Diabetic Patients: A Systematic Review",
+          "year": "2021",
+          "journal": "Biomedicines",
+          "doi": "10.3390/biomedicines10010088",
+          "authors": "Boned-Murillo A, Albertos-Arranz H, Diaz-Barreda MD, Orduna-Hospital E, Sánchez-Cano A, Ferreras A, Cuenca N, Pinilla I."
+        },
+        {
+          "title": "Association Between Fluid Volume in Inner Nuclear Layer and Visual Acuity in Diabetic Macular Edema",
+          "year": "2022",
+          "journal": "Am J Ophthalmol",
+          "doi": "10.1016/j.ajo.2021.12.012",
+          "authors": "Tsuboi K, You QS, Guo Y, Wang J, Flaxel CJ, Bailey ST, Huang D, Jia Y, Hwang TS."
+        },
+        {
+          "title": "Automated quantification of macular edema in patients with diabetic macular edema and their response to anti-VEGF: A study protocol",
+          "year": "2023",
+          "journal": null,
+          "doi": "10.12688/f1000research.141211.1",
+          "authors": "Sharma S, nagrale P."
+        },
+        {
+          "title": "Impact of retinal fluid in patients with diabetic macular edema treated with anti-VEGF in routine clinical practice",
+          "year": "2023",
+          "journal": "Can J Ophthalmol",
+          "doi": "10.1016/j.jcjo.2022.03.003",
+          "authors": "Kalur A, Iyer AI, Muste JC, Talcott KE, Singh RP."
+        },
+        {
+          "title": "Algorithm for Detection and Quantification of Hyperreflective Dots on Optical Coherence Tomography in Diabetic Macular Edema",
+          "year": "2021",
+          "journal": "Front Med (Lausanne)",
+          "doi": "10.3389/fmed.2021.688986",
+          "authors": "Huang H, Zhu L, Zhu W, Lin T, Los LI, Yao C, Chen X, Chen H."
+        },
+        {
+          "title": "Automated quantification of macular fluid in retinal diseases and their response to anti-VEGF therapy",
+          "year": "2022",
+          "journal": "Br J Ophthalmol",
+          "doi": "10.1136/bjophthalmol-2020-317416",
+          "authors": "Michl M, Fabianska M, Seeböck P, Sadeghipour A, Haj Najeeb B, Bogunovic H, Schmidt-Erfurth UM, Gerendas BS."
+        },
+        {
+          "title": "A systematic evaluation of human expert agreement on optical coherence tomography biomarkers using multiple devices",
+          "year": "2023",
+          "journal": "Eye (Lond)",
+          "doi": "10.1038/s41433-022-02376-w",
+          "authors": "Michl M, Neschi M, Kaider A, Hatz K, Deak G, Gerendas BS, Schmidt-Erfurth U."
+        },
+        {
+          "title": "Automated Quantification of Hyperreflective Foci in SD-OCT With Diabetic Retinopathy",
+          "year": "2020",
+          "journal": "IEEE J Biomed Health Inform",
+          "doi": "10.1109/jbhi.2019.2929842",
+          "authors": "Okuwobi IP, Ji Z, Fan W, Yuan S, Bekalo L, Chen Q."
+        }
+      ]
+    }
+  ],
+  "screening": {
+    "Q2": {
+      "n_records": 11,
+      "included": [
+        [
+          "10.1177/24741264231164846",
+          "Tsuboi et al. (2023). Segments fluid automatically, thresholds the derived volume at 0.031 mm3, reports AUROC 0.81 with sensitivity and specificity against an independently made treatment decision. The closest precedent to H5 in the literature and the reason the gap claim was narrowed."
+        ],
+        [
+          "10.3310/hta18690",
+          "Mowatt et al. (2014). Systematic review and economic evaluation fixing the evidentiary standard for an OCT-based decision: pooled sensitivity and specificity against a reference standard, with the decision strategy costed."
+        ]
+      ],
+      "excluded": [
+        [
+          "clinical outcome studies",
+          9,
+          "Report visual or anatomical outcomes after a treatment, or the accuracy of a thickness measurement, with no automated fluid measurement carried through to a calibrated decision rule. Specifically: dexamethasone implant outcomes (2 records), anti-VEGF outcome prediction (1), choroidal thickness accuracy (2), microperimetry and morphology association (1), retinal detachment outcomes (1), subthreshold laser outcomes (1), and a glucose-monitoring review returned on an incidental term match (1)."
+        ]
+      ]
+    },
+    "Q3": {
+      "n_records": 23,
+      "included": [
+        [
+          "10.1364/boe.599609",
+          "Kim et al. (2026). 2.5D cross-slice feature fusion for retinal layer segmentation, validated on the Duke DME cohort. States H1's own motivation and tests it on H1's own data."
+        ],
+        [
+          "10.1109/tip.2022.3148814",
+          "He et al. (2022). Intra- and inter-slice contrastive learning for OCT fluid segmentation. Establishes adjacent-slice information for fluid, the compartment this study segments."
+        ],
+        [
+          "10.1002/mp.15618",
+          "Jiang et al. (2022). Neighbourhood-information-fused Pseudo-3D U-Net. Places the 2.5D arm in a named published family."
+        ],
+        [
+          "10.1016/j.compbiomed.2023.107214",
+          "Lopez-Varela et al. (2023). Synthesis of intermediate slices, documenting that routine OCT cubes trade slice count against image quality -- the constraint behind this study's sparse annotation and its slice-count confound."
+        ],
+        [
+          "10.1016/j.compbiomed.2024.108143",
+          "Fang et al. (2024). ConvGRU inter-slice flow feeding a derived clinical measurement. A worked instance of this study's whole pipeline in a different anatomical region."
+        ]
+      ],
+      "excluded": [
+        [
+          "retromode and non-OCT imaging",
+          5,
+          "Retromode scanning laser ophthalmoscopy studies returned on an 'adjacent'/'OCT' term match; the modality is not OCT segmentation."
+        ],
+        [
+          "non-retinal OCT",
+          6,
+          "Coronary plaque and stent OCT, dental crestal bone, tumour aggregate and organoid quantification. Inter-slice methods in OCT, but neither retinal nor fluid."
+        ],
+        [
+          "retinal OCT without an inter-slice contribution",
+          7,
+          "Glaucoma classification from 3D OCT, 3D layer extraction, explainability of macular hole segmentation, volumetric denoising, quality control, accommodation dynamics, myopia control. Returned on term matches; none contributes an inter-slice segmentation design."
+        ]
+      ]
+    }
+  },
+  "limitations": [
+    "Two databases. Europe PMC and PubMed overlap heavily in biomedical coverage; neither indexes the engineering conference literature well, so IEEE and MICCAI venues are under-represented relative to their importance to this topic. Four of the works cited in Chapter II were identified before this search and are not recoverable from these six queries.",
+    "Title and abstract fields only. A paper reporting peak memory in its experimental section but not its abstract is invisible to Q4, which is precisely the reporting practice the review criticises -- so Q4 bounds the claim weakly and is cited as context rather than as evidence.",
+    "Four of the six result sets were too large to screen in full. Claims resting on Q1, Q4, Q5 and Q6 are therefore phrased as statements about the reviewed literature and never as statements about the literature entire.",
+    "Single screener, no second reader, no inter-rater agreement on inclusion. The screening decisions are recorded in full so that they can be disagreed with, which is the available substitute.",
+    "No grey literature, no preprint servers, no hand-search of reference lists conducted systematically, and no contact with authors."
+  ]
+}
