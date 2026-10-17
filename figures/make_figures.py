@@ -141,6 +141,13 @@ def lesion_burden() -> dict[str, float]:
                 for r in csv.DictReader(f)}
 
 
+def patient_audit() -> dict[str, dict]:
+    """The whole Stage 1 audit row per patient, for figures that need more
+    than prevalence -- inter-grader agreement, empty slices, fluid pixels."""
+    with open(Path("audit/duke_audit.csv"), encoding="utf-8") as f:
+        return {r["subject"]: r for r in csv.DictReader(f)}
+
+
 # ---------------------------------------------------------------------------
 # Figure 1 -- nested leave-one-patient-out, and the leak it closes
 # ---------------------------------------------------------------------------
@@ -697,7 +704,7 @@ def figure_paired_h1() -> str:
     comp = arms["comparisons"][key]
     rows = sorted(comp["per_patient"].items(), key=lambda kv: kv[1]["difference"])
 
-    W, H = 1000, 660
+    W, H = 1000, 720
     x0, y0, w, h = 150, 140, 700, 250
     # Derived, never assumed: one patient sits far outside the bulk, and an
     # axis fixed by eye put that patient's marker off the canvas.
@@ -790,19 +797,42 @@ def figure_paired_h1() -> str:
                       f"{st['ci_upper']:+.4f}]", 11, "normal", MUTED,
                       anchor="end"))
 
-    # One patient carries the H1 mean, and saying so is the honest reading of
-    # an interval this wide at n = 10.
-    diffs = sorted(v["difference"] for v in comp["per_patient"].values())
-    without = (sum(diffs) - diffs[-1]) / (len(diffs) - 1)
-    b.append(wrapped(40, rule_y + 54 + len(pretty) * 26 + 14,
-                     f"One patient carries the H1 mean: at {diffs[-1]:+.4f} "
-                     f"they are nearly three times the next largest "
-                     f"difference, and excluding them turns the mean of "
+    # One patient carries the H1 mean. Flagging that is necessary but not
+    # sufficient: a reader who spots the outlier will ask what is wrong with
+    # the patient, and the answer -- nothing -- is the more useful finding.
+    pairs = sorted(comp["per_patient"].items(), key=lambda kv: kv[1]["difference"])
+    outlier, top = pairs[-1]
+    runner = pairs[-2][1]["difference"]
+    diffs = [v["difference"] for v in comp["per_patient"].values()]
+    without = (sum(diffs) - top["difference"]) / (len(diffs) - 1)
+
+    row = patient_audit()[outlier]
+    burden = float(row["lesion_prevalence_pct"])
+    grader = float(row["inter_grader_mean_dice"])
+    lowest_everywhere = sum(
+        1 for arm, pp in arms["per_patient"].items()
+        if min(pp, key=lambda k: pp[k]["mean"]) == outlier)
+    label = outlier.replace("Subject_", "Patient ")
+    scored_by = ("all three arms score" if lowest_everywhere == 3
+                 else f"{lowest_everywhere} of {len(arms['per_patient'])} arms score")
+
+    y_note = rule_y + 54 + len(pretty) * 26 + 16
+    b.append(text(40, y_note, f"Why {label} is reported and not excluded",
+                  12.5, "600", INK))
+    b.append(wrapped(40, y_note + 20,
+                     f"It carries the H1 mean: at {top['difference']:+.4f} it is "
+                     f"{top['difference'] / runner:.1f} times the next largest "
+                     f"difference, and dropping it turns a mean of "
                      f"{comp['mean_difference']['point']:+.4f} into "
-                     f"{without:+.4f}. That single patient is why the interval "
-                     f"is this wide, and why the honest verdict at n = 10 is "
-                     f"inconclusive rather than equivalent.",
-                     900, 12.5, "normal", INK)[0])
+                     f"{without:+.4f}. But nothing is wrong with the patient. It "
+                     f"holds the least fluid in the cohort ({burden:.3f}% of "
+                     f"annotated pixels), the two human graders agree on it at "
+                     f"Dice {grader:.4f} — the second lowest of the ten — and "
+                     f"{scored_by} lowest on it. Dice is a ratio, so a small "
+                     f"absolute error on a small target is a large relative one: "
+                     f"this patient marks the floor of what the endpoint can "
+                     f"measure, not the failure of one architecture.",
+                     910, 12, "normal", INK)[0])
     return svg(W, H, "".join(b))
 
 
