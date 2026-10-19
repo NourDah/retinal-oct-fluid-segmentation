@@ -105,6 +105,15 @@
                clinical decisions, so the pooled totals below are not enough. -->
           <div id="res-compartments" class="row g-2 mb-3 d-none"></div>
 
+          {# The measurements below are measurements, and are not coloured.
+             They previously carried text-warning and text-danger, fixed in
+             the markup rather than driven by any threshold, so every result
+             showed a permanently amber lesion count and a permanently red
+             volume. In this palette red is the thing that is wrong, which
+             made a measurement read as a positive finding -- including in
+             the uncalibrated state, where the panel above it says in words
+             that no finding is being inferred. Severity belongs to that
+             panel, which encodes it from the threshold actually in force. #}
           <div class="row g-3 mb-4">
             <div class="col-6 col-md-3">
               <div class="metric-tile">
@@ -115,13 +124,13 @@
             <div class="col-6 col-md-3">
               <div class="metric-tile">
                 <div class="metric-label">Lesion Slices</div>
-                <div class="metric-value text-warning" id="res-lesion-slices">&ndash;</div>
+                <div class="metric-value" id="res-lesion-slices">&ndash;</div>
               </div>
             </div>
             <div class="col-6 col-md-3">
               <div class="metric-tile">
                 <div class="metric-label">Total Volume</div>
-                <div class="metric-value text-danger" id="res-volume">&ndash;</div>
+                <div class="metric-value" id="res-volume">&ndash;</div>
                 <div class="metric-sub">px<sup>3</sup></div>
               </div>
             </div>

@@ -243,6 +243,34 @@ h1, h2, h3, h4, h5, h6,
   --bs-btn-active-bg: var(--oct-primary-700);
 }
 
+/* Starting a run is the one green action in the interface, and it keeps the
+   palette's green rather than Bootstrap's, which is a brighter hue than
+   anything else on the page. */
+.btn-success {
+  --bs-btn-bg: var(--oct-good);
+  --bs-btn-border-color: var(--oct-good);
+  --bs-btn-hover-bg: #27573f;
+  --bs-btn-hover-border-color: #27573f;
+  --bs-btn-active-bg: #27573f;
+  --bs-btn-disabled-bg: #8fb0a0;
+  --bs-btn-disabled-border-color: #8fb0a0;
+}
+
+.btn-outline-secondary {
+  --bs-btn-color: var(--oct-muted);
+  --bs-btn-border-color: var(--oct-edge);
+  --bs-btn-hover-bg: var(--oct-panel);
+  --bs-btn-hover-border-color: var(--oct-muted);
+  --bs-btn-hover-color: var(--oct-ink);
+}
+
+.btn-outline-danger {
+  --bs-btn-color: var(--oct-alert);
+  --bs-btn-border-color: #d9b4b1;
+  --bs-btn-hover-bg: var(--oct-alert);
+  --bs-btn-hover-border-color: var(--oct-alert);
+}
+
 .btn-danger {
   --bs-btn-bg: var(--oct-alert);
   --bs-btn-border-color: var(--oct-alert);
@@ -306,12 +334,24 @@ h1, h2, h3, h4, h5, h6,
   font-size: .95em;
 }
 
+/* A filename, a path or a class count is not an error. Red belongs to the
+   things that are wrong -- a failed run, a destructive action, an
+   uncalibrated threshold -- so inline code is a neutral chip and keeps red
+   for the alerts that have earned it. */
 code {
-  color: var(--oct-alert);
-  background: var(--oct-alert-fill);
-  padding: .08em .32em;
+  color: #33414f;
+  background: var(--oct-panel);
+  border: 1px solid #dfe5ec;
+  padding: .06em .34em;
   border-radius: 4px;
-  font-size: .86em;
+  font-size: .85em;
+  font-weight: 500;
+}
+
+.alert code {
+  background: rgba(255, 255, 255, .55);
+  border-color: rgba(0, 0, 0, .08);
+  color: inherit;
 }
 
 .card-header code,
