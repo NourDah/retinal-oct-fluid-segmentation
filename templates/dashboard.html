@@ -7,7 +7,7 @@
 
 <div class="row g-4">
   <!-- Upload: available to every signed-in user -->
-  <div class="{{ 'col-lg-5' if user.is_admin else 'col-12' }}">
+  <div class="{{ 'col-lg-6' if user.is_admin else 'col-12' }}">
     <div class="card shadow-sm h-100">
       <div class="card-header bg-white fw-semibold">
         <i class="bi bi-cloud-upload"></i> Upload OCT Volume
@@ -45,7 +45,7 @@
      in app/routes/train.py, which is what actually enforces this. #}
   {% if user.is_admin %}
   <!-- Training -->
-  <div class="col-lg-7">
+  <div class="col-lg-6">
     <div class="card shadow-sm h-100">
       <div class="card-header bg-white fw-semibold">
         <i class="bi bi-cpu"></i> Start Training Job
@@ -53,22 +53,22 @@
       <div class="card-body">
         <form id="train-form">
           <div class="row g-3">
-            <div class="col-md-6">
+            <div class="col-12 col-xl-6">
               <label class="form-label">Model name</label>
               <input class="form-control" name="model_name" id="train-model-name" value="oct_unet" required>
               <div class="form-text">Checkpoints save to <code>models/{name}/{version}/</code>.</div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-xl-3">
               <label class="form-label">Epochs</label>
               <input class="form-control" type="number" name="epochs" id="train-epochs" value="5" min="1" max="500">
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-xl-3">
               <label class="form-label">Batch size</label>
               <input class="form-control" type="number" name="batch_size" id="train-batch"
                      placeholder="{{ settings.batch_size }}" min="1">
               <div class="form-text">Blank = auto</div>
             </div>
-            <div class="col-md-6">
+            <div class="col-12 col-xl-6">
               <label class="form-label">Dataset root</label>
               <input class="form-control" name="data_root" id="train-data-root" placeholder="sample_data">
               {# Filled by GET /api/dataset-info as the operator types, so the
@@ -78,7 +78,7 @@
                 Needs <code>images/</code> and <code>masks/</code> subfolders.
               </div>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-xl-3">
               <label class="form-label">Compute mode</label>
               <select class="form-select" id="train-mode">
                 <option value="">Auto ({{ settings.compute_mode }})</option>
@@ -87,7 +87,7 @@
                 <option value="3D">3D</option>
               </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-6 col-xl-3">
               <label class="form-label">Encoder</label>
               <select class="form-select" id="train-encoder">
                 <option value="">Auto ({{ settings.encoder_name }})</option>
@@ -99,7 +99,7 @@
                the app config regardless of the dataset. On a 2-class cohort
                that trains output channels on empty masks and produces a model
                whose head does not match the frozen protocol. #}
-            <div class="col-md-6">
+            <div class="col-12">
               <label class="form-label">Segmentation head</label>
               <select class="form-select" id="train-num-classes">
                 <option value="">Auto ({{ settings.num_classes }} classes, from app config)</option>
@@ -124,7 +124,7 @@
 
   <!-- Uploads list -->
   <div class="col-lg-6">
-    <div class="card shadow-sm">
+    <div class="card shadow-sm h-100">
       <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
         <span><i class="bi bi-folder2-open"></i> Uploaded Volumes</span>
         <span class="badge bg-secondary" id="uploads-count">{{ uploads | length }}</span>
@@ -163,7 +163,7 @@
   {% if user.is_admin %}
   <!-- Jobs list -->
   <div class="col-lg-6">
-    <div class="card shadow-sm">
+    <div class="card shadow-sm h-100">
       <div class="card-header bg-white fw-semibold d-flex justify-content-between align-items-center">
         <span><i class="bi bi-list-task"></i> Training Jobs</span>
         <span class="small text-muted">auto-refreshing</span>
