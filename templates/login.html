@@ -2,17 +2,31 @@
 {% block title %}Sign in{% endblock %}
 
 {% block content %}
-<div class="row justify-content-center">
-  <div class="col-12 col-sm-10 col-md-6 col-lg-5">
+{# The sign-in page is the only page a signed-out visitor sees, so it carries
+   the two things they need to know before they type anything: what this is,
+   and that it is research software rather than a clinical instrument. The
+   second is in the footer on every page, and repeated here because a reader
+   who stops at the sign-in form never reaches a footer. #}
+<div class="row justify-content-center align-items-center login-row">
+  <div class="col-12 col-sm-10 col-md-8 col-lg-5 col-xl-4">
 
-    <div class="card shadow-sm mt-4 mt-md-5">
-      <div class="card-body p-4">
+    <div class="text-center mb-4">
+      <span class="login-mark"><i class="bi bi-eye"></i></span>
+      <h1 class="h4 mt-3 mb-1">OCT Segmentation Platform</h1>
+      <p class="text-secondary small mb-0">
+        Retinal fluid segmentation and volumetry
+      </p>
+    </div>
 
-        <h1 class="h5 mb-1">Sign in</h1>
-        <p class="text-muted small mb-4">OCT Segmentation Platform</p>
+    <div class="card shadow-sm">
+      <div class="card-body p-4 p-sm-4">
 
         {% if error %}
-        <div class="alert alert-danger py-2 small" role="alert">{{ error }}</div>
+        <div class="alert alert-danger py-2 small d-flex align-items-start gap-2"
+             role="alert">
+          <i class="bi bi-exclamation-triangle-fill mt-1"></i>
+          <span>{{ error }}</span>
+        </div>
         {% endif %}
 
         <form method="post" action="/login" autocomplete="on">
@@ -20,25 +34,38 @@
 
           <div class="mb-3">
             <label class="form-label" for="username">Username</label>
-            <input class="form-control" id="username" name="username" type="text"
-                   autocomplete="username" required autofocus>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-person"></i></span>
+              <input class="form-control" id="username" name="username" type="text"
+                     autocomplete="username" required autofocus>
+            </div>
           </div>
 
           <div class="mb-4">
             <label class="form-label" for="password">Password</label>
-            <input class="form-control" id="password" name="password" type="password"
-                   autocomplete="current-password" required>
+            <div class="input-group">
+              <span class="input-group-text"><i class="bi bi-lock"></i></span>
+              <input class="form-control" id="password" name="password" type="password"
+                     autocomplete="current-password" required>
+            </div>
           </div>
 
-          <button class="btn btn-primary w-100" type="submit">Sign in</button>
+          <button class="btn btn-primary w-100" type="submit">
+            <i class="bi bi-box-arrow-in-right me-1"></i> Sign in
+          </button>
         </form>
 
       </div>
     </div>
 
-    <p class="text-muted small text-center mt-3 mb-0">
+    <p class="text-secondary small text-center mt-3 mb-2">
       No account? An administrator creates one with
       <code>scripts/manage_users.py</code>.
+    </p>
+
+    <p class="login-disclaimer text-center mb-0">
+      Research and demonstration software. Not a diagnostic device, and not for
+      clinical use.
     </p>
 
   </div>

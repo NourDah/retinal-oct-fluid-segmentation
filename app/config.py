@@ -31,6 +31,21 @@ MODELS_DIR = BASE_DIR / "models"
 SAMPLE_DATA_DIR = BASE_DIR / "sample_data"
 STATIC_DIR = BASE_DIR / "static"
 TEMPLATES_DIR = BASE_DIR / "templates"
+
+def asset_version() -> str:
+    """A cache key for the stylesheet and scripts, from their mtimes.
+
+    Browsers cache /static aggressively, and during interface work that
+    means an edit can appear to have done nothing. Keying the URL on the
+    newest mtime means a changed file is always fetched and an unchanged
+    one is still served from cache.
+    """
+    newest = 0.0
+    for pattern in ("css/*.css", "js/*.js"):
+        for path in STATIC_DIR.glob(pattern):
+            newest = max(newest, path.stat().st_mtime)
+    return str(int(newest))
+
 REPORTS_DIR = BASE_DIR / "uploads" / "_reports"
 # Password hashes live here, so it is gitignored. See app/auth.py.
 USERS_FILE = BASE_DIR / "users.json"

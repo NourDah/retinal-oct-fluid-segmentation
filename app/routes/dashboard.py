@@ -13,6 +13,7 @@ from training.jobs import job_registry
 
 router = APIRouter(tags=["ui"])
 templates = Jinja2Templates(directory=str(app_config.TEMPLATES_DIR))
+templates.env.globals["asset_version"] = app_config.asset_version
 
 
 @router.get("/", response_class=HTMLResponse)

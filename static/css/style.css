@@ -1,63 +1,490 @@
-/* Small layer on top of Bootstrap 5 -- metric tiles and image viewer tweaks. */
+/* ===========================================================================
+   OCT Segmentation Platform — interface styles.
 
+   A design layer over Bootstrap 5, not a replacement for it. Every rule here
+   either sets a token Bootstrap already reads (--bs-*) or styles a component
+   this application adds; no Bootstrap class is redefined, so the markup in
+   the templates keeps meaning what Bootstrap says it means.
+
+   THE PALETTE IS THE THESIS'S OWN
+   -------------------------------
+   The colours below are the ones figures/make_figures.py draws with: ink
+   #1A1A1A, muted #5A5F66, rules #C8CDD3, panels #EDF1F5 on #FCFCFD, amber
+   #C9933A for the thing under attention and #8E2F2A for the thing that is
+   wrong. The application is the instrument that produced those figures, and
+   a reader moving between the two should not feel they have changed
+   products. The one addition is a deep slate-teal for interactive elements,
+   because amber reads as a warning on a button and this interface has real
+   warnings to show.
+
+   ACCESSIBILITY
+   -------------
+   Body text, muted text and every button label sit at or above 4.5:1 against
+   their background. Nothing is distinguished by hue alone: states carry an
+   icon, a weight change or a border as well as a colour, which matters here
+   because the findings this interface reports are colour-coded by severity
+   and a reader who cannot separate amber from red must still be able to read
+   them.
+   =========================================================================== */
+
+:root {
+  /* Neutrals, from the thesis figures. */
+  --oct-ink: #1a1a1a;
+  --oct-muted: #5a5f66;
+  --oct-rule: #c8cdd3;
+  --oct-edge: #aeb8c2;
+  --oct-panel: #edf1f5;
+  --oct-surface: #fcfcfd;
+  --oct-canvas: #f4f6f9;
+
+  /* Interactive. */
+  --oct-primary: #1b4965;
+  --oct-primary-700: #143a50;
+  --oct-primary-100: #e3edf3;
+
+  /* Status, matching the figures' accent pair. */
+  --oct-accent: #c9933a;
+  --oct-accent-fill: #f6d99b;
+  --oct-alert: #8e2f2a;
+  --oct-alert-fill: #f0dcda;
+  --oct-good: #2f6b4f;
+  --oct-good-fill: #dfece6;
+
+  --oct-radius: 10px;
+  --oct-radius-sm: 7px;
+  --oct-shadow: 0 1px 2px rgba(21, 32, 43, .05),
+                0 4px 14px -6px rgba(21, 32, 43, .12);
+
+  /* Tokens Bootstrap itself reads. */
+  --bs-body-bg: var(--oct-canvas);
+  --bs-body-color: var(--oct-ink);
+  --bs-border-color: var(--oct-rule);
+  --bs-secondary-color: var(--oct-muted);
+  --bs-primary: var(--oct-primary);
+  --bs-link-color: var(--oct-primary);
+  --bs-link-hover-color: var(--oct-primary-700);
+  --bs-body-font-family: "Inter", -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --bs-body-font-size: 0.9375rem;
+  --bs-body-line-height: 1.6;
+  --bs-font-monospace: "JetBrains Mono", ui-monospace, SFMono-Regular,
+                       Consolas, "Liberation Mono", monospace;
+  --bs-border-radius: var(--oct-radius-sm);
+  --bs-tertiary-bg: var(--oct-panel);
+  /* .bg-body-tertiary on <body> reads the -rgb form, not the colour, so
+     the page background is set here rather than on the body element,
+     where a class selector would outrank it. */
+  --bs-tertiary-bg-rgb: 244, 246, 249;
+}
+
+body {
+  background: var(--oct-canvas);
+  color: var(--oct-ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Numerals in tables and tiles line up only if the figures are tabular, and
+   a column of Dice scores that does not line up is harder to scan than one
+   that does. */
+.metric-value,
+.table td,
+.table th,
+code,
+.badge {
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, h3, h4, h5, h6,
+.h1, .h2, .h3, .h4, .h5, .h6 {
+  letter-spacing: -0.011em;
+  color: var(--oct-ink);
+}
+
+/* ---------------------------------------------------------------------------
+   Navigation
+   --------------------------------------------------------------------------- */
+.navbar.bg-dark {
+  background: linear-gradient(180deg, #1f2a33 0%, #18212a 100%) !important;
+  border-bottom: 1px solid #0f171e;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .04) inset;
+}
+
+.navbar-brand {
+  letter-spacing: -0.015em;
+  font-size: 1.02rem;
+}
+
+.navbar-brand .bi {
+  color: var(--oct-accent-fill);
+  margin-right: .15rem;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+  color: #c3ccd6;
+  border-radius: var(--oct-radius-sm);
+  padding-inline: .7rem;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link:focus-visible {
+  color: #fff;
+  background: rgba(255, 255, 255, .07);
+}
+
+/* The current page is marked by a rule as well as by colour. */
+.navbar-dark .navbar-nav .nav-link.active {
+  color: #fff;
+  background: rgba(255, 255, 255, .1);
+  box-shadow: inset 0 -2px 0 var(--oct-accent);
+}
+
+/* ---------------------------------------------------------------------------
+   Cards — the main structural unit on every page
+   --------------------------------------------------------------------------- */
+.card {
+  border: 1px solid var(--oct-rule);
+  border-radius: var(--oct-radius);
+  background: #fff;
+}
+
+.card.shadow-sm {
+  box-shadow: var(--oct-shadow) !important;
+}
+
+.card-header {
+  background: var(--oct-surface) !important;
+  border-bottom: 1px solid var(--oct-rule);
+  padding: .7rem 1.05rem;
+  font-size: .875rem;
+  letter-spacing: .005em;
+  color: var(--oct-ink);
+  border-radius: var(--oct-radius) var(--oct-radius) 0 0 !important;
+}
+
+.card-header .bi {
+  color: var(--oct-muted);
+  margin-right: .3rem;
+}
+
+.card-body {
+  padding: 1.05rem;
+}
+
+/* ---------------------------------------------------------------------------
+   Metric tiles
+   --------------------------------------------------------------------------- */
 .metric-tile {
-  background: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color);
-  border-radius: 0.5rem;
-  padding: 0.75rem 1rem;
+  background: var(--oct-surface);
+  border: 1px solid var(--oct-rule);
+  border-radius: var(--oct-radius-sm);
+  padding: .7rem .85rem;
   height: 100%;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+
+.metric-tile:hover {
+  border-color: var(--oct-edge);
+  background: #fff;
 }
 
 .metric-label {
-  font-size: 0.72rem;
+  font-size: .68rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  color: var(--bs-secondary-color);
-  margin-bottom: 0.15rem;
+  letter-spacing: .06em;
+  font-weight: 600;
+  color: var(--oct-muted);
+  margin-bottom: .2rem;
 }
 
 .metric-value {
-  font-size: 1.35rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font-size: 1.3rem;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--oct-ink);
 }
 
 .metric-sub {
-  font-size: 0.72rem;
-  color: var(--bs-secondary-color);
-  margin-top: 0.1rem;
+  font-size: .71rem;
+  color: var(--oct-muted);
+  margin-top: .15rem;
 }
 
-/* Slice viewer: keep both panes the same height so they compare cleanly. */
+/* ---------------------------------------------------------------------------
+   Buttons
+   --------------------------------------------------------------------------- */
+.btn {
+  border-radius: var(--oct-radius-sm);
+  font-weight: 550;
+  font-size: .875rem;
+  padding: .44rem .9rem;
+  transition: background-color .15s ease, border-color .15s ease,
+              box-shadow .15s ease;
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--oct-primary);
+  --bs-btn-border-color: var(--oct-primary);
+  --bs-btn-hover-bg: var(--oct-primary-700);
+  --bs-btn-hover-border-color: var(--oct-primary-700);
+  --bs-btn-active-bg: var(--oct-primary-700);
+  --bs-btn-active-border-color: var(--oct-primary-700);
+  --bs-btn-disabled-bg: #8da3b2;
+  --bs-btn-disabled-border-color: #8da3b2;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--oct-primary);
+  --bs-btn-border-color: var(--oct-edge);
+  --bs-btn-hover-bg: var(--oct-primary);
+  --bs-btn-hover-border-color: var(--oct-primary);
+  --bs-btn-active-bg: var(--oct-primary-700);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--oct-alert);
+  --bs-btn-border-color: var(--oct-alert);
+  --bs-btn-hover-bg: #74241f;
+  --bs-btn-hover-border-color: #74241f;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--oct-primary);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+
+/* The encoder and mode overrides are a set of choices, and the chosen one
+   should be legible without relying on Bootstrap's default active tint. */
+.btn-encoder.active,
+.btn-mode.active {
+  font-weight: 650;
+  background: var(--oct-primary);
+  border-color: var(--oct-primary);
+  color: #fff;
+}
+
+/* ---------------------------------------------------------------------------
+   Forms
+   --------------------------------------------------------------------------- */
+.form-label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--oct-ink);
+  margin-bottom: .3rem;
+}
+
+.form-control,
+.form-select {
+  border-color: var(--oct-edge);
+  border-radius: var(--oct-radius-sm);
+  font-size: .875rem;
+  padding: .44rem .7rem;
+  background: #fff;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--oct-primary);
+  box-shadow: 0 0 0 3px var(--oct-primary-100);
+}
+
+.form-control::placeholder {
+  color: #9aa3ad;
+}
+
+.form-text {
+  font-size: .74rem;
+  color: var(--oct-muted);
+}
+
+.form-text code,
+.form-label code {
+  font-size: .95em;
+}
+
+code {
+  color: var(--oct-alert);
+  background: var(--oct-alert-fill);
+  padding: .08em .32em;
+  border-radius: 4px;
+  font-size: .86em;
+}
+
+.card-header code,
+.btn code {
+  background: none;
+  padding: 0;
+}
+
+/* ---------------------------------------------------------------------------
+   Badges, alerts and tables
+   --------------------------------------------------------------------------- */
+.badge {
+  font-weight: 600;
+  font-size: .7rem;
+  letter-spacing: .02em;
+  padding: .3em .55em;
+  border-radius: 5px;
+}
+
+.badge.bg-secondary { background: #55606c !important; }
+.badge.bg-primary   { background: var(--oct-primary) !important; }
+.badge.bg-info      { background: var(--oct-accent-fill) !important;
+                      color: #4a3613 !important; }
+.badge.bg-warning   { background: var(--oct-accent) !important;
+                      color: #fff !important; }
+.badge.bg-success   { background: var(--oct-good) !important; }
+.badge.bg-danger    { background: var(--oct-alert) !important; }
+
+.alert {
+  border-radius: var(--oct-radius-sm);
+  border-width: 1px;
+  font-size: .875rem;
+}
+
+/* A warning is the mechanism by which an uncalibrated measurement is stopped
+   from reading as a diagnosis, so it is given a left rule and real weight
+   rather than a pale tint that a reader can skim past. */
+.alert-warning {
+  background: #fdf6e7;
+  border-color: var(--oct-accent);
+  border-left: 4px solid var(--oct-accent);
+  color: #5c4312;
+}
+
+.alert-danger {
+  background: var(--oct-alert-fill);
+  border-color: var(--oct-alert);
+  border-left: 4px solid var(--oct-alert);
+  color: #6d231e;
+}
+
+.alert-info {
+  background: var(--oct-primary-100);
+  border-color: var(--oct-edge);
+  border-left: 4px solid var(--oct-primary);
+  color: #163b51;
+}
+
+.alert-success {
+  background: var(--oct-good-fill);
+  border-color: var(--oct-good);
+  border-left: 4px solid var(--oct-good);
+  color: #1f4a37;
+}
+
+.table {
+  font-size: .86rem;
+  --bs-table-border-color: var(--oct-rule);
+}
+
+.table > thead th {
+  font-size: .7rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-weight: 650;
+  color: var(--oct-muted);
+  background: var(--oct-surface);
+  border-bottom: 1px solid var(--oct-edge);
+}
+
+.table td,
+.table th {
+  vertical-align: middle;
+}
+
+.table-hover > tbody > tr:hover > * {
+  background: var(--oct-panel);
+}
+
+/* ---------------------------------------------------------------------------
+   Slice viewer
+   --------------------------------------------------------------------------- */
 #slice-original,
 #slice-overlay {
   max-height: 340px;
   width: auto;
   image-rendering: crisp-edges;
-}
-
-.card-header {
-  border-bottom: 1px solid var(--bs-border-color);
-}
-
-/* Active state for the manual encoder/mode override buttons. */
-.btn-encoder.active,
-.btn-mode.active {
-  font-weight: 600;
-}
-
-table td,
-table th {
-  vertical-align: middle;
+  border-radius: var(--oct-radius-sm);
+  background: #0d1217;
 }
 
 /* A single pane gets the whole card, so it may be taller than the 340px that
    keeps two side-by-side panes comparable. The cap above is what actually
-   limited overlay size -- not the column width -- and on a 768x496 B-scan it
+   limited overlay size — not the column width — and on a 768x496 B-scan it
    left too little to judge a boundary by. */
 #slice-panes .col-12 > img {
   max-height: 620px;
   width: auto;
+}
+
+#slice-slider {
+  accent-color: var(--oct-primary);
+}
+
+/* ---------------------------------------------------------------------------
+   Sign-in page
+   --------------------------------------------------------------------------- */
+.login-row {
+  min-height: calc(100vh - 190px);
+}
+
+.login-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, var(--oct-primary) 0%, #123246 100%);
+  color: var(--oct-accent-fill);
+  font-size: 1.6rem;
+  box-shadow: 0 6px 18px -8px rgba(27, 73, 101, .7);
+}
+
+.input-group-text {
+  background: var(--oct-surface);
+  border-color: var(--oct-edge);
+  color: var(--oct-muted);
+  border-radius: var(--oct-radius-sm) 0 0 var(--oct-radius-sm);
+}
+
+.input-group .form-control {
+  border-left: 0;
+  border-radius: 0 var(--oct-radius-sm) var(--oct-radius-sm) 0;
+}
+
+/* Focus has to move to the whole group, or the ring is drawn down one edge
+   of a control that visually continues into its icon. */
+.input-group:focus-within .input-group-text,
+.input-group:focus-within .form-control {
+  border-color: var(--oct-primary);
+}
+
+.input-group:focus-within {
+  border-radius: var(--oct-radius-sm);
+  box-shadow: 0 0 0 3px var(--oct-primary-100);
+}
+
+.input-group:focus-within .form-control:focus {
+  box-shadow: none;
+}
+
+.login-disclaimer {
+  font-size: .73rem;
+  color: var(--oct-muted);
+  line-height: 1.45;
+}
+
+footer {
+  color: var(--oct-muted) !important;
+  border-top: 1px solid var(--oct-rule) !important;
+  background: var(--oct-surface);
+  font-size: .8rem;
 }
 
 /* ---------------------------------------------------------------------------
@@ -126,5 +553,13 @@ table th {
 
   a[href]::after {
     content: "";
+  }
+}
+
+/* Respect a reader who has asked for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
   }
 }

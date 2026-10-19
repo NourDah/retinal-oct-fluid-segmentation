@@ -10,6 +10,7 @@ from app.auth import ROLE_LABELS, User, current_user, require_user, sign_in, sig
 
 router = APIRouter(tags=["auth"])
 templates = Jinja2Templates(directory=str(app_config.TEMPLATES_DIR))
+templates.env.globals["asset_version"] = app_config.asset_version
 
 
 @router.get("/login", response_class=HTMLResponse)
