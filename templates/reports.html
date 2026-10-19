@@ -15,13 +15,20 @@
         <form id="predict-form">
           <div class="mb-3">
             <label class="form-label">Volume</label>
-            <select class="form-select" id="predict-volume" required>
+            {# Not required: the field below is a documented alternative, and
+               the submit handler accepts either. Marking this required made
+               the browser block submission before that handler ever ran, so
+               the sample_data path the form offers was unreachable -- the
+               form simply refused with "Please select an item in the list".
+               The handler already refuses an empty pair with a message of
+               its own. #}
+            <select class="form-select" id="predict-volume" aria-describedby="predict-volume-help">
               <option value="">Select a volume&hellip;</option>
               {% for u in uploads %}
               <option value="{{ u.volume_id }}">{{ u.display_name }} ({{ u.num_slices }} slices)</option>
               {% endfor %}
             </select>
-            <div class="form-text">
+            <div class="form-text" id="predict-volume-help">
               Demo volumes from <code>sample_data/</code> can also be entered by name below.
             </div>
           </div>
@@ -174,11 +181,11 @@
 
           <div class="row g-3 mt-1" id="slice-panes">
             <div class="col-md-6 text-center" id="pane-original">
-              <div class="small text-muted mb-1">Original B-scan</div>
+              <div class="slice-pane-label">Original B-scan</div>
               <img id="slice-original" class="img-fluid rounded border bg-dark" alt="Original slice">
             </div>
             <div class="col-md-6 text-center" id="pane-overlay">
-              <div class="small text-muted mb-1">Predicted mask overlay</div>
+              <div class="slice-pane-label">Predicted mask overlay</div>
               <img id="slice-overlay" class="img-fluid rounded border bg-dark" alt="Mask overlay">
             </div>
           </div>

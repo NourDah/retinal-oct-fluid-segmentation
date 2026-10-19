@@ -642,7 +642,10 @@ const OCT = (() => {
 
   function showSlice(idx) {
     if (!overlayUrls.length) return;
-    document.getElementById('slice-label').textContent = `slice ${idx} of ${overlayUrls.length - 1}`;
+    // Counted from one, to agree with the Slices tile beside it. The index
+    // itself stays zero-based everywhere else; only the label is human.
+    document.getElementById('slice-label').textContent =
+      `slice ${idx + 1} of ${overlayUrls.length}`;
     document.getElementById('slice-overlay').src = overlayUrls[idx];
     document.getElementById('slice-original').src = `/api/slices/${currentVolume}/${sliceNames[idx]}`;
   }

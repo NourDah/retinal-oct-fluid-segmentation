@@ -464,6 +464,75 @@ code {
 
 #slice-slider {
   accent-color: var(--oct-primary);
+  width: 100%;
+  height: 1.4rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* The track is given real contrast because it is the only indication of
+   where in the volume the reader is standing. */
+#slice-slider::-webkit-slider-runnable-track {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--oct-rule);
+}
+
+#slice-slider::-moz-range-track {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--oct-rule);
+}
+
+#slice-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  margin-top: -5.5px;
+  border-radius: 50%;
+  background: var(--oct-primary);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(21, 32, 43, .35);
+}
+
+#slice-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--oct-primary);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(21, 32, 43, .35);
+}
+
+#slice-slider:focus-visible {
+  outline: 2px solid var(--oct-primary);
+  outline-offset: 3px;
+}
+
+/* A B-scan is a dark image. Matting it on near-black rather than on the page
+   keeps the retina readable and stops a bright card edge competing with the
+   overlay colours. */
+#slice-panes img {
+  background: #0d1217;
+  border: 1px solid var(--oct-edge);
+  border-radius: var(--oct-radius-sm);
+  padding: 2px;
+}
+
+#slice-panes .text-muted,
+#slice-panes .small {
+  font-size: .76rem;
+}
+
+/* The pane captions say which image is which, and they are the difference
+   between reading an overlay and guessing at one. */
+.slice-pane-label {
+  font-size: .73rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--oct-muted);
+  margin-bottom: .35rem;
 }
 
 /* ---------------------------------------------------------------------------
