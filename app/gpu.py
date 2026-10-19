@@ -21,6 +21,73 @@ COMPUTE_MODE_2D_MAX_GB = 3.0     # < this -> "2D"
 COMPUTE_MODE_25D_MAX_GB = 11.0   # [2D_MAX, this) -> "2.5D", >= this -> "3D"
 DEFAULT_RESNET50_MIN_VRAM_GB = 6.0
 
+# ---------------------------------------------------------------------------
+# Host memory, for machines with no GPU.
+#
+# Until now selection looked only at VRAM, so every CPU-only host received the
+# same answer: resnet18, because `vram_gb is None` failed the resnet50 test. A
+# laptop with 64 GB of RAM and one with 4 GB were treated identically, and the
+# machine's actual capacity never entered the decision.
+#
+# The figures below are not estimates. They are this study's measured peak
+# resident memory, from five interleaved repeats of one identical fit per arm
+# (Chapter IV, the instrument study), and the variability is the spread
+# observed across repeats of a bit-identical fit on this host.
+# ---------------------------------------------------------------------------
+MEASURED_PEAK_MB = {
+    "resnet18": 997.7,    # 2D, ResNet-18   - median of 5 repeats
+    "resnet50": 1728.4,   # 2D, ResNet-50   - median of 5 repeats
+}
+MEASURED_PEAK_VARIABILITY_MB = 142.5   # widest spread seen on an identical fit
+
+# What the rest of the machine needs while a fit runs: the operating system,
+# the browser the interface is being read in, and anything else the operator
+# has open. Conservative, and the single number most worth tuning per site.
+DEFAULT_HOST_RESERVE_GB = 2.5
+
+
+def _mb_to_gb(mb: float) -> float:
+    return mb / 1024.0
+
+
+def encoder_requirement_gb(encoder_name: str) -> float:
+    """Total system RAM a CPU host needs before this encoder is feasible.
+
+    The measured peak, plus the measured variability of that peak, plus what
+    the rest of the machine needs. Headroom is taken from what was observed
+    rather than from a round number.
+    """
+    peak = MEASURED_PEAK_MB.get(encoder_name, MEASURED_PEAK_MB["resnet18"])
+    reserve = DEFAULT_HOST_RESERVE_GB
+    raw = os.environ.get("HOST_RESERVE_GB")
+    if raw:
+        try:
+            reserve = float(raw)
+        except ValueError:
+            print(f"[gpu] WARNING: could not parse HOST_RESERVE_GB={raw!r}, "
+                  f"using default {DEFAULT_HOST_RESERVE_GB}")
+    return round(_mb_to_gb(peak + MEASURED_PEAK_VARIABILITY_MB) + reserve, 2)
+
+
+def detect_system_ram_gb() -> Tuple[Optional[float], Optional[float]]:
+    """(total, available) system RAM in GB, or (None, None) without psutil.
+
+    Total is what the selection rule uses. Available is reported but not
+    selected on, deliberately: it moves by gigabytes depending on what else
+    is open, and a rule whose answer changes because a browser was launched
+    is not a rule anyone can reason about or reproduce.
+    """
+    try:
+        import psutil
+    except ImportError:
+        return None, None
+    try:
+        vm = psutil.virtual_memory()
+        return round(vm.total / (1024 ** 3), 2), round(vm.available / (1024 ** 3), 2)
+    except Exception as exc:  # pragma: no cover - defensive
+        print(f"[gpu] system RAM detection failed: {exc}")
+        return None, None
+
 
 def _vram_from_env() -> Optional[float]:
     """Manual override: ``GPU_VRAM_GB=8`` forces detection to report 8GB."""
@@ -141,6 +208,61 @@ def encoder_name_for_vram(vram_gb: Optional[float]) -> str:
     return "resnet18"
 
 
+def encoder_name_for_host(vram_gb: Optional[float],
+                          ram_gb: Optional[float]) -> Tuple[str, str]:
+    """Choose the encoder from the machine actually present. Returns
+    ``(encoder_name, reason)``.
+
+    A GPU host keeps the VRAM rule unchanged. A CPU host is now decided on
+    its own memory rather than defaulting, and the decision has two steps.
+
+    FEASIBILITY. Can this machine hold the fit at all? Measured peaks plus
+    the measured variability plus a reserve for the rest of the system. A
+    host below the resnet18 requirement is told so, because the honest
+    answer there is that the machine is marginal, not that a smaller encoder
+    makes it comfortable.
+
+    PREFERENCE, where both are feasible. resnet18, and the reason is this
+    study's own result rather than caution. ResNet-50 cost +730.7 MB of peak
+    memory and +122% per-epoch compute for an accuracy difference of +0.0140
+    Dice whose interval contains zero. On a CPU host the compute cost is the
+    one the operator feels. Chapter V puts it as: where the accuracy
+    differences cannot be resolved at this sample size and the resource
+    differences can, the resource differences should decide.
+
+    So the rule reports that resnet50 is feasible where it is, and still
+    selects resnet18 -- the operator can override, and the interface says
+    both things. Selecting the costlier encoder automatically would
+    contradict the study the application exists to run.
+    """
+    override = os.environ.get("ENCODER_OVERRIDE", "").strip().lower()
+    if override in ("resnet18", "resnet50"):
+        return override, f"ENCODER_OVERRIDE={override}"
+
+    if vram_gb is not None:
+        chosen = encoder_name_for_vram(vram_gb)
+        return chosen, f"GPU with {vram_gb} GB VRAM"
+
+    if ram_gb is None:
+        return "resnet18", ("CPU host, system RAM unknown (psutil unavailable); "
+                            "the smaller encoder is the safe answer")
+
+    need18 = encoder_requirement_gb("resnet18")
+    need50 = encoder_requirement_gb("resnet50")
+
+    if ram_gb < need18:
+        return "resnet18", (f"CPU host with {ram_gb} GB RAM, below the "
+                            f"{need18} GB this encoder was measured to need - "
+                            f"expect swapping")
+    if ram_gb >= need50:
+        return "resnet18", (f"CPU host with {ram_gb} GB RAM; resnet50 is also "
+                            f"feasible here (needs {need50} GB) but costs "
+                            f"+122% per epoch for an accuracy difference this "
+                            f"study could not establish")
+    return "resnet18", (f"CPU host with {ram_gb} GB RAM; resnet50 needs "
+                        f"{need50} GB and would not fit")
+
+
 def encoder_likely_exceeds_vram(encoder_name: str, vram_gb: Optional[float]) -> bool:
     """Heuristic warning check for a manually-selected encoder.
 
@@ -177,6 +299,11 @@ class GPUInfo:
     encoder_name: str
     device: str
     detection_source: str = "none"
+    ram_total_gb: Optional[float] = None
+    ram_available_gb: Optional[float] = None
+    encoder_reason: str = ""
+    resnet50_feasible: Optional[bool] = None
+    host_marginal: bool = False
 
     def as_dict(self) -> dict:
         return {
@@ -185,19 +312,41 @@ class GPUInfo:
             "encoder_name": self.encoder_name,
             "device": self.device,
             "detection_source": self.detection_source,
+            "ram_total_gb": self.ram_total_gb,
+            "ram_available_gb": self.ram_available_gb,
+            "encoder_reason": self.encoder_reason,
+            "resnet50_feasible": self.resnet50_feasible,
+            "host_marginal": self.host_marginal,
         }
 
 
 def resolve_gpu_info() -> GPUInfo:
     """Run full detection and return the resolved GPU/compute configuration."""
     vram_gb, source = detect_gpu_vram_gb()
+    ram_total, ram_available = detect_system_ram_gb()
+    encoder, reason = encoder_name_for_host(vram_gb, ram_total)
+
+    feasible50 = None
+    marginal = False
+    if vram_gb is None and ram_total is not None:
+        feasible50 = ram_total >= encoder_requirement_gb("resnet50")
+        marginal = ram_total < encoder_requirement_gb("resnet18")
+
     info = GPUInfo(
         vram_gb=vram_gb,
         compute_mode=compute_mode_for_vram(vram_gb),
-        encoder_name=encoder_name_for_vram(vram_gb),
+        encoder_name=encoder,
         device=resolve_device(),
         detection_source=source,
+        ram_total_gb=ram_total,
+        ram_available_gb=ram_available,
+        encoder_reason=reason,
+        resnet50_feasible=feasible50,
+        host_marginal=marginal,
     )
+    if ram_total is not None:
+        print(f"[gpu] System RAM {ram_total} GB total, {ram_available} GB available")
     print(f"[gpu] GPU_VRAM_GB={info.vram_gb} COMPUTE_MODE={info.compute_mode} "
           f"ENCODER_NAME={info.encoder_name} DEVICE={info.device} SOURCE={info.detection_source}")
+    print(f"[gpu] encoder chosen because: {reason}")
     return info

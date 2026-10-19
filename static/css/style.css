@@ -672,3 +672,16 @@ footer {
     animation: none !important;
   }
 }
+
+/* The one-line account of why the encoder is the one it is. */
+.encoder-reason {
+  color: var(--oct-muted);
+  background: var(--oct-panel);
+  border: 1px solid var(--oct-rule);
+  border-radius: var(--oct-radius-sm);
+  padding: .5rem .7rem;
+}
+
+.encoder-reason strong {
+  color: var(--oct-primary);
+}

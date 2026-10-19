@@ -12,6 +12,11 @@
   </div>
   <div class="card-body">
     <div class="row g-3 mb-3">
+      {# System RAM is shown beside VRAM because on a CPU host it is the
+         quantity the encoder rule actually reads. Total rather than
+         available: available moves by gigabytes with whatever else is open,
+         and a selection that changes because a browser was launched is not
+         one an operator can reproduce. #}
       <div class="col-6 col-md-3">
         <div class="metric-tile">
           <div class="metric-label">GPU VRAM</div>
@@ -30,6 +35,17 @@
       </div>
       <div class="col-6 col-md-3">
         <div class="metric-tile">
+          <div class="metric-label">System RAM</div>
+          <div class="metric-value" id="stat-ram">
+            {% if settings.ram_total_gb %}{{ settings.ram_total_gb }} GB{% else %}unknown{% endif %}
+          </div>
+          <div class="metric-sub">
+            {% if settings.ram_available_gb %}{{ settings.ram_available_gb }} GB free now{% else %}psutil unavailable{% endif %}
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-md-3">
+        <div class="metric-tile">
           <div class="metric-label">Encoder</div>
           <div class="metric-value text-info" id="stat-encoder">{{ settings.encoder_name }}</div>
           <div class="metric-sub">channels: <span id="stat-channels">{{ settings.channels }}</span></div>
@@ -43,6 +59,31 @@
         </div>
       </div>
     </div>
+
+    {# Why this encoder, in the operator's words rather than in a log line.
+       An automatic choice nobody can see the reasoning for is one nobody can
+       check, and on a CPU host the reasoning is now a real reading of the
+       machine rather than a fallback. #}
+    {% if settings.encoder_reason %}
+    <p class="encoder-reason small mb-2">
+      <i class="bi bi-cpu"></i>
+      <strong>{{ settings.encoder_name }}</strong> selected &mdash; {{ settings.encoder_reason }}.
+      {% if settings.resnet50_feasible %}
+      Either encoder fits this machine; the override below is available if you
+      want to pay the extra compute.
+      {% endif %}
+    </p>
+    {% endif %}
+
+    {% if settings.host_marginal %}
+    <div class="alert alert-warning py-2 small">
+      <i class="bi bi-exclamation-triangle-fill"></i>
+      This machine has less memory than the smallest configuration was
+      measured to need. Training will still start, but expect swapping, and
+      treat any wall-clock figure measured here as a property of the swapping
+      rather than of the model.
+    </div>
+    {% endif %}
 
     <div id="encoder-warning" class="alert alert-warning py-2 small {% if not settings.encoder_warning %}d-none{% endif %}">
       <i class="bi bi-exclamation-triangle-fill"></i>

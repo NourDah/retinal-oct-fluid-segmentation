@@ -205,4 +205,12 @@ def current_settings() -> dict:
         "class_names": CLASS_NAMES,
         "encoder_warning": warning,
         "detection_source": DETECTION_SOURCE,
+        # Host memory, and why the encoder is the one it is. On a CPU host
+        # this is what the selection rule actually read; before it existed,
+        # every CPU machine got the same answer regardless of its capacity.
+        "ram_total_gb": GPU_INFO.ram_total_gb,
+        "ram_available_gb": GPU_INFO.ram_available_gb,
+        "encoder_reason": GPU_INFO.encoder_reason,
+        "resnet50_feasible": GPU_INFO.resnet50_feasible,
+        "host_marginal": GPU_INFO.host_marginal,
     }
