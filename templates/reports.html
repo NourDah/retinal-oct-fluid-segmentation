@@ -101,9 +101,6 @@
             <div class="small fst-italic mt-2 opacity-75" id="res-disclaimer"></div>
           </div>
 
-          <!-- Per-compartment breakdown: IRF, SRF and PED drive different
-               clinical decisions, so the pooled totals below are not enough. -->
-          <div id="res-compartments" class="row g-2 mb-3 d-none"></div>
 
           {# The measurements below are measurements, and are not coloured.
              They previously carried text-warning and text-danger, fixed in
@@ -114,27 +111,32 @@
              the uncalibrated state, where the panel above it says in words
              that no finding is being inferred. Severity belongs to that
              panel, which encodes it from the threshold actually in force. #}
-          <div class="row g-3 mb-4">
-            <div class="col-6 col-md-3">
+          {# Per-compartment breakdown first, then the pooled totals, in one
+             row. IRF, SRF and PED drive different clinical decisions, so the
+             pooled totals are not enough on their own; the compartment tiles
+             are inserted here by renderCompartments() and carry a colour
+             swatch so the two kinds of quantity stay distinguishable. #}
+          <div class="row g-3 mb-4" id="res-metrics">
+            <div class="col-6 col-md-4 col-lg">
               <div class="metric-tile">
                 <div class="metric-label">Slices</div>
                 <div class="metric-value" id="res-slices">&ndash;</div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
+            <div class="col-6 col-md-4 col-lg">
               <div class="metric-tile">
                 <div class="metric-label">Lesion Slices</div>
                 <div class="metric-value" id="res-lesion-slices">&ndash;</div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
+            <div class="col-6 col-md-4 col-lg">
               <div class="metric-tile">
                 <div class="metric-label">Total Volume</div>
                 <div class="metric-value" id="res-volume">&ndash;</div>
                 <div class="metric-sub">px<sup>3</sup></div>
               </div>
             </div>
-            <div class="col-6 col-md-3">
+            <div class="col-6 col-md-4 col-lg">
               <div class="metric-tile">
                 <div class="metric-label">Max Area</div>
                 <div class="metric-value" id="res-max-area">&ndash;</div>

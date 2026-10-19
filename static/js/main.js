@@ -550,17 +550,19 @@ const OCT = (() => {
   }
 
   function renderCompartments(classStats, assessment) {
-    const row = document.getElementById('res-compartments');
-    row.innerHTML = '';
+    // The compartment tiles live in the same row as the pooled totals, so
+    // only the tiles this function owns are cleared -- not the row.
+    const row = document.getElementById('res-metrics');
+    row.querySelectorAll('.js-compartment').forEach((el) => el.remove());
     if (!classStats || Object.keys(classStats).length === 0) {
-      row.classList.add('d-none');
       return;
     }
 
     const primary = assessment ? assessment.primary_compartment : null;
+    let inserted = null;
     Object.entries(classStats).forEach(([name, stats]) => {
       const col = document.createElement('div');
-      col.className = 'col-6 col-md-4';
+      col.className = 'col-6 col-md-4 col-lg js-compartment';
 
       const isPrimary = name === primary;
       const swatch = COMPARTMENT_COLORS[name] || 'rgb(150,150,150)';
@@ -587,9 +589,11 @@ const OCT = (() => {
 
       tile.append(label, value, sub);
       col.appendChild(tile);
-      row.appendChild(col);
+      // Before the pooled totals: a reader looks for the compartment volume
+      // first, and the totals only make sense once it is known.
+      row.insertBefore(col, inserted ? inserted.nextSibling : row.firstChild);
+      inserted = col;
     });
-    row.classList.remove('d-none');
   }
 
   // Populated from /api/me. The server enforces these independently;
