@@ -75,7 +75,18 @@ Nothing in the following was touched, then or since: the five hypotheses and the
 
 ## B-4. Factual corrections
 
-A factual correction changes a statement about a measurement rather than changing the design, so it carries no supervisory authority but is dated and preserves the superseded wording. The one the thesis discusses is the protocol's budget table, which had estimated the 2.5D arm's additional memory at +113 MB. The measurement returned about +6.3 MB, for the reason the protocol's own methods note had given in advance: only the stem convolution widens from one input channel to seven, and every activation after it is identical. The table was corrected and the original wording retained in the audit history.
+A factual correction changes a statement about a measurement rather than changing the design, so it carries no supervisory authority but is dated and preserves the superseded wording. The headings below are read from the amendment log rather than transcribed, so this appendix cannot report a different number of them from the log it condenses.
+
+**Table B-2. The four factual corrections.**
+
+| # | Date | What was corrected |
+| --- | --- | --- |
+| 1 | 15 October 2026 | the 2.5D memory cost in the compute-budget table |
+| 2 | 17 October 2026 | the 2.5D memory figure restated with its uncertainty |
+| 3 | 17 October 2026, same day as Correction 2 | two figures corrected in place |
+| 4 | 20 October 2026 | the per-epoch within-arm ranges |
+
+The one the thesis discusses at length is the first: the protocol's budget table had estimated the 2.5D arm's additional memory at +113 MB. The measurement returned +6.3 MB in median peak, for the reason the protocol's own methods note had given in advance: only the stem convolution widens from one input channel to seven, and every activation after it is identical. The table was corrected and the original wording retained.
 
 # Appendix C — Reference verification ledger
 

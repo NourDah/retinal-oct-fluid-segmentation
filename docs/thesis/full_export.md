@@ -106,7 +106,7 @@ I thank the Faculty of Economics and Business Administration at the Lebanese Uni
 
 Generated from the chapter headings, with dotted leaders and page numbers, listing the front matter in roman numerals and the chapters and appendices in arabic. The model thesis runs its contents across six pages and includes the appendices down to their sub-items.
 
-The model thesis carries **no separate list of tables or list of figures**, and its contents page covers both. This document carries 21 tables and 9 figures against her smaller count, so both lists are included here on the supervisor's instruction. They follow the contents page.
+The model thesis carries **no separate list of tables or list of figures**, and its contents page covers both. This document carries 26 tables — 21 in the chapters and five in the appendices — and nine figures against her smaller count, so both lists are included here on the supervisor's instruction. They follow the contents page.
 
 ### List of tables
 
@@ -192,7 +192,7 @@ The abbreviations page is worth more here than in the model thesis, because this
 
 ### A difference from the model thesis worth deciding deliberately
 
-The model thesis cites numerically, in square brackets. This thesis cites in APA author–date form, because the faculty manual mandates APA and because the verification ledger is organised by author and year. Two theses from the same faculty therefore differ on this point, and the discrepancy should be raised with the supervisor rather than discovered at the defence. Converting 42 references from APA to numeric late would be costly and error-prone, so the question is worth asking early.
+The model thesis cites numerically, in square brackets. This thesis cites in APA author–date form, because the faculty manual mandates APA and because the verification ledger is organised by author and year. Two theses from the same faculty therefore differ on this point, and the discrepancy should be raised with the supervisor rather than discovered at the defence. Converting 48 references from APA to numeric late would be costly and error-prone, so the question is worth asking early.
 
 ## Chapter I — Introduction
 
@@ -239,6 +239,10 @@ At matched encoder, image size and effective batch size, the compute mode change
 
 Across the three configurations, accuracy and peak resident memory define a frontier on which one configuration dominates another when it is at least as accurate at no greater peak memory. Where neither dominates, incremental cost is reported with its uncertainty.
 
+```latex
+a ≻ b \quad\text{iff}\quad D_a ≥ D_b \;\;\text{and}\;\; M_a ≤ M_b
+```
+
 **H2₀.** There is no relationship between configuration and the accuracy–memory pairing: no configuration dominates any other, and the incremental cost of accuracy is indistinguishable from zero.
 
 An earlier formulation of H2, as a ratio of Dice gained per megabyte, was withdrawn before any fit was run: a ratio becomes unstable when its denominator is small, and a preliminary observation suggested the denominator would be small. Pareto dominance with a bootstrapped incremental cost requires no such division.
@@ -249,7 +253,7 @@ If a memory budget exists at which the frontier-optimal configuration changes, t
 
 **H3₀.** There is no relationship between the available memory budget and which configuration is frontier-optimal.
 
-H3 is secondary and explicitly local. With one CPU-only machine and three configurations, any crossover value may be a property of this hardware rather than of the architectures, so the selection rule implemented in the application is presented as a host-specific policy prototype whose thresholds are left uncalibrated.
+H3 is secondary and explicitly local. With one CPU-only machine and three configurations, any crossover value may be a property of this hardware rather than of the architectures, so the selection rule implemented in the application is presented as a host-specific policy prototype whose thresholds are only partly calibrated: §3-4-3 records which of them this study measured and which remain round numbers.
 
 #### 1-4-4- H4 — the splitting protocol and reported performance
 
@@ -344,7 +348,7 @@ These criteria describe the corpus as it stands and can be verified against the 
 
 **Conditionally included, and labelled.** Preprints are admissible in a narrative review but are identified as preprints wherever cited, because a preprint has not been refereed and a reader is entitled to know. One reference in the corpus is a preprint and says so.
 
-**Verification, applied to every retained reference.** Authors, title, year, venue, volume, pages and identifier were each checked against the primary publication or the registration agency's own record rather than against a search result. Bibliographic correctness and the correctness of what the review claims about a paper were recorded separately, because they fail separately: a citation can be bibliographically perfect and attached to a claim the paper does not make. The ledger holds 49 references. Of these, 41 were bibliographically verified as first written and 7 required correction; one could not be located in any form and was removed, as §2-4-3 describes, leaving 48 retained. Of the content claims assessed, 3 required correction and 2 were found unsupported and withdrawn. Seven references were added on 17 October 2026 from the search recorded in §2-1-1, and appear as P036 to P042 below; one of them obliged this chapter to narrow a gap claim, which §2-5 states and explains. Appendix C carries the verdict counts and every entry that required a correction, a withdrawal or an outstanding action; the complete ledger, with its verification note for each of the 49 entries, is retained electronically.
+**Verification, applied to every retained reference.** Authors, title, year, venue, volume, pages and identifier were each checked against the primary publication or the registration agency's own record rather than against a search result. Bibliographic correctness and the correctness of what the review claims about a paper were recorded separately, because they fail separately: a citation can be bibliographically perfect and attached to a claim the paper does not make. The ledger holds 49 references. Of these, 41 were bibliographically verified as first written and 7 required correction; one could not be located in any form and was removed, as §2-4-3 describes, leaving 48 retained. Of the content claims assessed, 4 required correction and 1 was found unsupported and withdrawn. Seven references were added on 17 October 2026 from the search recorded in §2-1-1, and appear as P036 to P042 below; one of them obliged this chapter to narrow a gap claim, which §2-5 states and explains. Appendix C carries the verdict counts and every entry that required a correction, a withdrawal or an outstanding action; the complete ledger, with its verification note for each of the 49 entries, is retained electronically.
 
 ### 2-1-3- Screening summary table
 
@@ -555,7 +559,7 @@ Infrastructure for reproducible medical imaging workflows has matured in paralle
 | Rasti et al. (2018) | Multi-scale convolutional mixture-of-experts ensemble | Noor Eye Hospital, Tehran; 148 subjects | Precision 98.86%, AUC 0.9985 |
 | Yoo et al. (2021) | Few-shot learning with GAN-based augmentation | OCT2017 plus a small rare-disease set | Improvement over baseline from few exemplars |
 | Wang et al. (2023) | Hierarchical transformer with OCT multi-head self-attention | The authors' own collected dataset, not a public benchmark | 98.60% |
-| Inferrera et al. (2023) | Nine binary VGG-16 classifiers, one per abnormality sign | 10,770 central-fovea B-scans screened from 21,500 | 93–99% across the signs |
+| Inferrera et al. (2023) | Nine binary VGG-16 classifiers: healthy versus abnormal, plus one per sign | 10,770 central-fovea B-scans screened from 21,500 | 93–99% across the signs |
 | Al-Amiry et al. (2024) | Custom CNN with depthwise-separable convolutions | UCSD-v2, with a Duke set as a cross-dataset check | 99.79% on UCSD-v2; 99.69% on Duke |
 | Shahzadi et al. (2024) | Custom network against modified VGG-19, Inception-v3, ResNet-101 | 84,495 images in four classes, from Kaggle | 99%; modified VGG-19 97% |
 | Memiş et al. (2025) | DenseNet-201 in a deployable decision-support platform | OCT images across CNV, DME and drusen | 94.42%, F1 0.9442 |
@@ -597,6 +601,10 @@ The coefficient now universally called Dice originates in ecology, as a measure 
 First, metric selection ought to follow from the properties of the task. Taha and Hanbury (2015) review twenty segmentation metrics, provide fuzzy definitions for each, and argue explicitly that the choice should be reasoned rather than inherited — noting, among other difficulties, that multiple incompatible definitions of the same metric circulate in the literature.
 
 Second, and more concretely, *how* a Dice is aggregated is itself a choice with consequences. A Dice can be computed per slice and averaged, or accumulated across a patient's slices into a single ratio. These are different quantities: the first gives a slice containing four fluid pixels the same weight as one containing four thousand, while the second weights by lesion size. The literature frequently does not say which was used.
+
+```latex
+\mathrm{Dice}(A,B) = \frac{2\,|A \cap B|}{|A| + |B|}
+```
 
 That argument proved concrete in this study, in a way worth reporting in the review because it illustrates the point better than an abstract example could. The protocol specifies a pooled volumetric Dice per patient. The implementation initially computed a mean of per-batch scores instead — neither declared quantity, and one that varies with the evaluation batch size. On a constructed test case the same predictions scored 0.158 at batch size one and 0.900 at batch size eleven, while the pooled figure was 0.900 at every batch size. For a period, the reported endpoint was a function of a training hyperparameter rather than of the segmentation. All ninety fits were re-run once this was found.
 
@@ -678,7 +686,7 @@ A frozen protocol must still be able to change when it is wrong, and the mechani
 
 An **amendment** changes what the study will do and requires the supervisor's authority. One was made. On 13 October 2026, after a convergence diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, the epoch budget was raised from a maximum of 40 with patience 8 and a minimum of 15, to a maximum of 100 with patience 15 and a minimum of 20. The same amendment resolved three internal inconsistencies: a learning rate given as 1e-4 in one section and 1e-3 in another, the phase to which H5 belonged, and a stale entry in the application mapping. The amendment was necessary rather than cautious: under the corrected implementation one arm selected epoch 42 and another epoch 54, neither of which the old cap could have reached. Appendix B records that amendment in full — the authority it was made under, the state of the experiments when it was made, the three inconsistencies it resolved, the divergences found while implementing it, and the explicit list of what it did not change — together with the factual corrections, which carry no supervisory authority but are dated and preserve the superseded wording.
 
-A **factual correction** changes a statement about what was measured and leaves the design untouched. Two were made, both concerning peak memory, and both are recorded with the original wording intact.
+A **factual correction** changes a statement about what was measured and leaves the design untouched. Four were made, all concerning the resource measurements, and each is recorded with the original wording intact. Three were entered as they were made; the fourth was found on 20 October 2026 while tracing a figure in Chapter IV back to the measurement it rests on. Until that date all four were recorded only inside the protocol document, and they are now transcribed into the amendment log that Appendix B condenses, because a correction held in one place and not the other is the drift the log exists to prevent.
 
 #### 3-2-4- Implementation defects, treated as findings
 
@@ -708,7 +716,7 @@ A third, smaller inconsistency was corrected with them. The slice viewer labelle
 | --- | --- | --- |
 | Role | Train and score segmentation | Validate the derived finding |
 | Device | Heidelberg Spectralis | Heidelberg Spectralis |
-| Unit | 10 subjects, 610 B-scans | 100 volumes, 19–61 B-scans each |
+| Unit | 10 subjects, 610 B-scans | 100 volumes, 17–61 B-scans each |
 | Labels | Pixel masks on 110 B-scans | Volume-level diagnosis only |
 | Supervision | 41,902,080 labelled pixels | 100 labels |
 | Supports | H1, H2, H4 | H5 |
@@ -747,6 +755,10 @@ That endpoint choice follows from the cohort's own geometry. An audit of all 100
 
 More consequentially, slice count is confounded with class: control volumes average 31.7 B-scans against 22.1 for cases, a difference of 9.6. Any statistic summed over slices would therefore partly measure the acquisition protocol rather than the eye. The H5 decision statistic is consequently the **peak single-B-scan intraretinal fluid area in pixels**, which is slice-count independent: a maximum over slices cannot be moved by sampling the same pathology more densely, and padding a volume with normal B-scans leaves it untouched. Mean area per B-scan is recorded as a declared secondary; summed volume is demoted and is no longer the endpoint. This change was made before any Noor outcome was computed or inspected.
 
+```latex
+S(V) = \max_{s = 1, …, n_V} a_s , \qquad a_s = \#\left\{\, p ∈ s : ŷ_p = \mathrm{IRF} \,\right\}
+```
+
 ### 3-4- The application as instrument
 
 The application is the instrument that produces the measurements, and it is documented here in that role rather than as a software product. Its value to the study is that the governance it implements is enforced rather than described.
@@ -771,6 +783,10 @@ The rule now reads it. A host with a graphics card is decided as before. A host 
 
 The first is feasibility. The requirement for each encoder is its measured peak resident memory, taken from the instrument study of §4-4-1 rather than estimated, plus the measured variability of that peak across repeats of an identical fit, plus a reserve for the operating system and whatever else the operator has open. A host below the requirement of the smaller encoder is told so, in those terms, because the honest answer there is that the machine is marginal rather than that a smaller model makes it comfortable.
 
+```latex
+R(e) = \frac{M_e + v}{1024} + r , \qquad v = 142.5\ \mathrm{MB} , \quad r = 2.5\ \mathrm{GB}
+```
+
 The second is preference, where both encoders fit. The smaller one is selected, and the reason is this study's own result rather than caution: the deeper encoder cost substantially more memory and more than twice the time per epoch for an accuracy difference whose interval contains zero. Chapter V states the principle — where the accuracy differences cannot be resolved at this sample size and the resource differences can, the resource differences should decide. The interface reports that the deeper encoder is feasible where it is, and leaves the override to the operator. Selecting the costlier configuration automatically would contradict the study the application exists to run.
 
 Two details are deliberate. The rule reads total system memory rather than memory free at that moment, because free memory moves by whole gigabytes depending on what else is open — on the host used here it was observed below one gigabyte while a browser was running — and a selection whose answer depends on that is not one an operator can reproduce or reason about. And the interface now states which encoder was chosen and why, in a sentence, because an automatic choice whose reasoning is not visible is one nobody can check.
@@ -784,6 +800,10 @@ The application names a clinical condition, and until the H5 threshold is calibr
 ### 3-5- Models and arms
 
 Both arms are U-Nets with ImageNet-pretrained residual encoders, identical but for what the encoder receives. The 2D arm takes a single B-scan. The 2.5D arm takes a window of 2K+1 = 7 contiguous B-scans stacked as channels and is supervised only on the annotated centre slice, with the window clamped at volume boundaries so that no window crosses from one patient's volume into another's.
+
+```latex
+x_i = \left[\, b_{i-K},\ …,\ b_i,\ …,\ b_{i+K} \,\right] ∈ ℝ^{(2K+1) × H × W} , \qquad K = 3
+```
 
 Figure 3-4. The one variable H1 changes: the 2.5D arm receives seven contiguous B-scans as input channels and is supervised on the centre slice alone. — insert figures/fig-25d-input.svg
 
@@ -813,11 +833,35 @@ The cost is one patient's worth of training data per fold, and it is the right p
 
 The checkpoint is the epoch with the highest inner-validation macro Dice, ties breaking to the earliest such epoch at a tolerance of 1e-6. An epoch whose Dice is undefined is never selectable, and if no epoch yields a defined Dice the final epoch is kept and the run is flagged in the results file. Early stopping uses the same signal and the same tolerance, with patience 15 epochs, a minimum of 20 and a maximum of 100. Training loss is never consulted for either purpose.
 
+```latex
+e^* = \min\left\{\, e ∈ E^{+} \;:\; D_e ≥ \max_{k ∈ E^{+}} D_k - τ \,\right\} , \qquad τ = 10^{-6}
+```
+
+```latex
+E_{\text{run}} = \max\left( e^* + P ,\ E_{\text{min}} \right) , \qquad P = 15 , \quad E_{\text{min}} = 20 , \quad E_{\text{max}} = 100
+```
+
 Ties breaking to the earliest epoch also fixed an inconsistency: selection previously counted a tie as an improvement while early stopping did not, so a converged run reported its best epoch at the very end of its plateau.
 
 #### 3-6-3- Loss and class weights
 
 Cross-entropy weighted by measured pixel frequency, as the inverse square root of frequency normalised to mean 1.0 and clamped, plus a macro soft Dice term excluding background with absent compartments skipped and hallucinated ones penalised. Weights are measured on the training subset of each fold alone, which excludes both the inner and the outer patient.
+
+```latex
+w_c = \mathrm{clamp}\left( \frac{u_c}{\frac{1}{C} \sum_{j=1}^{C} u_j} ,\ \frac{1}{50} ,\ 50 \right) , \qquad u_c = \left( \frac{1}{f_c} \right)^{1/2}
+```
+
+```latex
+L_{\mathrm{CE}} = -\frac{1}{N} \sum_{p=1}^{N} {w_{y_p} \log q_{p, y_p}}
+```
+
+```latex
+L_{\mathrm{Dice}} = 1 - \frac{1}{\left| C^{+} \right|} \sum_{c ∈ C^{+}} \frac{2 \sum_{p} {q_{p,c} \, y_{p,c}} + s}{\sum_{p} q_{p,c} + \sum_{p} y_{p,c} + s} , \qquad s = 1
+```
+
+```latex
+L = \frac{1}{2} L_{\mathrm{CE}} + \frac{1}{2} L_{\mathrm{Dice}}
+```
 
 The weighting is not cosmetic. This data is over 99% background, so an unweighted cross-entropy is minimised by predicting background everywhere, and that collapse was observed: one run reported a macro Dice of exactly zero on both evaluation sets while background accuracy reached 0.998.
 
@@ -833,7 +877,15 @@ Every fit runs in its own process. This is not optional, because peak resident m
 
 The primary endpoint is per-patient intraretinal fluid Dice with background excluded, aggregated as **pooled volumetric Dice**: all of a patient's annotated slices are concatenated and one ratio is computed over the union, rather than a Dice computed per slice and averaged. Three reasons, all fixed in advance. It is the quantity the clinical measurement corresponds to, since a clinician reads fluid burden over an eye rather than an average of slice-wise agreements. It weights a slice by its lesion size instead of giving a slice holding four fluid pixels the same vote as one holding four thousand. And it has no undefined-slice problem, because an empty slice contributes zero to both numerator and denominator rather than needing a skip rule.
 
+```latex
+D_j = \frac{2 \sum_{s ∈ S_j} \left| P_s \cap T_s \right|}{\sum_{s ∈ S_j} \left| P_s \right| + \sum_{s ∈ S_j} \left| T_s \right|}
+```
+
 The mean of per-slice Dice is recorded as a declared secondary. A correctly-predicted empty slice is never scored as perfect: thirty-two of the 110 annotated B-scans contain no fluid, and scoring them as perfect would lift a true 0.50 to a reported 0.645 and hand a background-only model a free 0.291.
+
+```latex
+D_j^{\text{slice}} = \frac{1}{\left| S_j^{+} \right|} \sum_{s ∈ S_j^{+}} \frac{2 \left| P_s \cap T_s \right|}{\left| P_s \right| + \left| T_s \right|}
+```
 
 #### 3-7-2- Resource endpoints
 
@@ -851,7 +903,23 @@ This list was applied rather than merely written. Four fits were discarded for t
 
 The analysis unit is the patient. Each patient is the held-out set in exactly one fold per seed; that patient's predictions are aggregated to one pooled Dice per seed, the three seed values are averaged arithmetically to give one value per patient per arm, and arms are compared as **paired per-patient differences** over ten pairs. The per-seed spread is reported beside each patient value, because a patient whose seeds disagree widely is telling us something the mean hides.
 
+```latex
+δ_j = \overline{D}_{j,b} - \overline{D}_{j,a} , \qquad \overline{D}_{j,a} = \frac{1}{3} \sum_{m ∈ \{42, 43, 44\}} D_{j,a,m} , \qquad θ = \frac{1}{10} \sum_{j=1}^{10} δ_j
+```
+
 Uncertainty comes from a percentile bootstrap with 10,000 resamples in which the resampling unit is the patient and patients are resampled as **paired units**: when a patient is drawn, both arms' values come with it, so the resampling distribution is of the paired difference and the pairing is preserved. A bias-corrected and accelerated interval is reported beside the percentile interval, never instead of it, because at ten units the jackknife acceleration term is itself estimated from ten points and is not reliable; reporting both and preferring the simpler is more honest than choosing the narrower after seeing them.
+
+```latex
+θ^*_{(b)} = \frac{1}{n} \sum_{j=1}^{n} δ_{J_j^{(b)}} , \qquad \mathrm{CI}_{95} = \left[\, Q_{0.025}\left( θ^* \right) ,\ Q_{0.975}\left( θ^* \right) \,\right] , \qquad B = 10\,000
+```
+
+```latex
+α_1 = Φ\left( z_0 + \frac{z_0 + z_{α/2}}{1 - a \left( z_0 + z_{α/2} \right)} \right) , \qquad z_0 = Φ^{-1}\left( \frac{\#\left\{\, b : θ^*_{(b)} < θ \,\right\}}{B} \right)
+```
+
+```latex
+a = \frac{\sum_{j=1}^{n} \left( \overline{θ} - θ_{(j)} \right)^{3}}{6 \left[ \sum_{j=1}^{n} \left( \overline{θ} - θ_{(j)} \right)^{2} \right]^{3/2}}
+```
 
 A Wilcoxon test over fold-level pairs is **not** used. Folds share training subjects, so those observations are not independent; an earlier draft specified this and was corrected.
 
@@ -864,7 +932,7 @@ Written before the results existed, in the manner of the prior thesis this chapt
 - **Sample size.** Ten annotated patients. Confidence intervals will be wide, a null result is weak evidence of absence, and no equivalence claim is available.
 - **Sparse annotation.** Eleven of sixty-one B-scans per patient carry masks, so the 2.5D arm is supervised on a centre slice whose neighbours are unlabelled, and no dense volumetric evaluation is possible.
 - **Single reference annotator.** Dice is measured against Grader 1's conventions. A model fitted to those conventions may agree with them more closely than the second grader does, and that must not be reported as human-level performance.
-- **Square resize.** A 256×256 resize distorts an anisotropic image, for the reasons given in §2-3-1.
+- **Square resize.** A 256×256 resize distorts an anisotropic image, for the reasons given in §2-3-2.
 - **One host, CPU only.** All resource measurements are properties of a single machine with 6.3 GB of usable memory and no GPU. H3's crossover is explicitly local.
 - **No cross-vendor evidence.** Both cohorts are Heidelberg Spectralis.
 - **Pixel units.** The validation cohort's physical spacing is unrecoverable, so H5 is reported in pixel measurements and labelled exploratory, with acquisition heterogeneity stated as attenuating the estimates by an unknown amount.
@@ -872,7 +940,7 @@ Written before the results existed, in the manner of the prior thesis this chapt
 
 ### 3-10- Software, environment and archiving
 
-Python 3.13.3 with PyTorch 2.13.0+cpu, NumPy 2.5.1, SciPy 1.18.1 and Pillow 12.3.0, on Windows 11 with an eight-core, sixteen-thread processor, 6.3 GB of usable memory and no CUDA device. The environment is pinned in a lock file and recorded in every results row.
+Python 3.13.3 with PyTorch 2.13.0+cpu, NumPy 2.5.1, SciPy 1.18.1 and Pillow 12.3.0, on Windows 11 with an eight-core, sixteen-thread processor, 6.3 GB (5.86 GiB) of usable memory and no CUDA device. The environment is pinned in a lock file and recorded in every results row.
 
 One row is written per fit, holding the accuracy and the cost side by side: pooled, slice-wise and batch-mean Dice, per-class Dice, the inner-validation selection signal beside the endpoint so the two cannot be confused, peak and delta resident memory, the batch and accumulation sizes those were measured at, epochs run, selected epoch, whether stopping was early, the degenerate-selection flag, process isolation, wall-clock, and the outer and inner patient identifiers.
 
@@ -1022,7 +1090,9 @@ Arm C's instability reproduced in the open: one repeat of five came in at 1585.9
 
 2.5D costs **+6.3 MB** over 2D in median peak memory, against within-arm ranges of 5.7 and 3.7 MB. The difference is barely outside what the instrument can resolve and is not an established quantity. ResNet-50 costs **+730.7 MB**, two orders of magnitude outside the noise.
 
-The small 2.5D figure was predicted in advance, and the prediction is worth quoting because the protocol staked a methodological decision on it. A synthetic two-epoch observation had put the cost at about 9.5 MB at 128², and the protocol recorded that if it held at protocol resolution then "memory is not the binding constraint on dimensionality, because only the first convolutional layer widens while activations dominate", and that H2 would then turn on compute and leakage risk instead. Measured on real data at 256²: +8.9 MB in delta over baseline, +6.3 MB in median peak.
+The small 2.5D figure was predicted in advance, and the prediction is worth quoting because the protocol staked a methodological decision on it. A synthetic two-epoch observation had put the cost at about 9.5 MB at 128², and the protocol recorded that if it held at protocol resolution then "memory is not the binding constraint on dimensionality, because only the first convolutional layer widens while activations dominate", and that H2 would then turn on compute and leakage risk instead. Measured on real data at 256²: +3.7 MB in median delta over baseline, +6.3 MB in median peak.
+
+Those two figures come from the instrument repeat of §4-4-1, and the protocol's own record of this correction reads differently: entered on 15 October 2026 it gave +8.9 MB in delta and +10.4 MB in mean peak. The difference is not a disagreement about the quantity but about which measurement of it to trust. The earlier pair was computed across the sweep later discarded for the endpoint defect, and as a mean rather than a median; the next sweep moved the mean peak difference to +2.5 MB while the other two arms stayed put. That is what prompted the instrument study, and the protocol's correction of 17 October restated the figure as a median with its range for the reason it gives in one line: a quantity that moves by eight megabytes between sweeps cannot honestly be reported to a tenth of a megabyte. Appendix B-4 lists both corrections with their dates.
 
 The arithmetic agrees. Only the stem convolution widens from one input channel to seven; every activation after it is identical in the two arms. The additional cost is one input tensor — six extra channels at 256×256×4 bytes across a batch of four, about six megabytes.
 
@@ -1030,7 +1100,7 @@ This also corrects an error in the protocol's own compute-budget table, which ha
 
 #### 4-4-3- Compute
 
-Per-epoch cost separates cleanly where memory does not. 2.5D costs **+24.4%** per epoch over 2D, against within-arm ranges of 2.5% and 1.5%. This is the fourth independent measurement of that quantity, after +20.3%, +22.5% and +23.0% from differently-conditioned runs, and the four agree.
+Per-epoch cost separates cleanly where memory does not. 2.5D costs **+24.4%** per epoch over 2D, against within-arm ranges of 1.53 s and 0.48 s, which are 9.8% and 2.5% of their medians and do not overlap: the slowest 2D repeat, at 16.92 s, is still faster than the fastest 2.5D repeat at 19.16 s. This is the fourth independent measurement of that quantity, after +20.3%, +22.5% and +23.0% from differently-conditioned runs, and the four agree.
 
 ResNet-50 costs +122% per epoch over 2D ResNet-18, consistent with its depth.
 
@@ -1050,13 +1120,17 @@ H2 is Pareto dominance, not a ratio: a configuration dominates another when it i
 
 **Arm C against Arm A.** Arm C is ahead by 0.0140 on an interval containing zero, and costs +730.7 MB and +122% compute to obtain it. Neither dominates: Arm C is nominally more accurate at strictly greater cost. The protocol's rule for this case is to report incremental cost with its uncertainty, which amounts to roughly 52 MB per 0.001 Dice — a figure whose numerator is solid and whose denominator is inconclusive, so it is reported as an illustration of the trade-off rather than as a rate to extrapolate from.
 
+```latex
+\mathrm{IC} = \frac{M_C - M_A}{D_C - D_A} = \frac{730.7\ \mathrm{MB}}{0.0140} ≈ 52\ \mathrm{MB}\ \text{per}\ 0.001\ \text{Dice}
+```
+
 Figure 4-2. The accuracy–resource frontier. Arm A dominates Arm B outright, being more accurate at less memory; A and C both remain on the frontier, so choosing between them is a memory budget decision rather than an accuracy one. — insert figures/fig-frontier.svg
 
 ### 4-5- H3 — a host-specific crossover
 
 H3 asks whether a memory budget exists at which the frontier-optimal configuration changes. On these three configurations and this host, it does, and the crossover is trivial to locate: below approximately 1.7 GB of available memory, Arm C cannot run at protocol resolution and the frontier-optimal configuration is Arm A; above it, Arm C becomes available and the choice turns on whether an inconclusive 0.0140 Dice justifies 730.7 MB.
 
-That is a thinner finding than H3's wording invites, and the thinness is the point. With one CPU-only host and three configurations, a crossover value is a property of this machine. The selection rule implemented in the application is accordingly presented as a host-specific policy prototype whose thresholds are explicitly uncalibrated — an information-systems artefact demonstrating the mechanism, not a generalisable rule. Calibration across hardware profiles is deferred to Phase 3.
+That is a thinner finding than H3's wording invites, and the thinness is the point. With one CPU-only host and three configurations, a crossover value is a property of this machine. The selection rule implemented in the application is accordingly presented as a host-specific policy prototype whose thresholds are only partly calibrated, as §3-4-3 sets out — an information-systems artefact demonstrating the mechanism, not a generalisable rule. Calibration across hardware profiles is deferred to Phase 3.
 
 One observation does generalise, and it is the infeasibility of the three-dimensional arm. The host segfaults on 3D at protocol resolution, and the training cohort's sparse annotation — eleven annotated B-scans per patient out of sixty-one — could not supply dense volumetric supervision even on adequate hardware. Reported as a finding rather than an omission, it demonstrates directly that resource availability constrains architectural choice, which is this thesis's own argument.
 
@@ -1107,6 +1181,10 @@ Training on all ten patients leaves no inner-validation set, so the frozen selec
 
 The **rule** is Youden's J — the cut maximising sensitivity plus specificity minus one — approved on the grounds that no clinically justified sensitivity target had been predeclared. The protocol had withdrawn an earlier 0.95 sensitivity target as having been set without clinical rationale, prevalence or a confidence bound, and the calibration function's default of 0.95 was explicitly disabled so that the withdrawn target could not reappear by omission. Youden's J is symmetric, so it cannot be accused of having been tuned toward either error.
 
+```latex
+J(t) = \mathrm{Sens}(t) + \mathrm{Spec}(t) - 1 , \qquad t^* = \arg\max_t J(t) = 1908\ \mathrm{px}^2
+```
+
 #### 4-7-2- Measurement
 
 All 2,689 B-scans of the 100 in-scope volumes were measured in a single blind pass: the measurement script reads each volume's anonymous identifier, partition and slice count, and not its diagnosis. The statistic is the peak single-B-scan intraretinal fluid area in pixels, computed on each B-scan's native grid after nearest-neighbour upsampling of the predicted label map.
@@ -1139,6 +1217,10 @@ Figure 4-4. The calibration-half trade-off between sensitivity and specificity. 
 | Youden's J | **0.4000** | \[0.2000, 0.6000\] |
 
 Confusion matrix: 11 true positives, 14 false negatives, 1 false positive, 24 true negatives.
+
+```latex
+\mathrm{Sens} = \frac{TP}{TP + FN} , \quad \mathrm{Spec} = \frac{TN}{TN + FP} , \quad \mathrm{Prec} = \frac{TP}{TP + FP} , \quad \mathrm{Acc} = \frac{TP + TN}{TP + TN + FP + FN}
+```
 
 H5-null is rejected in the weak sense the hypothesis states. Youden's J has an interval excluding zero, so a threshold on peak single-B-scan intraretinal fluid area does separate these volumes better than chance.
 
@@ -1236,7 +1318,7 @@ The practical recommendation that follows is the one provision this study added 
 
 Chapter III declared the threats to validity before the results existed. Reporting which ones materialised is part of honouring that declaration.
 
-**Realised.** Sample size dominates everything: four of the five hypotheses return intervals that contain zero or are wide enough to be compatible with substantially different effects. Fold heterogeneity was expected and appeared, with per-patient scores spanning 0.33 to 0.78. The unrecoverable voxel spacing forced H5 into pixel units, as the protocol's declared fallback anticipated. And the covariate imbalance between the validation halves, which the frozen split could not control for, materially depressed the held-out sensitivity.
+**Realised.** Sample size dominates everything: four of the five hypotheses return intervals that contain zero or are wide enough to be compatible with substantially different effects. Fold heterogeneity was expected and appeared, with per-patient scores spanning 0.12 to 0.78 across the three arms. The unrecoverable voxel spacing forced H5 into pixel units, as the protocol's declared fallback anticipated. And the covariate imbalance between the validation halves, which the frozen split could not control for, materially depressed the held-out sensitivity.
 
 **Not realised, or not detectably so.** No disjointness violation was raised in any of the ninety fits. No run reached the epoch cap, so no result was truncated by the budget. Seed variability, although large relative to the architectural effect, did not prevent the paired design from producing usable intervals, because pairing removes the between-patient variance that would otherwise have swamped them. And the square-resize distortion, declared as a threat, cannot be shown to have harmed anything measurable here — which is not evidence that it is harmless, only that this study has no instrument to detect it.
 
@@ -1321,7 +1403,7 @@ These follow directly from the results and are, in the author's view, the most t
 1. **Split by patient, and if you split by slice, measure what it costs you.** The inflation on this task is about 0.11 Dice, nine times the architectural difference under test. A paper comparing architectures under slice-level splitting is reporting its own evaluation design.
 2. **Report at least three seeds per configuration, and publish the spread.** A single seed cannot distinguish the effect from the noise when the seed moves a patient's score six times as much as the architecture does.
 3. **State how the Dice was aggregated.** Pooled per patient and the mean of per-slice scores are different quantities, and the difference exceeded 0.18 on a single fold in this study. A paper that does not say which it used cannot be compared with one that does.
-4. **Report memory with the batch size it was measured at, and measure the instrument first.** An identical fit here varied by 142.5 MB across repeats, and per-epoch cost varied by 20% with the host's thermal state. A single measurement of either is not a property of the configuration.
+4. **Report memory with the batch size it was measured at, and measure the instrument first.** An identical fit here varied by 142.5 MB across repeats, and per-epoch cost varied by 25% with the host's thermal state. A single measurement of either is not a property of the configuration.
 5. **When measuring resources across configurations, interleave them.** Running one configuration to completion before the next makes arm order part of the result: it produced a spurious 53.7% compute difference here where the matched comparison gives 22.5%.
 6. **Save the held-out predictions and their identifiers.** Correcting one endpoint definition cost a full re-run of ninety fits purely because nothing had been saved from which the correct statistic could be recomputed. The storage required was 664 kilobytes.
 

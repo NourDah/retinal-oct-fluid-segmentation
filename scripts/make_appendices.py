@@ -39,6 +39,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from training import protocol  # noqa: E402
 
+# Small numbers read better as words in a caption than as digits.
+WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+         6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten"}
+
 FROZEN_RULES = [
     ("Splitting", "Nested leave-one-patient-out, ten outer folds. Within each "
                   "fold eight patients train, one is the inner-validation set "
@@ -209,14 +213,38 @@ def appendix_b(log_path: Path) -> list[str]:
            "A factual correction changes a statement about a measurement "
            "rather than changing the design, so it carries no supervisory "
            "authority but is dated and preserves the superseded wording. The "
-           "one the thesis discusses is the protocol's budget table, which had "
-           "estimated the 2.5D arm's additional memory at +113 MB. The "
-           "measurement returned about +6.3 MB, for the reason the protocol's "
-           "own methods note had given in advance: only the stem convolution "
-           "widens from one input channel to seven, and every activation after "
-           "it is identical. The table was corrected and the original wording "
-           "retained in the audit history.",
+           "headings below are read from the amendment log rather than "
+           "transcribed, so this appendix cannot report a different number of "
+           "them from the log it condenses.",
            ""]
+
+    # Read the corrections from the log itself. They lived only inside the
+    # protocol document until 20 October 2026, and a count kept by hand here
+    # is the first thing to go stale when another is entered.
+    corrections = re.findall(r"^### (Correction \d+ .*)$", text, re.M)
+    if not corrections:
+        raise SystemExit(
+            "docs/protocol_amendments.md records no factual corrections. "
+            "They are part of the protocol's audit trail and the thesis "
+            "points a reader at this log; add them before regenerating.")
+
+    out += [f"**Table B-2. The {WORDS.get(len(corrections), len(corrections))} "
+            f"factual corrections.**", "",
+            "| # | Date | What was corrected |", "| --- | --- | --- |"]
+    for line in corrections:
+        number, _, rest = line.partition(" — ")
+        date, _, what = rest.partition(" — ")
+        out.append(f"| {number.replace('Correction ', '')} | {date} | "
+                   f"{what or rest} |")
+    out += ["",
+            "The one the thesis discusses at length is the first: the "
+            "protocol's budget table had estimated the 2.5D arm's additional "
+            "memory at +113 MB. The measurement returned +6.3 MB in median "
+            "peak, for the reason the protocol's own methods note had given "
+            "in advance: only the stem convolution widens from one input "
+            "channel to seven, and every activation after it is identical. "
+            "The table was corrected and the original wording retained.",
+            ""]
     if "Amendment 2" in text:
         out += ["*(Note: the amendment log now records more than one "
                 "amendment. Regenerate this appendix.)*", ""]

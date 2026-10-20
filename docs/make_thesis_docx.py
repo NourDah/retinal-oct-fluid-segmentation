@@ -51,7 +51,20 @@ from pathlib import Path
 PLAIN = r"[#>|*`\[\]-]"
 from xml.sax.saxutils import escape
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import docx_parts as parts                                  # noqa: E402
+import figures_png                                          # noqa: E402
+from omml import equation_paragraph                         # noqa: E402
+
 SOURCE_DIR = Path("docs/thesis")
+FIGURE_DIR = Path("figures")
+PNG_DIR = Path("figures/.rendered")
+
+# Filled while a build runs. Module-level because `render` is reached from
+# three argument paths and threading a builder object through all of them
+# would obscure what each path actually differs in.
+IMAGES: list = []            # (relationship id, png path)
+EQUATION_INDEX: list = []    # (number, the section it falls in)
 OUT = Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Thesis - full draft.docx")
 
 # A4 = 11906 x 16838 twentieths of a point; 2.54 cm = 1440.
@@ -99,14 +112,20 @@ def body(text: str, *, first=False) -> str:
     return (f"<w:p><w:pPr>{LINE}{JUSTIFY}{indent}</w:pPr>{runs(text)}</w:p>")
 
 
-def heading(text: str, level: int, *, page_break=False) -> str:
+def heading(text: str, level: int, *, page_break=False, outlined=True) -> str:
     sizes = {0: '<w:sz w:val="32"/><w:szCs w:val="32"/>',      # 16 pt, chapter
              1: '<w:sz w:val="28"/><w:szCs w:val="28"/>',      # 14 pt
              2: '<w:sz w:val="26"/><w:szCs w:val="26"/>'}      # 13 pt
     before = '<w:pageBreakBefore/>' if page_break else ""
     keep = '<w:keepNext/><w:spacing w:before="240" w:after="160" w:line="360" w:lineRule="auto"/>'
-    outline = f'<w:outlineLvl w:val="{level}"/>'
-    return (f"<w:p><w:pPr>{before}{keep}{outline}</w:pPr>"
+    outline = f'<w:outlineLvl w:val="{level}"/>' if outlined else ""
+    # The built-in heading style as well as the outline level: Word's table of
+    # contents collects by style, and a heading that is only bold text with an
+    # outline level is collected by some versions and not others. Every run
+    # still carries its own font and size, so the style decides nothing about
+    # how the heading looks.
+    style = f'<w:pStyle w:val="Heading{level + 1}"/>' if outlined else ""
+    return (f"<w:p><w:pPr>{style}{before}{keep}{outline}</w:pPr>"
             f"{runs(text, bold=True, size=sizes[level])}</w:p>")
 
 
@@ -144,26 +163,57 @@ def table(rows: list[list[str]]) -> str:
 
 
 def figure(name: str, caption: str) -> str:
-    """A placeholder plus its caption.
+    """The figure itself, its caption, and any reading note beneath it.
 
-    The SVGs are inserted in Word with Insert > Pictures, which keeps them as
-    vectors. Embedding them here would mean converting to a raster and losing
-    that, so the document marks the position and names the file instead.
+    The figures were placeholders until now -- "insert figures/NAME.svg here"
+    -- which left nine manual steps between a re-analysis and a correct
+    document. A manual step that has to be repeated is one that will
+    eventually be skipped, so the build embeds them.
+
+    The caption is split at its first sentence. The first sentence is the
+    caption proper and carries the FigureCaption style, which is what the list
+    of figures collects; anything after it is a reading note set beneath, so
+    that the list stays scannable while the page keeps the whole explanation.
     """
-    marker = (f'<w:p><w:pPr><w:jc w:val="center"/><w:pBdr>'
-              f'<w:top w:val="single" w:sz="6" w:space="4" w:color="BFBFBF"/>'
-              f'<w:bottom w:val="single" w:sz="6" w:space="4" w:color="BFBFBF"/>'
-              f'</w:pBdr><w:spacing w:before="200" w:after="80"/></w:pPr>'
-              f'{runs(f"[ insert figures/{name} here -- Insert > Pictures ]", italic=True)}</w:p>')
-    label = (f'<w:p><w:pPr><w:jc w:val="center"/><w:spacing w:after="240"/></w:pPr>'
-             f'<w:r><w:rPr>{FONT}<w:sz w:val="20"/><w:szCs w:val="20"/><w:i/></w:rPr>'
-             f'<w:t xml:space="preserve">{escape(caption)}</w:t></w:r></w:p>')
-    return marker + label
+    svg = FIGURE_DIR / name
+    if not svg.exists():
+        raise SystemExit(f"{svg} does not exist. Generate the figures first "
+                         f"with python figures/make_figures.py")
+    png, width, height = figures_png.render(svg, PNG_DIR)
+    rel = f"rIdImg{len(IMAGES) + 1}"
+    IMAGES.append((rel, png))
+
+    label, _, note = caption.partition(". ")
+    label = label.rstrip(".") + "."
+
+    out = [parts.inline_image(rel, len(IMAGES) + 100, svg.stem, width, height),
+           f'<w:p><w:pPr><w:pStyle w:val="FigureCaption"/></w:pPr>'
+           f'<w:r><w:rPr>{FONT}<w:sz w:val="20"/><w:szCs w:val="20"/><w:i/></w:rPr>'
+           f'<w:t xml:space="preserve">{escape(label)}</w:t></w:r></w:p>']
+    if note.strip():
+        out.append(f'<w:p><w:pPr><w:pStyle w:val="FigureNote"/></w:pPr>'
+                   f'<w:r><w:rPr>{FONT}<w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr>'
+                   f'<w:t xml:space="preserve">{escape(note.strip())}</w:t></w:r></w:p>')
+    return "".join(out)
+
+
+def table_caption(text: str) -> str:
+    """A table's caption, in the style the list of tables collects."""
+    return (f'<w:p><w:pPr><w:pStyle w:val="TableCaption"/></w:pPr>'
+            f'<w:r><w:rPr>{FONT}<w:sz w:val="20"/><w:szCs w:val="20"/><w:b/></w:rPr>'
+            f'<w:t xml:space="preserve">{escape(text)}</w:t></w:r></w:p>')
+
+
+RE_TABLE_CAPTION = re.compile(r"^\*\*(Table [A-C0-9-]+\. [^*]+?)\*\*\s*(.*)$")
 
 
 def render(text: str) -> str:
     """One chapter source file to Word XML."""
     out, rows, paragraph_open = [], [], False
+    chapter = {"roman": "", "n": 0}        # for numbering this chapter's rules
+    section = {"label": ""}                # where a rule falls, for its list
+    equation_latex: list = []
+    in_equation = [False]
 
     def flush_table():
         nonlocal rows
@@ -183,13 +233,75 @@ def render(text: str) -> str:
         flush_table()
         if not line:
             continue
+        if in_equation[0]:
+            if line.strip() == "[/EQ]":
+                in_equation[0] = False
+                chapter["n"] += 1
+                number = f"{chapter['roman'] or '1'}-{chapter['n']}"
+                EQUATION_INDEX.append((number, section["label"]))
+                out.append(equation_paragraph(" ".join(equation_latex), number,
+                                               LINE))
+                equation_latex.clear()
+            else:
+                equation_latex.append(raw.strip())
+            continue
+        if line.strip() == "[EQ]":
+            in_equation[0] = True
+            continue
+        if line.strip() == "[TOC]":
+            out.append(parts.field_paragraph(parts.CONTENTS_FIELD,
+                                              parts.UPDATE_NOTE))
+            continue
+        if line.strip() == "[LOT]":
+            out.append(parts.field_paragraph(parts.TABLES_FIELD,
+                                              parts.UPDATE_NOTE))
+            continue
+        if line.strip() == "[LOF]":
+            out.append(parts.field_paragraph(parts.FIGURES_FIELD,
+                                              parts.UPDATE_NOTE))
+            continue
+        if line.strip() == "[LOE]":
+            # The list of rules sits in the front matter, which renders before
+            # any chapter, so the index it reads is still empty here. The
+            # marker survives into `finish`, which substitutes the finished
+            # list once every chapter has been through.
+            out.append("[LOEPLACEHOLDER]")
+            continue
+        if line.strip() == "[PAGEBREAK]":
+            out.append('<w:p><w:pPr><w:pageBreakBefore/></w:pPr></w:p>')
+            continue
+        if line.strip() == "[SECTIONBREAK]":
+            out.append("[SECTIONBREAK]")
+            continue
+        if line.startswith("[CENTER] "):
+            out.append(centred(line[9:]))
+            continue
+        if line.startswith("[PLAINHEADING] "):
+            # A front-matter heading that does not list itself: the contents
+            # page is the obvious one.
+            out.append(heading(line[15:], 0, page_break=bool(out),
+                                outlined=False))
+            first_after_heading = True
+            continue
+        caption = RE_TABLE_CAPTION.match(line)
+        if caption:
+            out.append(table_caption(caption.group(1)))
+            if caption.group(2).strip():
+                out.append(body(caption.group(2).strip(), first=True))
+            continue
         if line.startswith("# "):
-            out.append(heading(line[2:], 0, page_break=bool(out)))
+            title = line[2:]
+            chapter["roman"] = chapter_number(title)
+            chapter["n"] = 0
+            section["label"] = title
+            out.append(heading(title, 0, page_break=bool(out)))
             first_after_heading = True
         elif line.startswith("### "):
+            section["label"] = line[4:]
             out.append(heading(line[4:], 2))
             first_after_heading = True
         elif line.startswith("## "):
+            section["label"] = line[3:]
             out.append(heading(line[3:], 1))
             first_after_heading = True
         elif line.startswith("[FIG "):
@@ -206,6 +318,37 @@ def render(text: str) -> str:
             first_after_heading = False
     flush_table()
     return "".join(out)
+
+
+def chapter_number(title: str) -> str:
+    """Chapter I to 1, so the rules in it are numbered 1-1, 1-2 and so on."""
+    found = re.search(r"Chapter\s+([IVX]+)", title)
+    if not found:
+        return ""
+    roman = {"I": 1, "II": 2, "III": 3, "IV": 4, "V": 5, "VI": 6}
+    return str(roman.get(found.group(1), ""))
+
+
+def centred(text: str) -> str:
+    """A title-page line: centred, no first-line indent, no justification."""
+    return (f'<w:p><w:pPr><w:jc w:val="center"/>'
+            f'<w:spacing w:line="360" w:lineRule="auto" w:after="120"/>'
+            f'</w:pPr>{runs(text)}</w:p>')
+
+
+def equation_list() -> str:
+    """The list of rules: every equation, and the section that states it.
+
+    Without page numbers, deliberately. An equation carries no caption for
+    Word to index, and a hand-kept page number is exactly the kind of figure
+    that goes stale; the section number is stable and the contents page
+    carries the page number for the section.
+    """
+    if not EQUATION_INDEX:
+        return ""
+    rows = [["Equation", "Stated in"]]
+    rows += [[f"({number})", label] for number, label in EQUATION_INDEX]
+    return table(rows)
 
 
 def render_doc_xml(xml: str) -> str:
@@ -389,8 +532,13 @@ def normalise_export(text: str) -> str:
             .replace("&amp;", "&")
             .replace(chr(92) + "[", "[").replace(chr(92) + "]", "]"))
 
+    text = front_matter(text)
+
     heading = re.compile(r"^(#{2,6}) ")
     byline = re.compile(r"^\w{3} \d{1,2}, \d{4} . @")
+    fence = re.compile(r"^```\s*latex\s*$")
+    close = re.compile(r"^```\s*$")
+    in_latex = [False]
     figure = re.compile(r"^(Figure [\d-]+\.\s*.+?)\s*[\u2014\u2013-]+\s*"
                         r"insert (?:figures/)?(\S+\.svg)\s*$")
 
@@ -404,6 +552,17 @@ def normalise_export(text: str) -> str:
             continue
         if byline.match(line.strip()):
             continue
+        # A rule is authored in the document as a latex code block, so the
+        # supervisor reads it rendered; here it becomes a Word equation.
+        if in_latex[0]:
+            out.append("[/EQ]" if close.match(line.strip()) else line)
+            if close.match(line.strip()):
+                in_latex[0] = False
+            continue
+        if fence.match(line.strip()):
+            in_latex[0] = True
+            out.append("[EQ]")
+            continue
         if heading.match(line):
             line = line[1:]                      # one level shallower
         found = figure.match(line)
@@ -411,6 +570,89 @@ def normalise_export(text: str) -> str:
             line = f"[FIG {found.group(2)} | {found.group(1).strip()}]"
         out.append(line)
     return chr(10).join(out)
+
+
+# (marker in the export, the heading this page carries, keep only its quoted
+# lines). A page with a heading breaks its own page; a page without one is
+# given an explicit break, which is why the two cases are distinguished here
+# rather than a break being emitted after every page -- two breaks in a row
+# leave a blank sheet in the middle of the front matter.
+FRONT_PAGES = [
+    ("### Page i \u2014 Title page", None, True),
+    ("### Page ii \u2014 Copyright notice", None, True),
+    ("### Page iii \u2014 Acknowledgments", "Acknowledgements", False),
+    ("### Page iv \u2014 Dedication", "Dedication", False),
+    ("### Page v \u2014 Title page, short form", None, True),
+]
+
+
+def front_matter(text: str) -> str:
+    """Replace the front matter's specification with the front matter.
+
+    The document describes its own front matter -- "Text only, centred. The
+    model thesis carries no logo" -- because that is how it was planned. A
+    thesis handed to a jury carries the pages themselves, so this turns the
+    specification into them: the quoted blocks become the title page, the
+    copyright notice and the dedication, each on its own page, and the three
+    hand-maintained lists become Word fields that Word computes.
+
+    The hand-written list of tables and list of figures are dropped rather
+    than kept beside the generated ones. Two lists of the same thing is one
+    list too many, and the hand-written one is the one that goes stale.
+    """
+    start = text.find("## Front matter")
+    end = text.find("## Chapter I ")
+    if start < 0 or end < 0:
+        raise SystemExit("cannot find the front matter in the export")
+
+    block = text[start:end]
+    out = []
+
+    for index, (marker, title, quotes_only) in enumerate(FRONT_PAGES):
+        where = block.find(marker)
+        if where < 0:
+            raise SystemExit(f"front matter is missing {marker!r}")
+        stop = block.find("\n### ", where + 1)
+        section = block[where:stop if stop > 0 else len(block)]
+        lines = section.split("\n")[1:]
+        if title:
+            out.append(f"## {title}")           # a heading breaks its own page
+        elif index:
+            out.append("[PAGEBREAK]")           # a bare page needs one
+        for line in lines:
+            stripped = line.strip()
+            if not stripped or stripped == ">":
+                continue
+            if stripped.startswith("> "):
+                out.append("[CENTER] " + stripped[2:].strip())
+            elif quotes_only:
+                continue                     # the page's own design notes
+            else:
+                out.append(line)
+
+    # The contents page does not list itself; the three lists after it are
+    # listed, because a reader looking for them expects them in the contents.
+    out += ["[PLAINHEADING] Table of Contents", "[TOC]",
+            "## List of Tables", "[LOT]",
+            "## List of Figures", "[LOF]",
+            "## List of Rules and Equations",
+            "Every rule this study runs on, and the section that states it. "
+            "The contents page carries the page number for each of those "
+            "sections.",
+            "[LOE]"]
+
+    tail = block[block.find("### Abstract"):] if "### Abstract" in block else ""
+    for line in tail.split("\n"):
+        if line.startswith("### "):
+            out.append("## " + line[4:])
+        elif line.strip():
+            out.append(line)
+
+    out.append("[SECTIONBREAK]")
+    # Everything before the front matter -- the document's own description and
+    # the first draft of the title page -- is scaffolding that these pages now
+    # replace, so it is dropped rather than printed above page i.
+    return "\n\n".join(out) + "\n\n" + text[end:]
 
 
 def _append_appendices(args, blocks, files) -> int:
@@ -446,41 +688,83 @@ def _append_references(args, blocks, files) -> int:
     return len(re.sub(r"[#>|*`\[\]-]", " ", text).split())
 
 
+DOCUMENT_NS = (
+    '<w:document '
+    'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
+    'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" '
+    'xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" '
+    'xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing" '
+    'xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" '
+    'xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture">')
+
+
 def finish(args, blocks, files, words) -> int:
+    body_xml = "".join(blocks)
+    body_xml = body_xml.replace("[LOEPLACEHOLDER]", equation_list(), 1)
+
+    # Two sections: roman numerals through the front matter, arabic restarting
+    # at 1 with Chapter I, as the faculty manual requires. The break is the
+    # paragraph the front-matter builder marked.
+    front_section = parts.section_properties(PAGE, "rIdFooterRoman", "lowerRoman")
+    if "[SECTIONBREAK]" in body_xml:
+        body_xml = body_xml.replace(
+            "[SECTIONBREAK]", f"<w:p><w:pPr>{front_section}</w:pPr></w:p>", 1)
+    body_xml = body_xml.replace("[SECTIONBREAK]", "")
+
     document = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-                '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" '
-                'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'
-                f'<w:body>{"".join(blocks)}'
-                f'<w:sectPr><w:footerReference w:type="default" r:id="rIdFooter"/>'
-                f'{PAGE}<w:cols w:space="720"/></w:sectPr>'
-                "</w:body></w:document>")
+                + DOCUMENT_NS
+                + f'<w:body>{body_xml}'
+                + parts.section_properties(PAGE, "rIdFooterArabic", "decimal",
+                                            restart=True)
+                + "</w:body></w:document>")
 
     source = zipfile.ZipFile(args.shell)
     names = source.namelist()
+    media = [(f"word/media/{png.name}", rel, png) for rel, png in IMAGES]
+
     with zipfile.ZipFile(args.out, "w", zipfile.ZIP_DEFLATED) as out:
         for name in names:
             if name == "word/document.xml":
                 out.writestr(name, document.encode("utf-8"))
+            elif name == "word/styles.xml":
+                out.writestr(name, parts.with_styles(
+                    source.read(name).decode("utf-8")).encode("utf-8"))
             elif name == "[Content_Types].xml":
                 types = source.read(name).decode("utf-8")
+                additions = []
                 if "footer+xml" not in types:
-                    types = types.replace(
-                        "</Types>",
+                    additions.append(
                         '<Override PartName="/word/footer1.xml" ContentType='
                         '"application/vnd.openxmlformats-officedocument'
-                        '.wordprocessingml.footer+xml"/></Types>')
+                        '.wordprocessingml.footer+xml"/>'
+                        '<Override PartName="/word/footer2.xml" ContentType='
+                        '"application/vnd.openxmlformats-officedocument'
+                        '.wordprocessingml.footer+xml"/>')
+                if media and 'Extension="png"' not in types:
+                    additions.append('<Default Extension="png" '
+                                      'ContentType="image/png"/>')
+                types = types.replace("</Types>", "".join(additions) + "</Types>")
                 out.writestr(name, types)
             elif name == "word/_rels/document.xml.rels":
                 rels = source.read(name).decode("utf-8")
-                rels = rels.replace(
-                    "</Relationships>",
-                    '<Relationship Id="rIdFooter" Type="http://schemas.openxmlformats'
-                    '.org/officeDocument/2006/relationships/footer" '
-                    'Target="footer1.xml"/></Relationships>')
-                out.writestr(name, rels)
+                base = ("http://schemas.openxmlformats.org/officeDocument/"
+                        "2006/relationships")
+                added = [
+                    f'<Relationship Id="rIdFooterRoman" Type="{base}/footer" '
+                    f'Target="footer1.xml"/>',
+                    f'<Relationship Id="rIdFooterArabic" Type="{base}/footer" '
+                    f'Target="footer2.xml"/>']
+                for target, rel, _ in media:
+                    added.append(f'<Relationship Id="{rel}" Type="{base}/image" '
+                                  f'Target="media/{Path(target).name}"/>')
+                out.writestr(name, rels.replace("</Relationships>",
+                                                 "".join(added) + "</Relationships>"))
             else:
                 out.writestr(name, source.read(name))
-        out.writestr("word/footer1.xml", footer_part().encode("utf-8"))
+        out.writestr("word/footer1.xml", parts.footer_part("lowerRoman").encode("utf-8"))
+        out.writestr("word/footer2.xml", parts.footer_part("decimal").encode("utf-8"))
+        for target, _, png in media:
+            out.writestr(target, png.read_bytes())
 
     rendered = len(re.sub(r"<[^>]+>", " ", document).split())
     # A page of Times New Roman 12 at 1.5 spacing in these margins holds
@@ -489,8 +773,11 @@ def finish(args, blocks, files, words) -> int:
     print(f"  {len(files)} chapter(s), ~{rendered} words, "
           f"~{rendered / 350:.0f} pages at 350 words/page")
     print(f"  {document.count('<w:tbl>')} table(s), "
-          f"{document.count('insert figures/')} figure placeholder(s), "
+          f"{len(IMAGES)} embedded figure(s), "
+          f"{len(EQUATION_INDEX)} equation(s), "
           f"{args.out.stat().st_size:,} bytes")
+    if document.count("<m:oMath>") != len(EQUATION_INDEX):
+        raise SystemExit("equation count disagrees with the index")
     return 0
 
 

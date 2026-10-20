@@ -220,3 +220,137 @@ invalidate a result.
 4. Patient-level paired analysis and confidence intervals.
 5. H5 calibration on the Noor calibration half; threshold frozen; held-out half
    scored once.
+
+---
+
+## Factual corrections
+
+A factual correction changes a statement about what was *measured* and leaves
+the design untouched, so unlike an amendment it carries no supervisory
+authority. It is dated all the same, and the superseded wording is kept beside
+it, so that a reader holding an earlier copy can see exactly what changed.
+
+Corrections 1 to 3 were recorded in the protocol document when they were made
+and are transcribed here on 20 October 2026. The protocol document is the copy
+the supervisor reads; this file is the authoritative log and the thesis points
+a reader at it, so a correction living in one and not the other is the drift
+the log exists to prevent.
+
+### Correction 1 — 15 October 2026 — the 2.5D memory cost in the compute-budget table
+
+**Superseded text, as frozen on 8 October 2026:**
+
+> 2.5D costs +113 MB over 2D for seven input channels; resnet50 costs +716 MB.
+> Both differences are in the physically expected direction and large enough to
+> read.
+
+**Correction.** The 2.5D figure is wrong by an order of magnitude, and the
+claim that both differences are large enough to read is wrong for 2.5D in
+consequence. Measured across the completed arms at protocol resolution, one fit
+per process: 2.5D costs +8.9 MB over 2D in delta over baseline and +10.4 MB in
+mean peak resident memory, with the two arms' within-arm standard deviations at
+8.6 and 4.9 MB. The difference is therefore not separable from measurement
+noise. ResNet-50 stands: measured, +722.7 MB against the +716 MB stated.
+
+**Why the original was wrong.** The table was built from two-epoch runs on a
+single fold, which under-measure a full fit's high-water mark — the same runs
+that put Arm A at 813 MB where the completed arm measures 992.
+
+**Why the correction was predicted.** The protocol's own methods note recorded
+a synthetic observation of about 9.5 MB at 128², and said that if it held at
+protocol resolution then memory is not the binding constraint on
+dimensionality, because only the first convolutional layer widens while
+activations dominate. The measurement confirms the note and contradicts the
+table. The note was the text to rely on; the table was the estimate.
+
+**Status.** Factual correction, not an amendment. No hypothesis, endpoint,
+threshold, splitting rule or selection procedure is changed by it.
+
+### Correction 2 — 17 October 2026 — the 2.5D memory figure restated with its uncertainty
+
+**Superseded text:** the point figures entered on 15 October, above.
+
+**Correction.** Giving the cost as a point figure was the wrong form, and the
+next measurement did not reproduce it: the corrected sweep put Arm B's mean
+peak at 993.5 MB against 1002.3 in the sweep before it, moving the difference
+to +2.5 MB while Arm A's and Arm C's medians stayed put. A quantity that moves
+by eight megabytes between sweeps cannot honestly be reported to a tenth of a
+megabyte.
+
+Peak memory is therefore measured as an instrument: five repeats of one
+identical fit per arm, interleaved A–B–C rather than arm by arm, 15 fits in
+4.19 hours (`scripts/instrument_repeat.py`, `results/instrument_repeat.csv`).
+
+| Arm | Peak resident, median | Range over 5 repeats | Per-epoch, median | Range |
+|---|---|---|---|---|
+| A — 2D resnet18 | 997.7 MB | 995.7 – 1001.4 | 15.52 s | 15.39 – 16.92 |
+| B — 2.5D resnet18 | 1004.0 MB | 1003.4 – 1007.1 | 19.31 s | 19.16 – 19.65 |
+| C — 2D resnet50 | 1728.4 MB | 1585.9 – 1729.9 | 34.38 s | 34.33 – 34.45 |
+
+All three arms returned an identical pooled Dice and an identical selected
+epoch across all five repeats, so the spread is the host's and not the
+pipeline's.
+
+**How the figures are to be reported.** Peak memory as the median with the
+range, never as a mean and never with a repeat excluded. 2.5D costs +6.3 MB
+over 2D in median peak against within-arm ranges of 5.7 and 3.7 MB — barely
+outside what the instrument can resolve, and not to be presented as an
+established quantity. ResNet-50 costs +730.7 MB, two orders of magnitude
+outside the noise.
+
+**Status.** Factual correction, not an amendment, superseding the memory
+figures of 15 October. The superseded wording stands above it, unaltered.
+
+### Correction 3 — 17 October 2026, same day as Correction 2 — two figures corrected in place
+
+**Superseded text:** the departure of the low Arm C repeat was first given as
+144 MB from a median of 1729.9 MB.
+
+**Correction.** Those are the arm's *maximum* and the departure from it. The
+five peaks are 1585.9, 1728.3, 1728.4, 1728.7 and 1729.9 MB; the median is
+1728.4 and the departure from it is 142.5 MB. The table in Correction 2 was
+correct throughout.
+
+**Status.** Factual correction. The instability is intermittent, roughly one
+repeat in five, and the low repeat stays in.
+
+### Correction 4 — 20 October 2026 — the per-epoch within-arm ranges
+
+**Superseded text, from Correction 2 as entered on 17 October 2026:**
+
+> Per-epoch compute separates where memory does not: 2.5D costs +24.4%, against
+> within-arm ranges of 2.5% and 1.5%, and this is now the fourth independent
+> measurement of that quantity after +20.3%, +22.5% and +23.0%.
+
+**Correction.** The +24.4% stands, and so does its agreement with the three
+earlier measurements. The two range figures do not. Measured on the same five
+repeats per arm, the per-epoch range is 1.53 s for Arm A and 0.48 s for Arm B,
+which is 9.8% and 2.5% of their medians. The 2.5% quoted is Arm B's, given
+first; the 1.5% corresponds to no computed statistic of either arm, under
+range, standard deviation or interquartile spread.
+
+**Why it does not weaken the claim.** The two arms' per-epoch ranges do not
+overlap at all: Arm A's slowest repeat, at 16.92 s, is still faster than Arm
+B's fastest at 19.16 s. The separation holds without either percentage.
+
+**Why Arm A's range is the wider one.** Its 16.92 s repeat is the first fit of
+the interleaved sequence and carries one-time process and library start-up that
+later fits do not. It is not excluded: the reporting rule entered in Correction
+2 forbids dropping a repeat, and a rule that may be set aside when its result
+is inconvenient is not a rule.
+
+**How it was found.** Tracing the figure in §4-4-3 of the thesis back to the
+measurement it rests on, during the consistency pass of 20 October 2026. The
+thesis had inherited the wording from this document.
+
+**Status.** Factual correction, not an amendment. No hypothesis, endpoint,
+threshold, splitting rule or selection procedure is changed by it.
+
+### Where these are reported in the thesis
+
+| Correction | Reported in |
+|---|---|
+| 1 — the +113 MB table entry | §4-4-2, and Appendix B-4 |
+| 2 — the instrument repeat | §3-7-2, §4-4-1, Table 4-6 |
+| 3 — median against maximum | §4-4-1 |
+| 4 — the per-epoch ranges | §4-4-3 |
