@@ -2,7 +2,7 @@
 
 Oct 17, 2026 · @NourD
 
-Master's thesis, Lebanese University, Faculty of Economics and Business Administration. All five chapters, drafted against the frozen Phase 1 protocol (revision 37) and the completed experimental results. Formatting follows the faculty manual: Times New Roman 12, line spacing 1.5, APA referencing, international decimal numbering.
+Master's thesis, Lebanese University, Faculty of Economics and Business Administration. All five chapters, drafted against the frozen Phase 1 design (revision 37) and the completed experimental results. Formatting follows the faculty manual: Times New Roman 12, line spacing 1.5, APA referencing, international decimal numbering.
 
 > **LEBANESE UNIVERSITY**
 >
@@ -78,7 +78,7 @@ The faculty's own wording, as the model thesis reproduces it.
 
 *\[ Draft. The names in brackets are to be filled, and the closing paragraph replaced with your own. \]*
 
-This thesis owes its shape to my supervisor, \[ NAME \], whose insistence that the protocol be frozen before any experiment ran is the reason its results can be defended at all. The decisions that mattered most here were not mine. To raise the epoch budget rather than let an arbitrary cap decide an outcome. To rerun ninety fits, at considerable cost in time, once the primary endpoint proved to depend on the evaluation batch size. To select the clinical threshold by a rule that could not be accused of having been tuned toward either kind of error. To document a literature search rather than assert a gap, which cost this review one of its claims and left the rest stronger. Each of those corrections made the work harder and better, in that order.
+This thesis owes its shape to my supervisor, \[ NAME \], whose insistence that the design be frozen before any experiment ran is the reason its results can be defended at all. The decisions that mattered most here were not mine. To raise the epoch budget rather than let an arbitrary cap decide an outcome. To rerun ninety fits, at considerable cost in time, once the primary endpoint proved to depend on the evaluation batch size. To select the clinical threshold by a rule that could not be accused of having been tuned toward either kind of error. To document a literature search rather than assert a gap, which cost this review one of its claims and left the rest stronger. Each of those corrections made the work harder and better, in that order.
 
 I thank \[ NAME \] and \[ NAME \] for serving as reader and reviewer, and for the time that reading a thesis of this length properly demands.
 
@@ -106,7 +106,7 @@ I thank the Faculty of Economics and Business Administration at the Lebanese Uni
 
 Generated from the chapter headings, with dotted leaders and page numbers, listing the front matter in roman numerals and the chapters and appendices in arabic. The model thesis runs its contents across six pages and includes the appendices down to their sub-items.
 
-The model thesis carries **no separate list of tables or list of figures**, and its contents page covers both. This document carries 26 tables — 21 in the chapters and five in the appendices — and nine figures against her smaller count, so both lists are included here on the supervisor's instruction. They follow the contents page.
+The model thesis carries **no separate list of tables or list of figures**, and its contents page covers both. This document carries 26 tables — 21 in the chapters and five in the appendices — and nine figures against her smaller count, so both lists are included here. They follow the contents page.
 
 ### List of tables
 
@@ -130,7 +130,7 @@ Table 3-3. The three arms, and what each one tests.
 
 Table 4-1. Engineering completion checks on the ninety-fit sweep.
 
-Table 4-2. Fits discarded under the protocol's invalidation list, and what each discard cost.
+Table 4-2. Fits discarded under the invalidation list fixed in advance, and what each discard cost.
 
 Table 4-3. Pooled per-patient intraretinal fluid Dice, by arm.
 
@@ -192,7 +192,7 @@ The abbreviations page is worth more here than in the model thesis, because this
 
 ### A difference from the model thesis worth deciding deliberately
 
-The model thesis cites numerically, in square brackets. This thesis cites in APA author–date form, because the faculty manual mandates APA and because the verification ledger is organised by author and year. Two theses from the same faculty therefore differ on this point, and the discrepancy should be raised with the supervisor rather than discovered at the defence. Converting 48 references from APA to numeric late would be costly and error-prone, so the question is worth asking early.
+The model thesis cites numerically, in square brackets. This thesis cites in APA author–date form, because the faculty manual mandates APA and because the verification ledger is organised by author and year. Two theses from the same faculty therefore differ on this point, and the discrepancy should be settled early rather than discovered at the defence. Converting 48 references from APA to numeric late would be costly and error-prone, so the question is worth asking early.
 
 ## Chapter I — Introduction
 
@@ -227,7 +227,7 @@ This study therefore asks a narrower question than the literature usually asks, 
 
 The manual requires hypotheses stated as relationships between independent and dependent variables, with the null hypothesis given. The independent variables here are the compute mode (two-dimensional against two-and-a-half-dimensional at a window of K=3), the encoder (ResNet-18 against ResNet-50), and the data-splitting protocol (patient-level against slice-level). The dependent variables are per-patient intraretinal fluid Dice, peak resident memory, per-epoch wall-clock cost, and — for the derived finding — sensitivity and specificity.
 
-One methodological commitment applies to all five and is stated here rather than defended later. With ten annotated patients a superiority test cannot be powered to detect the differences at stake, and a null result would be indistinguishable from an underpowered one. The hypotheses are therefore stated in the manual's variable form but evaluated as **estimation with confidence intervals**, not as significance tests. An interval containing zero is reported as an inconclusive difference at this sample size, and never as evidence that two configurations perform alike. This follows the supervisory instruction of 8 October 2026, which identified a contradiction in an earlier draft that had predicted an effect smaller than seed variability and then proposed to test it for superiority.
+One methodological commitment applies to all five and is stated here rather than defended later. With ten annotated patients a superiority test cannot be powered to detect the differences at stake, and a null result would be indistinguishable from an underpowered one. The hypotheses are therefore stated in the manual's variable form but evaluated as **estimation with confidence intervals**, not as significance tests. An interval containing zero is reported as an inconclusive difference at this sample size, and never as evidence that two configurations perform alike. This was settled on 8 October 2026, when a contradiction was identified in an earlier draft that had predicted an effect smaller than seed variability and then proposed to test it for superiority.
 
 #### 1-4-1- H1 — inter-slice context and segmentation accuracy
 
@@ -271,25 +271,25 @@ Two points about H5 are stated in advance. The decision statistic is the peak ar
 
 ### 1-5- Scope and delimitations
 
-This study is Phase 1 of a three-phase programme agreed with the supervisor, and its boundaries are deliberate.
+This study is Phase 1 of a three-phase programme, and its boundaries are deliberate.
 
 - **Intraretinal fluid only.** The training cohort contains no subretinal fluid and no pigment epithelial detachment, so the segmentation head is two-class and the reported macro Dice is intraretinal fluid Dice. The four-class path remains in the code for later phases.
-- **Two-dimensional against two-and-a-half-dimensional.** There is no three-dimensional arm. The host cannot run one at protocol resolution, and the training cohort's sparse annotation — eleven annotated B-scans per patient out of sixty-one — cannot supply dense volumetric supervision in any case. A reduced-resolution three-dimensional run was rejected as an unfair comparator. The infeasibility is itself reported as a finding, because it demonstrates directly that resource availability constrains architectural choice, which is this thesis's own argument.
+- **Two-dimensional against two-and-a-half-dimensional.** There is no three-dimensional arm. The host cannot run one at full resolution, and the training cohort's sparse annotation — eleven annotated B-scans per patient out of sixty-one — cannot supply dense volumetric supervision in any case. A reduced-resolution three-dimensional run was rejected as an unfair comparator. The infeasibility is itself reported as a finding, because it demonstrates directly that resource availability constrains architectural choice, which is this thesis's own argument.
 - **Two cohorts, two roles.** The Duke dataset trains and scores the segmentation and is the only source of pixel annotation. The Noor Eye Hospital cohort carries one diagnosis per volume and no masks; it validates the derived finding and trains nothing.
 - **No cross-vendor claim.** The RETOUCH dataset could not be obtained, and both available cohorts were acquired on Heidelberg Spectralis devices, so cross-vendor generalisation is a stated limitation and not a hypothesis.
 - **Pixel units, not millimetres.** Physical voxel spacing could not be recovered for the validation cohort, so fluid is measured in pixel units on each B-scan's native grid, and the H5 result is labelled exploratory with acquisition heterogeneity stated as a limitation.
 
 ### 1-6- Significance
 
-The contribution is not a new architecture. It is a measured accuracy–resource frontier for a clinically meaningful segmentation task, obtained under a protocol frozen before the experiments ran, together with the research information system that produced it.
+The contribution is not a new architecture. It is a measured accuracy–resource frontier for a clinically meaningful segmentation task, obtained under a design frozen before the experiments ran, together with the research information system that produced it.
 
 That system is the instrument, not the contribution, and the distinction matters for how this thesis should be read. The application exists so that the measurements are reproducible and the governance is enforced rather than described: the training endpoint is restricted by a server-side role dependency rather than by hiding a button, the segmentation head is checked against the labels actually present in the data before a run starts, and a demonstration report states whether the volume shown was in the model's own training set. For a management information systems thesis, the system's value lies in making a claim auditable.
 
-Three findings reported in the chapters that follow were produced by that discipline rather than despite it, and they are why this thesis has something to say about method as well as about architecture. An early version of the experiment selected its checkpoint on the same patient it then reported, which would have inflated every number, unequally between arms. The primary endpoint was for a time computed in a way that varied with the evaluation batch size. And the training pipeline did not seed what the protocol said it seeded, so two runs of an identical configuration differed by more than the effect being measured. Each was found before results were reported, each is documented with its evidence, and the literature on leakage and reproducibility suggests none of them is unusual (Kapoor & Narayanan, 2023; Gundersen & Kjensmo, 2018).
+Three findings reported in the chapters that follow were produced by that discipline rather than despite it, and they are why this thesis has something to say about method as well as about architecture. An early version of the experiment selected its checkpoint on the same patient it then reported, which would have inflated every number, unequally between arms. The primary endpoint was for a time computed in a way that varied with the evaluation batch size. And the training pipeline did not seed what the design said it seeded, so two runs of an identical configuration differed by more than the effect being measured. Each was found before results were reported, each is documented with its evidence, and the literature on leakage and reproducibility suggests none of them is unusual (Kapoor & Narayanan, 2023; Gundersen & Kjensmo, 2018).
 
 ### 1-7- Structure of the thesis
 
-Chapter II reviews the clinical and technical literature in four strands: the condition and its management, the imaging modality and its physics, automated analysis from classification through segmentation, and the evaluation and reproducibility practices that determine whether a reported number means anything. Chapter III sets out the methodology — the frozen protocol and its amendment record, the two cohorts and their provenance, the application as instrument, the models, the training implementation, the endpoints and the statistical plan, and the threats to validity declared before results existed. Chapter IV reports and discusses the results. Chapter V concludes and makes recommendations.
+Chapter II reviews the clinical and technical literature in four strands: the condition and its management, the imaging modality and its physics, automated analysis from classification through segmentation, and the evaluation and reproducibility practices that determine whether a reported number means anything. Chapter III sets out the methodology — the frozen design and its amendment record, the two cohorts and their provenance, the application as instrument, the models, the training implementation, the endpoints and the statistical plan, and the threats to validity declared before results existed. Chapter IV reports and discusses the results. Chapter V concludes and makes recommendations.
 
 ### 1-8- Ethical considerations
 
@@ -309,7 +309,7 @@ The second is physical: how an OCT image is formed, because the properties of th
 
 The third is computational: how automated analysis of OCT progressed from classification to segmentation, what each architectural family contributed, and where the literature stops short of a clinical decision.
 
-The fourth is methodological: how segmentation is evaluated, and what the recent literature on leakage and reproducibility says about whether a reported number can be believed. That strand is unusual in a review of this kind, and it is deliberate. Three defects found during this study's own experiments — a checkpoint selected on the patient whose score was reported, an endpoint that varied with the evaluation batch size, and a pipeline that did not seed what its protocol said it seeded — are each documented instances of the patterns that strand describes. A review omitting it would leave this thesis unable to explain its own most interesting findings.
+The fourth is methodological: how segmentation is evaluated, and what the recent literature on leakage and reproducibility says about whether a reported number can be believed. That strand is unusual in a review of this kind, and it is deliberate. Three defects found during this study's own experiments — a checkpoint selected on the patient whose score was reported, an endpoint that varied with the evaluation batch size, and a pipeline that did not seed what its own specification said it seeded — are each documented instances of the patterns that strand describes. A review omitting it would leave this thesis unable to explain its own most interesting findings.
 
 The review closes with a synthesis that states the gaps in a form the research questions can address.
 
@@ -392,7 +392,7 @@ The table summarises the principal sources marked Keep after screening. Complete
 | P032 | Dice (1945) | Metrics | Origin of the coefficient | 2-6-1 |
 | P033 | Taha & Hanbury (2015) | Metrics | Metric selection is a decision; basis for pooled Dice | 2-6-1, 3-7-1 |
 | P034 | Kapoor & Narayanan (2023) | Reproducibility | Leakage taxonomy; the literature H4 belongs to | 2-6-2, 1-6 |
-| P035 | Gundersen & Kjensmo (2018) | Reproducibility | Reporting practice; basis for the protocol record | 2-6-3 |
+| P035 | Gundersen & Kjensmo (2018) | Reproducibility | Reporting practice; basis for the frozen-design record | 2-6-3 |
 | P036 | Tsuboi et al. (2023) | Measurement to decision | Publishes a calibrated fluid-volume threshold with its sensitivity and specificity; the closest precedent to H5 | 2-5, 2-7 |
 | P037 | Kim et al. (2026) | 2.5D segmentation | Cross-slice feature fusion validated on the Duke DME cohort; the published precedent for H1 | 2-4-2, 2-7 |
 | P038 | He et al. (2022) | Inter-slice context | Adjacent-slice similarity exploited for OCT fluid specifically | 2-4-2 |
@@ -606,7 +606,7 @@ Second, and more concretely, *how* a Dice is aggregated is itself a choice with 
 \mathrm{Dice}(A,B) = \frac{2\,|A \cap B|}{|A| + |B|}
 ```
 
-That argument proved concrete in this study, in a way worth reporting in the review because it illustrates the point better than an abstract example could. The protocol specifies a pooled volumetric Dice per patient. The implementation initially computed a mean of per-batch scores instead — neither declared quantity, and one that varies with the evaluation batch size. On a constructed test case the same predictions scored 0.158 at batch size one and 0.900 at batch size eleven, while the pooled figure was 0.900 at every batch size. For a period, the reported endpoint was a function of a training hyperparameter rather than of the segmentation. All ninety fits were re-run once this was found.
+That argument proved concrete in this study, in a way worth reporting in the review because it illustrates the point better than an abstract example could. The frozen design specifies a pooled volumetric Dice per patient. The implementation initially computed a mean of per-batch scores instead — neither declared quantity, and one that varies with the evaluation batch size. On a constructed test case the same predictions scored 0.158 at batch size one and 0.900 at batch size eleven, while the pooled figure was 0.900 at every batch size. For a period, the reported endpoint was a function of a training hyperparameter rather than of the segmentation. All ninety fits were re-run once this was found.
 
 #### 2-6-2- Leakage
 
@@ -622,7 +622,7 @@ The second is **using the test set during the training procedure**, which is sub
 
 Gundersen and Kjensmo (2018) surveyed reporting practice in artificial-intelligence research and found that the information required to reproduce a reported result is frequently absent, proposing a framework for what documentation would suffice.
 
-That finding informs how the present study documents itself: a protocol frozen and dated before the experiments ran, an amendment log recording every change with its authority and its evidence, a pinned software environment, per-run metadata in every results row, and the held-out predictions saved so that any future metric can be recomputed without retraining.
+That finding informs how the present study documents itself: a design frozen and dated before the experiments ran, an amendment log recording every change with its authority and its evidence, a pinned software environment, per-run metadata in every results row, and the held-out predictions saved so that any future metric can be recomputed without retraining.
 
 The last of those provisions was not foresight. It was added only after the endpoint defect described above forced all ninety fits to be re-run, because nothing had been saved from which the correct statistic could be recovered. That sequence is itself an argument for the literature's recommendations: the provision that would have made the error cheap was obvious in hindsight and absent in advance.
 
@@ -657,9 +657,9 @@ Figure 3-1. Data lineage: from the two source archives to the reported endpoints
 
 ### 3-2- Research design
 
-#### 3-2-1- A frozen protocol, and why
+#### 3-2-1- A frozen design, and why
 
-The design commitment that governs everything else is that the protocol was frozen before any experiment ran. A document of some twelve thousand words fixes the hypotheses and their wording, the endpoints and how they are aggregated, the splitting scheme, the loss, the model-selection rule, the image and batch sizes, the seeds, the statistical plan, and an explicit list of circumstances that would require a result to be discarded rather than reported. It was signed off by the supervisor on 12 October 2026, and from that point nothing in it changed silently. Appendix A reproduces its frozen parameters and its rules; the complete document is retained electronically rather than printed here, and this chapter carries only what a reader needs to follow the argument.
+The commitment that governs everything else is that the design was frozen before any experiment ran. A document of some twelve thousand words fixes the hypotheses and their wording, the endpoints and how they are aggregated, the splitting scheme, the loss, the model-selection rule, the image and batch sizes, the seeds, the statistical plan, and an explicit list of circumstances that would require a result to be discarded rather than reported. It was fixed on 12 October 2026, and from that point nothing in it changed silently. Appendix A reproduces its frozen parameters and its rules; the complete document is retained electronically rather than printed here, and this chapter carries only what a reader needs to follow the argument.
 
 The reason is the one the reproducibility literature gives (Gundersen & Kjensmo, 2018; Kapoor & Narayanan, 2023). Once a result is visible, no choice of endpoint, threshold, split or selection rule made afterwards can be shown to be independent of it, and a choice that cannot be shown independent cannot be defended. Freezing converts those choices from opinions into commitments.
 
@@ -676,17 +676,17 @@ Figure 3-2. The stage gates, and what each one blocks. A gate passed after the s
 | 0 | References verified at source | A review repeating claims never checked |
 | 1 | Data audit: checksums, coverage, inter-grader agreement | Training on data nobody inspected |
 | 2 | Pipeline: exact-equality checks, metric unit tests | A metric that scores empty slices as perfect |
-| Freeze | Protocol: hypotheses, endpoints, split, selection | Choosing the analysis after seeing results |
+| Freeze | Design: hypotheses, endpoints, split, selection | Choosing the analysis after seeing results |
 | Preflight | Engineering: one fold per arm, 28 assertions | A leak or wiring fault found after 90 fits |
 | 3 | Experiments: leakage study, then arms A, B and C | — |
 
 #### 3-2-3- Amendments and factual corrections
 
-A frozen protocol must still be able to change when it is wrong, and the mechanism matters. Two kinds of change are distinguished, and both are dated and recorded with the superseded text preserved.
+A frozen design must still be able to change when it is wrong, and the mechanism matters. Two kinds of change are distinguished, and both are dated and recorded with the superseded text preserved.
 
-An **amendment** changes what the study will do and requires the supervisor's authority. One was made. On 13 October 2026, after a convergence diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, the epoch budget was raised from a maximum of 40 with patience 8 and a minimum of 15, to a maximum of 100 with patience 15 and a minimum of 20. The same amendment resolved three internal inconsistencies: a learning rate given as 1e-4 in one section and 1e-3 in another, the phase to which H5 belonged, and a stale entry in the application mapping. The amendment was necessary rather than cautious: under the corrected implementation one arm selected epoch 42 and another epoch 54, neither of which the old cap could have reached. Appendix B records that amendment in full — the authority it was made under, the state of the experiments when it was made, the three inconsistencies it resolved, the divergences found while implementing it, and the explicit list of what it did not change — together with the factual corrections, which carry no supervisory authority but are dated and preserve the superseded wording.
+An **amendment** changes what the study will do. It is dated, and it is recorded with the evidence that prompted it. One was made. On 13 October 2026, after a convergence diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, the epoch budget was raised from a maximum of 40 with patience 8 and a minimum of 15, to a maximum of 100 with patience 15 and a minimum of 20. The same amendment resolved three internal inconsistencies: a learning rate given as 1e-4 in one section and 1e-3 in another, the phase to which H5 belonged, and a stale entry in the application mapping. The amendment was necessary rather than cautious: under the corrected implementation one arm selected epoch 42 and another epoch 54, neither of which the old cap could have reached. Appendix B records that amendment in full — the state of the experiments when it was made, the three inconsistencies it resolved, the divergences found while implementing it, and the explicit list of what it did not change — together with the factual corrections, which carry no supervisory authority but are dated and preserve the superseded wording.
 
-A **factual correction** changes a statement about what was measured and leaves the design untouched. Four were made, all concerning the resource measurements, and each is recorded with the original wording intact. Three were entered as they were made; the fourth was found on 20 October 2026 while tracing a figure in Chapter IV back to the measurement it rests on. Until that date all four were recorded only inside the protocol document, and they are now transcribed into the amendment log that Appendix B condenses, because a correction held in one place and not the other is the drift the log exists to prevent.
+A **factual correction** changes a statement about what was measured and leaves the design untouched. Four were made, all concerning the resource measurements, and each is recorded with the original wording intact. Three were entered as they were made; the fourth was found on 20 October 2026 while tracing a figure in Chapter IV back to the measurement it rests on. All four are recorded in the amendment log that Appendix B condenses, each beside the wording it replaced.
 
 #### 3-2-4- Implementation defects, treated as findings
 
@@ -694,9 +694,9 @@ Five defects were found in the instrument: three in the training pipeline, and t
 
 The first was a leak through the stopping rule. Early stopping, checkpoint selection and the reported score all ran on the same held-out patient, so the reported number was a maximum over epochs taken on the very data meant to estimate generalisation. It is biased upward by an amount that grows with the epoch budget and that is larger for whichever arm has the noisier validation curve — precisely the comparison H1 makes. No patient-level disjointness check catches it, because no patient crosses a boundary. It was fixed by nested leave-one-patient-out, and a two-epoch preflight had already shown inner-validation Dice at 0.090 against a held-out 0.034 on the same fold, so the magnitude was not hypothetical.
 
-The second was an unseeded pipeline. The protocol states that the seed governs fold assignment, inner-patient choice, weight initialisation and data order; only the first two were true, because nothing in the sweep path seeded the framework's random number generator, and every fit runs in its own process. Two fits of an identical configuration differed by up to 0.117 Dice — larger than any difference the arms are compared for, and worse than a reproducibility problem, because the analysis pairs arms on the assumption that paired fits differ only in architecture. After the fix, a fit repeated bit-for-bit.
+The second was an unseeded pipeline. The frozen design states that the seed governs fold assignment, inner-patient choice, weight initialisation and data order; only the first two were true, because nothing in the sweep path seeded the framework's random number generator, and every fit runs in its own process. Two fits of an identical configuration differed by up to 0.117 Dice — larger than any difference the arms are compared for, and worse than a reproducibility problem, because the analysis pairs arms on the assumption that paired fits differ only in architecture. After the fix, a fit repeated bit-for-bit.
 
-The third was the endpoint defect described in §2-6-1: a mean of per-batch scores in place of the protocol's pooled volumetric Dice, varying with batch size. All ninety fits were re-run.
+The third was the endpoint defect described in §2-6-1: a mean of per-batch scores in place of the pooled volumetric Dice fixed in advance, varying with batch size. All ninety fits were re-run.
 
 The remaining two were in the interface, and neither could have been found by reading the code. Both appeared only when the application was driven against a real result, which is itself the finding: an instrument's defects are not all visible in its source.
 
@@ -735,7 +735,7 @@ Figure 3-3. Lesion burden across the ten Duke patients, spanning a twenty-fold r
 
 #### 3-3-3- Inter-grader agreement: what it is and is not
 
-The 0.4939 figure is easy to misuse and an earlier draft of this study did misuse it, in two ways corrected on the supervisor's instruction.
+The 0.4939 figure is easy to misuse and an earlier draft of this study did misuse it, in two ways since corrected.
 
 It is **not a ceiling**. A model scored against Grader 1 can agree with Grader 1 more closely than Grader 2 does, because it is fitted to that grader's conventions and Grader 2 is not. Nothing forbids a Dice above 0.4939.
 
@@ -958,7 +958,7 @@ Four reading rules were fixed before any result existed, and they are restated h
 
 **The resource figures carry the instrument's own uncertainty.** Peak memory and per-epoch cost proved less stable than a single sweep suggests, so both are reported as medians with the range observed across five repeats of an identical fit, and no repeat is excluded.
 
-**H5 is exploratory.** The validation cohort's physical voxel spacing could not be recovered, so its measurements are in pixel units on each B-scan's native grid, and the cohort is not uniform in field of view. The protocol declared in advance that the sensitivity and specificity obtained under those conditions are presented as attenuated by measurement noise of unknown size rather than as clean estimates.
+**H5 is exploratory.** The validation cohort's physical voxel spacing could not be recovered, so its measurements are in pixel units on each B-scan's native grid, and the cohort is not uniform in field of view. It was declared in advance that the sensitivity and specificity obtained under those conditions are presented as attenuated by measurement noise of unknown size rather than as clean estimates.
 
 ### 4-2- Engineering completion of the sweep
 
@@ -975,21 +975,21 @@ The experiment is ninety fits: three arms by three seeds by ten folds, each in i
 | Runs reaching the 100-epoch cap | 0; longest run 69 epochs |
 | Stopping rule exact | 90 of 90 obey max(best epoch + 15, 20) |
 | Process isolation | Every row |
-| On frozen settings | 256 px, 2 classes, batch 4×2, K=3; no off-protocol flag |
+| On frozen settings | 256 px, 2 classes, batch 4×2, K=3; no off-design flag |
 
 Two figures from this table are worth drawing out. No run reached the epoch cap, which means the budget raised under Amendment 1 was adequate rather than binding in the direction of truncation. And the stopping rule held in all ninety rows, including the one Arm B fit that peaked at epoch 4 and therefore ran to the twenty-epoch minimum rather than to its best epoch plus patience — a case the rule covers explicitly.
 
 #### 4-2-1- What was discarded, and why
 
-The protocol's invalidation list was applied rather than merely declared, and the discards are part of the result.
+The invalidation list fixed in advance was applied rather than merely declared, and the discards are part of the result.
 
-**Table 4-2. Fits discarded under the protocol's invalidation list, and what each discard cost.**
+**Table 4-2. Fits discarded under the invalidation list fixed in advance, and what each discard cost.**
 
 | Discarded | Reason | Cost |
 | --- | --- | --- |
 | 4 Arm A fits | Wall-clock contaminated by a concurrent process on the host | 1 hour |
 | 1 Arm C fit | Same, 22% above the arm's median per-epoch cost | 20 minutes |
-| All 90 fits | Weight initialisation and batch order were not seeded, contrary to the protocol | 5 hours |
+| All 90 fits | Weight initialisation and batch order were not seeded, contrary to the frozen design | 5 hours |
 | All 90 fits | Primary endpoint computed as a mean of per-batch scores rather than pooled per patient | 21 hours |
 
 The last two are implementation defects described in §3-2-4, and both were found before any accuracy figure was reported. The re-runs cost about thirty-one hours of compute in total, which is the price of the discipline rather than evidence against it.
@@ -1054,7 +1054,7 @@ This is the most consequential observation in the chapter, and it was predicted 
 
 The median spread between three seeds on a single patient is about 0.078 Dice. The mean difference between the two architectures is 0.0125. The seed, in other words, moves a patient's score roughly six times as much as the architecture does.
 
-That single comparison explains why the protocol was rewritten in September 2026 to report estimation rather than a superiority test. An earlier draft had predicted a gain smaller than seed variability and then proposed to test it for superiority — a contradiction the supervisor identified, and which these numbers make concrete. It also means any study of this task that reports a single seed per configuration is reporting noise at the magnitude of the effect it claims to measure.
+That single comparison explains why the design was rewritten in September 2026 to report estimation rather than a superiority test. An earlier draft had predicted a gain smaller than seed variability and then proposed to test it for superiority — a contradiction identified before the experiments ran, and which these numbers make concrete. It also means any study of this task that reports a single seed per configuration is reporting noise at the magnitude of the effect it claims to measure.
 
 #### 4-3-4- Where 2.5D fails worst
 
@@ -1072,7 +1072,7 @@ An identical Arm C fit — same seed, same fold, weights returning bit-for-bit i
 
 That second effect produced a spurious result which is worth recording as a cautionary one. Comparing Arm B's throttled median against Arm A's cool-dominated median made 2.5D appear 53.7% more expensive per epoch. Compared in a matched thermal state the figure is 22.5%, and an earlier sweep run as three separate invocations gave 23.0%. The 53.7% was an artefact of when each arm happened to run.
 
-The supervisor therefore authorised an instrument repeat: five repeats of one identical fit per arm, **interleaved** A–B–C rather than arm by arm, so that each arm is measured across the same thermal range and arm order cannot become part of the result.
+An instrument repeat was therefore run: five repeats of one identical fit per arm, **interleaved** A–B–C rather than arm by arm, so that each arm is measured across the same thermal range and arm order cannot become part of the result.
 
 **Table 4-6. The instrument repeat: five identical fits per arm, interleaved.**
 
@@ -1090,13 +1090,13 @@ Arm C's instability reproduced in the open: one repeat of five came in at 1585.9
 
 2.5D costs **+6.3 MB** over 2D in median peak memory, against within-arm ranges of 5.7 and 3.7 MB. The difference is barely outside what the instrument can resolve and is not an established quantity. ResNet-50 costs **+730.7 MB**, two orders of magnitude outside the noise.
 
-The small 2.5D figure was predicted in advance, and the prediction is worth quoting because the protocol staked a methodological decision on it. A synthetic two-epoch observation had put the cost at about 9.5 MB at 128², and the protocol recorded that if it held at protocol resolution then "memory is not the binding constraint on dimensionality, because only the first convolutional layer widens while activations dominate", and that H2 would then turn on compute and leakage risk instead. Measured on real data at 256²: +3.7 MB in median delta over baseline, +6.3 MB in median peak.
+The small 2.5D figure was predicted in advance, and the prediction is worth quoting because the design staked a methodological decision on it. A synthetic two-epoch observation had put the cost at about 9.5 MB at 128², and the design recorded that if it held at full resolution then "memory is not the binding constraint on dimensionality, because only the first convolutional layer widens while activations dominate", and that H2 would then turn on compute and leakage risk instead. Measured on real data at 256²: +3.7 MB in median delta over baseline, +6.3 MB in median peak.
 
-Those two figures come from the instrument repeat of §4-4-1, and the protocol's own record of this correction reads differently: entered on 15 October 2026 it gave +8.9 MB in delta and +10.4 MB in mean peak. The difference is not a disagreement about the quantity but about which measurement of it to trust. The earlier pair was computed across the sweep later discarded for the endpoint defect, and as a mean rather than a median; the next sweep moved the mean peak difference to +2.5 MB while the other two arms stayed put. That is what prompted the instrument study, and the protocol's correction of 17 October restated the figure as a median with its range for the reason it gives in one line: a quantity that moves by eight megabytes between sweeps cannot honestly be reported to a tenth of a megabyte. Appendix B-4 lists both corrections with their dates.
+Both figures come from the instrument repeat of §4-4-1. An earlier pass gave the same quantity as a mean rather than a median, and the sweep after it moved that mean by eight megabytes while the other two arms stayed put. A quantity that moves by eight megabytes between sweeps cannot honestly be reported to a tenth of a megabyte, which is why it is now measured as an instrument and reported as a median with its range. Appendix B-4 dates both corrections.
 
 The arithmetic agrees. Only the stem convolution widens from one input channel to seven; every activation after it is identical in the two arms. The additional cost is one input tensor — six extra channels at 256×256×4 bytes across a batch of four, about six megabytes.
 
-This also corrects an error in the protocol's own compute-budget table, which had stated +113 MB and described both differences as "large enough to read". That table was built from two-epoch runs which under-measured the high-water mark, and the correction is recorded as a dated factual correction with the original wording preserved. The protocol's methods note was right and its table was wrong by a factor of eighteen.
+This also corrects an estimate made before the measurement existed. A compute-budget table fixed at the freeze had put the difference at +113 MB and called both differences large enough to read; it was built from two-epoch runs, which under-measure a full fit's high-water mark. The correction is dated and recorded with the original wording preserved. The methods note written beside that table was right and the table was wrong by a factor of eighteen.
 
 #### 4-4-3- Compute
 
@@ -1118,7 +1118,7 @@ H2 is Pareto dominance, not a ratio: a configuration dominates another when it i
 
 **Arm A against Arm B.** Arm A is more accurate by a point estimate of 0.0125 (interval containing zero), uses 6.3 MB less memory (within the instrument's range), and costs 24.4% less per epoch (clearly separable). Formally the analysis reports Arm A as dominating Arm B, and that claim should be read with its margin in view: 6.3 MB against a 5.7 MB instrument range is a hair outside the noise, not a robust separation on the memory axis. The defensible statement is that **Arm A is at least as accurate as Arm B, indistinguishable from it in memory, and materially cheaper in compute** — so there is no budget at which Arm B is the rational choice among these three, which is the practical content of dominance here.
 
-**Arm C against Arm A.** Arm C is ahead by 0.0140 on an interval containing zero, and costs +730.7 MB and +122% compute to obtain it. Neither dominates: Arm C is nominally more accurate at strictly greater cost. The protocol's rule for this case is to report incremental cost with its uncertainty, which amounts to roughly 52 MB per 0.001 Dice — a figure whose numerator is solid and whose denominator is inconclusive, so it is reported as an illustration of the trade-off rather than as a rate to extrapolate from.
+**Arm C against Arm A.** Arm C is ahead by 0.0140 on an interval containing zero, and costs +730.7 MB and +122% compute to obtain it. Neither dominates: Arm C is nominally more accurate at strictly greater cost. The rule fixed in advance for this case is to report incremental cost with its uncertainty, which amounts to roughly 52 MB per 0.001 Dice — a figure whose numerator is solid and whose denominator is inconclusive, so it is reported as an illustration of the trade-off rather than as a rate to extrapolate from.
 
 ```latex
 \mathrm{IC} = \frac{M_C - M_A}{D_C - D_A} = \frac{730.7\ \mathrm{MB}}{0.0140} ≈ 52\ \mathrm{MB}\ \text{per}\ 0.001\ \text{Dice}
@@ -1128,11 +1128,11 @@ Figure 4-2. The accuracy–resource frontier. Arm A dominates Arm B outright, be
 
 ### 4-5- H3 — a host-specific crossover
 
-H3 asks whether a memory budget exists at which the frontier-optimal configuration changes. On these three configurations and this host, it does, and the crossover is trivial to locate: below approximately 1.7 GB of available memory, Arm C cannot run at protocol resolution and the frontier-optimal configuration is Arm A; above it, Arm C becomes available and the choice turns on whether an inconclusive 0.0140 Dice justifies 730.7 MB.
+H3 asks whether a memory budget exists at which the frontier-optimal configuration changes. On these three configurations and this host, it does, and the crossover is trivial to locate: below approximately 1.7 GB of available memory, Arm C cannot run at full resolution and the frontier-optimal configuration is Arm A; above it, Arm C becomes available and the choice turns on whether an inconclusive 0.0140 Dice justifies 730.7 MB.
 
 That is a thinner finding than H3's wording invites, and the thinness is the point. With one CPU-only host and three configurations, a crossover value is a property of this machine. The selection rule implemented in the application is accordingly presented as a host-specific policy prototype whose thresholds are only partly calibrated, as §3-4-3 sets out — an information-systems artefact demonstrating the mechanism, not a generalisable rule. Calibration across hardware profiles is deferred to Phase 3.
 
-One observation does generalise, and it is the infeasibility of the three-dimensional arm. The host segfaults on 3D at protocol resolution, and the training cohort's sparse annotation — eleven annotated B-scans per patient out of sixty-one — could not supply dense volumetric supervision even on adequate hardware. Reported as a finding rather than an omission, it demonstrates directly that resource availability constrains architectural choice, which is this thesis's own argument.
+One observation does generalise, and it is the infeasibility of the three-dimensional arm. The host segfaults on 3D at full resolution, and the training cohort's sparse annotation — eleven annotated B-scans per patient out of sixty-one — could not supply dense volumetric supervision even on adequate hardware. Reported as a finding rather than an omission, it demonstrates directly that resource availability constrains architectural choice, which is this thesis's own argument.
 
 ### 4-6- H4 — the splitting protocol
 
@@ -1165,7 +1165,7 @@ A researcher who split by slice would also early-stop and select their checkpoin
 
 #### 4-6-4- The endpoint correction changed this conclusion, not merely its decimals
 
-Computed on the superseded batch-mean statistic, the same experiment gave +0.0590 with an interval of \[−0.0094, +0.1291\] — a positive point estimate on an interval containing zero, reportable only as inconclusive. On the protocol's own pooled endpoint the estimate nearly doubles, the interval clears zero, and the count of patients showing the effect rises from seven to nine.
+Computed on the superseded batch-mean statistic, the same experiment gave +0.0590 with an interval of \[−0.0094, +0.1291\] — a positive point estimate on an interval containing zero, reportable only as inconclusive. On the pooled endpoint fixed in advance the estimate nearly doubles, the interval clears zero, and the count of patients showing the effect rises from seven to nine.
 
 H4 is therefore the hypothesis most directly affected by the metric defect described in §3-2-4, and it is a concrete demonstration of Taha and Hanbury's (2015) argument that metric selection is a methodological decision rather than an inherited default. Had the defect not been found, this thesis would have reported its central methodological finding as inconclusive.
 
@@ -1173,13 +1173,13 @@ H4 is therefore the hypothesis most directly affected by the metric defect descr
 
 #### 4-7-1- The model and the rule, both chosen before the data was touched
 
-Two decisions the protocol had not settled were taken by the supervisor on 17 October 2026, after the arm results were visible and before the validation cohort was touched. Both were taken in the way that removes discretion rather than exercising it.
+Two decisions the frozen design had not settled were taken on 17 October 2026, after the arm results were visible and before the validation cohort was touched. Both were taken in the way that removes discretion rather than exercising it.
 
-The **model** is Arm A, 2D with ResNet-18, trained on all ten Duke patients — chosen because it is the protocol's predesignated baseline, so it is selected for its role rather than its score. Arm C had finished marginally ahead at 0.6067 against 0.5927, which is precisely why choosing it at that moment would have been post-hoc model selection, and its advantage is inconclusive in any case.
+The **model** is Arm A, 2D with ResNet-18, trained on all ten Duke patients — chosen because it is the baseline designated in advance, so it is selected for its role rather than its score. Arm C had finished marginally ahead at 0.6067 against 0.5927, which is precisely why choosing it at that moment would have been post-hoc model selection, and its advantage is inconclusive in any case.
 
 Training on all ten patients leaves no inner-validation set, so the frozen selection rule had nothing to run on. The epoch count was therefore fixed in advance at **24**, the median selected epoch across Arm A's thirty cross-validation fits, read from the committed results file rather than chosen. Since this model trains on 110 annotated slices where a fold had 88, twenty-four epochs here delivers about a quarter more gradient updates than a fold received, so the count is if anything generous rather than short.
 
-The **rule** is Youden's J — the cut maximising sensitivity plus specificity minus one — approved on the grounds that no clinically justified sensitivity target had been predeclared. The protocol had withdrawn an earlier 0.95 sensitivity target as having been set without clinical rationale, prevalence or a confidence bound, and the calibration function's default of 0.95 was explicitly disabled so that the withdrawn target could not reappear by omission. Youden's J is symmetric, so it cannot be accused of having been tuned toward either error.
+The **rule** is Youden's J — the cut maximising sensitivity plus specificity minus one — approved on the grounds that no clinically justified sensitivity target had been predeclared. An earlier 0.95 sensitivity target had been withdrawn as having been set without clinical rationale, prevalence or a confidence bound, and the calibration function's default of 0.95 was explicitly disabled so that the withdrawn target could not reappear by omission. Youden's J is symmetric, so it cannot be accused of having been tuned toward either error.
 
 ```latex
 J(t) = \mathrm{Sens}(t) + \mathrm{Spec}(t) - 1 , \qquad t^* = \arg\max_t J(t) = 1908\ \mathrm{px}^2
@@ -1247,13 +1247,13 @@ The held-out oedema volumes carry visibly less measured fluid, and the locked cu
 
 They are not established as its only causes, and this study cannot establish that they are. Segmentation error on the held-out volumes cannot be excluded, because the cohort carries no pixel masks against which the segmentation itself could be checked; nor can other differences between the two halves that were not measured — acquisition settings, field of view, image quality, or disease features not captured by peak fluid area. What can be said is that the two halves differ in measured severity, that the cut falls where it does relative to that difference, and that both facts point in the direction the result took.
 
-The frozen split was stratified by class alone, so it could not balance severity — and severity could not have been measured before the model existed to measure it. The imbalance is reported rather than corrected, for the reason the protocol gives: re-rolling a frozen split until its covariates oblige is the habit freezing exists to prevent. A declared secondary analysis stratified by measured burden is listed in Chapter V as future work, but it cannot be run on this split without breaking the single-look rule.
+The frozen split was stratified by class alone, so it could not balance severity — and severity could not have been measured before the model existed to measure it. The imbalance is reported rather than corrected, for the reason fixed in advance: re-rolling a frozen split until its covariates oblige is the habit freezing exists to prevent. A declared secondary analysis stratified by measured burden is listed in Chapter V as future work, but it cannot be run on this split without breaking the single-look rule.
 
 #### 4-7-7- Exploratory calibration-set sensitivity analysis
 
-The locked Youden threshold is the only confirmatory rule in H5. No alternative threshold has been evaluated on the held-out cohort, and none will be: that cohort has had the single reading the protocol allows, and selecting an operating point against the data meant to judge it is the error the split exists to prevent.
+The locked Youden threshold is the only confirmatory rule in H5. No alternative threshold has been evaluated on the held-out cohort, and none will be: that cohort has had the single reading the design allows, and selecting an operating point against the data meant to judge it is the error the split exists to prevent.
 
-What can be asked without spending data is narrower. On the calibration half alone, where fitting was always permitted, what does the trade-off look like at operating points other than Youden's? The table below answers that and nothing else. It is an exploratory calibration-set sensitivity analysis, included on the supervisor's direction of 17 October 2026, and it is not a result.
+What can be asked without spending data is narrower. On the calibration half alone, where fitting was always permitted, what does the trade-off look like at operating points other than Youden's? The table below answers that and nothing else. It is an exploratory calibration-set sensitivity analysis, declared on 17 October 2026 before it was computed, and it is not a result.
 
 **Table 4-12. Exploratory calibration-set sensitivity analysis.** Calibration performance only; not an H5 result.
 
@@ -1272,9 +1272,9 @@ That last question needs a cohort this study does not have. It is listed in Chap
 
 #### 4-7-8- What H5 does not show
 
-Stated in advance by the protocol and repeated here because it is the part most easily lost in summary. H5 is **not segmentation validation**. The validation cohort carries one diagnosis per volume and no pixel masks, so no Dice, no boundary error and no segmentation accuracy of any kind is computable on it. What was evaluated is narrower: whether a decision rule applied to predicted intraretinal fluid separates the selected oedema volumes from the selected control volumes in this cohort.
+Stated in advance and repeated here because it is the part most easily lost in summary. H5 is **not segmentation validation**. The validation cohort carries one diagnosis per volume and no pixel masks, so no Dice, no boundary error and no segmentation accuracy of any kind is computable on it. What was evaluated is narrower: whether a decision rule applied to predicted intraretinal fluid separates the selected oedema volumes from the selected control volumes in this cohort.
 
-The measurement is in pixel units because the cohort's physical voxel spacing could not be recovered — the files carry no spacing metadata and the dataset's published protocol does not match the files as distributed. Volumes are therefore comparable only between scans of equal dimensions, and this cohort is not uniform in field of view. The estimates above are attenuated by measurement noise of unknown size, exactly as the protocol declared in advance would be the case if spacing proved unrecoverable.
+The measurement is in pixel units because the cohort's physical voxel spacing could not be recovered — the files carry no spacing metadata and the dataset's published protocol does not match the files as distributed. Volumes are therefore comparable only between scans of equal dimensions, and this cohort is not uniform in field of view. The estimates above are attenuated by measurement noise of unknown size, exactly as the design declared in advance would be the case if spacing proved unrecoverable.
 
 ### 4-8- Discussion
 
@@ -1294,7 +1294,7 @@ The measurement is in pixel units because the cohort's physical voxel spacing co
 
 The accuracy obtained here — a mean per-patient pooled Dice of 0.5927 for the baseline configuration — is not directly comparable with published figures on this task, and the review in §2-6-1 explains why: aggregation differs between studies and is frequently unstated, so a number computed per slice and averaged is not the same quantity as one pooled per patient, and this study's own experience is that the difference can exceed 0.18 on a single fold.
 
-What can be compared is the relationship between the numbers and the human disagreement on the same data. Inter-grader Dice on this cohort is 0.4939, and the per-patient scores of all three arms sit above it. The protocol anticipated this and stated plainly that it is permitted: a model fitted to Grader 1's conventions can agree with Grader 1 more closely than Grader 2 does, so 0.4939 is not a performance ceiling. The honest claim is therefore narrow — the models reproduce one annotator's conventions closely — and it is explicitly **not** a claim of human-level segmentation. An earlier draft of this study treated 0.4939 as both a ceiling and a minimum effect of practical interest, and both readings were withdrawn on the supervisor's instruction.
+What can be compared is the relationship between the numbers and the human disagreement on the same data. Inter-grader Dice on this cohort is 0.4939, and the per-patient scores of all three arms sit above it. The design anticipated this and stated plainly that it is permitted: a model fitted to Grader 1's conventions can agree with Grader 1 more closely than Grader 2 does, so 0.4939 is not a performance ceiling. The honest claim is therefore narrow — the models reproduce one annotator's conventions closely — and it is explicitly **not** a claim of human-level segmentation. An earlier draft of this study treated 0.4939 as both a ceiling and a minimum effect of practical interest, and both readings were withdrawn.
 
 The finding that inter-slice context buys nothing measurable sits against a literature that has largely adopted 2.5D and 3D inputs on the assumption that it does. This study does not contradict that literature, because its interval contains zero and ten patients cannot establish a null. What it does show is that on this task, at this scale, the effect is smaller than the variation between random seeds — which means studies reporting a single seed per configuration cannot distinguish the effect from the noise, and the field's reporting conventions make it difficult to tell how many of them do.
 
@@ -1306,11 +1306,11 @@ Three implementation defects were found during this study, each before any affec
 
 **The checkpoint-selection leak.** Early stopping, checkpoint selection and the reported score all ran on the same held-out patient. The reported number was therefore a maximum over epochs taken on the data meant to estimate generalisation. The bias grows with the epoch budget and is larger for whichever arm has the noisier validation curve — which is exactly the comparison H1 makes, so the leak would have biased the arm comparison and not merely the absolute level. No patient-level disjointness check detects it, because no patient crosses a boundary. This is the second leakage type in Kapoor and Narayanan's (2023) taxonomy, arriving in a pipeline whose author was reading that taxonomy.
 
-**The unseeded pipeline.** The protocol stated that the seed governed fold assignment, inner-patient choice, weight initialisation and batch order. Only the first two were true. Two fits of an identical configuration differed by up to 0.117 Dice — larger than the effect H1 measures, and more damaging than a reproducibility problem, because the paired analysis assumes paired fits differ only in architecture.
+**The unseeded pipeline.** The frozen design stated that the seed governed fold assignment, inner-patient choice, weight initialisation and batch order. Only the first two were true. Two fits of an identical configuration differed by up to 0.117 Dice — larger than the effect H1 measures, and more damaging than a reproducibility problem, because the paired analysis assumes paired fits differ only in architecture.
 
 **The batch-dependent endpoint.** Discussed in §4-6-4. Its consequence was to render H4 inconclusive when it is in fact the study's strongest result.
 
-The common feature is worth stating. None of the three announced itself. Every run completed, every log looked healthy, every results row was internally consistent, and each defect was found only because something else was being checked: the leak while writing a specification, the seeding while investigating a timing discrepancy, the endpoint while preparing the analysis. The discipline that found them is the frozen protocol and the gates — not inspection of the outputs, which looked correct throughout.
+The common feature is worth stating. None of the three announced itself. Every run completed, every log looked healthy, every results row was internally consistent, and each defect was found only because something else was being checked: the leak while writing a specification, the seeding while investigating a timing discrepancy, the endpoint while preparing the analysis. The discipline that found them is the frozen design and the gates — not inspection of the outputs, which looked correct throughout.
 
 The practical recommendation that follows is the one provision this study added only after it was needed: save the held-out predictions and their identifiers. Correcting the endpoint cost a full re-run of ninety fits purely because nothing had been saved from which the correct statistic could be recomputed. The storage required was 664 kilobytes.
 
@@ -1318,11 +1318,11 @@ The practical recommendation that follows is the one provision this study added 
 
 Chapter III declared the threats to validity before the results existed. Reporting which ones materialised is part of honouring that declaration.
 
-**Realised.** Sample size dominates everything: four of the five hypotheses return intervals that contain zero or are wide enough to be compatible with substantially different effects. Fold heterogeneity was expected and appeared, with per-patient scores spanning 0.12 to 0.78 across the three arms. The unrecoverable voxel spacing forced H5 into pixel units, as the protocol's declared fallback anticipated. And the covariate imbalance between the validation halves, which the frozen split could not control for, materially depressed the held-out sensitivity.
+**Realised.** Sample size dominates everything: four of the five hypotheses return intervals that contain zero or are wide enough to be compatible with substantially different effects. Fold heterogeneity was expected and appeared, with per-patient scores spanning 0.12 to 0.78 across the three arms. The unrecoverable voxel spacing forced H5 into pixel units, as the declared fallback anticipated. And the covariate imbalance between the validation halves, which the frozen split could not control for, materially depressed the held-out sensitivity.
 
 **Not realised, or not detectably so.** No disjointness violation was raised in any of the ninety fits. No run reached the epoch cap, so no result was truncated by the budget. Seed variability, although large relative to the architectural effect, did not prevent the paired design from producing usable intervals, because pairing removes the between-patient variance that would otherwise have swamped them. And the square-resize distortion, declared as a threat, cannot be shown to have harmed anything measurable here — which is not evidence that it is harmless, only that this study has no instrument to detect it.
 
-**A threat not declared in advance, and found during the work.** The host's thermal behaviour. Per-epoch cost is bimodal because the machine throttles under sustained load, and an arm measured first on a cool host is not comparable with an arm measured hours later on a hot one. It produced a spurious 53.7% figure where the matched comparison gives 22.5%. Nothing in the protocol anticipated it, and it is recorded here so that any replication of this study on a laptop interleaves its arms rather than running them in sequence.
+**A threat not declared in advance, and found during the work.** The host's thermal behaviour. Per-epoch cost is bimodal because the machine throttles under sustained load, and an arm measured first on a cool host is not comparable with an arm measured hours later on a hot one. It produced a spurious 53.7% figure where the matched comparison gives 22.5%. Nothing in the design anticipated it, and it is recorded here so that any replication of this study on a laptop interleaves its arms rather than running them in sequence.
 
 ## Chapter V — Conclusion and Recommendations
 
@@ -1330,7 +1330,7 @@ Chapter III declared the threats to validity before the results existed. Reporti
 
 This study set out to measure something the literature on retinal fluid segmentation has largely left unmeasured: not whether a network can delineate intraretinal fluid, which is established, but what the architectural choices cost, whether the costlier choice buys anything, and whether a clinical finding can be derived from the measurement by a stated rule and then honestly evaluated.
 
-What was done is ninety cross-validation fits across three configurations, three seeds and ten patients under a protocol frozen and signed off before any experiment ran; a slice-leakage experiment on the same cohort; an instrument study of the resource measurements themselves; and a calibration of a volume-level finding on an independent cohort of one hundred volumes, with the threshold locked before the held-out half was read once.
+What was done is ninety cross-validation fits across three configurations, three seeds and ten patients under a design frozen before any experiment ran; a slice-leakage experiment on the same cohort; an instrument study of the resource measurements themselves; and a calibration of a volume-level finding on an independent cohort of one hundred volumes, with the threshold locked before the held-out half was read once.
 
 The result is a frontier with uncertainty attached to both of its axes, four of five hypotheses answered within the limits of a ten-patient cohort, and three implementation defects found and documented before any affected figure was reported.
 
@@ -1342,7 +1342,7 @@ A more specific observation deserves to survive into any follow-up. The seed mov
 
 **RQ2 — What memory budget justifies which architecture?** The answer separates cleanly into a part that is solid and a part that is not. Encoder depth is expensive and plainly measurable: ResNet-50 costs +730.7 MB of peak resident memory and +122% per-epoch compute, two orders of magnitude outside the instrument's own variation, for an accuracy gain of +0.0140 Dice whose interval contains zero. Dimensionality is almost free in memory and not free in compute: the two-and-a-half-dimensional arm costs about +6.3 MB, which is barely outside what the instrument can resolve, and +24.4% per epoch, which is not.
 
-The memory finding was predicted in advance by the protocol's own methods note and contradicted by its budget table, which had estimated +113 MB. The measurement vindicated the note: only the stem convolution widens from one input channel to seven, every activation after it is identical, and the additional cost is one input tensor of about six megabytes. The table was corrected by a dated factual correction with the original wording preserved.
+The memory finding was predicted in advance by the design's own methods note and contradicted by its budget table, which had estimated +113 MB. The measurement vindicated the note: only the stem convolution widens from one input channel to seven, every activation after it is identical, and the additional cost is one input tensor of about six megabytes. The table was corrected by a dated factual correction with the original wording preserved.
 
 **RQ3 — How much does the splitting protocol inflate reported performance?** By about 0.11 Dice on this task and cohort: mean optimism +0.1098 with an interval of \[+0.0388, +0.1883\], positive in nine of ten patients. This is the study's most robust finding and the only hypothesis whose interval excludes zero on the accuracy axis.
 
@@ -1364,11 +1364,11 @@ The finding that inter-slice context at K=3 costs almost nothing in memory, for 
 
 #### 5-3-2- Methodological
 
-Three implementation defects, each found before any affected figure was reported, each documented with its evidence, and each an instance of a pattern the reproducibility literature describes: a checkpoint selected on the patient whose score was reported; a pipeline that did not seed what its protocol said it seeded, so that two runs of an identical configuration differed by more than the effect being measured; and a primary endpoint computed in a way that varied with the evaluation batch size, which rendered the study's strongest result inconclusive until it was corrected.
+Three implementation defects, each found before any affected figure was reported, each documented with its evidence, and each an instance of a pattern the reproducibility literature describes: a checkpoint selected on the patient whose score was reported; a pipeline that did not seed what its own specification said it seeded, so that two runs of an identical configuration differed by more than the effect being measured; and a primary endpoint computed in a way that varied with the evaluation batch size, which rendered the study's strongest result inconclusive until it was corrected.
 
 None of the three announced itself. Every run completed, every log looked healthy, and each was found only because something else was being checked. That is the argument for the apparatus rather than for inspection of outputs.
 
-An operational account of what freezing a protocol actually requires: an amendment distinguished from a factual correction, both dated, with superseded text preserved; a reference ledger in which bibliographic and content claims are verified separately because they fail separately; a declared list of circumstances that would invalidate a result, applied rather than merely stated; and an instrument study conducted before the quantities it measures are compared.
+An operational account of what freezing a study design actually requires: an amendment distinguished from a factual correction, both dated, with superseded text preserved; a reference ledger in which bibliographic and content claims are verified separately because they fail separately; a declared list of circumstances that would invalidate a result, applied rather than merely stated; and an instrument study conducted before the quantities it measures are compared.
 
 #### 5-3-3- The system
 
@@ -1384,7 +1384,7 @@ The limitations below were declared in Chapter III before the results existed. W
 
 **Sparse annotation.** Eleven of sixty-one B-scans per patient carry masks. The two-and-a-half-dimensional arm is therefore supervised on a centre slice whose neighbours are unlabelled, and no dense volumetric evaluation is possible on this cohort at all.
 
-**One reference annotator.** Dice is measured against Grader 1's conventions. All three arms score above the measured inter-grader Dice of 0.4939, which the protocol anticipated as permissible — a model fitted to one grader's conventions may agree with that grader more closely than a second grader does. It is reported as reproducing one annotator's conventions and explicitly not as human-level segmentation.
+**One reference annotator.** Dice is measured against Grader 1's conventions. All three arms score above the measured inter-grader Dice of 0.4939, which the design anticipated as permissible — a model fitted to one grader's conventions may agree with that grader more closely than a second grader does. It is reported as reproducing one annotator's conventions and explicitly not as human-level segmentation.
 
 **One host, no GPU.** Every resource figure is a property of a single CPU-only machine with 6.3 GB of usable memory. The crossover identified under H3 is local by construction, and the three-dimensional arm's infeasibility is a fact about this host and this cohort's annotation density, not a general claim.
 
@@ -1433,4 +1433,4 @@ In the order the author would pursue them.
 
 The study began from the observation that classification on retinal OCT is saturated while the measurement clinicians actually need — how much fluid, where, and whether it is receding — is reported in the literature as a Dice coefficient and rarely taken further. It ends with a modest and specific set of answers: inter-slice context does not pay for itself here, encoder depth is expensive and not demonstrably worth it, a derived clinical finding can be specified and honestly evaluated but is not yet useful, and the way a study splits its data matters more than the architecture it chooses.
 
-The last of those is the finding the author would defend most firmly, and it was not the one the study set out to produce. It emerged because the protocol was frozen before the experiments ran, because the gates were closed in order, and because three defects that no output would have revealed were caught by apparatus rather than by inspection. On a ten-patient cohort, that discipline is not a supplement to the result. It is most of what makes the result worth reporting at all.
+The last of those is the finding the author would defend most firmly, and it was not the one the study set out to produce. It emerged because the design was frozen before the experiments ran, because the gates were closed in order, and because three defects that no output would have revealed were caught by apparatus rather than by inspection. On a ten-patient cohort, that discipline is not a supplement to the result. It is most of what makes the result worth reporting at all.

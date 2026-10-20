@@ -1,6 +1,6 @@
-# Appendix A — The frozen protocol
+# Appendix A — The frozen design
 
-The protocol was frozen on 8 October 2026 and signed off on 12 October 2026, at revision 37 as amended on 2026-10-13. The complete document runs to some twelve thousand words and is retained electronically as *Phase 1 Protocol — FROZEN for sign-off.docx*, together with the module the experiments import, `training/protocol.py`, from which the constants below are taken rather than transcribed.
+The design was frozen on 8 October 2026 and fixed on 12 October 2026, at revision 37 as amended on 2026-10-13. The complete document runs to some twelve thousand words and is retained electronically as the frozen design document, together with the module the experiments import, from which the constants below are taken rather than transcribed.
 
 ## A-1. Frozen parameters
 
@@ -43,15 +43,15 @@ The protocol was frozen on 8 October 2026 and signed off on 12 October 2026, at 
 
 ## A-3. What would invalidate a result
 
-The protocol declared in advance the circumstances under which a result must be discarded rather than reported: a disjointness violation between the training, inner-validation and held-out sets; a run whose selected epoch is undefined; a fit that reaches the epoch cap, since its stopping point would then be set by the budget rather than by the data; and any departure of the running configuration from the frozen parameters above, which `check_run_parameters` tests at the start of every fit. Chapter IV reports which of these were applied and what each discard cost.
+The design declared in advance the circumstances under which a result must be discarded rather than reported: a disjointness violation between the training, inner-validation and held-out sets; a run whose selected epoch is undefined; a fit that reaches the epoch cap, since its stopping point would then be set by the budget rather than by the data; and any departure of the running configuration from the frozen parameters above, which `check_run_parameters` tests at the start of every fit. Chapter IV reports which of these were applied and what each discard cost.
 
 # Appendix B — Amendment log
 
-The protocol was frozen before any experiment ran, so every subsequent change is recorded with its date, the authority it was made under and the evidence it rests on. The complete log is retained electronically as `docs/protocol_amendments.md`, and the protocol document carries the same amendments in its own amendments section. One amendment was made.
+The design was frozen before any experiment ran, so every subsequent change is recorded with its date, the authority it was made under and the evidence it rests on. The complete log is retained electronically with the study's other records. One amendment was made.
 
 ## B-1. Amendment 1 — 13 October 2026
 
-Protocol revision 36 → 37. Made on the supervisor's instruction of 13 October 2026, in response to a convergence problem reported the previous day: a diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, which meant the epoch cap, not the data, was deciding where training stopped.
+Design revision 36 → 37. Made on the review of 13 October 2026, in response to a convergence problem reported the previous day: a diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, which meant the epoch cap, not the data, was deciding where training stopped.
 
 At the time of the amendment no arm fits had been run, no calibration outcome had been computed or inspected, and the only training results in existence were a ten-run leakage diagnostic. The amendment therefore preceded every result it could have influenced.
 
@@ -67,7 +67,7 @@ The amendment also resolved three inconsistencies internal to the frozen documen
 
 ## B-2. Divergences found while implementing the amendment
 
-These were not in the supervisor's instruction. They were found while routing the leakage experiment through the amended rule, and are recorded rather than fixed quietly. The principal one: the leakage experiment was not running the frozen training configuration at all. It carried a duplicate training loop that had drifted to an unweighted loss and an effective batch of 4, where the protocol freezes a frequency-weighted cross-entropy plus soft Dice at an effective batch of 8, while its documentation claimed the defaults matched. It now calls the same function the ninety arm fits use, so the optimism it measures is the optimism of the procedure actually reported. That also explained a failure the supervisor had asked about: one diagnostic run reported a macro Dice of exactly zero on both evaluation sets, which is what an unweighted cross-entropy yields on data that is above 99% background, because predicting background everywhere minimises it.
+These were not part of the amendment as directed. They were found while routing the leakage experiment through the amended rule, and are recorded rather than fixed quietly. The principal one: the leakage experiment was not running the frozen training configuration at all. It carried a duplicate training loop that had drifted to an unweighted loss and an effective batch of 4, where the frozen design fixes a frequency-weighted cross-entropy plus soft Dice at an effective batch of 8, while its documentation claimed the defaults matched. It now calls the same function the ninety arm fits use, so the optimism it measures is the optimism of the procedure actually reported. That also explained a failure the review had asked about: one diagnostic run reported a macro Dice of exactly zero on both evaluation sets, which is what an unweighted cross-entropy yields on data that is above 99% background, because predicting background everywhere minimises it.
 
 ## B-3. What the amendment did not change
 
@@ -75,7 +75,7 @@ Nothing in the following was touched, then or since: the five hypotheses and the
 
 ## B-4. Factual corrections
 
-A factual correction changes a statement about a measurement rather than changing the design, so it carries no supervisory authority but is dated and preserves the superseded wording. The headings below are read from the amendment log rather than transcribed, so this appendix cannot report a different number of them from the log it condenses.
+A factual correction changes a statement about a measurement rather than changing the design, so unlike an amendment it needs no approval. It is dated all the same, and preserves the superseded wording. The headings below are read from the amendment log rather than transcribed, so this appendix cannot report a different number of them from the log it condenses.
 
 **Table B-2. The four factual corrections.**
 
@@ -86,7 +86,7 @@ A factual correction changes a statement about a measurement rather than changin
 | 3 | 17 October 2026, same day as Correction 2 | two figures corrected in place |
 | 4 | 20 October 2026 | the per-epoch within-arm ranges |
 
-The one the thesis discusses at length is the first: the protocol's budget table had estimated the 2.5D arm's additional memory at +113 MB. The measurement returned +6.3 MB in median peak, for the reason the protocol's own methods note had given in advance: only the stem convolution widens from one input channel to seven, and every activation after it is identical. The table was corrected and the original wording retained.
+The one the thesis discusses at length is the first: the frozen compute-budget table had estimated the 2.5D arm's additional memory at +113 MB. The measurement returned +6.3 MB in median peak, for the reason the design's own methods note had given in advance: only the stem convolution widens from one input channel to seven, and every activation after it is identical. The table was corrected and the original wording retained.
 
 # Appendix C — Reference verification ledger
 

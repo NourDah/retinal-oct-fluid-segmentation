@@ -519,7 +519,7 @@ def figure_governance() -> str:
          ["training on data", "nobody inspected"]),
         ("Stage 2", "Pipeline", ["exact-equality checks,", "metric unit tests"],
          ["a metric scoring", "empty slices perfect"]),
-        ("Freeze", "Protocol", ["hypotheses, endpoints,", "split, selection"],
+        ("Freeze", "Design", ["hypotheses, endpoints,", "split, selection"],
          ["choosing the analysis", "after seeing results"]),
         ("Preflight", "Engineering", ["one fold per arm,", "28 assertions"],
          ["a leak or wiring fault", "found after 90 fits"]),
@@ -877,7 +877,7 @@ def figure_leakage() -> str:
 
     b.append(text(left_x, y0 + h + 26, "Patient-level split", 13, "600", INK,
                   anchor="middle"))
-    b.append(text(left_x, y0 + h + 44, "the protocol's rule", 11.5, "normal",
+    b.append(text(left_x, y0 + h + 44, "the rule fixed in advance", 11.5, "normal",
                   MUTED, anchor="middle"))
     b.append(text(right_x, y0 + h + 26, "Slice-level split", 13, "600", INK,
                   anchor="middle"))
