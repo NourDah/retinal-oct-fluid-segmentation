@@ -57,3 +57,8 @@ Thumbs.db
 # backed up OUTSIDE git, which the protocol's "archive all run-level outputs"
 # already requires.
 results/predictions/
+
+# Rasterised figures: a build artefact. The SVGs in figures/ are the source;
+# figures/.rendered holds what headless Edge made of them for the .docx, and
+# docs/make_thesis_docx.py regenerates any whose SVG has changed.
+figures/.rendered/
