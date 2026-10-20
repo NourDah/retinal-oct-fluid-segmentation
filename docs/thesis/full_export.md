@@ -1173,7 +1173,7 @@ H4 is therefore the hypothesis most directly affected by the metric defect descr
 
 #### 4-7-1- The model and the rule, both chosen before the data was touched
 
-Two decisions the frozen design had not settled were taken on 17 October 2026, after the arm results were visible and before the validation cohort was touched. Both were taken in the way that removes discretion rather than exercising it.
+Two decisions the frozen design had not settled were taken on 17 October 2026, after the arm results were visible and before the validation cohort was touched. Both were taken in the way that removes discretion rather than exercising it, and §4-7-3 sets out how that order is fixed by record rather than asserted.
 
 The **model** is Arm A, 2D with ResNet-18, trained on all ten Duke patients — chosen because it is the baseline designated in advance, so it is selected for its role rather than its score. Arm C had finished marginally ahead at 0.6067 against 0.5927, which is precisely why choosing it at that moment would have been post-hoc model selection, and its advantage is inconclusive in any case.
 
@@ -1201,6 +1201,10 @@ All 2,689 B-scans of the 100 in-scope volumes were measured in a single blind pa
 Youden's J is maximised at a cut of **1908 px²**, with J = 0.68. The optimum is unique: the next-best candidates reach 0.64, so the declared tie rule never had to decide. On the calibration half the cut yields sensitivity 0.68 at specificity 1.00.
 
 The threshold, the rule, the calibration set's identifiers, the model checkpoint's hash and a hash over the whole record were then written to a locked file, which the calibration script refuses to overwrite without an explicit force flag.
+
+**How the order is fixed, and how a reader can check it.** That the cut was chosen before the held-out half was read rests on records rather than on assurance, and every one of them can be re-checked from the files accompanying this thesis. The split was frozen on 8 October 2026 under a recorded seed — nine days before any threshold existed — with a hash taken over the assignment itself, so that an edit to it is detectable independently of formatting. The measurement pass then loaded no label at all: all 2,689 B-scans were measured from the images, and the file it wrote records that no label was read. The cut was computed on the calibration half alone and written at 07:50:36 UTC on 17 October 2026 to a locked record carrying the rule, the cut, the calibration identifiers, the model checkpoint's hash, the split manifest's hash, the measurement file's hash, and a hash over its own body. The held-out half was scored 81 seconds later by a separate script, which recomputes all four of those hashes before it scores anything and refuses to run if one of them has moved.
+
+What that chain rules out is narrow and exact. The cut cannot have been edited after the held-out half was read; the held-out half cannot have been exchanged for another; and the measurements cannot have been recomputed under a different model or a different checkpoint — because each of those would break a hash the evaluation tests before it scores. The four checks were re-run while this chapter was prepared, and all four still hold: the reported result cites the same locked record, unchanged.
 
 Figure 4-4. The calibration-half trade-off between sensitivity and specificity. The Youden cut falls exactly at the top of the control range, which buys perfect specificity and leaves no margin once the held-out cases prove milder. — insert figures/fig-h5-calibration.svg
 
