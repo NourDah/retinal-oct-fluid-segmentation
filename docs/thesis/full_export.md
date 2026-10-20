@@ -138,21 +138,23 @@ Table 4-4. Paired comparisons between arms, with percentile and BCa intervals.
 
 Table 4-5. Seed variability within each arm.
 
-Table 4-6. The instrument repeat: five identical fits per arm, interleaved.
+Table 4-6. Accuracy, precision, recall and F-scores by arm.
 
-Table 4-7. The accuracy–resource frontier.
+Table 4-7. The instrument repeat: five identical fits per arm, interleaved.
 
-Table 4-8. Leakage: the same weights scored under both splitting protocols.
+Table 4-8. The accuracy–resource frontier.
 
-Table 4-9. Peak single-B-scan fluid area by class, calibration half.
+Table 4-9. Leakage: the same weights scored under both splitting protocols.
 
-Table 4-10. The held-out result, read once.
+Table 4-10. Peak single-B-scan fluid area by class, calibration half.
 
-Table 4-11. Measured disease severity in the two validation halves.
+Table 4-11. The held-out result, read once.
 
-Table 4-12. Exploratory calibration-set sensitivity analysis.
+Table 4-12. Measured disease severity in the two validation halves.
 
-Table 4-13. Summary of hypothesis outcomes.
+Table 4-13. Exploratory calibration-set sensitivity analysis.
+
+Table 4-14. Summary of hypothesis outcomes.
 
 Table A-1. The frozen parameters.
 
@@ -1062,6 +1064,34 @@ Subject\_09 is worth examining rather than averaging away. The 2.5D arm scores 0
 
 Subject\_09 is also the patient with the least fluid in the cohort. A plausible reading, offered as a hypothesis rather than a result, is that stacking seven B-scans as input channels dilutes a small, spatially confined signal: the centre slice's fluid occupies a small fraction of the input, and six neighbouring slices in which the fluid is smaller still or absent contribute mostly background. On the patients with substantial fluid, 2.5D is level with or ahead of 2D — Subject\_01, Subject\_03, Subject\_07 and Subject\_10 all favour it. Testing that reading would require stratifying by lesion burden with more patients than this cohort has, and it is listed in Chapter V as the clearest line for further work.
 
+#### 4-3-5- What the Dice does not separate
+
+A Dice coefficient folds the two kinds of error into one number. A model that finds fluid where there is none and a model that misses fluid that is there can score alike, and they fail differently in a clinic. The measures below separate them. They are recomputed from the held-out predictions saved for every fit, which is the provision §3-10 records, and they are descriptive additions rather than endpoints: the primary endpoint is unchanged, and nothing here alters the ordering of the arms or any conclusion drawn from it.
+
+**Table 4-6. Accuracy, precision, recall and F-scores by arm.** Aggregated exactly as the primary endpoint is: the confusion matrix is pooled over each patient's annotated slices, the three seeds are averaged, and the ten patients are averaged last.
+
+| Measure | 2D R-18 | 2.5D R-18 | 2D R-50 |
+| --- | --- | --- | --- |
+| Pixel accuracy | 99.42% | 99.40% | 99.42% |
+| Intraretinal fluid precision | 0.5851 | 0.5571 | **0.5952** |
+| Intraretinal fluid recall | 0.6559 | 0.6405 | **0.6565** |
+| Intraretinal fluid F1 | 0.5927 | 0.5802 | **0.6067** |
+| Intraretinal fluid F2 | 0.6186 | 0.6096 | **0.6314** |
+| Macro F1 | 0.7949 | 0.7886 | **0.8019** |
+| Macro F2 | 0.8077 | 0.8031 | **0.8141** |
+
+Three things in that table carry less than they appear to, and saying so is part of reporting them.
+
+**F1 on the fluid class is the Dice coefficient.** The two are one quantity written twice, so that row reproduces Table 4-3's means exactly rather than confirming them from another direction. It is kept because a reader who looks for F1 should find it, and because the identity is worth stating once.
+
+**Pixel accuracy is near-constant by construction.** The held-out pixels are 99.17% background, so a model predicting background everywhere scores 99.17%. The three arms lie between 99.40% and 99.42%. That is why accuracy appears nowhere in this study as evidence of anything, and why it is given here with its baseline beside it rather than alone.
+
+**Micro-averaged F equals accuracy, at every weighting.** With one label per pixel a false positive for one class is a false negative for the other, so pooled precision and pooled recall are equal and their harmonic mean is that same number. Micro-F1 and micro-F2 are therefore not tabulated: they would repeat the accuracy row under two other names.
+
+What the remaining rows show is new, and is why the table earns its place. Precision is below recall in all three arms — 0.5851 against 0.6559 in the baseline — so false positives outnumber false negatives and every configuration **over-calls fluid rather than missing it**. The Dice cannot show this, because it folds the two errors together. The direction matters for the clinical argument of §4-7: over-calling is the safer failure for a screening-flavoured task, and F2, which weights recall four times precision, is accordingly above F1 in every arm.
+
+The ordering is unchanged on every measure. ResNet-50 leads, the baseline follows and the 2.5D arm is last, which is the ranking Table 4-3 already gives, by differences no larger. And the per-patient spread remains the dominant feature: fluid precision runs from 0.283 to 0.799 across the ten patients in the baseline arm and from 0.166 to 0.785 in the 2.5D arm, so these means conceal at least as much as those in Table 4-3.
+
 ### 4-4- H2 — the accuracy–resource frontier
 
 #### 4-4-1- Measuring the instrument before measuring the arms
@@ -1074,7 +1104,7 @@ That second effect produced a spurious result which is worth recording as a caut
 
 An instrument repeat was therefore run: five repeats of one identical fit per arm, **interleaved** A–B–C rather than arm by arm, so that each arm is measured across the same thermal range and arm order cannot become part of the result.
 
-**Table 4-6. The instrument repeat: five identical fits per arm, interleaved.**
+**Table 4-7. The instrument repeat: five identical fits per arm, interleaved.**
 
 | Arm | Peak resident memory, median (range) | Per-epoch cost, median (range) |
 | --- | --- | --- |
@@ -1106,7 +1136,7 @@ ResNet-50 costs +122% per epoch over 2D ResNet-18, consistent with its depth.
 
 #### 4-4-4- The frontier
 
-**Table 4-7. The accuracy–resource frontier.**
+**Table 4-8. The accuracy–resource frontier.**
 
 | Arm | Per-patient Dice | Peak memory | Per-epoch cost |
 | --- | --- | --- | --- |
@@ -1140,7 +1170,7 @@ One observation does generalise, and it is the infeasibility of the three-dimens
 
 Ten held-out patients, each with a leaky evaluation set drawn from the eight training patients' slices and a clean set that is the held-out patient itself, both scored from the same selected checkpoint.
 
-**Table 4-8. Leakage: the same weights scored under both splitting protocols.**
+**Table 4-9. Leakage: the same weights scored under both splitting protocols.**
 
 | Statistic | Estimate | 95% CI |
 | --- | --- | --- |
@@ -1191,7 +1221,7 @@ All 2,689 B-scans of the 100 in-scope volumes were measured in a single blind pa
 
 #### 4-7-3- Calibration, on the calibration half alone
 
-**Table 4-9. Peak single-B-scan fluid area by class, calibration half.**
+**Table 4-10. Peak single-B-scan fluid area by class, calibration half.**
 
 |  | Median peak area | Range |
 | --- | --- | --- |
@@ -1210,7 +1240,7 @@ Figure 4-4. The calibration-half trade-off between sensitivity and specificity. 
 
 #### 4-7-4- The held-out result, read once
 
-**Table 4-10. The held-out result, read once.**
+**Table 4-11. The held-out result, read once.**
 
 |  | Estimate | 95% CI |
 | --- | --- | --- |
@@ -1240,7 +1270,7 @@ Had the threshold been calibrated and reported on the same volumes — the error
 
 The two halves are not equally diseased as measured, and this must be reported rather than absorbed into the optimism figure.
 
-**Table 4-11. Measured disease severity in the two validation halves.**
+**Table 4-12. Measured disease severity in the two validation halves.**
 
 |  | Calibration | Held out |
 | --- | --- | --- |
@@ -1259,7 +1289,7 @@ The locked Youden threshold is the only confirmatory rule in H5. No alternative 
 
 What can be asked without spending data is narrower. On the calibration half alone, where fitting was always permitted, what does the trade-off look like at operating points other than Youden's? The table below answers that and nothing else. It is an exploratory calibration-set sensitivity analysis, declared on 17 October 2026 before it was computed, and it is not a result.
 
-**Table 4-12. Exploratory calibration-set sensitivity analysis.** Calibration performance only; not an H5 result.
+**Table 4-13. Exploratory calibration-set sensitivity analysis.** Calibration performance only; not an H5 result.
 
 | Operating point | Cut (px²) | Sensitivity | Specificity | Precision | Youden's J |
 | --- | --- | --- | --- | --- | --- |
@@ -1284,7 +1314,7 @@ The measurement is in pixel units because the cohort's physical voxel spacing co
 
 #### 4-8-1- Summary of outcomes
 
-**Table 4-13. Summary of hypothesis outcomes.**
+**Table 4-14. Summary of hypothesis outcomes.**
 
 |  | Hypothesis | Outcome | Evidence |
 | --- | --- | --- | --- |
