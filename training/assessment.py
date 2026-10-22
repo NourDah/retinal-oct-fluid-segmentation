@@ -202,6 +202,23 @@ def assess_volume(
     )
 
 
+def display_units(text: str) -> str:
+    """Unit labels as a reader should see them, for display only.
+
+    The stored label stays "px3". It is compared against the threshold's own
+    units before a finding is produced, and `scripts/test_volumetry.py`
+    asserts it, so the data value is a contract and not a presentation
+    choice. This turns it into a superscript at the point of display, so a
+    report cannot print the same number as "585.0 px3" in a sentence and
+    "585 px³" in the table beside it.
+
+    Shared rather than kept in the PDF writer because three renderers show
+    this text -- this module, the browser view and the report -- and a
+    cosmetic rule invented separately in each is how they drift apart.
+    """
+    return text.replace("px3", "px³").replace("mm3", "mm³")                .replace("px2", "px²").replace("mm2", "mm²")
+
+
 def describe(assessment: Assessment) -> str:
     """One-line human-readable summary, worded to avoid stating a diagnosis.
 

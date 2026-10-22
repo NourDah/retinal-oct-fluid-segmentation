@@ -42,9 +42,9 @@ def dashboard(request: Request):
     )
 
 
-@router.get("/compute", response_class=HTMLResponse)
-def compute(request: Request):
-    """Compute configuration, on a page of its own.
+@router.get("/settings", response_class=HTMLResponse)
+def settings(request: Request):
+    """Settings: the compute configuration, on a page of its own.
 
     It used to be a card at the top of both the dashboard and the reports
     page. Two copies of one control is one copy too many: the override is
@@ -53,11 +53,11 @@ def compute(request: Request):
     """
     user = current_user(request)
     if user is None:
-        return RedirectResponse(url="/login?next=/compute", status_code=303)
+        return RedirectResponse(url="/login?next=/settings", status_code=303)
 
     return templates.TemplateResponse(
         request,
-        "compute.html",
+        "settings.html",
         {
             "settings": app_config.current_settings(),
             "user": user.as_dict(),

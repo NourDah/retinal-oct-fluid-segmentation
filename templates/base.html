@@ -27,7 +27,7 @@
         {% if user %}
         <li class="nav-item"><a class="nav-link {% block nav_dashboard %}{% endblock %}" href="/">Dashboard</a></li>
         <li class="nav-item"><a class="nav-link {% block nav_reports %}{% endblock %}" href="/reports">Inference &amp; Reports</a></li>
-        <li class="nav-item"><a class="nav-link {% block nav_compute %}{% endblock %}" href="/compute">Compute</a></li>
+        <li class="nav-item"><a class="nav-link {% block nav_settings %}{% endblock %}" href="/settings">Settings</a></li>
         {% if user.is_admin %}
         <li class="nav-item"><a class="nav-link" href="/docs" target="_blank">API Docs</a></li>
         {% endif %}
@@ -39,8 +39,8 @@
            to the page that explains and changes it, so the summary and the
            control are one click apart rather than duplicated. #}
         {% if settings %}
-        <a href="/compute" class="text-decoration-none d-flex align-items-center gap-1"
-           title="Compute configuration">
+        <a href="/settings" class="text-decoration-none d-flex align-items-center gap-1"
+           title="Settings: compute configuration">
           <span class="badge bg-secondary" id="nav-device">{{ settings.device | upper }}</span>
           <span class="badge bg-primary" id="nav-mode">{{ settings.compute_mode }}</span>
           <span class="badge bg-info text-dark" id="nav-encoder">{{ settings.encoder_name }}</span>
