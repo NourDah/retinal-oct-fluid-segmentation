@@ -42,6 +42,29 @@ def dashboard(request: Request):
     )
 
 
+@router.get("/compute", response_class=HTMLResponse)
+def compute(request: Request):
+    """Compute configuration, on a page of its own.
+
+    It used to be a card at the top of both the dashboard and the reports
+    page. Two copies of one control is one copy too many: the override is
+    process-wide, so a reader seeing the same buttons twice had to work out
+    whether they were the same buttons. They were.
+    """
+    user = current_user(request)
+    if user is None:
+        return RedirectResponse(url="/login?next=/compute", status_code=303)
+
+    return templates.TemplateResponse(
+        request,
+        "compute.html",
+        {
+            "settings": app_config.current_settings(),
+            "user": user.as_dict(),
+        },
+    )
+
+
 @router.get("/reports", response_class=HTMLResponse)
 def reports(request: Request):
     """Inference + clinical reporting page. Available to every signed-in user."""

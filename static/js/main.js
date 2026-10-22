@@ -299,7 +299,7 @@ const OCT = (() => {
               <td class="small text-muted">${v.encoder_name}</td>
               <td class="small">${v.epoch}</td>
               <td class="small">${fmtDice(v.val_dice)}</td>
-              <td class="small text-muted">${v.size_mb} MB</td>
+              <td class="small text-muted nowrap">${v.size_mb} MB</td>
               <td>${v.promoted
                 ? '<span class="badge bg-success">promoted</span>'
                 : '<span class="badge bg-light text-dark">available</span>'}</td>

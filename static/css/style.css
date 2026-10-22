@@ -685,3 +685,50 @@ footer {
 .encoder-reason strong {
   color: var(--oct-primary);
 }
+
+/* ---------------------------------------------------------------------------
+   Page head
+   A page that opens straight onto a form never says what it is. Each page now
+   leads with its name and a line of purpose, and the row carries any action
+   that belongs to the page as a whole rather than to one card in it.
+   --------------------------------------------------------------------------- */
+.page-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: .75rem;
+  padding-bottom: .85rem;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid var(--oct-rule);
+}
+
+/* ---------------------------------------------------------------------------
+   Empty states
+   A table saying only "none yet" in grey, with a shell command in the same
+   breath, reads as an unfinished product. The fact comes first, at the
+   weight of ordinary text; the instruction follows, quieter.
+   --------------------------------------------------------------------------- */
+.empty-title {
+  color: var(--oct-ink);
+  font-weight: 500;
+  margin-bottom: .2rem;
+}
+
+.empty-hint {
+  color: var(--oct-muted);
+  font-size: .82rem;
+  max-width: 34rem;
+  margin: 0 auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Table cells that should not break
+   "54.7 MB" was wrapping onto two lines in every row of the models table,
+   which made each row a line taller than its content needed and left the
+   column ragged. Sizes, counts and versions are short, indivisible values.
+   --------------------------------------------------------------------------- */
+.table td.nowrap,
+.table th.nowrap {
+  white-space: nowrap;
+}

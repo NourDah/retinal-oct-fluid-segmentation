@@ -27,6 +27,7 @@
         {% if user %}
         <li class="nav-item"><a class="nav-link {% block nav_dashboard %}{% endblock %}" href="/">Dashboard</a></li>
         <li class="nav-item"><a class="nav-link {% block nav_reports %}{% endblock %}" href="/reports">Inference &amp; Reports</a></li>
+        <li class="nav-item"><a class="nav-link {% block nav_compute %}{% endblock %}" href="/compute">Compute</a></li>
         {% if user.is_admin %}
         <li class="nav-item"><a class="nav-link" href="/docs" target="_blank">API Docs</a></li>
         {% endif %}
@@ -34,10 +35,16 @@
       </ul>
 
       <span class="navbar-text small d-flex align-items-center gap-2">
+        {# The badges are the configuration in force, on every page. They link
+           to the page that explains and changes it, so the summary and the
+           control are one click apart rather than duplicated. #}
         {% if settings %}
-        <span class="badge bg-secondary" id="nav-device">{{ settings.device | upper }}</span>
-        <span class="badge bg-primary" id="nav-mode">{{ settings.compute_mode }}</span>
-        <span class="badge bg-info text-dark" id="nav-encoder">{{ settings.encoder_name }}</span>
+        <a href="/compute" class="text-decoration-none d-flex align-items-center gap-1"
+           title="Compute configuration">
+          <span class="badge bg-secondary" id="nav-device">{{ settings.device | upper }}</span>
+          <span class="badge bg-primary" id="nav-mode">{{ settings.compute_mode }}</span>
+          <span class="badge bg-info text-dark" id="nav-encoder">{{ settings.encoder_name }}</span>
+        </a>
         {% endif %}
 
         {% if user %}
@@ -45,7 +52,10 @@
         <span class="text-light">
           <i class="bi bi-person-circle"></i>
           {{ user.display_name }}
-          <span class="badge {{ 'bg-warning text-dark' if user.is_admin else 'bg-success' }} ms-1">
+          {# A role is not a status. Amber for administrator read as a
+             caution and green for everyone else as an achievement, which is
+             the same colour-as-meaning mistake the result tiles carried. #}
+          <span class="badge bg-secondary ms-1">
             {{ user.role_label }}
           </span>
         </span>

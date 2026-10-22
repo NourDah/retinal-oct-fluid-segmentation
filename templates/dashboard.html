@@ -3,7 +3,77 @@
 {% block title %}Dashboard &middot; OCT Segmentation Platform{% endblock %}
 
 {% block content %}
-{% include "_device_panel.html" %}
+
+{# Counted here rather than in the view: these are presentation totals over
+   data the page already holds, and computing them server-side would mean a
+   second source of truth for a number the tables below already show. #}
+{% set totals = namespace(versions=0, promoted=0, active=0) %}
+{% for name, info in models.items() %}
+  {% set totals.versions = totals.versions + info.versions | length %}
+  {% if info.promoted %}{% set totals.promoted = totals.promoted + 1 %}{% endif %}
+{% endfor %}
+{% for j in jobs %}
+  {% if j.status in ('running', 'queued') %}{% set totals.active = totals.active + 1 %}{% endif %}
+{% endfor %}
+
+<div class="page-head">
+  <div>
+    <h1 class="h4 mb-1">Dashboard</h1>
+    <p class="text-secondary small mb-0">
+      Volumes to run, training runs, and which version of each model is
+      promoted.
+    </p>
+  </div>
+  <a class="btn btn-outline-secondary btn-sm" href="/reports">
+    <i class="bi bi-clipboard-pulse"></i> Run inference
+  </a>
+</div>
+
+{# At a glance, before anything asks to be filled in. #}
+<div class="row g-3 mb-4">
+  <div class="col-6 col-lg-3">
+    <div class="metric-tile h-100">
+      <div class="metric-label">Uploaded volumes</div>
+      <div class="metric-value" id="stat-volumes">{{ uploads | length }}</div>
+      <div class="metric-sub">available to run</div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="metric-tile h-100">
+      <div class="metric-label">Model versions</div>
+      <div class="metric-value">{{ totals.versions }}</div>
+      <div class="metric-sub">
+        {{ models | length }} model{{ '' if models | length == 1 else 's' }}
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    {# A count, not a name. Promotion is per model: each model directory
+       carries its own promoted marker, and inference takes the model and
+       version from the request, so no single version is "the" served one.
+       An earlier version of this tile read "Serving" and showed whichever
+       model sorted first alphabetically, which stated something the system
+       does not do. #}
+    <div class="metric-tile h-100">
+      <div class="metric-label">Promoted</div>
+      <div class="metric-value">{{ totals.promoted }}</div>
+      <div class="metric-sub">
+        of {{ models | length }} model{{ '' if models | length == 1 else 's' }}
+      </div>
+    </div>
+  </div>
+  <div class="col-6 col-lg-3">
+    <div class="metric-tile h-100">
+      <div class="metric-label">Training</div>
+      <div class="metric-value" id="stat-active">
+        {% if user.is_admin %}{{ totals.active }}{% else %}&mdash;{% endif %}
+      </div>
+      <div class="metric-sub">
+        {% if user.is_admin %}job{{ '' if totals.active == 1 else 's' }} in progress{% else %}administrator only{% endif %}
+      </div>
+    </div>
+  </div>
+</div>
 
 <div class="row g-4">
   <!-- Upload: available to every signed-in user -->
@@ -112,7 +182,7 @@
               </div>
             </div>
           </div>
-          <button class="btn btn-success w-100 mt-3" type="submit">
+          <button class="btn btn-primary w-100 mt-3" type="submit">
             <i class="bi bi-play-fill"></i> Start Training
           </button>
         </form>
@@ -149,9 +219,12 @@
               </td>
             </tr>
             {% else %}
-            <tr id="uploads-empty"><td colspan="5" class="text-center text-muted py-4">
-              No volumes yet. Upload one above, or generate demo data with
-              <code>python scripts/generate_demo_data.py</code>.
+            <tr id="uploads-empty"><td colspan="5" class="text-center py-4">
+              <div class="empty-title">No volumes yet</div>
+              <div class="empty-hint">
+                Upload one using the form above, or generate demonstration data
+                with <code>python scripts/generate_demo_data.py</code>.
+              </div>
             </td></tr>
             {% endfor %}
           </tbody>
@@ -174,7 +247,10 @@
             <tr><th>Model</th><th>Config</th><th>Progress</th><th>Loss</th><th>Dice</th><th>Status</th></tr>
           </thead>
           <tbody id="jobs-tbody">
-            <tr id="jobs-empty"><td colspan="6" class="text-center text-muted py-4">No training jobs yet.</td></tr>
+            <tr id="jobs-empty"><td colspan="6" class="text-center py-4">
+              <div class="empty-title">No training jobs yet</div>
+              <div class="empty-hint">A run started above appears here while it works.</div>
+            </td></tr>
           </tbody>
         </table>
       </div>
@@ -199,9 +275,12 @@
               </tr>
             </thead>
             <tbody id="models-tbody">
-              <tr id="models-empty"><td colspan="9" class="text-center text-muted py-4">
-                No trained models yet. Start a training job above, or create a stub checkpoint with
-                <code>python scripts/make_stub_checkpoint.py</code>.
+              <tr id="models-empty"><td colspan="9" class="text-center py-4">
+                <div class="empty-title">No trained models yet</div>
+                <div class="empty-hint">
+                  Start a training job above, or create a stub checkpoint with
+                  <code>python scripts/make_stub_checkpoint.py</code>.
+                </div>
               </td></tr>
             </tbody>
           </table>

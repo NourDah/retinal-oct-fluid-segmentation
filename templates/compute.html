@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Compute configuration{% endblock %}
+{% block nav_compute %}active{% endblock %}
+
+{% block content %}
+{# The compute configuration has a page of its own rather than a card at the
+   top of two other pages. It was repeated on the dashboard and on the reports
+   page, which meant the same controls in two places and a reader having to
+   decide whether they were the same controls. They are: the override is
+   process-wide, so changing it anywhere changed it everywhere.
+
+   It is also the page that explains itself. The machine is read automatically
+   and the reading is what decides the configuration; what an operator needs
+   is to see what was read, what was chosen, and why -- and only then the
+   option to decide otherwise. #}
+
+<div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-3">
+  <div>
+    <h1 class="h4 mb-1">Compute configuration</h1>
+    <p class="text-secondary small mb-0">
+      Read from this machine when the application started. The badges in the
+      header carry the same values on every page.
+    </p>
+  </div>
+</div>
+
+{% include "_device_panel.html" %}
+
+<div class="card shadow-sm">
+  <div class="card-header bg-white">
+    <span class="fw-semibold"><i class="bi bi-question-circle"></i> How this is decided</span>
+  </div>
+  <div class="card-body">
+    <p class="small mb-3">
+      Nothing here has to be set by hand. The application measures the machine
+      at start-up and chooses a configuration from what it finds; the controls
+      above exist so that a decision can be overridden, not so that one has to
+      be made.
+    </p>
+
+    <div class="row g-3">
+      <div class="col-md-4">
+        <div class="metric-tile h-100">
+          <div class="metric-label">1 &mdash; the machine is read</div>
+          <div class="metric-sub mt-2">
+            Graphics memory if a card is present, system memory if not. The
+            total is read rather than what is free at that moment, because
+            free memory moves by whole gigabytes with whatever else is open.
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-tile h-100">
+          <div class="metric-label">2 &mdash; feasibility</div>
+          <div class="metric-sub mt-2">
+            Each encoder's requirement is this study's own measured peak
+            memory, plus the measured variability of that peak, plus a reserve
+            for the rest of the system &mdash; not an estimate.
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="metric-tile h-100">
+          <div class="metric-label">3 &mdash; preference</div>
+          <div class="metric-sub mt-2">
+            Where both fit, the smaller encoder is chosen: the deeper one cost
+            more than twice the time per epoch for an accuracy difference this
+            study could not establish.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {% if not (user and user.is_admin) %}
+    <p class="form-text mb-0 mt-3">
+      <i class="bi bi-lock-fill"></i>
+      Changing the configuration is an administrative action, so the controls
+      above are not offered here. The values shown are the ones in force.
+    </p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
