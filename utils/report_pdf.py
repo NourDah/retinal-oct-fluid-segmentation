@@ -271,11 +271,22 @@ def generate_pdf_report(image_path: Path, overlay_path: Path, summary: dict,
             r.y -= 0.185 * inch
         r.paragraph(display_units(assessment.get("rationale", "")), size=8.5)
 
+        # Which decision rule was in force, and -- in the ordinary case --
+        # why the calibrated one was not. "No rule has been calibrated" and
+        # "a rule exists and this system will not act on it" are different
+        # statements, and the second is the one that holds here.
+        rule = summary.get("calibration_rule") or {}
         if not calibrated:
             r.y -= 0.02 * inch
-            r.text("The threshold above is a placeholder, not a calibrated "
-                   "decision rule.", "Helvetica-Bold", 8, ALERT)
-            r.y -= 0.16 * inch
+            r.text("Decision rule", "Helvetica-Bold", 8, MUTED)
+            r.y -= 0.14 * inch
+            r.paragraph(rule.get("reason") or
+                        "The threshold above is a placeholder, not a "
+                        "calibrated decision rule.",
+                        font="Helvetica", size=8, colour=ALERT, leading=0.125)
+        elif rule.get("reason"):
+            r.y -= 0.02 * inch
+            r.paragraph(rule["reason"], size=8)
         r.rule()
 
     # --- measurements -----------------------------------------------------

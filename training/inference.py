@@ -15,6 +15,7 @@ from app import config as app_config
 from training.amp_compat import autocast
 from training.datasets import load_gray_slice
 from training.assessment import Thresholds, assess_volume
+from training.calibration import resolve_rule
 from training.labels import class_color, class_names, foreground_indices
 from training.model_factory import build_model
 
@@ -252,6 +253,17 @@ def predict_volume(loaded: LoadedModel, volume_dir: Path, volume_name: str | Non
     # Volume-level finding derived from the measurements above. Skipped when
     # the checkpoint's label scheme has no matching compartment, rather than
     # silently keying the rule on the wrong class.
+    # Is there a calibrated rule this request is entitled to use? The answer
+    # is usually no, and the reason is recorded rather than the placeholder
+    # being used as though no rule had ever been calibrated. See
+    # training/calibration.py for the three tests a rule has to pass.
+    rule = resolve_rule(loaded.metadata.get("checkpoint_sha256"),
+                        compartment=primary_compartment)
+    statistic_field = "total_volume_px"
+    if rule.applied and thresholds is None:
+        thresholds = rule.thresholds
+        statistic_field = rule.statistic_field
+
     assessment = None
     if primary_compartment in class_stats:
         assessment = assess_volume(
@@ -260,6 +272,7 @@ def predict_volume(loaded: LoadedModel, volume_dir: Path, volume_name: str | Non
             primary_compartment=primary_compartment,
             thresholds=thresholds,
             voxel_volume=voxel_volume,
+            statistic_field=statistic_field,
         ).as_dict()
 
     summary = {
@@ -272,6 +285,8 @@ def predict_volume(loaded: LoadedModel, volume_dir: Path, volume_name: str | Non
         # different voxel spacing. Pass voxel_volume to assess_volume for
         # physical units.
         "measured_at": "native",
+        # Which rule was in force, and -- when none was -- why not.
+        "calibration_rule": rule.as_dict(),
         # Gate 4 item 9: a demonstration must say whether the model ever saw
         # this volume. See training_exposure().
         "training_exposure": training_exposure(loaded, volume_name),

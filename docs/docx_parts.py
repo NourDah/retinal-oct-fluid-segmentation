@@ -149,8 +149,13 @@ UPDATE_NOTE = ("Right-click and choose Update Field if this list is not "
                "current.")
 
 CONTENTS_FIELD = 'TOC \\o "1-3" \\h \\z \\u'
-TABLES_FIELD = 'TOC \\h \\z \\t "TableCaption,1"'
-FIGURES_FIELD = 'TOC \\h \\z \\t "FigureCaption,1"'
+# The \t switch matches a style by the name Word DISPLAYS, not by its
+# styleId. These styles display as "Table Caption" and "Figure Caption";
+# naming the ids here instead gave two lists that matched nothing and printed
+# a single "no entries found" line -- which reads exactly like a document
+# that has no tables and no figures in it.
+TABLES_FIELD = 'TOC \\h \\z \\t "Table Caption,1"'
+FIGURES_FIELD = 'TOC \\h \\z \\t "Figure Caption,1"'
 
 
 # ---------------------------------------------------------------------------

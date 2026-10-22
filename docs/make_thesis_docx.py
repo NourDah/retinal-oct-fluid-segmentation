@@ -183,8 +183,15 @@ def figure(name: str, caption: str) -> str:
     rel = f"rIdImg{len(IMAGES) + 1}"
     IMAGES.append((rel, png))
 
-    label, _, note = caption.partition(". ")
-    label = label.rstrip(".") + "."
+    # Split after the first SENTENCE, not after the first full stop: the
+    # first full stop in "Figure 3-1. Data lineage: ..." is the one ending
+    # the figure number, so partitioning there left the caption reading
+    # "Figure 3-1." alone and sent its only descriptive words to the note --
+    # which is how the list of figures came to list nine numbers and no
+    # captions.
+    number, _, rest = caption.partition(". ")
+    first, sep, note = rest.partition(". ")
+    label = f"{number}. {first}." if sep else caption
 
     out = [parts.inline_image(rel, len(IMAGES) + 100, svg.stem, width, height),
            f'<w:p><w:pPr><w:pStyle w:val="FigureCaption"/></w:pPr>'

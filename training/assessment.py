@@ -106,6 +106,7 @@ def assess_volume(
     thresholds: Optional[Thresholds] = None,
     voxel_volume: Optional[float] = None,
     voxel_units: str = "mm3",
+    statistic_field: str = "total_volume_px",
 ) -> Assessment:
     """Turn per-compartment segmentation statistics into a volume-level finding.
 
@@ -118,6 +119,12 @@ def assess_volume(
             reported in physical units instead of cubic pixels -- px3 is not
             comparable across devices, since vendors differ in voxel spacing.
         voxel_units: unit label for ``voxel_volume``.
+        statistic_field: which measured quantity the rule keys on. The
+            default sums fluid over the volume. A rule calibrated on a
+            different quantity -- the frozen H5 rule is calibrated on the
+            peak single-B-scan area -- must be applied to that quantity and
+            not to this one, so the caller names the field rather than the
+            threshold being silently compared against whatever is to hand.
 
     Returns:
         An ``Assessment`` carrying the finding, its evidence, and the exact
@@ -133,7 +140,11 @@ def assess_volume(
             f"label scheme cannot be assessed for {condition}."
         )
 
-    volume_px = float(primary.get("total_volume_px", 0))
+    if statistic_field not in primary:
+        raise ValueError(
+            f"The rule keys on {statistic_field!r}, which this segmentation "
+            f"does not report (available: {sorted(primary)}).")
+    volume_px = float(primary.get(statistic_field, 0))
     slices_involved = int(primary.get("slice_count", 0))
 
     if voxel_volume is not None:
@@ -141,7 +152,11 @@ def assess_volume(
         units = voxel_units
     else:
         volume = volume_px
-        units = "px3"
+        # A summed volume is in cubic pixels; a per-slice area is in square
+        # pixels. The measurement's units follow the statistic, not the
+        # other way round, so a rule calibrated in px2 is not rejected by
+        # the guard below for being what it is.
+        units = "px2" if statistic_field.endswith("area_px") else "px3"
 
     if units != thresholds.units:
         raise ValueError(
