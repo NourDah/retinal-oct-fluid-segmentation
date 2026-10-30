@@ -160,12 +160,25 @@ def fetch(doi: str, cache: dict, refresh: bool) -> dict | None:
         "title": html.unescape((message.get("title") or [""])[0]),
         "container": html.unescape((message.get("container-title") or [""])[0]),
         "volume": message.get("volume"), "issue": message.get("issue"),
-        "page": message.get("page"), "type": message.get("type"),
+        "page": message.get("page"),
+        # Journals that number articles instead of paginating give an
+        # article number here and nothing in "page". APA prints it as
+        # "Article 29", so without this the entry ends at the issue.
+        "article": message.get("article-number"),
+        "type": message.get("type"),
         "year": (message.get("issued", {}).get("date-parts") or [[None]])[0][0],
         "publisher": message.get("publisher"),
     }
     time.sleep(0.4)
     return cache[doi]
+
+
+# Crossref deposits some family names without their diacritics. The
+# publication carries them, and so does the thesis body, so they are
+# restored here rather than left to disagree.
+FAMILY_FIXES = {
+    "Bogunovic": "Bogunovi\u0107",
+}
 
 
 def initials(given: str) -> str:
@@ -189,6 +202,7 @@ def author_string(authors: list[dict]) -> str:
     names = []
     for author in authors:
         family = (author.get("family") or "").strip()
+        family = FAMILY_FIXES.get(family, family)
         if not family:
             continue
         given = initials(author.get("given", ""))
@@ -331,6 +345,8 @@ def build(entry: dict, record: dict | None) -> tuple[str, list[str]]:
             body += f"({record['issue']})"
         if pages:
             body += f", {pages}"
+        elif record.get("article"):
+            body += f", Article {record['article']}"
         body += "."
 
     doi = clean_doi(entry.get("doi", ""))

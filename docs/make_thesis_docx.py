@@ -78,6 +78,16 @@ JUSTIFY = '<w:jc w:val="both"/>'
 
 RE_INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)")
 
+# A markdown backslash-escape means "print the next character literally", so
+# the backslash itself must not reach the page. Without this, Subject\_09
+# rendered as "Subject\_09" in sixteen table rows and \~1.7 reached Table
+# 4-14 as "\~1.7". Only punctuation is unescaped: a backslash before a
+# letter or digit is left alone, which is why no LaTeX macro can be damaged
+# here -- and display equations never pass through this function at all,
+# they go to equation_paragraph(). Code spans are exempt, because a span
+# showing a path wants its backslashes.
+RE_ESCAPE = re.compile(r"\\(?=[^A-Za-z0-9\s])")
+
 
 def runs(text: str, *, bold=False, italic=False, size=None) -> str:
     """Inline markup to Word runs, carrying the manual's font explicitly."""
@@ -85,7 +95,7 @@ def runs(text: str, *, bold=False, italic=False, size=None) -> str:
     for part in RE_INLINE.split(text):
         if not part:
             continue
-        props, body = [FONT, size or SIZE], part
+        props, body, verbatim = [FONT, size or SIZE], part, False
         if part.startswith("**") and part.endswith("**"):
             props.append("<w:b/>")
             body = part[2:-2]
@@ -96,7 +106,9 @@ def runs(text: str, *, bold=False, italic=False, size=None) -> str:
             props = [
                 '<w:rFonts w:ascii="Consolas" w:hAnsi="Consolas"/>',
                 '<w:sz w:val="22"/><w:szCs w:val="22"/>']
-            body = part[1:-1]
+            body, verbatim = part[1:-1], True
+        if not verbatim:
+            body = RE_ESCAPE.sub("", body)
         if bold and "<w:b/>" not in props:
             props.append("<w:b/>")
         if italic:
@@ -154,8 +166,15 @@ def table(rows: list[list[str]]) -> str:
                     f"{runs(cell, bold=(index == 0))}</w:p>")
             cells.append(f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/>'
                          f"{shade}</w:tcPr>{para}</w:tc>")
-        header = "<w:trPr><w:tblHeader/></w:trPr>" if index == 0 else ""
-        out.append(f"<w:tr>{header}{''.join(cells)}</w:tr>")
+        # tblHeader repeats the first row atop a continuation page.
+        # cantSplit keeps a single row from being cut in half by the page
+        # break beneath it; Table 2-2 is 43 rows and will cross two pages
+        # whatever happens, so the question is only whether it crosses
+        # them tidily. Word ignores cantSplit for a row taller than a
+        # page, so there is no row this can strand.
+        props = "<w:cantSplit/>" + ("<w:tblHeader/>" if index == 0 else "")
+        out.append(f"<w:tr><w:trPr>{props}</w:trPr>"
+                   f"{''.join(cells)}</w:tr>")
     return ('<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/>'
             '<w:tblW w:w="0" w:type="auto"/><w:tblLayout w:type="fixed"/></w:tblPr>'
             f"<w:tblGrid>{grid}</w:tblGrid>{''.join(out)}</w:tbl>"
@@ -175,11 +194,24 @@ def figure(name: str, caption: str) -> str:
     of figures collects; anything after it is a reading note set beneath, so
     that the list stays scannable while the page keeps the whole explanation.
     """
-    svg = FIGURE_DIR / name
-    if not svg.exists():
-        raise SystemExit(f"{svg} does not exist. Generate the figures first "
-                         f"with python figures/make_figures.py")
-    png, width, height = figures_png.render(svg, PNG_DIR)
+    source = FIGURE_DIR / name
+    if not source.exists():
+        how = ("python docs/make_app_screens.py"
+               if source.suffix == ".png" else
+               "python figures/make_figures.py")
+        raise SystemExit(f"{source} does not exist. Generate the figures "
+                         f"first with {how}")
+    if source.suffix == ".png":
+        # An interface figure is already a raster: it is a capture of the
+        # running application rather than a drawing, so there is nothing to
+        # rasterise and its own pixel dimensions are what set the aspect
+        # ratio on the page.
+        from PIL import Image
+        with Image.open(source) as image:
+            width, height = image.size
+        png = source
+    else:
+        png, width, height = figures_png.render(source, PNG_DIR)
     rel = f"rIdImg{len(IMAGES) + 1}"
     IMAGES.append((rel, png))
 
@@ -193,7 +225,7 @@ def figure(name: str, caption: str) -> str:
     first, sep, note = rest.partition(". ")
     label = f"{number}. {first}." if sep else caption
 
-    out = [parts.inline_image(rel, len(IMAGES) + 100, svg.stem, width, height),
+    out = [parts.inline_image(rel, len(IMAGES) + 100, source.stem, width, height),
            f'<w:p><w:pPr><w:pStyle w:val="FigureCaption"/></w:pPr>'
            f'<w:r><w:rPr>{FONT}<w:sz w:val="20"/><w:szCs w:val="20"/><w:i/></w:rPr>'
            f'<w:t xml:space="preserve">{escape(label)}</w:t></w:r></w:p>']
@@ -214,8 +246,16 @@ def table_caption(text: str) -> str:
 RE_TABLE_CAPTION = re.compile(r"^\*\*(Table [A-C0-9-]+\. [^*]+?)\*\*\s*(.*)$")
 
 
-def render(text: str) -> str:
-    """One chapter source file to Word XML."""
+def render(text: str, *, continuing: bool = False) -> str:
+    """One chapter source file to Word XML.
+
+    A top-level heading starts a new page unless it opens the document,
+    which `bool(out)` decides. But `out` is per call, and the thesis is
+    built from three files, so the first heading of the second and third
+    -- References and Appendix A -- read as document-opening and got no
+    break. They then began wherever the preceding text happened to stop.
+    `continuing=True` says this file follows another one.
+    """
     out, rows, paragraph_open = [], [], False
     chapter = {"roman": "", "n": 0}        # for numbering this chapter's rules
     section = {"label": ""}                # where a rule falls, for its list
@@ -280,8 +320,21 @@ def render(text: str) -> str:
         if line.strip() == "[SECTIONBREAK]":
             out.append("[SECTIONBREAK]")
             continue
-        if line.startswith("[CENTER] "):
-            out.append(centred(line[9:]))
+        centre = re.match(r"^\[CENTER(?: (\d+))?\] (.*)$", line)
+        if centre:
+            out.append(centred(centre.group(2),
+                                int(centre.group(1) or 0)))
+            continue
+        space = re.match(r"^\[SPACE (\d+)\]$", line.strip())
+        if space:
+            out.append(vertical_space(int(space.group(1))))
+            continue
+        logo = re.match(r"^\[LOGO (\S+) (\d+)\]$", line.strip())
+        if logo:
+            out.append(cover_image(logo.group(1), int(logo.group(2))))
+            continue
+        if line.startswith("[RTL] "):
+            out.append(rtl_paragraph(line[6:]))
             continue
         if line.startswith("[PLAINHEADING] "):
             # A front-matter heading that does not list itself: the contents
@@ -301,11 +354,19 @@ def render(text: str) -> str:
             chapter["roman"] = chapter_number(title)
             chapter["n"] = 0
             section["label"] = title
-            out.append(heading(title, 0, page_break=bool(out)))
+            out.append(heading(title, 0,
+                                page_break=bool(out) or continuing))
             first_after_heading = True
         elif line.startswith("### "):
             section["label"] = line[4:]
             out.append(heading(line[4:], 2))
+            first_after_heading = True
+        elif line.startswith("[NEWPAGEHEADING] "):
+            # A front-matter list begins its own page. It is still outlined,
+            # unlike [PLAINHEADING], because the contents lists these three
+            # while it does not list itself.
+            section["label"] = line[17:]
+            out.append(heading(line[17:], 1, page_break=bool(out)))
             first_after_heading = True
         elif line.startswith("## "):
             section["label"] = line[3:]
@@ -336,11 +397,72 @@ def chapter_number(title: str) -> str:
     return str(roman.get(found.group(1), ""))
 
 
-def centred(text: str) -> str:
-    """A title-page line: centred, no first-line indent, no justification."""
+def centred(text: str, points: int = 0) -> str:
+    """A title-page line: centred, no first-line indent, no justification.
+
+    The faculty's cover-page specification sets a size per line -- 18 point
+    for the title, 16 for the names, 14 for the date -- so a line may carry
+    its own. Word stores a size in half-points, which is why the number is
+    doubled here rather than in the source.
+    """
+    size = f'<w:sz w:val="{points * 2}"/><w:szCs w:val="{points * 2}"/>' \
+        if points else None
     return (f'<w:p><w:pPr><w:jc w:val="center"/>'
             f'<w:spacing w:line="360" w:lineRule="auto" w:after="120"/>'
-            f'</w:pPr>{runs(text)}</w:p>')
+            f'</w:pPr>{runs(text, size=size)}</w:p>')
+
+
+def cover_image(name: str, points: int) -> str:
+    """The university logo, centred, at a stated width.
+
+    Unlike a figure this carries no caption and no number -- it is not a
+    figure, and listing it among them would be wrong -- and it is sized in
+    points rather than scaled to the text column, because a crest that
+    spans the full width of the page is not a crest.
+    """
+    source = FIGURE_DIR / name
+    if not source.exists():
+        raise SystemExit(f"{source} does not exist")
+    from PIL import Image
+    with Image.open(source) as image:
+        width, height = image.size
+    rel = f"rIdImg{len(IMAGES) + 1}"
+    IMAGES.append((rel, source))
+    return ('<w:p><w:pPr><w:jc w:val="center"/>'
+            '<w:spacing w:before="0" w:after="160"/></w:pPr>'
+            + parts.inline_image(rel, len(IMAGES) + 100, source.stem,
+                                  width, height, column_twips=points * 20,
+                                  paragraph=False)
+            + "</w:p>")
+
+
+def rtl_paragraph(text: str) -> str:
+    """An Arabic paragraph, set right to left.
+
+    Unicode gets the letters in the right order on its own, but a paragraph
+    is more than its letters: without the bidi property the paragraph reads
+    from the left margin, its first line indents on the wrong side, and a
+    full stop ending the paragraph lands at the wrong end of it. Word needs
+    telling at both levels, the paragraph and the run.
+    """
+    body = escape(text)
+    return ('<w:p><w:pPr><w:bidi/><w:jc w:val="both"/>'
+            '<w:spacing w:line="360" w:lineRule="auto" w:after="160"/>'
+            '</w:pPr>'
+            f'<w:r><w:rPr>{FONT}{SIZE}<w:rtl/>'
+            '<w:lang w:bidi="ar-SA"/></w:rPr>'
+            f'<w:t xml:space="preserve">{body}</w:t></w:r></w:p>')
+
+
+def vertical_space(twips: int) -> str:
+    """An empty paragraph of an exact height.
+
+    The cover page wants the date and location at the foot of the page, and
+    a page's foot is a position rather than an ordering: being the last
+    thing on the page is not the same as being at the bottom of it.
+    """
+    return (f'<w:p><w:pPr><w:spacing w:before="0" w:after="0" '
+            f'w:line="{twips}" w:lineRule="exact"/></w:pPr></w:p>')
 
 
 def equation_list() -> str:
@@ -547,7 +669,7 @@ def normalise_export(text: str) -> str:
     close = re.compile(r"^```\s*$")
     in_latex = [False]
     figure = re.compile(r"^(Figure [\d-]+\.\s*.+?)\s*[\u2014\u2013-]+\s*"
-                        r"insert (?:figures/)?(\S+\.svg)\s*$")
+                        r"insert (?:figures/)?(\S+\.(?:svg|png))\s*$")
 
     out: list[str] = []
     seen_title = False
@@ -586,7 +708,7 @@ def normalise_export(text: str) -> str:
 # leave a blank sheet in the middle of the front matter.
 FRONT_PAGES = [
     ("### Page i \u2014 Title page", None, True),
-    ("### Page ii \u2014 Copyright notice", None, True),
+    ("### Page ii \u2014 Copyright notice", "Copyright Notice", True),
     ("### Page iii \u2014 Acknowledgments", "Acknowledgements", False),
     ("### Page iv \u2014 Dedication", "Dedication", False),
     ("### Page v \u2014 Title page, short form", None, True),
@@ -630,8 +752,16 @@ def front_matter(text: str) -> str:
             stripped = line.strip()
             if not stripped or stripped == ">":
                 continue
-            if stripped.startswith("> "):
-                out.append("[CENTER] " + stripped[2:].strip())
+            if stripped.startswith(("[SPACE ", "[LOGO ")):
+                out.append(stripped)     # a measured gap, or the crest
+            elif stripped.startswith("> "):
+                # A quoted cover-page line may carry its own size as a
+                # leading {18}, which the faculty specification sets per
+                # line rather than for the page as a whole.
+                body = stripped[2:].strip()
+                sized = re.match(r"^\{(\d+)\} (.*)$", body)
+                out.append(f"[CENTER {sized.group(1)}] {sized.group(2)}"
+                           if sized else "[CENTER] " + body)
             elif quotes_only:
                 continue                     # the page's own design notes
             else:
@@ -640,9 +770,9 @@ def front_matter(text: str) -> str:
     # The contents page does not list itself; the three lists after it are
     # listed, because a reader looking for them expects them in the contents.
     out += ["[PLAINHEADING] Table of Contents", "[TOC]",
-            "## List of Tables", "[LOT]",
-            "## List of Figures", "[LOF]",
-            "## List of Rules and Equations",
+            "[NEWPAGEHEADING] List of Tables", "[LOT]",
+            "[NEWPAGEHEADING] List of Figures", "[LOF]",
+            "[NEWPAGEHEADING] List of Rules and Equations",
             "Every rule this study runs on, and the section that states it. "
             "The contents page carries the page number for each of those "
             "sections.",
@@ -676,7 +806,7 @@ def _append_appendices(args, blocks, files) -> int:
             f"{args.appendices} does not exist. Generate it first with "
             f"python scripts/make_appendices.py")
     text = args.appendices.read_text(encoding="utf-8")
-    blocks.append(render(text))
+    blocks.append(render(text, continuing=True))
     files.append(args.appendices)
     return len(re.sub(PLAIN, " ", text).split())
 
@@ -690,7 +820,7 @@ def _append_references(args, blocks, files) -> int:
             f"{args.references} does not exist. Generate it first with "
             f"python scripts/make_references.py")
     text = args.references.read_text(encoding="utf-8")
-    blocks.append(render(text))
+    blocks.append(render(text, continuing=True))
     files.append(args.references)
     return len(re.sub(r"[#>|*`\[\]-]", " ", text).split())
 
@@ -735,6 +865,9 @@ def finish(args, blocks, files, words) -> int:
                 out.writestr(name, document.encode("utf-8"))
             elif name == "word/styles.xml":
                 out.writestr(name, parts.with_styles(
+                    source.read(name).decode("utf-8")).encode("utf-8"))
+            elif name == "word/settings.xml":
+                out.writestr(name, parts.modern_layout(
                     source.read(name).decode("utf-8")).encode("utf-8"))
             elif name == "[Content_Types].xml":
                 types = source.read(name).decode("utf-8")

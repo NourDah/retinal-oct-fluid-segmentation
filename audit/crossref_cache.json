@@ -673,7 +673,8 @@
     "page": null,
     "type": "journal-article",
     "year": 2025,
-    "publisher": "Frontiers Media SA"
+    "publisher": "Frontiers Media SA",
+    "article": "1660920"
   },
   "10.1007/s11517-021-02321-1": {
     "authors": [
@@ -737,7 +738,8 @@
     "page": null,
     "type": "journal-article",
     "year": 2023,
-    "publisher": "Springer Science and Business Media LLC"
+    "publisher": "Springer Science and Business Media LLC",
+    "article": "14628"
   },
   "10.1109/ICSINTESA62455.2024.10747941": {
     "authors": [
@@ -1473,7 +1475,8 @@
     "page": null,
     "type": "journal-article",
     "year": 2015,
-    "publisher": "Springer Science and Business Media LLC"
+    "publisher": "Springer Science and Business Media LLC",
+    "article": "29"
   },
   "10.1016/j.patter.2023.100804": {
     "authors": [

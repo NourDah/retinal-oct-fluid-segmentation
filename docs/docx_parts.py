@@ -24,6 +24,7 @@ matter and arabic from Chapter I, which means two sections with two footers.
 """
 from __future__ import annotations
 
+import re
 from xml.sax.saxutils import escape
 
 TWIP = 635                      # English Metric Units per twentieth of a point
@@ -84,11 +85,51 @@ STYLES = "".join([
 ])
 
 
+DEFAULT_FONT = re.compile(
+    r'(<w:docDefaults><w:rPrDefault><w:rPr><w:rFonts )[^/]*(/>)'
+    r'<w:sz w:val="\d+"/><w:szCs w:val="\d+"/>')
+
+DEFAULT_RUN = ('w:ascii="Times New Roman" w:eastAsia="Times New Roman" '
+               'w:hAnsi="Times New Roman" w:cs="Times New Roman"')
+
+
 def with_styles(styles_xml: str) -> str:
-    """Add this build's styles to the shell's, leaving the shell's alone."""
+    """Add this build's styles to the shell's, and set the document's font.
+
+    The faculty specification asks for Times New Roman as the document's
+    font, not merely as a font applied run by run. The shell this build
+    borrows from defaults to Calibri at 11 point, so every paragraph that
+    did not carry an explicit font -- an empty spacing paragraph, anything
+    added later by hand -- was Calibri. Setting the default means the
+    document is Times New Roman and the explicit runs agree with it rather
+    than compensating for it.
+    """
+    styles_xml = DEFAULT_FONT.sub(
+        lambda m: (m.group(1) + DEFAULT_RUN + m.group(2)
+                   + '<w:sz w:val="24"/><w:szCs w:val="24"/>'),
+        styles_xml, count=1)
     if 'w:styleId="FigureCaption"' in styles_xml:
         return styles_xml
     return styles_xml.replace("</w:styles>", STYLES + "</w:styles>")
+
+
+# ---------------------------------------------------------------------------
+# Compatibility
+# ---------------------------------------------------------------------------
+COMPAT_MODE = re.compile(
+    r'(<w:compatSetting w:name="compatibilityMode"[^>]*w:val=")(\d+)(")')
+
+# Word records which layout engine a document expects. The shell this build
+# borrows its theme from asks for 12 -- Word 2007 -- so every thesis built
+# from it opened with "Compatibility Mode" in the title bar and the
+# typographic refinements added since 2007 switched off. 15 is the current
+# mode; nothing the document uses depends on the difference, but a thesis
+# that announces itself as a 2007 file for no reason is a detail worth not
+# having.
+def modern_layout(settings_xml: str) -> str:
+    """Ask Word for its current layout engine rather than the 2007 one."""
+    return COMPAT_MODE.sub(lambda m: m.group(1) + "15" + m.group(3),
+                           settings_xml)
 
 
 # ---------------------------------------------------------------------------
@@ -96,14 +137,22 @@ def with_styles(styles_xml: str) -> str:
 # ---------------------------------------------------------------------------
 def inline_image(rel_id: str, index: int, name: str,
                  px_width: int, px_height: int,
-                 column_twips: int = TEXT_WIDTH_TWIPS) -> str:
-    """A figure, scaled to the text column and keeping its aspect ratio."""
+                 column_twips: int = TEXT_WIDTH_TWIPS,
+                 paragraph: bool = True) -> str:
+    """A figure, scaled to the given width and keeping its aspect ratio.
+
+    `paragraph` is False for an image that belongs inside a paragraph the
+    caller is building itself -- the cover-page crest, which wants its own
+    centring and spacing rather than a figure's.
+    """
     width = column_twips * TWIP
     height = round(width * px_height / px_width)
     safe = escape(name)
+    opening = ('<w:p><w:pPr><w:keepNext/><w:jc w:val="center"/>'
+               '<w:spacing w:before="240" w:after="80"/></w:pPr>'
+               if paragraph else "")
     return (
-        '<w:p><w:pPr><w:keepNext/><w:jc w:val="center"/>'
-        '<w:spacing w:before="240" w:after="80"/></w:pPr>'
+        opening +
         '<w:r><w:drawing>'
         f'<wp:inline distT="0" distB="0" distL="0" distR="0">'
         f'<wp:extent cx="{width}" cy="{height}"/>'
@@ -123,7 +172,7 @@ def inline_image(rel_id: str, index: int, name: str,
         f'<a:ext cx="{width}" cy="{height}"/></a:xfrm>'
         '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr>'
         '</pic:pic></a:graphicData></a:graphic>'
-        '</wp:inline></w:drawing></w:r></w:p>')
+        '</wp:inline></w:drawing></w:r>' + ("</w:p>" if paragraph else ""))
 
 
 # ---------------------------------------------------------------------------

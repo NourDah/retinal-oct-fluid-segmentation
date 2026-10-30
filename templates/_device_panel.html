@@ -98,7 +98,9 @@
           <button type="button" class="btn btn-outline-info btn-encoder" data-encoder="resnet18">ResNet18</button>
           <button type="button" class="btn btn-outline-info btn-encoder" data-encoder="resnet50">ResNet50</button>
         </div>
-        <div class="form-text">Auto-selected by VRAM (ResNet50 at &ge; 6 GB by default).</div>
+        <div class="form-text">Chosen from graphics memory where a card is
+          present and from system memory where there is none; where both
+          encoders fit, the smaller one is preferred.</div>
       </div>
       <div class="col-md-6">
         <label class="form-label small text-muted mb-1">Compute mode (for testing)</label>
@@ -108,7 +110,8 @@
           <button type="button" class="btn btn-outline-primary btn-mode" data-mode="3D">3D</button>
         </div>
         <div class="form-text">
-          2D &lt; 3 GB &middot; 2.5D 3&ndash;11 GB &middot; 3D &ge; 11 GB. Overrides apply to this process only.
+          Graphics memory: 2D &lt; 3 GB &middot; 2.5D 3&ndash;11 GB &middot; 3D &ge; 11 GB.
+          A host without a card runs 2D. Overrides apply to this process only.
         </div>
       </div>
     </div>

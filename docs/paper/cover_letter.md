@@ -1,0 +1,100 @@
+# Proposed cover letter
+
+*Draft for the supervisor's approval. The bracketed fields are the ones still
+outstanding. Not to be sent until the institutional determination of
+`ethics_determination.md` is signed and inserted into the manuscript.*
+
+---
+
+**To:** The Editor-in-Chief, *Journal of Medical Imaging*, SPIE
+
+**Subject:** Submission of an original research paper
+
+---
+
+Dear Editor,
+
+We submit for your consideration a research paper entitled "Evaluation
+independence and aggregation choices move reported segmentation accuracy
+further than the tested architectural differences: a controlled measurement on
+retinal OCT."
+
+The paper addresses a question the segmentation literature raises constantly
+and rarely measures. Reported Dice coefficients are compared across papers as
+though they were properties of the networks that produced them, yet the same
+predictions yield different figures depending on how the data were split and
+how per-slice scores were combined. The leakage and metrics literatures
+establish that both choices matter. What has been missing is a figure for how
+much they matter *relative to the effect a study is actually testing*, measured
+in the same experiment, on the same cohort, with the same pipeline and the same
+fitted weights.
+
+We supply that comparison for one task. Three configurations differing in a
+single variable each were fitted under nested leave-one-patient-out
+cross-validation at three seeds, and the selected weights were then scored
+under two evaluation designs and three aggregation rules with no model
+refitted. The architectural differences were inconclusive at ten patients, none
+larger than +0.0265 Dice. Changing the evaluation design moved the identical
+weights by +0.1098 Dice — some nine times the architectural difference under
+test — and re-aggregating the identical predictions with equal weight per slice
+reversed that contrast to −0.0271.
+
+We draw the Editor's attention to what we have deliberately not claimed. Our
+two evaluation sets differ in two respects at once, patient independence and
+pooling breadth, and the pooling component alone is +0.1369, which exceeds the
+headline figure. We therefore do not present +0.1098 as a measurement of data
+leakage, and we report the decomposition in the Results rather than in a
+limitation. The claim that survives is about evaluation independence and
+aggregation taken together, and it is the claim the title makes.
+
+Three further points for the record.
+
+**Relation to a thesis.** This manuscript derives from the first author's
+master's thesis, *OCT retina image recognition and machine learning for increasing diagnosis accuracy*,
+submitted at the Lebanese University in 2026. The thesis is not a refereed publication. The present manuscript
+reports a focused analysis drawn from that work and has been substantially
+rewritten for this submission; some methodological description is necessarily
+shared, and we expect a similarity screening report to reflect that. The work
+has not been published elsewhere, is not under consideration elsewhere, and
+has not appeared in any conference proceedings.
+
+**Human participants.** The study is a secondary analysis of a published,
+fully de-identified imaging dataset obtained from its originating laboratory
+under that laboratory's stated terms of use. No new human-participant data
+were collected. The institutional determination is stated in the manuscript's
+*Use of Human Participants* section and names the issuing body.
+
+**Use of a generative AI assistant.** This is disclosed in Sec. 2.8 of the
+Materials and Methods, as the journal requires, including what the tool was
+used for and the kinds of prompt involved. No AI tool selected, generated,
+altered or filtered any research datum, and none set a hypothesis, endpoint,
+threshold or model-selection rule. Every reference, numerical value, analysis
+and interpretation was independently verified by the authors against the
+published sources and the per-fit result files. The authors accept full
+responsibility for the entire content of the manuscript.
+
+The analysis code, the design document that fixed the hypotheses and endpoints
+before any experiment ran, the amendment log and the per-fit result files are
+available at *[repository URL]*. The held-out predictions and their
+identifiers are retained, so any statistic reported in the paper can be
+recomputed without retraining.
+
+We declare no conflicts of interest. This research received no specific grant
+from any funding agency in the public, commercial, or not-for-profit sectors.
+Both authors have read and approved the submitted manuscript and agree to its
+submission, and the contributor roles are stated in the manuscript.
+
+*[Optional, if wanted: suggested reviewers — three names with affiliations and
+e-mail addresses, none of them at either author's institution and none a
+recent collaborator.]*
+
+Thank you for considering the paper.
+
+Yours sincerely,
+
+**Ali Almoussawi**, PhD
+Corresponding author
+Faculty of Economics and Business Administration, Lebanese University
+*[e-mail]* · *[telephone]*
+
+on behalf of both authors: Nour Mostapha Daher and Ali Almoussawi.

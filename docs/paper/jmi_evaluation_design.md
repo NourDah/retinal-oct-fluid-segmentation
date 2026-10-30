@@ -1,0 +1,263 @@
+# Evaluation independence and aggregation choices move reported segmentation accuracy further than the tested architectural differences: a controlled measurement on retinal OCT
+
+**Nour Mostapha Daher**^a^ and **Ali Almoussawi**^a,\*^
+
+^a^Lebanese University, Faculty of Economics and Business Administration, Beirut, Lebanon
+
+^\*^Address all correspondence to Ali Almoussawi, *[corresponding author's institutional e-mail address]*
+
+*Target: SPIE Journal of Medical Imaging. Draft 2, revised to the supervisor's notes of 30 October 2026. This line is a working note and is removed before submission.*
+
+---
+
+## Abstract
+
+**Purpose.** Segmentation accuracy is reported as a property of a model, yet the same predictions yield different figures depending on how the data were split and how per-slice scores were combined. Both are often unstated. We measure how far they move a reported Dice coefficient within the same experiment as an architectural comparison.
+
+**Approach.** Three configurations differing in one variable each — a ResNet-18 U-Net, the same network given seven contiguous B-scans, and a ResNet-50 version — were fitted to the Duke diabetic macular oedema cohort (10 patients, 110 annotated B-scans) under nested leave-one-patient-out cross-validation at three seeds: 90 fits. The selected weights were then scored on withheld slices from training patients and on an unseen patient, and re-scored under three aggregations without refitting.
+
+**Results.** Every architectural difference was inconclusive, none exceeding +0.0265 Dice and every interval containing zero. Changing the evaluation design moved the same weights by +0.1098 Dice (95% CI +0.0388 to +0.1883), nearly nine times the single-variable contrast under test. That figure is not attributable to patient non-independence alone: the two evaluation sets also differ in pooling breadth, eight patients against one, an asymmetry worth +0.1369. The identical predictions aggregated with equal weight per slice reversed the contrast to −0.0271.
+
+**Conclusions.** Evaluation independence and aggregation choices moved reported performance further than the tested architectural differences, and one defensible aggregation inverted that movement. The two are not separable in this design, which is itself the finding: a segmentation result reported without its splitting protocol and its aggregation rule is incompletely specified.
+
+**Keywords:** retinal optical coherence tomography; fluid segmentation; evaluation methodology; data leakage; aggregation; reproducibility.
+
+---
+
+## 1 Introduction
+
+Reported accuracy in medical image segmentation is routinely treated as a property of a model. A paper proposes an architecture, scores it against a benchmark, and compares the resulting Dice coefficient with figures from other papers. That comparison carries two assumptions: that the number is a property of the network, and that it was produced in a way comparable to the numbers beside it.
+
+Two choices make those assumptions fragile. The first is the splitting protocol. Adjacent B-scans from one eye image tissue a few micrometres apart and are correspondingly correlated, so a split performed at the level of the slice places near-duplicates on both sides of the training boundary. Kapoor and Narayanan surveyed machine-learning-based science and found leakage reported in seventeen fields, collectively affecting 294 papers. Their taxonomy names non-independence between training and test samples as one of its eight types, and describes the case in which training and test samples come from the same people or units as a common one.^1^ The second choice is aggregation. A Dice coefficient computed per slice and averaged is not the quantity obtained by accumulating the same predictions into one ratio per patient: the first gives a slice containing four fluid pixels the same weight as one containing four thousand, while the second weights by lesion area. Taha and Hanbury argued that metric selection should follow from the properties of the task and noted that incompatible definitions of the same metric circulate in the literature.^2^ Neither choice is commonly reported.
+
+What has not been measured, to our knowledge, is how large these effects are set against the effect a study is actually testing. The leakage literature establishes that optimism exists and catalogues its forms; it does not supply a figure for a given task that can be placed next to an architectural difference from the same experiment. Without that comparison a reader cannot tell whether a reported gain of a few Dice points is a property of the proposed network or an artefact of how it was scored.
+
+This paper supplies that comparison for one task. We fit three configurations that differ in one variable each, under a design frozen before any experiment ran, and we then score the same selected weights under two splitting protocols and three aggregations. Because the architectural comparison and the evaluation comparison use the same data, the same pipeline and the same checkpoints, their magnitudes are directly comparable.
+
+We report three results. The architectural differences are inconclusive at this sample size. Changing the evaluation design moves the reported Dice by nearly nine times the single-variable architectural contrast the experiment was built to test, and by about four times the largest difference between any two of its arms. And the same predictions, re-scored under an equal-weight slice mean, reverse the sign of that gap.
+
+The third result bounds what the second may be attributed to, and we give it the weight that bound deserves rather than reporting the headline figure and qualifying it afterwards. Our two evaluation sets differ in two respects at once: patient independence, which is the question, and the breadth over which per-slice scores are pooled, which followed from the fold. The second is on its own large enough to account for the whole of the measured gap. The claim this paper makes is therefore about evaluation independence and aggregation taken together, and not about leakage alone.
+
+## 2 Methods
+
+### 2.1 Data
+
+The Duke diabetic macular oedema cohort provides optical coherence tomography volumes from ten patients acquired on a Heidelberg Spectralis device, with fluid and layer annotations from two independent graders.^3^ Each volume holds 61 B-scans, of which 11 carry pixel-level annotation, giving 110 annotated B-scans and 41,902,080 labelled pixels in total. Grader 1 was declared the reference standard in advance. The union and the intersection of the two graders were both rejected: the union inflates lesion volume and the intersection shrinks it, and either biases the quantity the endpoint measures.
+
+Two properties of this cohort bear on the analysis and are reported rather than smoothed. Inter-grader Dice is 0.4939, ranging from 0.3427 to 0.6390 across patients, so the reference standard is itself uncertain. Lesion burden varies twenty-fold between patients, from 0.104% to 2.123% of annotated pixels, so heterogeneity between folds is a property of the cohort and not an artefact of the split.
+
+All 610 B-scans of the cohort were converted and verified pixel-identical to the source arrays, including the 500 unannotated slices, because a network given a window of neighbouring slices requires unannotated neighbours as input even when it is supervised only on the annotated centre slice.
+
+### 2.2 Configurations
+
+All three configurations use a U-Net decoder with an ImageNet-pretrained residual encoder.^4,5^ They differ in one variable each (Table 1). Arm A is the baseline: a ResNet-18 encoder taking a single B-scan. Arm B differs from A only in input dimensionality, taking a window of 2K+1 = 7 contiguous B-scans stacked as input channels and supervised on the annotated centre slice alone, with the window clamped at volume boundaries so that no window crosses from one patient's volume into another's. Arm C differs from A only in encoder depth, substituting a ResNet-50.
+
+Everything else is held fixed: image size 256 × 256 px, batch size 4 with 2 gradient-accumulation steps for an effective batch of 8, Adam at a learning rate of 1 × 10⁻³ with no scheduler, ImageNet weights from a single source with the first convolution adapted to the input channel count, and no augmentation of any kind. Augmentation was omitted to avoid introducing an additional uncontrolled factor into the comparison: any transform would have to be applied identically to all three arms to leave the contrast intact.
+
+### 2.3 Training and model selection
+
+Fold construction is nested leave-one-patient-out with ten outer folds. Within each fold eight patients train, one patient is the inner validation set driving early stopping and checkpoint selection, and one patient is the held-out test set, read once after the weights are fixed. Patient-level disjointness across all three sets is asserted in code, and a violation raises rather than warns.
+
+The nesting is not incidental. An earlier implementation ran early stopping, checkpoint selection and the reported score on the same held-out patient, so the reported figure was a maximum over epochs taken on the data meant to estimate generalisation. The bias this introduces grows with the epoch budget and is larger for whichever arm has the noisier validation curve — that is, it is unequal between precisely the arms being compared — and no patient-level disjointness check detects it, because no patient crosses a boundary. The leak runs through the stopping rule and not through the data.
+
+The checkpoint is the epoch of highest inner-validation macro Dice, ties breaking to the earliest such epoch at a tolerance of 1 × 10⁻⁶. Early stopping uses the same signal, with patience 15 epochs, a minimum of 20 and a maximum of 100. Training loss is never consulted for either purpose. The loss is a cross-entropy weighted by measured pixel frequency, as the inverse square root of frequency normalised to mean 1.0 and clamped, plus a macro soft Dice term excluding background, with weights measured on each fold's training subset alone.
+
+The experiment is 90 fits: three arms by three seeds (42, 43, 44) by ten folds, each in its own process.
+
+### 2.4 The two evaluation designs
+
+The comparison of interest scores one set of weights twice. For each of the ten outer folds, 20% of the training patients' annotated slices were removed from the training index before any gradient step and held as a *slice-level* evaluation set; the remaining annotated slices of those eight patients trained the model. The held-out patient's eleven annotated slices form the *patient-level* evaluation set. Each fold therefore partitions all 110 annotated slices as 71 training, 11 inner validation, 17 slice-level evaluation and 11 patient-level evaluation.
+
+Three properties of this design should be stated because they bound the interpretation. No slice in the slice-level evaluation set received a gradient step, so the comparison measures evaluation on slices from training patients and not reuse of training slices. No input window crosses the training–evaluation boundary within a volume. And lesion burden was not matched between the two evaluation sets; it could not be, because each is determined by the fold.
+
+A fourth property is central to what the result can be read as, and so is stated here rather than in the discussion. The two sets differ not only in patient independence but in the breadth over which scores are pooled: the slice-level set pools 17 slices drawn from eight patients, the patient-level set 11 slices from one. Because the declared endpoint is a pooled ratio, breadth is itself capable of moving the score, and this design cannot separate the two effects. Section 3.3 measures the pooling component directly, and the contrast reported in Sec. 3.2 should be read with that measurement beside it rather than as a measurement of non-independence.
+
+The resulting contrast is therefore between two whole evaluation designs — a patient-non-independent set pooled over eight patients, and an independent set pooled over one — and not between patient independence and its absence with everything else held equal. It is not claimed to be equivalent to every published slice-level split.
+
+### 2.5 The three aggregations
+
+Each fit records its held-out predictions, their targets and their identifiers — volume and slice index for every scored B-scan — so that any statistic can be recomputed without retraining. The same predictions were therefore scored three ways, with no model refitted:
+
+1. **Pooled volumetric Dice**, the primary endpoint declared in advance: the annotated slices of a patient are concatenated and one ratio is computed over the union, so a slice contributes in proportion to its lesion area.
+2. **Equal weight per slice**: a Dice computed per slice and averaged, so every slice counts the same regardless of how much fluid it holds.
+3. **Batch mean**: the mean of per-batch scores, which is the quantity an implementation produces when it averages whatever the evaluation loop happens to hand it, and which varies with the evaluation batch size.
+
+The third is included because it is not a hypothetical. An earlier version of this pipeline computed it in place of the declared endpoint; on a constructed test case the same predictions scored 0.158 at batch size one and 0.900 at batch size eleven, while the pooled figure was 0.900 at every batch size. All 90 fits were re-run once this was found.
+
+### 2.6 Statistical treatment
+
+With ten annotated patients a superiority test cannot be powered to detect the differences at stake, and a null result would be indistinguishable from an underpowered one. Every comparison is therefore reported as a point estimate with a confidence interval, and an interval containing zero is reported as an inconclusive difference at this sample size and never as evidence that two configurations perform alike.
+
+Patients are the resampling unit and are paired across arms. Intervals are percentile bootstrap at 10,000 resamples with a bias-corrected and accelerated interval reported beside them.
+
+### 2.7 Reproducibility controls
+
+The design — hypotheses, endpoints and their aggregation, splitting scheme, loss, selection rule, image and batch sizes, seeds, statistical plan, and an explicit list of circumstances that would require a result to be discarded — was fixed before any experiment ran, and every subsequent change is recorded with the evidence that prompted it.
+
+Determinism was verified rather than assumed. An earlier pipeline seeded fold assignment and inner-patient choice but not weight initialisation or batch order, and two fits of an identical configuration differed by up to 0.117 Dice — larger than any difference the arms are compared for, and material because the analysis pairs arms on the assumption that paired fits differ only in architecture. After the fix an identical fit repeated bit-for-bit, verified at three scales up to a 34-epoch fit returning identical test Dice to sixteen decimal places.
+
+### 2.8 Software and tools
+
+The pipeline is Python 3.13.3 with PyTorch 2.13.0 (CPU build), NumPy 2.5.1 and SciPy 1.18.1, pinned in a lock file and recorded in every result row. All fits ran on a single eight-core, sixteen-thread CPU host with 6.3 GB of usable memory and no CUDA device; one fit per process.
+
+A generative AI assistant, Claude (Anthropic), was used during this study and during preparation of this manuscript. Its use was as follows. It drafted and revised manuscript text under the authors' direction and edited that text for language and consistency. It wrote analysis and verification scripts — among them the aggregation sensitivity analysis of Sec. 2.5 and the scripts that check every figure reported here against the per-fit result files — which the authors reviewed, executed and read the output of. It generated the vector source of Fig. 3 from the recorded results. Prompts fell into four kinds: requests to draft or revise a named section; requests to write or run a named analysis or verification script; requests to check stated figures against the result files and report any mismatch; and requests to reduce repetition in the prose.
+
+The limits of that use are as follows. No AI tool selected, generated, altered or filtered any research datum. None set a hypothesis, an endpoint, an aggregation rule, a threshold or a model-selection criterion; those were fixed in a design document before any experiment ran (Sec. 2.7) and every subsequent change to them is logged. Every reference cited here was checked by the authors against the published source. Every numerical value reported here was verified by the authors against the per-fit result files from which it derives. Every analysis was re-executed by the authors, and every interpretation of a result is the authors' own and is asserted by them. The authors accept full responsibility for the entire content of this manuscript, including any part of it that was drafted or revised with the assistance of an AI tool.
+
+## 3 Results
+
+### 3.1 The architectural comparison is inconclusive
+
+Table 2 gives the three paired comparisons. No interval excludes zero. The deepest encoder is nominally ahead of the baseline by +0.0140 Dice (95% CI −0.0146 to +0.0468); inter-slice context is nominally behind it by 0.0125 (95% CI for the baseline-minus-2.5D difference, −0.0326 to +0.0661), and splits five to five across the ten patients. The third row, +0.0265 (95% CI −0.0123 to +0.0740), is the largest figure in the table and the only one that is not a single-variable contrast: Arms B and C differ from each other in input dimensionality and in encoder depth at once. It is reported because it bounds how large an architectural difference this experiment produced at all, and it is the figure the evaluation effects below are set against. The per-patient spread dwarfs all three: pooled Dice runs from 0.3336 to 0.7531 across patients in the baseline arm.
+
+At ten patients this is the expected outcome, and it is reported as inconclusive rather than as equivalence. Its role here is to supply the scale against which the next two results are read.
+
+### 3.2 Changing the evaluation design moves the same weights by 0.11 Dice
+
+Scoring the identical selected checkpoints under the two evaluation designs gives a mean optimism of **+0.1098 Dice** (95% CI +0.0388 to +0.1883), with a median of +0.1256 and a positive gap in nine of the ten patients (Table 3, Fig. 2). The interval excludes zero.
+
+The magnitude is the point. The evaluation design moved the reported number by roughly nine times the +0.0125 that separates the two architectures this experiment was built to compare, and by about four times the +0.0265 that is the largest difference between any two of its arms. A reader given only the final Dice could not distinguish an architecture that is better from one that was scored differently.
+
+What that figure may be attributed to is narrower than the figure itself, and is settled in the next section. The two evaluation sets differ in aggregation breadth as well as in patient independence, so +0.1098 is the size of both changes together and not of either alone.
+
+### 3.3 The same predictions, aggregated differently, reverse the sign
+
+The design varies two things between its two evaluation sets, and only one of them is intended. The slice-level set holds slices from patients the model fitted, which is the question; but it also pools 17 slices from eight patients where the patient-level set pools 11 from one, which followed from the design rather than being chosen.
+
+The endpoint is a pooled ratio, so each slice enters weighted by its lesion area. Drawing from eight patients gives the ratio access to whichever of them carries the heaviest burden, and in a set of eight there is almost always one; a single patient affords no such draw. The slice-level side is therefore favoured by the aggregation before non-independence is considered at all.
+
+Re-scoring the same ten pairs of runs under the aggregations each already recorded puts a size on it (Table 4). Under an equal-weight slice mean the gap is **−0.0271**, positive in three of ten rather than nine. Under the batch mean it is +0.0590, positive in seven.
+
+Decomposing the pooled figure: pooling lifts the slice-level side by +0.2666 and the patient-level side by +0.1297. The asymmetry, +0.1369, is what pooling does to the eight-patient side over and above what it does to the one-patient side, and it is larger than the +0.1098 reported as optimism. The +0.1098 therefore cannot be attributed to patient non-independence alone: the pooling asymmetry by itself exceeds it, and under equal slice weighting the contrast reverses. What this experiment measures is the joint effect of evaluation independence and aggregation, and it is that joint effect which exceeds the architectural differences under test.
+
+### 3.4 What survives
+
+Three of these results are negative or qualified, and the one that survives is the comparison between them. On this task, and on the same weights, changing how the evaluation set was constituted moved the reported accuracy by 0.11 Dice; changing how the per-slice scores were combined moved it by enough to invert the sign of that movement; and the architectural difference under test was 0.0125, with an interval containing zero. The two evaluation choices cannot be separated from each other in this design. Neither can be separated from the comparison that survives, which is that together they outweigh the architecture.
+
+## 4 Discussion
+
+### 4.1 What the measurement licenses
+
+The claim this paper makes is narrow and, we think, durable: on this task evaluation independence and aggregation choices together moved reported performance further than the tested architectural differences did, and one defensible change of aggregation inverted the direction of that movement. It follows that a segmentation result reported without its splitting protocol and its aggregation rule is incompletely specified — not merely incompletely documented, since two readers applying different defensible conventions to the same predictions would disagree about the direction of the effect.
+
+We do not claim a clean measurement of leakage, and the +0.1098 of Sec. 3.2 should not be read as one. Section 3.3 shows why it cannot be: the pooling asymmetry between an eight-patient set and a one-patient set is +0.1369, which exceeds it, and equal slice weighting reverses the contrast to −0.0271. Separating the two would require a third evaluation set pooled over eight unseen patients, which a ten-patient cohort cannot supply. Reporting the decomposition alongside the headline figure is what the data support, and the conclusion that survives it is the one stated above: these two evaluation decisions, taken together, move a reported Dice further than the architectures under comparison do.
+
+### 4.2 Relation to prior work
+
+The leakage literature supplies the taxonomy and the evidence that the problem is widespread.^1^ The metrics literature establishes that aggregation is a choice rather than a default.^2^ What this study adds is the two magnitudes measured in the same experiment, which is what permits the comparison a reader actually needs: not whether leakage inflates a score, but whether it inflates it more than the thing being studied.
+
+The architectural question itself has an established literature. Networks given a window of neighbouring slices — variously 2.5D or pseudo-3D — are adopted on the argument that two-dimensional methods suffer slice-to-slice inconsistency while three-dimensional methods are computationally expensive.^6,7^ That argument is quantified on the accuracy axis and seldom on the cost axis. Our inconclusive result at K = 3 on ten patients is not evidence against those designs; it is a statement about what ten patients can resolve.
+
+### 4.3 Limitations
+
+**Ten patients.** This is the binding constraint. The architectural intervals are wide, no equivalence claim is available, and none is made.
+
+**One cohort, one task, one compartment.** The cohort is from a single device family, and the segmentation target is intraretinal fluid alone. Whether the magnitudes transfer to other tasks is untested; what transfers is the method of measuring them.
+
+**Sparse annotation.** Eleven of sixty-one B-scans per patient carry masks, so the window-based arm is supervised on a centre slice whose neighbours are unlabelled, and no dense volumetric evaluation is possible.
+
+**One reference annotator.** Scores are computed against Grader 1 alone. That the mean of every arm exceeds 0.4939, the agreement measured between the two graders, is permitted by the design and expected: a network fitted to one annotator's conventions can match them more closely than an independent annotator does. The arms therefore reproduce one annotator, and no claim of human-level segmentation follows.
+
+**The two evaluation decisions are not separable here.** The slice-level and patient-level sets differ both in patient independence and in pooling breadth, and this cohort cannot supply the third evaluation set that would separate them. The paper therefore reports their joint effect together with the decomposition of Sec. 3.3, and makes no quantitative claim about either in isolation.
+
+### 4.4 Recommendations
+
+1. Split by patient; if a slice-level split is used, measure what it costs on that task rather than citing a general figure.
+2. State the aggregation. Pooled and per-slice means are different quantities, and in this study they differed by 0.2285 on a single fold.
+3. Report at least three seeds and publish the spread. A single seed cannot distinguish the effect from the noise when the seed moves a patient's score several times as far as the architecture does.
+4. Save the held-out predictions and their identifiers. Correcting one endpoint definition here cost a full re-run of 90 fits purely because nothing had been saved from which the correct statistic could be recomputed; the storage required was 664 kilobytes.
+
+## 5 Conclusion
+
+Three configurations differing in one variable each produced architectural differences no larger than 0.0265 Dice, every interval containing zero. The same selected weights, scored under a slice-level rather than a patient-level evaluation, differed by 0.1098 Dice; and those identical predictions, aggregated with equal weight per slice, reversed that difference to −0.0271. On this task evaluation independence and aggregation choices together moved the reported number further than the tested architectural differences did, and the aggregation rule alone moved it far enough to change the sign of that movement. The +0.1098 is not a measurement of leakage: the pooling asymmetry between the two evaluation sets exceeds it. Both choices belong in the reported method.
+
+---
+
+## Disclosures
+
+The authors declare no financial interests or other conflicts of interest. This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors.
+
+## Code and Data Availability
+
+The Duke diabetic macular oedema cohort is publicly available from its original publication.^3^ The analysis code, the frozen design document, the amendment log and the per-fit result files are available at [repository URL to be inserted]. Neither the source images nor the derived annotation masks are redistributed, in accordance with the terms under which the source data were released. Held-out predictions and their identifiers are retained and available on request, enabling any statistic reported here to be recomputed without retraining.
+
+## Use of Human Participants
+
+This work is a secondary analysis of a published, de-identified imaging dataset. No new human-participant data were collected, no participants were recruited or contacted, no intervention was performed, and no identifiable record was accessed.
+
+The source cohort was assembled at the Duke Eye Center, where patients carrying a diabetic macular oedema billing code were identified retrospectively and imaged under a standard clinical volume-scan protocol.^3^ The images were subsequently released by the originating laboratory, which states that all of them "have been fully de-identified", that any dates they carry "do not relate to the subject or to date of image acquisition", and that they are "intended for use in research and educational settings" with redistribution prohibited and citation required.^8^ This study used the released data under those terms and redistributes neither the images nor the derived masks. The original publication does not itself report an institutional review board determination, and none is asserted here on its behalf.
+
+*[INSERT, AND THE ONE REMAINING BLOCKER: the authors' institutional determination. A determination has been drafted for signature by the faculty (see docs/paper/ethics_determination.md). When it is signed, replace this note with its operative sentence, in this frame: "The present secondary analysis was reviewed by [exact name of the issuing body] and determined [not to require institutional review board approval / to be approved] on [date] under reference [number]." Do not submit without it: JMI requires the oversight body to be named.]*
+
+*[OPTIONAL, AND WORTH DOING: the dataset page directs questions about the dataset to Dr. Stephanie Chiu, and gives Prof. Sina Farsiu (sina.farsiu@duke.edu) as the owner of the page. One email asking whether the original acquisition carried an institutional review board approval, and under what reference, would let this statement name the oversight body for the source data as well as for the analysis. That is what JMI's wording asks for, and it costs one message.]*
+
+## CRediT Contributor Roles
+
+**Nour Mostapha Daher:** software, formal analysis, investigation, data curation, validation, visualization, writing – original draft; and methodology, shared with the second author.
+**Ali Almoussawi:** conceptualization, supervision, project administration, validation, writing – review and editing; and methodology, shared with the first author.
+
+Neither author claims funding acquisition, no funding having supported the work. Both authors confirmed these roles in writing before submission.
+
+## Acknowledgments
+
+The authors thank the Vision and Image Processing Laboratory at Duke University for releasing the diabetic macular oedema cohort analysed here. Use of a generative AI assistant is disclosed in Sec. 2.8. No other contribution meets the criteria for acknowledgment, and no funding supported this work.
+
+## References
+
+1. S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," *Patterns* **4**(9), 100804 (2023).
+2. A. A. Taha and A. Hanbury, "Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool," *BMC Med. Imaging* **15**(1), Article 29 (2015).
+3. S. J. Chiu et al., "Kernel regression based segmentation of optical coherence tomography images with diabetic macular edema," *Biomed. Opt. Express* **6**(4), 1172–1194 (2015).
+4. O. Ronneberger, P. Fischer, and T. Brox, "U-Net: convolutional networks for biomedical image segmentation," in *MICCAI 2015*, 234–241 (2015).
+5. K. He et al., "Deep residual learning for image recognition," in *CVPR 2016*, 770–778 (2016).
+6. H. Kim et al., "Retinal layer segmentation in OCT images with a 2.5D cross-slice feature fusion module for glaucoma assessment," *Biomed. Opt. Express* **17**(7), 3576–3591 (2026).
+7. Z. Jiang et al., "Rethinking the neighborhood information for deep learning-based optical coherence tomography angiography," *Med. Phys.* **49**(6), 3705–3716 (2022).
+8. Vision and Image Processing Laboratory, Duke University, "Chiu_BOE_2015 dataset," https://people.duke.edu/~sf59/Chiu_BOE_2014_dataset.htm (accessed 30 October 2026).
+
+---
+
+## Tables
+
+**Table 1** The three configurations. Each differs from the baseline in one variable.
+
+| Arm | Input | Encoder | Differs from A in |
+| --- | --- | --- | --- |
+| A | one B-scan | ResNet-18 | — (baseline) |
+| B | 7 contiguous B-scans (K = 3) | ResNet-18 | input dimensionality |
+| C | one B-scan | ResNet-50 | encoder depth |
+
+**Table 2** Paired architectural comparisons, pooled per-patient Dice, ten patients, three seeds. Percentile bootstrap, 10,000 resamples; BCa interval beside it.
+
+| Comparison | Mean difference | 95% percentile CI | 95% BCa CI | SD |
+| --- | --- | --- | --- | --- |
+| C − A (encoder depth) | +0.0140 | −0.0146 to +0.0468 | −0.0129 to +0.0491 | 0.0508 |
+| A − B (inter-slice context) | +0.0125 | −0.0326 to +0.0661 | −0.0260 to +0.0812 | 0.0844 |
+| C − B | +0.0265 | −0.0123 to +0.0740 | −0.0074 to +0.0857 | 0.0743 |
+
+**Table 3** The same weights under two evaluation designs, primary endpoint.
+
+| Statistic | Estimate | 95% CI |
+| --- | --- | --- |
+| Mean optimism | **+0.1098** | +0.0388 to +0.1883 |
+| Median optimism | +0.1256 | +0.0427 to +0.1598 |
+| Mean slice-level Dice | 0.7632 | — |
+| Mean patient-level Dice | 0.6533 | 0.5807 to 0.7158 |
+
+**Table 4** The same ten pairs of runs under three aggregations. No model was refitted.
+
+| Aggregation | Slice-level | Patient-level | Difference | Positive in |
+| --- | --- | --- | --- | --- |
+| Pooled volumetric (declared endpoint) | 0.7632 | 0.6533 | **+0.1098** | 9 of 10 |
+| Equal weight per slice | 0.4966 | 0.5236 | **−0.0271** | 3 of 10 |
+| Batch mean | 0.6198 | 0.5607 | +0.0590 | 7 of 10 |
+
+## Figures
+
+**Fig. 1** `figures/fig-nested-cv.svg` — *Nested leave-one-patient-out, and the two evaluation sets drawn from one fold.* Within each of ten outer folds, eight patients train, one drives early stopping and checkpoint selection, and one is read once after the weights are fixed. Twenty per cent of the eight training patients' annotated slices are withheld from the training index before any gradient step and form the slice-level evaluation set; the held-out patient's eleven annotated slices form the patient-level set.
+
+**Fig. 2** `figures/fig-leakage.svg` — *The same ten sets of weights, scored under both splitting protocols.* Each line joins one fold's patient-level score to its slice-level score. Only the scoring differs; no model was refitted. Mean optimism +0.1098 Dice (95% CI +0.0388 to +0.1883), positive in nine of ten.
+
+**Fig. 3** `figures/fig-aggregation-journal.svg` — *The same predictions, aggregated three ways.* Each row shows the move from the patient-level mean to the slice-level mean for one aggregation of the identical ten pairs of runs, with no model refitted. The gap is +0.1098 under the pooled endpoint declared in advance, −0.0271 under an equal-weight slice mean, and +0.0590 under a mean of per-batch scores; the second points the other way. Pooling lifts the slice-level side by +0.2666 and the patient-level side by +0.1297, and that asymmetry of +0.1369 exceeds the gap reported as optimism.
+
+**Fig. 4** `figures/fig-paired-h1.svg` — *Per-patient architectural differences with their paired intervals.* The ten patients split five to five on inter-slice context, and every interval contains zero.
+
+*Figure files: the journal variants carry no embedded title or commentary, since the caption is set in the manuscript. `scripts/fig_aggregation.py` regenerates Fig. 3 in both variants from `results/leakage_aggregation_sensitivity.json`, so the figure cannot drift from the table. Conversion to the journal's required raster or vector format is pending its author guidelines.*

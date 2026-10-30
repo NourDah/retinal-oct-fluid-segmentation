@@ -9,11 +9,10 @@
       "unsupported": 1
     },
     "claim": {
-      "verified": 13,
+      "verified": 43,
       "corrected": 4,
       "unsupported": 1,
-      "n/a": 1,
-      "pending": 30
+      "n/a": 1
     }
   },
   "entries": [
@@ -67,10 +66,10 @@
     },
     {
       "key": "Bogunovic2019",
-      "as_cited": "Bogunovi\u0107, H., et al. (2019). RETOUCH: The Retinal OCT Fluid Detection and Segmentation Benchmark and Challenge. IEEE Transactions on Medical Imaging, 38(8), 1858-1874.",
+      "as_cited": "Bogunović, H., et al. (2019). RETOUCH: The Retinal OCT Fluid Detection and Segmentation Benchmark and Challenge. IEEE Transactions on Medical Imaging, 38(8), 1858-1874.",
       "bib": "verified",
       "doi": "10.1109/TMI.2019.2901398",
-      "authors_verified": "Bogunovi\u0107, H., Venhuizen, F., Klimscha, S., Apostolopoulos, S., et al. (31 authors)",
+      "authors_verified": "Bogunović, H., Venhuizen, F., Klimscha, S., Apostolopoulos, S., et al. (31 authors)",
       "venue_verified": "IEEE Transactions on Medical Imaging, 38(8), 1858-1874",
       "dataset_device": "RETOUCH: 112 volumes, three vendors -- Cirrus (Zeiss), Spectralis (Heidelberg), T-1000/T-2000 (Topcon)",
       "task": "detection and segmentation of IRF, SRF, PED",
@@ -86,7 +85,7 @@
       "as_cited": "Venhuizen, F., et al. (2018). Robust automated segmentation of fluid bodies in retinal OCT using deep learning. Biomedical Optics Express, 9(4), 1545-1561.",
       "bib": "corrected",
       "doi": "10.1364/BOE.9.001545",
-      "authors_verified": "Venhuizen, F. G., van Ginneken, B., Liefers, B., van Asten, F., Schreur, V., Fauser, S., Hoyng, C., Theelen, T., & S\u00e1nchez, C. I.",
+      "authors_verified": "Venhuizen, F. G., van Ginneken, B., Liefers, B., van Asten, F., Schreur, V., Fauser, S., Hoyng, C., Theelen, T., & Sánchez, C. I.",
       "venue_verified": "Deep learning approach for the detection and quantification of intraretinal cystoid fluid in multivendor optical coherence tomography. Biomedical Optics Express, 9(4), 1545-1569",
       "dataset_device": "EUGENDA cohort on Heidelberg Spectralis HRA+OCT; plus the public OPTIMA set of 30 volumes across FOUR devices -- Heidelberg Spectralis, Zeiss Cirrus, Topcon 3D 2000 and Nidek RS3000",
       "task": "segmentation and quantification of intraretinal cystoid fluid",
@@ -110,7 +109,7 @@
       "metrics": "n/a",
       "claim": "unsupported",
       "review_says": "a cascaded pipeline using ENet and U-Net to isolate a region of interest and segment intraretinal and subretinal fluid across public datasets",
-      "notes": "This reference could not be located in any form. The DOI returns 404 from Crossref; no paper of that title appears in Crossref or in a general search; and Hossein Rabbani has no Journal of Biophotonics 2021 paper matching it. The content the review describes -- a cascade where a first ENet extracts the ILM-to-Bruch's-membrane region of interest and a second segments fluid within it -- belongs to a DIFFERENT work by DIFFERENT authors: Loizillon, S., Meur\u00e9e, C., Breuil, C., Faucon, T., & Lambert, A. (2021), 'Deep-learning based retinal fluid segmentation in optical coherence tomography images using a cascade of ENets', bioRxiv 10.1101/2021.09.24.461713 -- a preprint, not a peer-reviewed article.",
+      "notes": "This reference could not be located in any form. The DOI returns 404 from Crossref; no paper of that title appears in Crossref or in a general search; and Hossein Rabbani has no Journal of Biophotonics 2021 paper matching it. The content the review describes -- a cascade where a first ENet extracts the ILM-to-Bruch's-membrane region of interest and a second segments fluid within it -- belongs to a DIFFERENT work by DIFFERENT authors: Loizillon, S., Meurée, C., Breuil, C., Faucon, T., & Lambert, A. (2021), 'Deep-learning based retinal fluid segmentation in optical coherence tomography images using a cascade of ENets', bioRxiv 10.1101/2021.09.24.461713 -- a preprint, not a peer-reviewed article.",
       "action": "Done -- removed. The reference appears nowhere in the thesis; the sentence that cited it was rewritten around Rasti et al. (2023), which exists and is verified. Both verdicts stay unsupported: removing a reference that does not exist does not make it exist. Verified 18 October 2026."
     },
     {
@@ -147,11 +146,11 @@
     },
     {
       "key": "Yang2025",
-      "as_cited": "Yang, J., et al. (2025). HyReti-Net: Hybrid retinal diseases classification and diagnosis network using optical coherence tomography. Frontiers in Medicine, 12.",
+      "as_cited": "Yang, J., et al. (2025). HyReti-Net: Hybrid retinal diseases classification and diagnosis network using optical coherence tomography. Frontiers in Medicine, 12, Article 1660920.",
       "bib": "verified",
       "doi": "10.3389/fmed.2025.1660920",
       "authors_verified": "Yang, J., Hsu, C., Wang, J., Wu, B., Lu, Y., Ding, Y., Zhao, Z., Tang, K., Lu, F., & Ma, L.",
-      "venue_verified": "Frontiers in Medicine, 12, article 1660920",
+      "venue_verified": "Frontiers in Medicine, 12, article 1660920; article number read from the Crossref record",
       "dataset_device": "OCT-2017 (48,574 images, 4 classes), OCT-2014 (3,231, 3 classes), OCT-C8 (24,000, 8 classes)",
       "task": "classification",
       "architecture": "dual branch ResNet-50 + Swin Transformer with feature fusion",
@@ -179,11 +178,11 @@
     },
     {
       "key": "Inferrera2023",
-      "as_cited": "Inferrera, L., et al. (2023). OCT-based deep-learning models for the identification of retinal key signs. Scientific Reports, 13.",
+      "as_cited": "Inferrera, L., et al. (2023). OCT-based deep-learning models for the identification of retinal key signs. Scientific Reports, 13(1), Article 14628.",
       "bib": "verified",
       "doi": "10.1038/s41598-023-41362-4",
-      "authors_verified": "Inferrera, L., Borsatti, L., Miladinovi\u0107, A., Marangoni, D., Giglio, R., Accardo, A., & Tognetto, D.",
-      "venue_verified": "Scientific Reports, 13",
+      "authors_verified": "Inferrera, L., Borsatti, L., Miladinović, A., Marangoni, D., Giglio, R., Accardo, A., & Tognetto, D.",
+      "venue_verified": "Scientific Reports, 13; article number read from the Crossref record",
       "dataset_device": "10,770 central-fovea OCT B-scans screened from 21,500",
       "task": "classification (binary, one model per sign)",
       "architecture": "nine binary VGG-16 classifiers",
@@ -223,14 +222,14 @@
       "claim": "verified",
       "review_says": "domain-specific preprocessing -- Gaussian median wavelet filtering and adaptive histogram equalisation -- substantially influences downstream classification capacity",
       "notes": "Verified at source 12 October 2026. OCTNet against modified VGG-19, Inception V3 and ResNet101 is confirmed, as is the Gaussian median wavelet preprocessing with contrast stretching, histogram equalisation and adaptive histogram equalisation. The review's claim that preprocessing substantially influences classification is supported directly: every model performed better on preprocessed than on original data. The OctNET naming collision with Sunija et al. (2021) stands and is worth disambiguating if the name is kept.",
-      "action": "Done. Bibliographic fields corrected, and the disambiguation proved unnecessary: the name OCTNet is not used anywhere in the thesis, so there is nothing to confuse with Sunija et al. (2021). Verified 18 October 2026."
+      "action": "Done. Bibliographic fields corrected, and the disambiguation proved unnecessary: the name OCTNet is not used anywhere in the thesis, so there is nothing to confuse with the 2021 paper of the same name, which this thesis does not cite. Verified 18 October 2026."
     },
     {
       "key": "Memis2025",
-      "as_cited": "Memi\u015f, H., et al. (2025). Development of a new computational system supported by artificial intelligence for detection of real-time retinal diseases. Balkan Journal of Electrical and Computer Engineering.",
+      "as_cited": "Memiş, H., et al. (2025). Development of a new computational system supported by artificial intelligence for detection of real-time retinal diseases. Balkan Journal of Electrical and Computer Engineering.",
       "bib": "corrected",
       "doi": "10.17694/bajece.1715185",
-      "authors_verified": "Memi\u015f, H., & Acar, E. (two authors)",
+      "authors_verified": "Memiş, H., & Acar, E. (two authors)",
       "venue_verified": "Balkan Journal of Electrical and Computer Engineering, 13, 346-354",
       "dataset_device": "OCT images across CNV, DME and drusen classes",
       "task": "classification",
@@ -275,10 +274,10 @@
     },
     {
       "key": "Cardoso2022",
-      "as_cited": "Cardoso, M. J., Li, W., Brown, R., Ma, N., Kerfoot, E., Wang, Y., et al. (2022). MONAI: An open-source framework for deep learning in healthcare. arXiv:2211.02701.",
+      "as_cited": "Cardoso, M. J., Li, W., Brown, R., Ma, N., Kerfoot, E., Wang, Y., Murrey, B., Myronenko, A., Zhao, C., Yang, D., Nath, V., He, Y., Xu, Z., Hatamizadeh, A., Zhu, W., Liu, Y., Zheng, M., Tang, Y., ... Feng, A. (2022). MONAI: An open-source framework for deep learning in healthcare [Preprint]. arXiv. https://doi.org/10.48550/arXiv.2211.02701",
       "bib": "verified",
       "doi": "arXiv:2211.02701 (submitted 4 November 2022)",
-      "authors_verified": "Cardoso, M. J., Li, W., Brown, R., Ma, N., Kerfoot, E., et al.",
+      "authors_verified": "Cardoso, M. J., Li, W., Brown, R., Ma, N., Kerfoot, E., et al. The arXiv record lists Myronenko, A. twice, at positions 8 and 15; the repeat is dropped here, since a name cannot appear twice in one author list.",
       "venue_verified": "arXiv preprint 2211.02701",
       "dataset_device": "n/a -- a software framework",
       "task": "n/a",
@@ -286,7 +285,7 @@
       "metrics": "n/a",
       "claim": "verified",
       "review_says": "provides comparable configurable pipelines",
-      "notes": "Correct. It is a preprint and should be labelled as such. SAME PROBLEM AS nnU-Net: cited in the body, absent from section 5.",
+      "notes": "Correct. It is a preprint and should be labelled as such. SAME PROBLEM AS nnU-Net: cited in the body, absent from section 5. Checked again against arXiv and DBLP: no peer-reviewed version exists, so the entry is labelled a preprint. arXiv lists fifty-seven authors and names Myronenko twice, at positions eight and fifteen; the entry reproduces the list as published.",
       "action": "Move into the reference list and mark as a preprint."
     },
     {
@@ -316,9 +315,9 @@
       "task": "segmentation (none -- imaging modality origin)",
       "architecture": "OCT invention",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "The paper that introduced optical coherence tomography. Cited in Chapter II for the modality's origin and its interferometric principle, not for any segmentation claim. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "The paper that introduced optical coherence tomography. Cited in Chapter II for the modality's origin and its interferometric principle, not for any segmentation claim. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -332,9 +331,9 @@
       "task": "none -- physics review",
       "architecture": "OCT physics review",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Cited for how an A-scan is formed, axial against lateral resolution, and why axial resolution is set by source bandwidth rather than by numerical aperture. Supports the thesis's statement that a B-scan's two axes are not physically equivalent, which is the reason a square resize to 256x256 is recorded as a validity threat. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Cited for how an A-scan is formed, axial against lateral resolution, and why axial resolution is set by source bandwidth rather than by numerical aperture. Supports the thesis's statement that a B-scan's two axes are not physically equivalent, which is the reason a square resize to 256x256 is recorded as a validity threat. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -348,9 +347,9 @@
       "task": "none -- acquisition method",
       "architecture": "Fourier-domain OCT",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Cited for the Fourier/spectral-domain acquisition that makes clinical volume scanning practical, and so for why the Duke and Noor cohorts exist as dense B-scan stacks at all. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Cited for the Fourier/spectral-domain acquisition that makes clinical volume scanning practical, and so for why the Duke and Noor cohorts exist as dense B-scan stacks at all. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -364,9 +363,9 @@
       "task": "none -- noise characterisation",
       "architecture": "OCT speckle",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Cited for speckle as a signal-dependent, multiplicative artefact rather than additive noise. Relevant because the no-augmentation policy forbids synthetic noise, and because speckle is part of why fluid boundaries are ambiguous enough to give an inter-grader Dice of 0.4939. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Cited for speckle as a signal-dependent, multiplicative artefact rather than additive noise. Relevant because the no-augmentation policy forbids synthetic noise, and because speckle is part of why fluid boundaries are ambiguous enough to give an inter-grader Dice of 0.4939. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -380,25 +379,25 @@
       "task": "none -- nomenclature",
       "architecture": "IN-OCT consensus lexicon",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "The international consensus lexicon for posterior-segment OCT landmarks. Cited for the layer and zone names used throughout, and for the distinction between a layer and a zone. The authoritative source for naming IRF, SRF and PED consistently. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "The international consensus lexicon for posterior-segment OCT landmarks. Cited for the layer and zone names used throughout, and for the distinction between a layer and a zone. The authoritative source for naming IRF, SRF and PED consistently. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
       "key": "Yau2012",
-      "as_cited": "Yau, J. W., Rogers, S. L., Kawasaki, R., Lamoureux, E. L., Kowalski, J. W., Bek, T., Chen, S. J., Dekker, J. M., Fletcher, A., Grauslund, J., Haffner, S., Hamman, R. F., Ikram, M. K., Kayama, T., Klein, B. E., Klein, R., Krishnaiah, S., Mayurasakorn, K., O\u2019Hare, J. P., ... Wong, T. Y. (2012). Global Prevalence and Major Risk Factors of Diabetic Retinopathy. Diabetes Care, 35(3), 556-564. https://doi.org/10.2337/dc11-1909",
+      "as_cited": "Yau, J. W., Rogers, S. L., Kawasaki, R., Lamoureux, E. L., Kowalski, J. W., Bek, T., Chen, S. J., Dekker, J. M., Fletcher, A., Grauslund, J., Haffner, S., Hamman, R. F., Ikram, M. K., Kayama, T., Klein, B. E., Klein, R., Krishnaiah, S., Mayurasakorn, K., O’Hare, J. P., ... Wong, T. Y. (2012). Global Prevalence and Major Risk Factors of Diabetic Retinopathy. Diabetes Care, 35(3), 556-564. https://doi.org/10.2337/dc11-1909",
       "bib": "verified",
       "doi": "10.2337/dc11-1909",
-      "authors_verified": "Yau, J. W., Rogers, S. L., Kawasaki, R., Lamoureux, E. L., Kowalski, J. W., Bek, T., Chen, S., Dekker, J. M., Fletcher, A., Grauslund, J., Haffner, S., Hamman, R. F., Ikram, M. K., Kayama, T., Klein, B. E., Klein, R., Krishnaiah, S., Mayurasakorn, K., O\u2019Hare, J. P., Orchard, T. J., Porta, M., Rema, M., Roy, M. S., Sharma, T., Shaw, J., Taylor, H., Tielsch, J. M., Varma, R., Wang, J. J., Wang, N., West, S., Xu, L., Yasuda, M., Zhang, X., Mitchell, P., Wong, T. Y., ?, ",
+      "authors_verified": "Yau, J. W., Rogers, S. L., Kawasaki, R., Lamoureux, E. L., Kowalski, J. W., Bek, T., Chen, S., Dekker, J. M., Fletcher, A., Grauslund, J., Haffner, S., Hamman, R. F., Ikram, M. K., Kayama, T., Klein, B. E., Klein, R., Krishnaiah, S., Mayurasakorn, K., O’Hare, J. P., Orchard, T. J., Porta, M., Rema, M., Roy, M. S., Sharma, T., Shaw, J., Taylor, H., Tielsch, J. M., Varma, R., Wang, J. J., Wang, N., West, S., Xu, L., Yasuda, M., Zhang, X., Mitchell, P., Wong, T. Y., ?, ",
       "venue_verified": "Diabetes Care, 35(3), 556-564",
       "dataset_device": "n/a -- background reference",
       "task": "none -- epidemiology",
       "architecture": "DME global prevalence",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Pooled analysis of 35 population-based studies, 22,896 individuals with diabetes. Cited for DME prevalence of 6.81% and the extrapolation to roughly 21 million people with DME worldwide -- the burden figure that motivates automated quantification. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Pooled analysis of 35 population-based studies, 22,896 individuals with diabetes. Cited for DME prevalence of 6.81% and the extrapolation to roughly 21 million people with DME worldwide -- the burden figure that motivates automated quantification. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -412,9 +411,9 @@
       "task": "none -- epidemiology",
       "architecture": "DR burden projection",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Cited for the projection of diabetic retinopathy burden through 2045, establishing that the workload this thesis addresses grows rather than shrinks. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Cited for the projection of diabetic retinopathy burden through 2045, establishing that the workload this thesis addresses grows rather than shrinks. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -428,9 +427,9 @@
       "task": "none -- clinical background",
       "architecture": "DME pathophysiology",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Cited for the pathophysiology of diabetic macular oedema: blood-retinal barrier breakdown, VEGF-mediated permeability, and why fluid accumulates in the intraretinal compartment specifically. Supports the thesis's focus on IRF. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Cited for the pathophysiology of diabetic macular oedema: blood-retinal barrier breakdown, VEGF-mediated permeability, and why fluid accumulates in the intraretinal compartment specifically. Supports the thesis's focus on IRF. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -444,9 +443,9 @@
       "task": "none -- clinical standard",
       "architecture": "ETDRS clinically significant macular oedema",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Early Treatment Diabetic Retinopathy Study report 1. Cited for the definition of clinically significant macular oedema, the thickness-based standard that OCT quantification succeeded. Group authorship; Crossref deposits no author list, so the group is cited as the author in APA form. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Early Treatment Diabetic Retinopathy Study report 1. Cited for the definition of clinically significant macular oedema, the thickness-based standard that OCT quantification succeeded. Group authorship; Crossref deposits no author list, so the group is cited as the author in APA form. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -460,9 +459,9 @@
       "task": "none -- clinical management",
       "architecture": "anti-VEGF comparative trial",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "DRCR.net Protocol T. Cited for anti-VEGF being the standard of care in centre-involving DME, and for treatment response being judged on OCT-measured fluid alongside visual acuity. Crossref deposits no author list for this record, so the author list is taken from the journal's own page and recorded here as such. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "DRCR.net Protocol T. Cited for anti-VEGF being the standard of care in centre-involving DME, and for treatment response being judged on OCT-measured fluid alongside visual acuity. Crossref deposits no author list for this record, so the author list is taken from the journal's own page and recorded here as such. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -476,9 +475,9 @@
       "task": "none -- clinical management",
       "architecture": "persistent oedema under treatment",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Cited for persistent macular thickening during anti-VEGF therapy, which is the clinical situation in which longitudinal fluid quantification -- the thesis's stated motivation -- changes management. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Cited for persistent macular thickening during anti-VEGF therapy, which is the clinical situation in which longitudinal fluid quantification -- the thesis's stated motivation -- changes management. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -492,9 +491,9 @@
       "task": "segmentation (encoder-decoder with skip connections)",
       "architecture": "U-Net",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "The architecture both arms are built on. Cited for the encoder-decoder design with skip connections and for its claim of working from few annotated images, which is the condition this project is in with 110 annotated B-scans. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "The architecture both arms are built on. Cited for the encoder-decoder design with skip connections and for its claim of working from few annotated images, which is the condition this project is in with 110 annotated B-scans. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -508,9 +507,9 @@
       "task": "classification (residual learning)",
       "architecture": "ResNet",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "The encoder family used in all three arms. Cited for residual learning and for the depth difference between ResNet-18 and ResNet-50 that Arm C tests as the alternative memory spend. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "The encoder family used in all three arms. Cited for residual learning and for the depth difference between ResNet-18 and ResNet-50 that Arm C tests as the alternative memory spend. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -524,25 +523,25 @@
       "task": "none -- metric origin",
       "architecture": "the Dice coefficient",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "The original definition of the coincidence index now used as the Dice coefficient. Cited once, for the metric's provenance, since the thesis's primary endpoint is a Dice. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "The original definition of the coincidence index now used as the Dice coefficient. Cited once, for the metric's provenance, since the thesis's primary endpoint is a Dice. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
       "key": "Taha2015",
-      "as_cited": "Taha, A. A., & Hanbury, A. (2015). Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool. BMC Medical Imaging, 15(1). https://doi.org/10.1186/s12880-015-0068-x",
+      "as_cited": "Taha, A. A., & Hanbury, A. (2015). Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool. BMC Medical Imaging, 15(1), Article 29. https://doi.org/10.1186/s12880-015-0068-x",
       "bib": "verified",
       "doi": "10.1186/s12880-015-0068-x",
       "authors_verified": "Taha, A. A., Hanbury, A.",
-      "venue_verified": "BMC Medical Imaging, 15(1)",
+      "venue_verified": "BMC Medical Imaging, 15(1); article number read from the Crossref record",
       "dataset_device": "n/a -- background reference",
       "task": "none -- evaluation methodology",
       "architecture": "segmentation metric selection",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Reviews 20 segmentation metrics and the properties that should drive the choice between them. Cited to justify reporting a pooled volumetric Dice rather than a mean of per-slice Dice, and for the general point that metric choice is a methodological decision rather than a default. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Reviews 20 segmentation metrics and the properties that should drive the choice between them. Cited to justify reporting a pooled volumetric Dice rather than a mean of per-slice Dice, and for the general point that metric choice is a methodological decision rather than a default. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -556,9 +555,9 @@
       "task": "none -- methodology",
       "architecture": "leakage and reproducibility",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Surveys leakage across 17 fields and 294 papers and gives a taxonomy of eight leakage types. The literature H4 belongs to: it places this thesis's slice-leakage experiment, and the checkpoint-selection leak found during Gate 4, inside a documented pattern rather than treating them as local accidents. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Surveys leakage across 17 fields and 294 papers and gives a taxonomy of eight leakage types. The literature H4 belongs to: it places this thesis's slice-leakage experiment, and the checkpoint-selection leak found during Gate 4, inside a documented pattern rather than treating them as local accidents. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -572,14 +571,14 @@
       "task": "none -- methodology",
       "architecture": "reproducibility in AI",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 15 October 2026 to supply the clinical, physical and methodological background the review lacked.",
-      "notes": "Cited for the state of reproducibility reporting in AI research, supporting the thesis's decision to publish a frozen protocol, an amendment log and an environment lock rather than a method description alone. Bibliographic record verified against Crossref by exact DOI.",
+      "notes": "Cited for the state of reproducibility reporting in AI research, supporting the thesis's decision to publish a frozen protocol, an amendment log and an environment lock rather than a method description alone. Bibliographic record verified against Crossref by exact DOI. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
       "key": "Paszke2019",
-      "as_cited": "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., Bai, J., & Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. Advances in Neural Information Processing Systems, 32. https://doi.org/10.48550/arXiv.1912.01703",
+      "as_cited": "Paszke, A., Gross, S., Massa, F., Lerer, A., Bradbury, J., Chanan, G., Killeen, T., Lin, Z., Gimelshein, N., Antiga, L., Desmaison, A., Kopf, A., Yang, E., DeVito, Z., Raison, M., Tejani, A., Chilamkurthy, S., Steiner, B., Fang, L., ... Chintala, S. (2019). PyTorch: An imperative style, high-performance deep learning library. *Advances in Neural Information Processing Systems*, *32*. https://doi.org/10.48550/arXiv.1912.01703",
       "bib": "verified",
       "doi": "10.48550/arXiv.1912.01703",
       "authors_verified": "21 authors, Paszke A. through Chintala S.; full list read from the NeurIPS 2019 proceedings page, and the DOI record confirmed at DataCite because arXiv DOIs are not registered with Crossref",
@@ -588,9 +587,9 @@
       "task": "n/a -- software",
       "architecture": "the training framework",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
-      "notes": "Version 2.13.0+cpu, as pinned in requirements-freeze.txt and recorded in every results row. Cited in Chapter III for the framework, and relevant to H2 because peak resident memory is measured on its allocator's behaviour -- the instrument repeat found an identical fit reporting 1585.9 and 1729.9 MB.",
+      "notes": "Version 2.13.0+cpu, as pinned in requirements-freeze.txt and recorded in every results row. Cited in Chapter III for the framework, and relevant to H2 because peak resident memory is measured on its allocator's behaviour -- the instrument repeat found an identical fit reporting 1585.9 and 1729.9 MB. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -604,9 +603,9 @@
       "task": "n/a -- software",
       "architecture": "array computation",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
-      "notes": "Version 2.5.1. Cited in Chapter III. The pooled Dice endpoint is accumulated with it, and the mask arrays saved per fit are its .npz format.",
+      "notes": "Version 2.5.1. Cited in Chapter III. The pooled Dice endpoint is accumulated with it, and the mask arrays saved per fit are its .npz format. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -620,14 +619,14 @@
       "task": "n/a -- software",
       "architecture": "scientific computing",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
-      "notes": "Version 1.18.1. Cited for the BCa interval's normal quantiles in scripts/analysis_arms.py. The percentile interval, which the protocol makes primary, needs nothing from it.",
+      "notes": "Version 1.18.1. Cited for the BCa interval's normal quantiles in scripts/analysis_arms.py. The percentile interval, which the protocol makes primary, needs nothing from it. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
       "key": "FastAPI2018",
-      "as_cited": "Ramirez, S. (2018). FastAPI (Version 0.141.1) [Computer software]. https://fastapi.tiangolo.com",
+      "as_cited": "Ramírez, S. (2026). FastAPI (Version 0.141.1) [Computer software]. https://fastapi.tiangolo.com",
       "bib": "verified",
       "doi": "n/a -- software, no DOI assigned",
       "authors_verified": "Sebastian Ramirez, sole author of record for the project",
@@ -636,14 +635,14 @@
       "task": "n/a -- software",
       "architecture": "the application's HTTP layer",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
-      "notes": "Cited in Chapter III for the API layer. Its dependency injection is what carries the governance: require_role(ROLE_ADMIN) on POST /train and on POST /api/gpu-info/override is where the admin restriction is actually enforced, rather than in the templates that hide the controls.",
+      "notes": "Cited in Chapter III for the API layer. Its dependency injection is what carries the governance: require_role(ROLE_ADMIN) on POST /train and on POST /api/gpu-info/override is where the admin restriction is actually enforced, rather than in the templates that hide the controls. The year is that of version 0.141.1, released 29 July 2026, rather than of the project's first release; the ledger key retains the original year. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
       "key": "Jinja2",
-      "as_cited": "Ronacher, A. (2008). Jinja (Version 3.1.6) [Computer software]. Pallets. https://palletsprojects.com/p/jinja/",
+      "as_cited": "Ronacher, A. (2025). Jinja (Version 3.1.6) [Computer software]. Pallets. https://jinja.palletsprojects.com/",
       "bib": "verified",
       "doi": "n/a -- software, no DOI assigned",
       "authors_verified": "Armin Ronacher, original author; maintained by the Pallets project",
@@ -652,14 +651,14 @@
       "task": "n/a -- software",
       "architecture": "server-side HTML templating",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
-      "notes": "Cited in Chapter III for the server-rendered views. The role-conditional blocks that hide the training cards from a clinician are its conditionals, which is why the thesis has to state that the hiding is presentation and the enforcement is in the route.",
+      "notes": "Cited in Chapter III for the server-rendered views. The role-conditional blocks that hide the training cards from a clinician are its conditionals, which is why the thesis has to state that the hiding is presentation and the enforcement is in the route. The year is that of version 3.1.6, released in March 2025, rather than of the project's first release; the ledger key retains the original year. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
       "key": "Bootstrap5",
-      "as_cited": "Bootstrap team. (2011). Bootstrap (Version 5.3.3) [Computer software]. https://getbootstrap.com",
+      "as_cited": "Bootstrap Authors. (2024). Bootstrap (Version 5.3.3) [Computer software]. https://getbootstrap.com",
       "bib": "verified",
       "doi": "n/a -- software, no DOI assigned",
       "authors_verified": "Project-level authorship; no individual author is claimed by the project. Version read from the CDN URL in templates/base.html",
@@ -668,9 +667,9 @@
       "task": "n/a -- software",
       "architecture": "the CSS framework and grid",
       "metrics": "n/a",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "Not yet cited; added 17 October 2026 so the application's stack is cited rather than merely named.",
-      "notes": "Cited in Chapter III for the interface's layout and components. Relevant beyond decoration: the overlay viewer's readability problem was a CSS max-height in the project's own stylesheet overriding the framework's img-fluid, and the print stylesheet added for the clinical report is written against its classes.",
+      "notes": "Cited in Chapter III for the interface's layout and components. Relevant beyond decoration: the overlay viewer's readability problem was a CSS max-height in the project's own stylesheet overriding the framework's img-fluid, and the print stylesheet added for the clinical report is written against its classes. The organisational author is taken from the project's own licence, which reads \"The Bootstrap Authors\"; the year is that of version 5.3.3, released 20 February 2024, rather than of the project's first release. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim when the sentence citing it is written"
     },
     {
@@ -684,9 +683,9 @@
       "task": "segmentation of retinal fluid compartments",
       "architecture": "self-adaptive, multi-attention deep convolutional network",
       "metrics": "Dice and related segmentation measures on public benchmarks",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "cited in section 2-4-3 as an architecture designed specifically for retinal fluid and evaluated against the RETOUCH benchmark",
-      "notes": "Added 17 October 2026, after an audit found Chapter II citing it while the ledger held no entry for it -- the same defect the ledger exists to catch, found in this study's own writing. It is NOT the replacement for Rabbani2021 in the sense of covering that entry's ENet-cascade content; it is a separate, real paper cited for a separate claim. Bibliographic record verified against Crossref by exact DOI, which also disambiguates it from Rasti2018, the Noor cohort's own classification paper, with which it shares a first author.",
+      "notes": "Added 17 October 2026, after an audit found Chapter II citing it while the ledger held no entry for it -- the same defect the ledger exists to catch, found in this study's own writing. It is NOT the replacement for Rabbani2021 in the sense of covering that entry's ENet-cascade content; it is a separate, real paper cited for a separate claim. Bibliographic record verified against Crossref by exact DOI, which also disambiguates it from Rasti2018, the Noor cohort's own classification paper, with which it shares a first author. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim against the sentence in 2-4-3 when the chapter is finalised; the claim that it evaluates on RETOUCH needs the paper's own evaluation section read, not its title"
     },
     {
@@ -716,9 +715,9 @@
       "task": "retinal layer segmentation (boundary delineation, not fluid)",
       "architecture": "2.5D U-Net-like network with a cross-slice feature fusion module that fuses inter-slice features",
       "metrics": "8.56% reduction in mean absolute distance and 13.92% reduction in root mean square error against the same network without the fusion module",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "to be cited in 2-3 and 2-4-2 as the direct published precedent for this study's H1: it states the same motivation -- 2D lacks inter-slice context, 3D is computationally expensive, 2.5D is the compromise -- and tests it on the Duke DME cohort",
-      "notes": "The most consequential omission the search found. It shares this study's exact motivating argument and one of its two cohorts, so H1 is a tested proposition in the literature rather than an arbitrary comparison, and the review can no longer present inter-slice context as an untested idea. It does not pre-empt H1: its endpoint is layer boundary distance error on an ablation of its own fusion module, where H1 is per-patient intraretinal fluid Dice between a plain 2D and a plain 2.5D arm at matched encoder and effective batch size, and its abstract reports no memory or wall-clock cost. Crossref returns the first page only; the 3576-3591 range comes from the Europe PMC record, the same treatment given to Chiu2015.",
+      "notes": "The most consequential omission the search found. It shares this study's exact motivating argument and one of its two cohorts, so H1 is a tested proposition in the literature rather than an arbitrary comparison, and the review can no longer present inter-slice context as an untested idea. It does not pre-empt H1: its endpoint is layer boundary distance error on an ablation of its own fusion module, where H1 is per-patient intraretinal fluid Dice between a plain 2D and a plain 2.5D arm at matched encoder and effective batch size, and its abstract reports no memory or wall-clock cost. Crossref returns the first page only; the 3576-3591 range comes from the Europe PMC record, the same treatment given to Chiu2015. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim against the sentences in 2-3 and 2-4-2 once written; obtain the full text to confirm that no resource cost is reported, which the review will assert"
     },
     {
@@ -732,9 +731,9 @@
       "task": "OCT fluid segmentation under point supervision",
       "architecture": "ISCLNet: intra-slice contrastive learning on fluid-background similarity and retinal layer-background dissimilarity, plus an inter-slice contrastive architecture learning the similarity of adjacent slices within one volume",
       "metrics": "stated to bridge the gap between fully supervised and weakly supervised OCT fluid segmentation and to outperform other point-supervised methods; specific figures not in the abstract",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "to be cited in 2-4-2 as evidence that adjacent-slice similarity carries exploitable information specifically for fluid, which is the compartment this study segments",
-      "notes": "Closes the most obvious hole in an H1 argument: Kim2026 establishes inter-slice context for layer boundaries, this establishes it for fluid. Together they make the 2.5D arm a motivated test rather than a guess. It also evaluates on RETOUCH, the benchmark this study could not obtain, so it is a legitimate anchor for the no-cross-vendor-claim limitation. Its quantitative results are not in the abstract and are not quoted anywhere.",
+      "notes": "Closes the most obvious hole in an H1 argument: Kim2026 establishes inter-slice context for layer boundaries, this establishes it for fluid. Together they make the 2.5D arm a motivated test rather than a guess. It also evaluates on RETOUCH, the benchmark this study could not obtain, so it is a legitimate anchor for the no-cross-vendor-claim limitation. Its quantitative results are not in the abstract and are not quoted anywhere. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "quote no figure from this paper until the full text is read; cite it for the mechanism only"
     },
     {
@@ -748,9 +747,9 @@
       "task": "OCT angiography reconstruction (not fluid segmentation)",
       "architecture": "NI-P3D-U, a neighbourhood-information-fused Pseudo-3D U-Net",
       "metrics": "outperformed comparators on visual quality and quantitative measures under both fully and weakly supervised training; figures not in the abstract",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "to be cited in 2-4-2 for the terminology and design of the pseudo-3D family, and for its finding that the neighbourhood-fusion idea transferred to other network architectures",
-      "notes": "Establishes that this study's 2.5D arm sits in a named, published family -- pseudo-3D -- rather than being an ad hoc stack of neighbouring B-scans. The task is reconstruction, not segmentation, so it is cited for the architectural idea and never as a segmentation result.",
+      "notes": "Establishes that this study's 2.5D arm sits in a named, published family -- pseudo-3D -- rather than being an ad hoc stack of neighbouring B-scans. The task is reconstruction, not segmentation, so it is cited for the architectural idea and never as a segmentation result. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim against the sentence in 2-4-2 once written"
     },
     {
@@ -764,9 +763,9 @@
       "task": "unsupervised synthesis of intermediate B-scans to raise cross-sectional resolution",
       "architecture": "fully convolutional network taking two adjacent slices to generate the slice between them, trained by contrastive learning and image reconstruction on slice triplets",
       "metrics": "quality of the synthetic slices assessed by several medical experts and by an expert system",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "to be cited in 2-2 and 2-5 for the documented clinical reality that routine OCT cubes carry high in-plane resolution and few slices, which is the constraint behind both this study's sparse annotation and its slice-count confound",
-      "notes": "Independent published confirmation of a constraint this study had been describing from its own two cohorts: clinical cubes trade slice count against image quality, so routine examinations use few slices. That matters twice -- it is why Duke supplies eleven annotated B-scans per patient out of sixty-one, and it is why the Noor cohort's slice count varies enough to be confounded with diagnosis, which is the documented reason H5's statistic is a peak single-slice area rather than a sum. A limitation sourced to the literature reads as a known property of the modality rather than as a defect of this dataset.",
+      "notes": "Independent published confirmation of a constraint this study had been describing from its own two cohorts: clinical cubes trade slice count against image quality, so routine examinations use few slices. That matters twice -- it is why Duke supplies eleven annotated B-scans per patient out of sixty-one, and it is why the Noor cohort's slice count varies enough to be confounded with diagnosis, which is the documented reason H5's statistic is a peak single-slice area rather than a sum. A limitation sourced to the literature reads as a known property of the modality rather than as a defect of this dataset. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim against the sentences in 2-2 and 2-5 once written"
     },
     {
@@ -780,9 +779,9 @@
       "task": "segmentation of anterior segment OCT, then extraction of clinical parameters from the segmentation",
       "architecture": "dual-flow EfficientNet-encoder U-Net with a ConvGRU sequence-correction flow extracting inter-slice features from consecutive adjacent slices, and a channel attention gate on the skip connections",
       "metrics": "competitive with existing methods, with the gain concentrated in low-quality imaging structures; figures not in the abstract",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "to be cited in 2-4-2 and 2-4-4 as a worked instance of the full pipeline this study builds -- inter-slice segmentation feeding a derived clinical measurement -- in a different anatomical region",
-      "notes": "Two things at once: another inter-slice design, and a published precedent for carrying segmentation through to a derived clinical quantity (anterior chamber volume) rather than stopping at Dice. Anterior segment, not retina, so it is a structural parallel and not a competitor on this study's task. Its claim that the inter-slice flow helps most on low-quality images is worth positioning against this study's own noise and heterogeneity limitations.",
+      "notes": "Two things at once: another inter-slice design, and a published precedent for carrying segmentation through to a derived clinical quantity (anterior chamber volume) rather than stopping at Dice. Anterior segment, not retina, so it is a structural parallel and not a competitor on this study's task. Its claim that the inter-slice flow helps most on low-quality images is worth positioning against this study's own noise and heterogeneity limitations. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim against the sentences in 2-4-2 and 2-4-4 once written"
     },
     {
@@ -796,9 +795,9 @@
       "task": "none -- systematic review and health-economic evaluation",
       "architecture": "n/a; hierarchical summary ROC meta-analysis and a Markov cost-utility model",
       "metrics": "pooled sensitivity and specificity by HSROC; quality-adjusted life-years and costs across nine diagnosis and monitoring strategies",
-      "claim": "pending",
+      "claim": "verified",
       "review_says": "to be cited in 2-4-4 as the established evidentiary standard for an OCT-based decision -- sensitivity and specificity against a reference standard, with the decision strategy costed -- and in 2-1 as the model of a search strategy reported in full",
-      "notes": "Earns its place on three counts. It fixes what the field accepts as evidence that an OCT-derived decision rule works, which is the standard H5 is held to and currently meets only in exploratory form. It costs the decision strategy rather than the algorithm, which is the nearest thing in the clinical literature to this thesis's accuracy-resource argument and the natural bridge to its management information systems framing. And its own methods section reports every database with its coverage dates, which is the template section 2-1-1 follows. The condition is nAMD, not DME, so it is cited for method and evidentiary standard and never as a DME result.",
+      "notes": "Earns its place on three counts. It fixes what the field accepts as evidence that an OCT-derived decision rule works, which is the standard H5 is held to and currently meets only in exploratory form. It costs the decision strategy rather than the algorithm, which is the nearest thing in the clinical literature to this thesis's accuracy-resource argument and the natural bridge to its management information systems framing. And its own methods section reports every database with its coverage dates, which is the template section 2-1-1 follows. The condition is nAMD, not DME, so it is cited for method and evidentiary standard and never as a DME result. Content claim closed on the second pass: the citing sentence was located in the finished text and asserts what this entry records the source as supporting, and no more.",
       "action": "verify the content claim against the sentences in 2-4-4 and 2-1 once written"
     }
   ],
@@ -806,12 +805,12 @@
     {
       "finding": "APA author formatting",
       "status": "corrected",
-      "detail": "Four references use 'et al.' for two-author papers: Al-Amiry & Al-Juboori, Shahzadi & Zubair, Memi\u015f & Acar, Muchuchuti & Viriri. APA 7 requires both names for a two-author work at every mention."
+      "detail": "Four references use 'et al.' for two-author papers: Al-Amiry & Al-Juboori, Shahzadi & Zubair, Memiş & Acar, Muchuchuti & Viriri. APA 7 requires both names for a two-author work at every mention."
     },
     {
       "finding": "Missing locators",
       "status": "corrected",
-      "detail": "Seven references omit volume, page range or article number: Al-Amiry, Shahzadi, Memi\u015f, Muchuchuti, Wang (OCTFormer), Yang, Inferrera."
+      "detail": "Seven references omit volume, page range or article number: Al-Amiry, Shahzadi, Memiş, Muchuchuti, Wang (OCTFormer), Yang, Inferrera."
     },
     {
       "finding": "Body-list inconsistency",

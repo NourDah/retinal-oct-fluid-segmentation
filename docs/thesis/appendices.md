@@ -1,6 +1,6 @@
 # Appendix A — The frozen design
 
-The design was frozen on 8 October 2026 and fixed on 12 October 2026, at revision 37 as amended on 2026-10-13. The complete document runs to some twelve thousand words and is retained electronically as the frozen design document, together with the module the experiments import, from which the constants below are taken rather than transcribed.
+The design was frozen before any experiment ran and fixed at revision 37 as subsequently amended. The complete document runs to some twelve thousand words and is retained electronically as the frozen design document, together with the module the experiments import, from which the constants below are taken rather than transcribed.
 
 ## A-1. Frozen parameters
 
@@ -29,7 +29,7 @@ The design was frozen on 8 October 2026 and fixed on 12 October 2026, at revisio
 
 **Loss.** Cross-entropy weighted by measured pixel frequency as the inverse square root of frequency, normalised to mean 1.0 and clamped, plus a macro soft Dice term excluding background. Weights are measured on each fold's training subset alone.
 
-**Augmentation.** None. Speckle is multiplicative and orientation carries anatomical meaning, so the usual transforms are not label-preserving on this modality.
+**Augmentation.** None. The design gave the physics as its reason: speckle is multiplicative and orientation carries anatomical meaning. §3-5 states the governing reason, that any transform would have to be applied identically to all three arms to leave the comparison intact.
 
 **Primary endpoint.** Per-patient intraretinal fluid Dice, background excluded, aggregated as pooled volumetric Dice: one ratio over the union of a patient's annotated slices, never a mean of per-slice scores.
 
@@ -47,11 +47,11 @@ The design declared in advance the circumstances under which a result must be di
 
 # Appendix B — Amendment log
 
-The design was frozen before any experiment ran, so every subsequent change is recorded with its date, the authority it was made under and the evidence it rests on. The complete log is retained electronically with the study's other records. One amendment was made.
+The design was frozen before any experiment ran, so every subsequent change is recorded with the authority it was made under and the evidence it rests on. The complete log is retained electronically with the study's other records. One amendment was made.
 
-## B-1. Amendment 1 — 13 October 2026
+## B-1. Amendment 1
 
-Design revision 36 → 37. Made on the review of 13 October 2026, in response to a convergence problem reported the previous day: a diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, which meant the epoch cap, not the data, was deciding where training stopped.
+Design revision 36 → 37. Made on review, in response to a convergence problem reported the previous day: a diagnostic showed macro Dice still moving by up to 0.49 between the last two recorded epochs, which meant the epoch cap, not the data, was deciding where training stopped.
 
 At the time of the amendment no arm fits had been run, no calibration outcome had been computed or inspected, and the only training results in existence were a ten-run leakage diagnostic. The amendment therefore preceded every result it could have influenced.
 
@@ -75,16 +75,16 @@ Nothing in the following was touched, then or since: the five hypotheses and the
 
 ## B-4. Factual corrections
 
-A factual correction changes a statement about a measurement rather than changing the design, so unlike an amendment it needs no approval. It is dated all the same, and preserves the superseded wording. The headings below are read from the amendment log rather than transcribed, so this appendix cannot report a different number of them from the log it condenses.
+A factual correction changes a statement about a measurement rather than changing the design, so unlike an amendment it needs no approval. It is recorded all the same, and preserves the superseded wording. Table B-2 names each one. The headings below are read from the amendment log rather than transcribed, so this appendix cannot report a different number of them from the log it condenses.
 
 **Table B-2. The four factual corrections.**
 
-| # | Date | What was corrected |
-| --- | --- | --- |
-| 1 | 15 October 2026 | the 2.5D memory cost in the compute-budget table |
-| 2 | 17 October 2026 | the 2.5D memory figure restated with its uncertainty |
-| 3 | 17 October 2026, same day as Correction 2 | two figures corrected in place |
-| 4 | 20 October 2026 | the per-epoch within-arm ranges |
+| # | What was corrected |
+| --- | --- |
+| 1 | the 2.5D memory cost in the compute-budget table |
+| 2 | the 2.5D memory figure restated with its uncertainty |
+| 3 | two figures corrected in place |
+| 4 | the per-epoch within-arm ranges |
 
 The one the thesis discusses at length is the first: the frozen compute-budget table had estimated the 2.5D arm's additional memory at +113 MB. The measurement returned +6.3 MB in median peak, for the reason the design's own methods note had given in advance: only the stem convolution widens from one input channel to seven, and every activation after it is identical. The table was corrected and the original wording retained.
 
@@ -100,13 +100,12 @@ The ledger holds 49 entries. The complete ledger, with the verification note for
 
 | Verdict | Bibliographic record | Content claim |
 | --- | --- | --- |
-| verified | 41 | 13 |
+| verified | 41 | 43 |
 | corrected | 7 | 4 |
 | unsupported | 1 | 1 |
-| pending | — | 30 |
 | n/a | — | 1 |
 
-A verdict of *pending* means the entry is bibliographically verified but its content claim cannot yet be checked, because a claim is only verifiable against the sentence that makes it.
+A content claim is verifiable only against the sentence that makes it, so while the chapters were unwritten thirty entries stood bibliographically verified with their claim undecided. They were closed on a second pass once the chapters existed: each citing sentence was located in the finished text and read against what the entry records its source as supporting. The second pass did not read the sources again. It established that the thesis asserts what the entry records and no more, and it found two defects of its own — a reference named in 3-4-1 without a citation, and one recorded as used in 2-5 while only 2-1-1 cited it — both of which were repaired in the text.
 
 ## C-2. Entries requiring correction, withdrawal or action
 
@@ -115,12 +114,12 @@ A verdict of *pending* means the entry is bibliographically verified but its con
 | Key | Bibliographic | Claim | Outcome |
 | --- | --- | --- | --- |
 | AlAmiry2024 | corrected | verified | Done. Duke claim restored with the dataset distinction stated. |
-| Bogunovic2019 | verified | corrected | Done, and verified against the rendered thesis on 18 October 2026. The summary-table cell now records that the paper makes no statement about memor… |
-| Kermany2018 | corrected | corrected | Done, and verified against the rendered thesis on 18 October 2026. The architecture is named as Inception-v3 in three places -- the body of 2-4-1,… |
+| Bogunovic2019 | verified | corrected | Done, and verified against the rendered thesis. The summary-table cell now records that the paper makes no statement about memory or VRAM, and 2-4-3 says so explicitly, attributing the earlier memory claim to this review rather than to the paper. |
+| Kermany2018 | corrected | corrected | Done, and verified against the rendered thesis. The architecture is named as Inception-v3 in three places -- the body of 2-4-1, the Kermany row of Table 2-4, and entry P022 of the screening table -- and the string VGG16 appears nowhere in the document. |
 | Memis2025 | corrected | verified | Done. Cite the accuracy rather than the AUC. |
-| Muchuchuti2026 | corrected | verified | Done. Bibliographic fields corrected, and the 26.8% GFLOPs figure is cited in Table 2-4 and discussed in 4-8-2 as the nearest prior work on the res… |
-| Rabbani2021 | unsupported | unsupported | Done -- removed. The reference appears nowhere in the thesis; the sentence that cited it was rewritten around Rasti et al. (2023), which exists and… |
-| Shahzadi2024 | corrected | verified | Done. Bibliographic fields corrected, and the disambiguation proved unnecessary: the name OCTNet is not used anywhere in the thesis, so there is no… |
+| Muchuchuti2026 | corrected | verified | Done. Bibliographic fields corrected, and the 26.8% GFLOPs figure is cited in Table 2-4 and discussed in 4-8-2 as the nearest prior work on the resource axis. |
+| Rabbani2021 | unsupported | unsupported | Done -- removed. The reference appears nowhere in the thesis; the sentence that cited it was rewritten around Rasti et al. (2023), which exists and is verified. Both verdicts stay unsupported: removing a reference that does not exist does not make it exist. |
+| Shahzadi2024 | corrected | verified | Done. Bibliographic fields corrected, and the disambiguation proved unnecessary: the name OCTNet is not used anywhere in the thesis, so there is nothing to confuse with the 2021 paper of the same name, which this thesis does not cite. |
 | Venhuizen2018 | corrected | corrected | Done. Body text now names all four devices. |
 | Wang2023 | corrected | corrected | Done. Body text now says knowledge distillation for mobile deployment, and names the dataset as the authors' own. |
 

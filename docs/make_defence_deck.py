@@ -1,0 +1,1135 @@
+"""Build the defence presentation: fifteen minutes, with speaker notes.
+
+WHY A SCRIPT
+------------
+The same reason the figures and the thesis itself are built rather than
+assembled: the deck quotes numbers that live in `results/`, and a deck whose
+numbers are typed by hand is one that will eventually disagree with the
+thesis it defends. Every figure here is the figure the thesis prints, and
+every number is the number Chapter IV reports.
+
+THE DESIGN
+----------
+Taken from the faculty deck supplied as the model: a cream page with a navy
+rule down the left edge, a gold eyebrow above a navy serif title, pale blue
+cards for grouped points with one navy card where a point should land
+hardest, and a running footer carrying the short title and the slide number.
+The title slide follows the thesis cover.
+
+Each figure has a slide to itself, at the largest size the page allows,
+because a figure shrunk into a corner beside a column of text is a figure
+nobody in the third row can read. Every figure slide follows the content
+slide it belongs to, so the deck reads: say it, then show it.
+
+THE NOTES
+---------
+Every slide carries speaker notes written to be read while presenting: what
+to say, which number to land on, and roughly how long to spend. They appear
+in Presenter View on the speaker's screen and never on the projector.
+
+    python docs/make_defence_deck.py
+"""
+from __future__ import annotations
+
+from pathlib import Path
+
+from PIL import Image
+from pptx import Presentation
+from pptx.dml.color import RGBColor
+from pptx.enum.shapes import MSO_SHAPE
+from pptx.enum.text import MSO_ANCHOR, PP_ALIGN
+from pptx.util import Emu, Inches, Pt
+
+OUT = Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Thesis - defence.pptx")
+FIGURES = Path("figures/.rendered")
+SCREENS = Path("figures/screens")
+CREST = Path("figures/logo-lebanese-university.png")
+
+# Sampled from the faculty deck supplied as the model.
+NAVY = RGBColor(0x14, 0x28, 0x4B)
+CARD = RGBColor(0xED, 0xF1, 0xF7)
+PAPER = RGBColor(0xFA, 0xFA, 0xF7)
+GOLD = RGBColor(0x8A, 0x6B, 0x14)          # the eyebrow, on the cream page
+GOLD_LIGHT = RGBColor(0xD8, 0xA9, 0x4A)    # the same role, on a navy card
+INK = RGBColor(0x33, 0x41, 0x5A)
+FOOT = RGBColor(0x4F, 0x5B, 0x70)
+DIM = RGBColor(0x8F, 0x9A, 0xAE)
+WHITE = RGBColor(0xFF, 0xFF, 0xFF)
+
+HEAD = "Cambria"
+BODY = "Calibri"
+
+W, H = Inches(13.333), Inches(7.5)
+BAR = Inches(0.26)
+LEFT = Inches(0.95)
+RIGHT = Inches(0.75)
+BODY_W = W - LEFT - RIGHT
+HALF = (BODY_W - Inches(0.25)) / 2
+THIRD = (BODY_W - Inches(0.5)) / 3
+
+RUNNING = "OCT retina image recognition and machine learning"
+_page = [0]
+
+
+# ---------------------------------------------------------------------------
+# Furniture
+# ---------------------------------------------------------------------------
+def box(slide, colour, x, y, w, h, *, rounded=False, radius=0.035):
+    shape = slide.shapes.add_shape(
+        MSO_SHAPE.ROUNDED_RECTANGLE if rounded else MSO_SHAPE.RECTANGLE,
+        x, y, w, h)
+    shape.fill.solid()
+    shape.fill.fore_color.rgb = colour
+    shape.line.fill.background()
+    shape.shadow.inherit = False
+    if rounded:
+        shape.adjustments[0] = radius
+    return shape
+
+
+def text(slide, body, x, y, w, h, *, size=16, colour=INK, bold=False,
+         font=BODY, align=PP_ALIGN.LEFT, anchor=MSO_ANCHOR.TOP,
+         space_after=8, line=None, italic=False, spacing=None):
+    shape = slide.shapes.add_textbox(x, y, w, h)
+    frame = shape.text_frame
+    frame.word_wrap = True
+    frame.margin_left = frame.margin_right = 0
+    frame.margin_top = frame.margin_bottom = 0
+    frame.vertical_anchor = anchor
+    for index, item in enumerate([body] if isinstance(body, str) else body):
+        para = frame.paragraphs[0] if index == 0 else frame.add_paragraph()
+        para.alignment = align
+        para.space_after = Pt(space_after)
+        if line:
+            para.line_spacing = line
+        run = para.add_run()
+        run.text = item
+        run.font.size = Pt(size)
+        run.font.bold = bold
+        run.font.italic = italic
+        run.font.name = font
+        run.font.color.rgb = colour
+        if spacing is not None:
+            run.font._rPr.set("spc", str(int(spacing * 100)))
+    return shape
+
+
+def page(prs, eyebrow, title, *, dark=False):
+    """A content page: the left rule, the eyebrow, the title, the footer."""
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    box(slide, NAVY if dark else PAPER, 0, 0, W, H)
+    if not dark:
+        box(slide, NAVY, 0, 0, BAR, H)
+    _page[0] += 1
+    text(slide, eyebrow.upper(), LEFT, Inches(0.72), BODY_W, Inches(0.26),
+         size=11.5, colour=GOLD_LIGHT if dark else GOLD, bold=True,
+         spacing=1.6)
+    text(slide, title, LEFT, Inches(1.02), BODY_W, Inches(0.92), size=32,
+         colour=WHITE if dark else NAVY, bold=True, font=HEAD, line=1.05)
+    text(slide, RUNNING, LEFT, Inches(6.95), Inches(8.0), Inches(0.3),
+         size=11, colour=DIM if dark else FOOT)
+    text(slide, str(_page[0]), W - RIGHT - Inches(0.6), Inches(6.95),
+         Inches(0.6), Inches(0.3), size=11, colour=DIM if dark else FOOT,
+         align=PP_ALIGN.RIGHT)
+    return slide
+
+
+def tile(slide, x, y, w, h, headline, caption, *, dark=False, number=False):
+    """A pale card, or a navy one where the point should land hardest."""
+    box(slide, NAVY if dark else CARD, x, y, w, h, rounded=True)
+    pad = Inches(0.28)
+    size = 30 if number else 20
+    # A headline that wraps must be given the second line, or the caption
+    # beneath is written straight over it.
+    # Widths arrive as EMU, sometimes as a float after division.
+    inches = (float(w) - 2 * float(pad)) / 914400
+    per_line = max(1, int(inches / (size * 0.0062)))
+    head_h = Inches((0.72 if number else 0.5)
+                    + (0.32 if len(headline) > per_line else 0.0))
+    text(slide, headline, x + pad, y + pad, w - 2 * pad, head_h,
+         size=size, colour=GOLD_LIGHT if dark else NAVY,
+         bold=True, font=HEAD, line=1.05)
+    text(slide, caption, x + pad, y + pad + head_h + Inches(0.06),
+         w - 2 * pad, h - pad - head_h - Inches(0.2), size=13.5,
+         colour=WHITE if dark else INK, line=1.22)
+
+
+def figure_page(prs, eyebrow, title, path, lead):
+    """A figure, alone, at the largest size the page allows."""
+    slide = page(prs, eyebrow, title)
+    # The panel is sized to the figure rather than the other way round. A
+    # fixed panel leaves a wide white box with a small drawing adrift in
+    # it, which reads as a mistake rather than as a margin.
+    top, available_h = Inches(1.82), Inches(4.5)
+    inset = Inches(0.16)
+    with Image.open(path) as image:
+        iw, ih = image.size
+    scale = min((BODY_W - 2 * inset) / iw, (available_h - 2 * inset) / ih)
+    pw, ph = int(iw * scale), int(ih * scale)
+    panel_w, panel_h = pw + 2 * inset, ph + 2 * inset
+    panel_x = LEFT + (BODY_W - panel_w) // 2
+    box(slide, WHITE, panel_x, top, panel_w, panel_h, rounded=True,
+        radius=0.02)
+    slide.shapes.add_picture(str(path), panel_x + inset, top + inset,
+                             pw, ph)
+    text(slide, lead, LEFT, Inches(6.48), BODY_W, Inches(0.4), size=15,
+         colour=GOLD, bold=True, font=HEAD)
+    return slide
+
+
+def result_panel() -> Path:
+    """The report's result panel, cropped out of the full-page capture.
+
+    The capture includes the request form down its left side, which is
+    empty on this slide's story and makes the whole image taller and
+    narrower than it needs to be. Cropping to the panel is what the
+    speaker actually points at, and it comes out larger on the screen.
+    """
+    source = SCREENS / "app-result.png"
+    cropped = SCREENS / ".app-result-panel.png"
+    if cropped.exists() and cropped.stat().st_mtime > source.stat().st_mtime:
+        return cropped
+    with Image.open(source) as image:
+        w, h = image.size
+        image.crop((int(w * 0.343), int(h * 0.040),
+                    int(w * 0.998), int(h * 0.975))).save(cropped)
+    return cropped
+
+
+def notes(slide, body):
+    slide.notes_slide.notes_text_frame.text = body
+
+
+# ---------------------------------------------------------------------------
+# The slides, in presentation order
+# ---------------------------------------------------------------------------
+def title_slide(prs):
+    slide = prs.slides.add_slide(prs.slide_layouts[6])
+    box(slide, PAPER, 0, 0, W, H)
+    box(slide, NAVY, 0, 0, W, Inches(1.18))
+    text(slide, "Lebanese University", 0, Inches(0.18), W, Inches(0.5),
+         size=28, colour=WHITE, bold=True, font=HEAD, align=PP_ALIGN.CENTER)
+    text(slide,
+         "Faculty of Economics and Business Administration \u2014 First Branch",
+         0, Inches(0.72), W, Inches(0.34), size=14,
+         colour=RGBColor(0xD6, 0xDC, 0xE8), align=PP_ALIGN.CENTER)
+    side = Inches(1.05)
+    slide.shapes.add_picture(str(CREST), (W - side) // 2, Inches(1.42),
+                             side, side)
+    text(slide,
+         ["OCT retina image recognition and machine learning",
+          "for increasing diagnosis accuracy"],
+         Inches(1.0), Inches(2.66), W - Inches(2.0), Inches(1.2), size=30,
+         colour=NAVY, bold=True, font=HEAD, align=PP_ALIGN.CENTER,
+         space_after=2, line=1.06)
+    box(slide, GOLD, Inches(6.04), Inches(3.9), Inches(1.25), Inches(0.045))
+    text(slide,
+         "Senior Research Project to fulfill the requirements of the "
+         "Master's Degree in Economics and Business Administration",
+         Inches(1.4), Inches(4.16), W - Inches(2.8), Inches(0.4), size=14,
+         colour=INK, align=PP_ALIGN.CENTER)
+    text(slide, "Major: Business Computer", 0, Inches(4.62), W, Inches(0.34),
+         size=14, colour=NAVY, bold=True, align=PP_ALIGN.CENTER)
+    text(slide, "PREPARED BY", Inches(1.3), Inches(5.22), Inches(4.6),
+         Inches(0.3), size=11.5, colour=GOLD, bold=True,
+         align=PP_ALIGN.CENTER, spacing=1.6)
+    text(slide, "Nour Mostapha Daher", Inches(1.3), Inches(5.58),
+         Inches(4.6), Inches(0.36), size=16, colour=NAVY, bold=True,
+         align=PP_ALIGN.CENTER)
+    text(slide, "COMMITTEE MEMBERS", Inches(7.4), Inches(5.22), Inches(4.6),
+         Inches(0.3), size=11.5, colour=GOLD, bold=True,
+         align=PP_ALIGN.CENTER, spacing=1.6)
+    text(slide,
+         ["Supervisor: Dr. Ali Almoussawi", "Reader: Dr. Said Abdalah",
+          "Reviewer: Dr. Kassem Akil"],
+         Inches(7.4), Inches(5.58), Inches(4.6), Inches(1.0), size=14,
+         colour=INK, align=PP_ALIGN.CENTER, space_after=2)
+    text(slide, "2025\u20132026", 0, Inches(6.68), W, Inches(0.36), size=14,
+         colour=NAVY, bold=True, align=PP_ALIGN.CENTER)
+    notes(slide,
+          "[~25 seconds]\n\n"
+          "Good morning. My name is Nour Daher, and this is my Master's "
+          "research project: OCT retina image recognition and machine "
+          "learning for increasing diagnosis accuracy.\n\n"
+          "Thank you to my supervisor Dr. Ali Almoussawi, and to Dr. Said "
+          "Abdalah and Dr. Kassem Akil for reading and reviewing.")
+
+
+def agenda(prs):
+    slide = page(prs, "Overview", "What I will cover in fifteen minutes")
+    items = [
+        ("The problem", "Why a fluid measurement, and not retinal "
+                        "thickness, is what a treatment decision needs"),
+        ("The design", "Two cohorts, three arms differing in one variable "
+                       "each, frozen before any experiment ran"),
+        ("Four results", "What context costs, what accuracy costs, what "
+                         "evaluation costs, and a rule the system declines"),
+        ("What it establishes", "Together with what this study cannot "
+                                "claim, declared in advance"),
+    ]
+    width = (BODY_W - Inches(0.75)) / 4
+    x = LEFT
+    for index, (head, detail) in enumerate(items):
+        tile(slide, x, Inches(2.25), width, Inches(2.6), head, detail,
+             dark=(index == 2))
+        x += width + Inches(0.25)
+    text(slide,
+         "The third section is the one I would most like to discuss: the "
+         "largest effect this study measured was not a property of any "
+         "model.",
+         LEFT, Inches(5.25), BODY_W, Inches(0.9), size=18, colour=NAVY,
+         font=HEAD, line=1.26)
+    notes(slide,
+          "[~30 seconds]\n\n"
+          "Briefly, the shape of the talk.\n\n"
+          "First the problem: why measuring the fluid itself matters, and "
+          "why the number clinics use today does not answer it.\n\n"
+          "Then the design \u2014 the data, the three configurations I "
+          "compared, and the fact that all of it was fixed in writing "
+          "before any experiment ran.\n\n"
+          "Then four results. I will flag now that the third is the most "
+          "important, and it is not about architecture at all.\n\n"
+          "And finally what the study establishes and what it cannot claim.")
+
+
+def problem(prs):
+    slide = page(prs, "Why it matters",
+                 "The measurement clinics act on is a proxy")
+    text(slide,
+         "Diabetic macular oedema is the leading cause of vision loss among "
+         "working-age adults with diabetes \u2014 and it is treatable, which is "
+         "exactly why measuring it matters.",
+         LEFT, Inches(2.05), BODY_W, Inches(0.7), size=17, colour=INK,
+         line=1.28)
+    x = LEFT
+    for value, caption in [
+        ("6.81%", "of people with diabetes have it, pooled across "
+                  "thirty-five population studies (Yau et al., 2012)"),
+        ("~21 million", "people worldwide, and the modelled trend to 2045 "
+                        "runs the same way (Teo et al., 2021)"),
+        ("Every visit", "anti-VEGF is standard of care, and the decision to "
+                        "continue or change is taken again each time"),
+    ]:
+        tile(slide, x, Inches(2.95), THIRD, Inches(2.0), value, caption,
+             number=True)
+        x += THIRD + Inches(0.25)
+    text(slide,
+         "Central subfield thickness reports how thick the retina is at one "
+         "point. It does not report how much fluid there is, which "
+         "compartment holds it, or whether it is receding \u2014 and persistent "
+         "thickening under treatment is common (Bressler et al., 2016).",
+         LEFT, Inches(5.3), BODY_W, Inches(1.3), size=17, colour=INK,
+         line=1.3)
+    notes(slide,
+          "[~65 seconds]\n\n"
+          "Diabetic macular oedema is the leading cause of vision loss among "
+          "working-age adults with diabetes. Roughly one in fifteen people "
+          "with diabetes has it \u2014 about twenty-one million people.\n\n"
+          "The important word is TREATABLE. Anti-VEGF injections work, and "
+          "the decision to continue or change treatment is made again at "
+          "every visit, on the evidence of a new scan.\n\n"
+          "But the number that decision rests on \u2014 central subfield "
+          "thickness \u2014 is a proxy. It tells you the retina is thick. It "
+          "does not tell you how much fluid there is or where it sits. And "
+          "when thickening persists under treatment, which is common, the "
+          "proxy is least informative exactly when the clinician most needs "
+          "it.\n\n"
+          "So: measure the fluid itself.")
+
+
+def gap_in_automation(prs):
+    slide = page(prs, "The gap", "Automation solved the easier half")
+    tile(slide, LEFT, Inches(2.1), HALF, Inches(1.95), "Above 99%",
+         "Classification accuracy on the public benchmark, reproduced often "
+         "enough that another percentage point is no longer informative "
+         "(Kermany et al., 2018)")
+    tile(slide, LEFT + HALF + Inches(0.25), Inches(2.1), HALF, Inches(1.95),
+         "Not actionable",
+         "A four-class label says the eye has oedema. It does not say how "
+         "much fluid, in which compartment, or whether it is receding",
+         dark=True)
+    text(slide,
+         "Segmentation is the harder half, and it is the half a treatment "
+         "decision needs.",
+         LEFT, Inches(4.32), BODY_W, Inches(0.5), size=20, colour=NAVY,
+         bold=True, font=HEAD)
+    text(slide,
+         ["Pixel-level annotation is scarce \u2014 one public source supplies "
+          "it for this condition.",
+          "Published results use evaluation protocols that differ, so the "
+          "numbers are not comparable.",
+          "Almost every published architecture assumes hardware a small "
+          "clinic, or a student, does not have."],
+         LEFT, Inches(5.05), BODY_W, Inches(1.7), size=16, colour=INK,
+         line=1.24, space_after=12)
+    notes(slide,
+          "[~55 seconds]\n\n"
+          "Automated OCT analysis has largely solved classification. Models "
+          "report above ninety-nine per cent on the public benchmark, and "
+          "that has been reproduced so often that another percentage point "
+          "tells us nothing.\n\n"
+          "The problem is that a label does not support treatment. Knowing "
+          "an eye has oedema does not tell the clinician how much fluid "
+          "there is or whether it is going down.\n\n"
+          "Segmentation answers that, and it is harder: annotation is "
+          "scarce, published results use protocols that differ so they "
+          "cannot be compared, and most published architectures assume "
+          "hardware that a small clinic \u2014 or a student \u2014 does not have.\n\n"
+          "That last point is where this thesis sits.")
+
+
+def question(prs):
+    slide = page(prs, "Research questions", "What this thesis asks")
+    text(slide,
+         "The contribution is not a new architecture. It is a measured "
+         "accuracy\u2013resource frontier for a clinically meaningful task, "
+         "obtained under a design frozen before any experiment ran.",
+         LEFT, Inches(2.02), BODY_W, Inches(0.8), size=18, colour=NAVY,
+         font=HEAD, line=1.28)
+    rows = [
+        ("RQ1", "Does inter-slice context improve segmentation enough to "
+                "justify its resource cost?"),
+        ("RQ2", "What memory budget justifies which architecture?"),
+        ("RQ3", "How much does the splitting protocol inflate reported "
+                "performance \u2014 and does that exceed the difference between "
+                "architectures?"),
+        ("RQ4", "Can a clinically useful finding be derived from "
+                "segmentation output by a calibrated threshold?"),
+    ]
+    for index, (tag, body) in enumerate(rows):
+        x = LEFT if index % 2 == 0 else LEFT + HALF + Inches(0.25)
+        y = Inches(3.08) if index < 2 else Inches(4.95)
+        tile(slide, x, y, HALF, Inches(1.68), tag, body,
+             dark=(tag == "RQ3"))
+    notes(slide,
+          "[~55 seconds]\n\n"
+          "Four questions, and one framing point I want to make at the "
+          "start: I am not proposing a new architecture. What I am "
+          "reporting is a measured frontier \u2014 what accuracy costs, in "
+          "memory and in time, on hardware that actually exists.\n\n"
+          "One: does giving the network neighbouring slices help enough to "
+          "pay for itself?\n\n"
+          "Two: what memory budget justifies which architecture?\n\n"
+          "Three \u2014 the dark card, and the one that mattered most: how much "
+          "does the way you split the data inflate the number you report, "
+          "and is that bigger than the differences we are arguing about?\n\n"
+          "Four: can a threshold on the segmentation output support a "
+          "finding about a whole eye?")
+
+
+def constraint(prs):
+    slide = page(prs, "The setting", "The constraint is reported, not hidden")
+    x = LEFT
+    for index, (value, caption) in enumerate([
+        ("5.86 GiB", "of system memory, on a processor-only host with no "
+                     "graphics card"),
+        ("90 fits", "three arms, three seeds, ten folds \u2014 24.0 hours of "
+                    "compute"),
+        ("3D will not run", "reported as a finding rather than omitted, "
+                            "because it is the thesis's own argument"),
+    ]):
+        tile(slide, x, Inches(2.15), THIRD, Inches(2.05), value, caption,
+             number=True, dark=(index == 2))
+        x += THIRD + Inches(0.25)
+    text(slide,
+         "A study that reports only what its hardware could run, without "
+         "saying what it could not, hides the result that matters most to "
+         "anyone working under the same limit.",
+         LEFT, Inches(4.5), BODY_W, Inches(0.9), size=18, colour=NAVY,
+         font=HEAD, line=1.28)
+    text(slide,
+         "The training cohort's annotation is sparse \u2014 eleven annotated "
+         "B-scans per patient out of sixty-one \u2014 so it could not supply "
+         "dense volumetric supervision in any case, and a reduced-resolution "
+         "three-dimensional run was rejected as an unfair comparator.",
+         LEFT, Inches(5.55), BODY_W, Inches(1.1), size=15, colour=INK,
+         line=1.26)
+    notes(slide,
+          "[~55 seconds]\n\n"
+          "Everything you are about to see was produced on a laptop: just "
+          "under six gigabytes of memory, no graphics card.\n\n"
+          "Ninety fits \u2014 three arms, three seeds, ten folds \u2014 took "
+          "twenty-four hours.\n\n"
+          "And the three-dimensional arm would not run at all. I am "
+          "reporting that as a FINDING rather than quietly leaving it out. "
+          "The thesis argues that resource availability constrains "
+          "architectural choice; a configuration that cannot be run on the "
+          "hardware available is the most direct evidence of that argument "
+          "there is.\n\n"
+          "There was a second reason it would not have been fair anyway: "
+          "the annotation is sparse, eleven labelled slices per patient out "
+          "of sixty-one, so there is no dense volume to supervise.")
+
+
+def cohorts(prs):
+    slide = page(prs, "Data", "Two cohorts, two roles")
+    tile(slide, LEFT, Inches(2.15), HALF, Inches(2.3),
+         "Duke \u2014 trains and scores",
+         "Ten patients, and the only available source of pixel-level masks. "
+         "Nested leave-one-patient-out, so every patient is scored by a "
+         "model that never saw them.")
+    tile(slide, LEFT + HALF + Inches(0.25), Inches(2.15), HALF, Inches(2.3),
+         "Noor Eye Hospital \u2014 validates",
+         "One hundred volumes, one diagnosis each, no masks. It trains "
+         "nothing at all. Half was frozen and read exactly once.")
+    text(slide,
+         "RETOUCH could not be obtained, and both cohorts were acquired on "
+         "Heidelberg Spectralis devices \u2014 so this study makes no "
+         "cross-vendor claim.",
+         LEFT, Inches(4.75), BODY_W, Inches(0.8), size=17, colour=INK,
+         line=1.28)
+    text(slide,
+         "Pixel units, not millimetres: the validation cohort's files carry "
+         "no physical voxel spacing, so fluid is measured on each B-scan's "
+         "native grid.",
+         LEFT, Inches(5.7), BODY_W, Inches(0.9), size=15, colour=FOOT,
+         line=1.26, italic=True)
+    notes(slide,
+          "[~50 seconds]\n\n"
+          "Two datasets doing two different jobs.\n\n"
+          "Duke supplies the pixel masks \u2014 it is the only public source of "
+          "them for this condition \u2014 and it trains and scores the "
+          "segmentation. Ten patients, and every patient is scored by a "
+          "model that never saw that patient.\n\n"
+          "Noor Eye Hospital supplies a hundred volumes with one diagnosis "
+          "each and no masks. It trains nothing. It exists to test whether "
+          "the finding derived from segmentation holds on data from a "
+          "different hospital, and half of it was frozen and read exactly "
+          "once.\n\n"
+          "Two honest limitations: both cohorts are Spectralis, so no "
+          "cross-vendor claim; and the Noor files carry no physical "
+          "spacing, so I measure in pixels rather than cubic millimetres.")
+
+
+def fig_lineage(prs):
+    slide = figure_page(
+        prs, "Data \u00b7 figure", "Where every reported number comes from",
+        FIGURES / "fig-data-lineage.png",
+        "Two archives, two roles \u2014 and a path from each result back to the "
+        "file that produced it.")
+    notes(slide,
+          "[~45 seconds]\n\n"
+          "This is the lineage of the whole study, and it answers a question "
+          "a committee is right to ask: where does any given number actually "
+          "come from?\n\n"
+          "On the left, Duke: ten subjects, 610 B-scans of which 110 are "
+          "annotated, about forty-two million labelled pixels. That is the "
+          "only pixel-level annotation in the study, so it is the only thing "
+          "that can train a segmentation model.\n\n"
+          "On the right, Noor: a hundred volumes, 2,689 B-scans, ZERO "
+          "labelled pixels, and a hundred volume-level diagnoses.\n\n"
+          "The bottom row is the part worth pausing on \u2014 segment, measure, "
+          "threshold, compare. That is how a diagnosis gets judged without "
+          "ever training on one. The pipeline runs one way only: no "
+          "classifier is trained on Noor at all.")
+
+
+def arms(prs):
+    slide = page(prs, "Design", "Three arms, one variable each")
+    rows = [
+        ("Arm", "Mode", "Encoder", "What it tests"),
+        ("A", "2D", "ResNet-18", "Baseline"),
+        ("B", "2.5D, K=3", "ResNet-18", "H1 \u2014 inter-slice context"),
+        ("C", "2D", "ResNet-50", "H2 \u2014 the alternative memory spend"),
+    ]
+    widths = [Inches(1.1), Inches(2.0), Inches(2.2), Inches(6.33)]
+    table = slide.shapes.add_table(len(rows), 4, LEFT, Inches(2.15),
+                                   sum(widths, Emu(0)), Inches(2.1)).table
+    for index, width in enumerate(widths):
+        table.columns[index].width = width
+    for r, row in enumerate(rows):
+        table.rows[r].height = Inches(0.52)
+        for c, value in enumerate(row):
+            cell = table.cell(r, c)
+            cell.text = value
+            cell.vertical_anchor = MSO_ANCHOR.MIDDLE
+            cell.margin_left = cell.margin_right = Inches(0.16)
+            run = cell.text_frame.paragraphs[0].runs[0]
+            run.font.size = Pt(14)
+            run.font.name = BODY
+            run.font.bold = (r == 0)
+            run.font.color.rgb = WHITE if r == 0 else INK
+            cell.fill.solid()
+            cell.fill.fore_color.rgb = NAVY if r == 0 else (
+                CARD if r % 2 else PAPER)
+    text(slide,
+         "Everything else is held fixed: image size 256\u00d7256, effective "
+         "batch 8, Adam at 1e-3, ImageNet weights from one source, and no "
+         "augmentation of any kind \u2014 a policy, not an omission, since "
+         "augmenting one arm and not another would confound the comparison.",
+         LEFT, Inches(4.6), BODY_W, Inches(1.2), size=17, colour=INK,
+         line=1.3)
+    text(slide,
+         "The 2.5D arm receives seven contiguous B-scans as input channels "
+         "and is supervised on the centre slice alone.",
+         LEFT, Inches(5.95), BODY_W, Inches(0.6), size=15, colour=FOOT,
+         italic=True)
+    notes(slide,
+          "[~50 seconds]\n\n"
+          "Three arms, each differing from the baseline in exactly one "
+          "thing.\n\n"
+          "Arm A is the baseline: a single B-scan, ResNet-18 encoder.\n\n"
+          "Arm B changes one variable \u2014 it sees seven neighbouring slices "
+          "stacked as channels, but is still graded only on the middle one. "
+          "That tests whether context helps.\n\n"
+          "Arm C changes a different single variable \u2014 a deeper encoder on "
+          "the same single slice. That is the alternative way to spend the "
+          "same memory.\n\n"
+          "Everything else is identical, including no augmentation. A "
+          "horizontal flip would be defensible, but applying it to one arm "
+          "and not another would confound the whole comparison.")
+
+
+def fig_window(prs):
+    slide = figure_page(
+        prs, "Design \u00b7 figure", "The one variable H1 changes",
+        FIGURES / "fig-25d-input.png",
+        "Seven contiguous B-scans in; one annotated centre slice supervised.")
+    notes(slide,
+          "[~35 seconds \u2014 this is the slide to skip if you are running "
+          "long]\n\n"
+          "This is the only difference between Arm A and Arm B.\n\n"
+          "Top row, the 2D arm: one B-scan goes in, and that B-scan is "
+          "graded.\n\n"
+          "Bottom row, the 2.5D arm: seven contiguous B-scans are stacked as "
+          "input channels \u2014 three before, the annotated one, three after \u2014 "
+          "and the network is still supervised only on that centre slice.\n\n"
+          "So the model is given context it did not have before, while the "
+          "thing it is graded on stays exactly the same. At a volume "
+          "boundary the window is clamped, so no window ever crosses from "
+          "one patient's volume into another's.")
+
+
+def evaluation(prs):
+    slide = page(prs, "Method", "Three commitments made before any result")
+    x = LEFT
+    for index, (head, detail) in enumerate([
+        ("Nested LOPO", "An early version selected its checkpoint on the "
+                        "same patient it then reported. Nesting separates "
+                        "the jobs that patient was doing at once."),
+        ("Estimation, not testing", "With ten patients a superiority test "
+                                    "cannot be powered. An interval "
+                                    "containing zero is inconclusive \u2014 "
+                                    "never evidence of equivalence."),
+        ("A frozen design", "Hypotheses, endpoints, splitting rules and the "
+                            "statistical plan were fixed first. One "
+                            "amendment was made, with its evidence."),
+    ]):
+        tile(slide, x, Inches(2.2), THIRD, Inches(2.65), head, detail,
+             dark=(index == 1))
+        x += THIRD + Inches(0.25)
+    text(slide,
+         "The earlier, leaking results were discarded rather than reported \u2014 "
+         "which is why this thesis has something to say about method as well "
+         "as about architecture.",
+         LEFT, Inches(5.15), BODY_W, Inches(0.9), size=18, colour=NAVY,
+         font=HEAD, line=1.28)
+    notes(slide,
+          "[~60 seconds]\n\n"
+          "Three commitments, all made before results existed.\n\n"
+          "First, nested leave-one-patient-out. I will be candid: an early "
+          "version of this experiment selected its best epoch on the same "
+          "patient it then reported a score for. That inflates every number, "
+          "and unequally between arms. Nesting fixes it, and the earlier "
+          "results were discarded.\n\n"
+          "Second, with ten patients I cannot power a superiority test, so I "
+          "report intervals, not p-values. When an interval contains zero I "
+          "say the difference is inconclusive at this sample size \u2014 I never "
+          "claim the two are equivalent. Those are different statements and "
+          "only the first is supported.\n\n"
+          "Third, the design was frozen before any experiment ran, so the "
+          "hypotheses could not be adjusted to fit the answers.")
+
+
+def fig_nested(prs):
+    slide = figure_page(
+        prs, "Method \u00b7 figure", "Nested leave-one-patient-out",
+        FIGURES / "fig-nested-cv.png",
+        "Separating the three jobs the held-out patient had been doing at "
+        "once.")
+    notes(slide,
+          "[~50 seconds]\n\n"
+          "This is the leak I found and closed, and it is worth being "
+          "explicit about.\n\n"
+          "In the top row \u2014 the version I started with \u2014 one patient is "
+          "held out, and that same patient does three different jobs: "
+          "deciding when to stop training, choosing which epoch was best, "
+          "and then reporting the score. A patient used to CHOOSE cannot "
+          "also be used to MEASURE.\n\n"
+          "The bottom row is the fix. An inner loop takes a second patient "
+          "out of the training set to do the stopping and the selection. The "
+          "held-out patient now does one job only: it is measured.\n\n"
+          "Every result I report comes from the bottom row. The results from "
+          "the top row were discarded, not corrected \u2014 there is no honest "
+          "way to correct them after the fact.")
+
+
+def h1(prs):
+    slide = page(prs, "Result 1 of 4",
+                 "H1 \u2014 context did not pay for itself")
+    tile(slide, LEFT, Inches(2.15), HALF, Inches(1.95), "+0.013 Dice",
+         "mean paired difference, 95% CI \u22120.033 to +0.066 \u2014 the interval "
+         "contains zero, so the difference is inconclusive at this sample "
+         "size", number=True)
+    tile(slide, LEFT + HALF + Inches(0.25), Inches(2.15), HALF, Inches(1.95),
+         "Five patients each way",
+         "and one patient carries most of the mean. Arm means: 2D 0.593, "
+         "2.5D 0.580, ResNet-50 0.607.")
+    text(slide,
+         "Inconclusive is not equivalence. With ten patients a null result "
+         "and an underpowered one cannot be told apart, and the thesis says "
+         "so rather than claiming the arms perform alike.",
+         LEFT, Inches(4.4), BODY_W, Inches(0.9), size=18, colour=NAVY,
+         font=HEAD, line=1.28)
+    text(slide,
+         "The deeper encoder tells the same story: +0.014, interval \u22120.015 "
+         "to +0.047.",
+         LEFT, Inches(5.5), BODY_W, Inches(0.5), size=16, colour=INK)
+    notes(slide,
+          "[~50 seconds]\n\n"
+          "This is the headline result, and it is a negative one.\n\n"
+          "Giving the network seven slices instead of one moved the mean by "
+          "thirteen thousandths of a Dice point, with an interval from minus "
+          "0.033 to plus 0.066. The interval contains zero.\n\n"
+          "The patients split five to five, and one patient carries most of "
+          "the mean \u2014 I will show you that on the next slide.\n\n"
+          "The deeper encoder is the same story: plus 0.014, interval "
+          "crosses zero.\n\n"
+          "I want to be careful about the word here. This is INCONCLUSIVE, "
+          "not equivalent. With ten patients I cannot distinguish a null "
+          "result from an underpowered one, and claiming otherwise would be "
+          "claiming more than the data supports.")
+
+
+def fig_paired(prs):
+    slide = figure_page(
+        prs, "Result 1 \u00b7 figure",
+        "Five patients each way, and every interval contains zero",
+        FIGURES / "fig-paired-h1.png",
+        "One patient carries the mean \u2014 which is why the verdict is "
+        "inconclusive, not equivalent.")
+    notes(slide,
+          "[~55 seconds]\n\n"
+          "Each row is one patient, and the bar is that patient's difference "
+          "between the two arms. Left of the line, 2.5D did better; right of "
+          "the line, 2D did.\n\n"
+          "Five fall each way. That alone tells you there is no consistent "
+          "effect.\n\n"
+          "Now look at the bottom row of the top panel: Patient 09, at plus "
+          "0.210. That one patient is three times the next largest "
+          "difference, and dropping it turns a mean of plus 0.0125 into "
+          "MINUS 0.0095 \u2014 it reverses the sign.\n\n"
+          "I kept that patient in, and the thesis explains why: nothing is "
+          "wrong with the data. It simply holds the least fluid in the "
+          "cohort, so a small absolute error is a large relative one, and "
+          "all three arms score lowest on it.\n\n"
+          "The lower panel is the three paired comparisons. All three "
+          "intervals cross zero.")
+
+
+def frontier_numbers(prs):
+    slide = page(prs, "Result 2 of 4", "H2 and H3 \u2014 what accuracy costs")
+    x = LEFT
+    for index, (value, caption) in enumerate([
+        ("997.7 MB", "ResNet-18 in 2D \u2014 the baseline peak resident memory"),
+        ("+6.3 MB", "what seven slices cost: only the stem convolution "
+                    "widens, and every activation after it is identical"),
+        ("+73% / +122%", "what the deeper encoder costs in memory and in "
+                         "time per epoch \u2014 for +0.014 Dice"),
+    ]):
+        tile(slide, x, Inches(2.15), THIRD, Inches(2.15), value, caption,
+             number=True, dark=(index == 2))
+        x += THIRD + Inches(0.25)
+    text(slide,
+         "Where accuracy differences cannot be resolved at this sample size "
+         "and resource differences can, the resource differences should "
+         "decide.",
+         LEFT, Inches(4.6), BODY_W, Inches(0.9), size=19, colour=NAVY,
+         bold=True, font=HEAD, line=1.26)
+    text(slide,
+         "Arm A dominates Arm B outright \u2014 more accurate at less memory. A "
+         "and C both remain on the frontier, so choosing between them is a "
+         "memory-budget decision rather than an accuracy one. That is the "
+         "rule the application implements when it selects a configuration.",
+         LEFT, Inches(5.6), BODY_W, Inches(1.1), size=16, colour=INK,
+         line=1.28)
+    notes(slide,
+          "[~55 seconds]\n\n"
+          "If accuracy cannot separate the arms, something else has to \u2014 "
+          "and the resource costs separate them cleanly.\n\n"
+          "Seven slices instead of one costs six megabytes. That surprised "
+          "me, and the reason is simple: only the first convolution widens "
+          "from one channel to seven, and everything after it is "
+          "identical.\n\n"
+          "The deeper encoder is the expensive one: seventy-three per cent "
+          "more peak memory and more than twice the time per epoch \u2014 for an "
+          "accuracy difference whose interval contains zero.\n\n"
+          "This is the principle the thesis argues for, and it is what the "
+          "application implements when it picks a configuration for the "
+          "machine it finds itself on.")
+
+
+def fig_frontier(prs):
+    slide = figure_page(
+        prs, "Result 2 \u00b7 figure", "The accuracy\u2013resource frontier",
+        FIGURES / "fig-frontier.png",
+        "Arm A dominates Arm B outright; A and C both stay on the frontier.")
+    notes(slide,
+          "[~50 seconds]\n\n"
+          "Accuracy up the vertical axis, peak memory along the horizontal. "
+          "Up and to the left is better.\n\n"
+          "Arm B \u2014 the 2.5D arm \u2014 is dominated outright: Arm A is more "
+          "accurate AND uses less memory, so on this evidence there is no "
+          "budget at which B is the right choice.\n\n"
+          "Arm A and Arm C both stay on the frontier. C is slightly more "
+          "accurate, but the difference is inside the interval, and it costs "
+          "seventy-three per cent more memory and more than twice the time "
+          "per epoch to get it.\n\n"
+          "So the choice between A and C is not an accuracy decision. It is "
+          "a budget decision \u2014 and that is exactly what the application "
+          "implements: it reads the machine, and prefers the smaller encoder "
+          "where both fit, for this reason.")
+
+
+def leakage_numbers(prs):
+    slide = page(prs, "Result 3 of 4",
+                 "H4 \u2014 the only difference that resolved")
+    tile(slide, LEFT, Inches(2.15), HALF, Inches(2.05), "+0.110 Dice",
+         "inflation from slice-level splitting, 95% CI +0.039 to +0.188 \u2014 "
+         "the one interval in this entire study that excludes zero",
+         number=True, dark=True)
+    tile(slide, LEFT + HALF + Inches(0.25), Inches(2.15), HALF, Inches(2.05),
+         "Same weights, different scoring",
+         "The identical ten sets of weights, scored twice. Clean 0.653 "
+         "against leaky 0.763. Nine of ten patients inflated. A lower "
+         "bound \u2014 selection still ran on a separate patient.")
+    text(slide,
+         "The architectures differ by about 0.013. The evaluation protocol "
+         "moves the number by 0.110 \u2014 roughly eight times more.",
+         LEFT, Inches(4.5), BODY_W, Inches(0.9), size=19, colour=NAVY,
+         bold=True, font=HEAD, line=1.26)
+    text(slide,
+         "Slice-level splitting lets B-scans from one eye appear in training "
+         "and in test at once. It is common in the published literature, and "
+         "nothing about the models changes \u2014 only the way they are scored.",
+         LEFT, Inches(5.5), BODY_W, Inches(1.1), size=16, colour=INK,
+         line=1.28)
+    notes(slide,
+          "[~65 seconds]\n\n"
+          "This is the result I would most like the committee to take "
+          "away.\n\n"
+          "I took the same ten sets of weights \u2014 the identical trained "
+          "models \u2014 and scored them twice. Once splitting by patient, which "
+          "is correct. Once splitting by slice, which is common in the "
+          "literature and lets slices from the same eye appear in training "
+          "and test.\n\n"
+          "Nothing about the models changed. Only the scoring. Dice went "
+          "from 0.653 to 0.763 \u2014 an inflation of 0.110, with an interval "
+          "from 0.039 to 0.188. This is the only interval in the entire "
+          "study that excludes zero.\n\n"
+          "Put the two facts side by side: the architectures differ by about "
+          "0.013, and the evaluation protocol moves the number by 0.110 \u2014 "
+          "roughly eight times more than which architecture you chose.\n\n"
+          "And this is a lower bound, because selection here still ran on a "
+          "separate patient.")
+
+
+def fig_leakage(prs):
+    slide = figure_page(
+        prs, "Result 3 \u00b7 figure", "The same weights, scored two ways",
+        FIGURES / "fig-leakage.png",
+        "+0.110 Dice from the splitting protocol alone \u2014 the one interval "
+        "that excludes zero.")
+    notes(slide,
+          "[~60 seconds]\n\n"
+          "This is the slide I would most like you to remember.\n\n"
+          "Left column: each patient's Dice under patient-level splitting \u2014 "
+          "the rule fixed in advance. Right column: the SAME ten sets of "
+          "weights, scored where slices from the same eye are allowed in "
+          "both training and test.\n\n"
+          "Follow the lines. Nine of the ten go up. The mean moves from "
+          "0.6533 to 0.7632.\n\n"
+          "Nothing about the models changed between those two columns. Not "
+          "one weight. Only the way they were scored.\n\n"
+          "The caption carries the number that matters: that inflation is "
+          "4.1 times the largest mean difference between any two "
+          "architectures in this study.\n\n"
+          "One patient runs the other way \u2014 the dashed line. Leakage "
+          "inflates the mean; it does not inflate every patient. That is "
+          "worth saying honestly.")
+
+
+def threshold_numbers(prs):
+    slide = page(prs, "Result 4 of 4",
+                 "H5 \u2014 a calibrated rule the system refuses to use")
+    x = LEFT
+    for index, (value, caption) in enumerate([
+        ("1,908 px\u00b2", "the Youden cut, frozen with its provenance and "
+                           "read exactly once on the held-out half"),
+        ("0.44", "sensitivity \u2014 it missed fourteen of twenty-five affected "
+                 "eyes"),
+        ("0.96", "specificity \u2014 perfect on controls, and blind to the mild "
+                 "cases"),
+    ]):
+        tile(slide, x, Inches(2.15), THIRD, Inches(2.05), value, caption,
+             number=True, dark=(index == 1))
+        x += THIRD + Inches(0.25)
+    text(slide,
+         "The application loads that rule, verifies it, and declines to "
+         "apply it \u2014 printing the reason on the report.",
+         LEFT, Inches(4.45), BODY_W, Inches(0.6), size=19, colour=NAVY,
+         bold=True, font=HEAD)
+    text(slide,
+         "Three conditions must hold before the placeholder wording is "
+         "dropped: the rule must belong to the checkpoint answering the "
+         "request, it must measure the quantity the application computes, "
+         "and it must be good enough to act on. This one fails the third.",
+         LEFT, Inches(5.15), BODY_W, Inches(1.1), size=16, colour=INK,
+         line=1.28)
+    text(slide,
+         "\u201cNo rule exists\u201d and \u201ca rule exists and this system will not act "
+         "on it\u201d are different statements. Only the second is true here.",
+         LEFT, Inches(6.25), BODY_W, Inches(0.6), size=15, colour=FOOT,
+         italic=True, line=1.24)
+    notes(slide,
+          "[~65 seconds]\n\n"
+          "The last hypothesis asks whether a threshold on the segmentation "
+          "output can support a finding about a whole eye.\n\n"
+          "I calibrated a cut on one half of the Noor cohort using Youden's "
+          "J, froze it with its provenance, and read the other half exactly "
+          "once. Specificity 0.96 \u2014 almost no false alarms. Sensitivity "
+          "0.44 \u2014 it missed fourteen of twenty-five affected eyes.\n\n"
+          "Here is the part I think matters. The application CAN read that "
+          "rule. It checks three things \u2014 was it calibrated on this "
+          "checkpoint, does it measure the quantity we compute, and is it "
+          "good enough \u2014 and it fails the third. So the system declines to "
+          "use it, and prints why on the report.\n\n"
+          "A system that published screening language from a rule its own "
+          "evaluation found unfit would be claiming more than the study "
+          "behind it supports. The refusal is the designed behaviour, not an "
+          "unfinished state.")
+
+
+def fig_calibration(prs):
+    slide = figure_page(
+        prs, "Result 4 \u00b7 figure",
+        "The Youden cut sits at the top of the control range",
+        FIGURES / "fig-h5-calibration.png",
+        "Perfect specificity, bought by leaving no margin at all.")
+    notes(slide,
+          "[~50 seconds]\n\n"
+          "Sensitivity and specificity across every candidate threshold on "
+          "the calibration half. The solid line is sensitivity, the dashed "
+          "line specificity.\n\n"
+          "The red line is where Youden's J put the cut: 1,908 pixels "
+          "squared. Notice where that falls \u2014 just above the highest "
+          "control in the calibration set. Maximising J bought perfect "
+          "specificity by placing the cut above every control.\n\n"
+          "And here is the consequence. The gold marker is the held-out "
+          "cases' median: 1,858 \u2014 fifty pixels BELOW the cut. The next "
+          "cohort's cases were simply milder, and the rule had left itself "
+          "no margin at all.\n\n"
+          "J was 0.68 here and 0.40 on the held-out half. The thesis is "
+          "careful to say it cannot separate threshold placement from a "
+          "genuine shift in case severity \u2014 Noor carries no masks, so there "
+          "is no way to check the segmentation on it.")
+
+
+def application(prs):
+    slide = page(prs, "The instrument",
+                 "The application is the instrument, not the contribution")
+    x = LEFT
+    for head, detail in [
+        ("Governance in the route",
+         "Training and promotion carry a server-side role check, so hiding a "
+         "button is not what protects them."),
+        ("Exposure is stated",
+         "Every report says whether the volume shown was in the model's "
+         "training set, its validation set, or unseen."),
+        ("Wording follows calibration",
+         "On every configuration in this thesis it reports a measurement, "
+         "and names the condition only to say it is not being inferred."),
+    ]:
+        tile(slide, x, Inches(2.2), THIRD, Inches(2.6), head, detail)
+        x += THIRD + Inches(0.25)
+    text(slide,
+         "Its value to the study is that the governance is enforced rather "
+         "than described \u2014 which is what makes the measurements "
+         "reproducible.",
+         LEFT, Inches(5.1), BODY_W, Inches(0.9), size=18, colour=NAVY,
+         font=HEAD, line=1.28)
+    notes(slide,
+          "[~45 seconds]\n\n"
+          "A word about the software, because it is easy to mistake it for "
+          "the contribution. It is not. It is the instrument that produced "
+          "the measurements, and its value is that the governance is "
+          "ENFORCED rather than described.\n\n"
+          "The training and promotion endpoints check the user's role on the "
+          "server \u2014 hiding a button is presentation, not protection.\n\n"
+          "Every report states the model's exposure to what it is showing, "
+          "because a segmentation shown on a volume the model memorised "
+          "looks far better than the model is, and no reader can tell by "
+          "eye.\n\n"
+          "And the finding is worded by what is calibrated. I will show you "
+          "all three on the next slide.")
+
+
+def fig_app(prs):
+    slide = figure_page(
+        prs, "The instrument \u00b7 figure",
+        "What the application prints, and what it refuses to",
+        result_panel(),
+        "Exposure stated, measurements in the units counted, and the finding "
+        "worded by what is calibrated.")
+    notes(slide,
+          "[~50 seconds]\n\n"
+          "This is a real run, not a mock-up.\n\n"
+          "The green bar at the top is the exposure line: NOT SEEN BY THIS "
+          "MODEL. This volume was in neither the training nor the validation "
+          "split of the checkpoint answering the request, and that is read "
+          "from the checkpoint's own record rather than asserted.\n\n"
+          "The amber box is the finding \u2014 read the wording carefully: "
+          "segmented IRF within the placeholder borderline band, measurement "
+          "only, NO DME finding inferred. Beneath it, in plain words, that "
+          "the threshold is a placeholder and not a clinical result.\n\n"
+          "Then the measurements in the units they were counted in: 8,156 "
+          "pixels cubed, one slice, peak area per slice. And the B-scan "
+          "beside its overlay, so a clinician can see what was segmented "
+          "rather than take the number on trust.\n\n"
+          "I can demonstrate this live if the committee would like.")
+
+
+def limits(prs):
+    slide = page(prs, "Limitations", "What this study cannot claim")
+    pairs = [
+        ("Ten patients", "No accuracy difference between architectures "
+                         "could be resolved, and no superiority test at "
+                         "this size would be informative."),
+        ("One host", "The crossover memory budget is a property of this "
+                     "machine and these three configurations \u2014 a policy "
+                     "prototype, not a general rule."),
+        ("One device family", "Both cohorts are Heidelberg Spectralis, so "
+                              "nothing here supports a cross-vendor claim."),
+        ("Pixel units", "Physical voxel spacing could not be recovered for "
+                        "the validation cohort, so the H5 result is "
+                        "exploratory."),
+    ]
+    for index, (head, detail) in enumerate(pairs):
+        x = LEFT if index % 2 == 0 else LEFT + HALF + Inches(0.25)
+        y = Inches(2.08) if index < 2 else Inches(3.92)
+        tile(slide, x, y, HALF, Inches(1.72), head, detail)
+    text(slide,
+         "Each of these was declared in the frozen design before the results "
+         "existed \u2014 they are stated limitations, not excuses found "
+         "afterwards.",
+         LEFT, Inches(5.86), BODY_W, Inches(0.9), size=17, colour=NAVY,
+         font=HEAD, line=1.26)
+    notes(slide,
+          "[~45 seconds]\n\n"
+          "I want to state the limits myself rather than wait to be asked.\n\n"
+          "Ten patients. That is the binding constraint on every accuracy "
+          "comparison in the thesis, and it is why I report intervals rather "
+          "than claims.\n\n"
+          "One machine. The memory crossover is a property of this laptop "
+          "and these three configurations.\n\n"
+          "One device family, so no cross-vendor claim.\n\n"
+          "And pixel units rather than millimetres, because the validation "
+          "cohort's files do not carry physical spacing \u2014 which is why H5 "
+          "is labelled exploratory.\n\n"
+          "All four were written into the frozen design before any result "
+          "existed.")
+
+
+def conclusion(prs):
+    slide = page(prs, "Conclusion", "What this study establishes", dark=True)
+    items = [
+        ("Context did not pay for itself here",
+         "+0.013 Dice, interval crossing zero \u2014 and the cheapest arm sits "
+         "on the frontier."),
+        ("Evaluation moved the number more than architecture did",
+         "+0.110 from slice-level splitting: the one interval that excluded "
+         "zero, and the result that travels furthest beyond this dataset."),
+        ("A calibrated rule is not automatically a usable one",
+         "0.44 sensitivity, so the system loads it, verifies it, declines "
+         "it \u2014 and says why on the report."),
+        ("Resource limits are a result worth reporting",
+         "Including the configuration that would not run at all."),
+    ]
+    y = Inches(2.15)
+    for index, (head, detail) in enumerate(items, 1):
+        disc = slide.shapes.add_shape(MSO_SHAPE.OVAL, LEFT, y, Inches(0.4),
+                                      Inches(0.4))
+        disc.fill.solid()
+        disc.fill.fore_color.rgb = GOLD_LIGHT
+        disc.line.fill.background()
+        disc.shadow.inherit = False
+        frame = disc.text_frame
+        frame.margin_left = frame.margin_right = 0
+        frame.margin_top = frame.margin_bottom = 0
+        para = frame.paragraphs[0]
+        para.alignment = PP_ALIGN.CENTER
+        run = para.add_run()
+        run.text = str(index)
+        run.font.size = Pt(13)
+        run.font.bold = True
+        run.font.name = HEAD
+        run.font.color.rgb = NAVY
+        text(slide, head, LEFT + Inches(0.62), y - Inches(0.03),
+             Inches(11.2), Inches(0.36), size=18, colour=WHITE, bold=True,
+             font=HEAD)
+        text(slide, detail, LEFT + Inches(0.62), y + Inches(0.36),
+             Inches(11.2), Inches(0.5), size=14,
+             colour=RGBColor(0xC3, 0xCB, 0xDB), line=1.18)
+        y += Inches(1.02)
+    text(slide, "Thank you \u2014 I welcome your questions.", LEFT,
+         Inches(6.3), BODY_W, Inches(0.5), size=22, colour=GOLD_LIGHT,
+         bold=True, font=HEAD)
+    notes(slide,
+          "[~50 seconds, then questions]\n\n"
+          "To close, four things this study establishes.\n\n"
+          "One: on this task, at this size, inter-slice context did not pay "
+          "for itself \u2014 and the cheapest arm sits on the frontier.\n\n"
+          "Two, and this is the one I would defend hardest: how you evaluate "
+          "moved the reported number roughly eight times more than which "
+          "architecture you picked. That is a methodological result and it "
+          "applies well beyond this dataset.\n\n"
+          "Three: a calibrated threshold is not automatically a deployable "
+          "one. Mine reached 0.44 sensitivity, and the system refuses to act "
+          "on it and says why.\n\n"
+          "Four: the resource limit is itself a finding, including the "
+          "configuration that would not run.\n\n"
+          "Thank you. I am happy to take questions.\n\n"
+          "LIKELY QUESTIONS \u2014 Why only ten patients? It is the only public "
+          "source of pixel masks for this condition. \u2014 Why not use Noor to "
+          "train? It has no masks; it cannot train segmentation. \u2014 Is a "
+          "negative result useful? Yes: it is a measured cost, and the "
+          "frontier is built from it. \u2014 Would a GPU change the conclusion? "
+          "It would change feasibility, not the comparison. \u2014 Why Youden's "
+          "J? It is the right default with no declared clinical asymmetry; "
+          "Chapter V recommends a sensitivity-weighted rule instead.")
+
+
+SLIDES = [
+    title_slide, agenda, problem, gap_in_automation, question, constraint,
+    cohorts, fig_lineage, arms, fig_window, evaluation, fig_nested,
+    h1, fig_paired, frontier_numbers, fig_frontier,
+    leakage_numbers, fig_leakage, threshold_numbers, fig_calibration,
+    application, fig_app, limits, conclusion,
+]
+
+
+def main() -> int:
+    prs = Presentation()
+    prs.slide_width, prs.slide_height = W, H
+    _page[0] = 0
+    for build in SLIDES:
+        build(prs)
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    prs.save(str(OUT))
+    print(f"Wrote {OUT}")
+    print(f"  {len(SLIDES)} slides, {OUT.stat().st_size:,} bytes")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

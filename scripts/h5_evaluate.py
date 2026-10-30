@@ -18,10 +18,21 @@ the output, so a second look cannot be silent.
 WHAT IS REPORTED
 ----------------
 Sensitivity, specificity, precision, accuracy and Youden's J on the held-out
-half, each with a 95% percentile bootstrap interval over volumes, because a
-proportion from 25 cases and 25 controls carries real uncertainty and a point
-estimate alone would overstate what this cohort can establish. The confusion
-matrix is given in full.
+half, each with a 95% interval, because a proportion from 25 cases and 25
+controls carries real uncertainty and a point estimate alone would overstate
+what this cohort can establish. The confusion matrix is given in full.
+
+Two interval methods are used, and which one applies to which quantity is
+not arbitrary. The four proportions get exact Clopper-Pearson intervals.
+Youden's J is not a single binomial proportion -- it combines two of them,
+estimated on different volumes -- so it keeps a stratified percentile
+bootstrap that resamples cases and controls within their own class.
+
+An earlier version of this script used the bootstrap for all five. At this
+sample size that is anti-conservative: a resampled proportion can only land
+on a multiple of 1/25, and the percentile rule then reports an interval
+narrower than the data support. It gave [0.88, 1.00] for a specificity whose
+exact interval is [0.796, 0.999]. The point estimates were unaffected.
 
 HOW THE RESULT MUST BE READ
 ---------------------------
@@ -79,6 +90,36 @@ def metrics_from(calls: list[int], truth: list[int]) -> dict:
         "precision": precision,
         "accuracy": (tp + tn) / len(calls) if calls else float("nan"),
         "youden_j": sensitivity + specificity - 1,
+    }
+
+
+def clopper_pearson(successes: int, trials: int, alpha: float = 0.05) -> dict:
+    """The exact binomial interval for a proportion.
+
+    Exact rather than bootstrapped because the bootstrap cannot represent
+    uncertainty finer than 1/n, and with n = 25 that is coarse enough to
+    report an interval narrower than the evidence warrants.
+    """
+    from scipy.stats import beta
+    lower = (0.0 if successes == 0
+             else float(beta.ppf(alpha / 2, successes, trials - successes + 1)))
+    upper = (1.0 if successes == trials
+             else float(beta.ppf(1 - alpha / 2, successes + 1,
+                                 trials - successes)))
+    return {"ci_lower": round(lower, 4), "ci_upper": round(upper, 4),
+            "method": "Clopper-Pearson exact binomial",
+            "successes": successes, "trials": trials}
+
+
+def proportion_intervals(confusion: dict) -> dict:
+    """Each reported proportion, with the counts it is a proportion of."""
+    tp, fp = confusion["tp"], confusion["fp"]
+    tn, fn = confusion["tn"], confusion["fn"]
+    return {
+        "sensitivity": clopper_pearson(tp, tp + fn),
+        "specificity": clopper_pearson(tn, tn + fp),
+        "precision": clopper_pearson(tp, tp + fp),
+        "accuracy": clopper_pearson(tp + tn, tp + tn + fp + fn),
     }
 
 
@@ -170,9 +211,10 @@ def main() -> int:
     calls = [1 if float(r["peak_slice_area_px"]) > cut else 0 for r in held_out]
 
     result = metrics_from(calls, truth)
-    intervals = {k: bootstrap(calls, truth, k)
-                 for k in ("sensitivity", "specificity", "precision",
-                            "accuracy", "youden_j")}
+    # Exact intervals for the proportions; the bootstrap only for J,
+    # which is not a proportion.
+    intervals = proportion_intervals(confusion)
+    intervals["youden_j"] = bootstrap(calls, truth, "youden_j")
 
     print("=" * 76)
     print("  H5 HELD-OUT EVALUATION -- read once")
@@ -230,6 +272,11 @@ def main() -> int:
                      ("sensitivity", "specificity", "precision", "accuracy",
                       "youden_j")},
         "confidence_intervals": intervals,
+        "interval_method": {
+            "proportions": "Clopper-Pearson exact binomial, 95%",
+            "youden_j": "stratified percentile bootstrap over volumes, cases and controls resampled within class",
+            "changed": "Proportions moved from the stratified bootstrap to exact binomial intervals; the bootstrap is anti-conservative when the statistic can only take values on a 1/25 lattice. Point estimates unchanged.",
+        },
         "bootstrap": {"resamples": RESAMPLES, "seed": BOOTSTRAP_SEED,
                        "unit": "volume, resampled within class so every "
                                 "resample retains both classes"},

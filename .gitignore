@@ -62,3 +62,15 @@ results/predictions/
 # figures/.rendered holds what headless Edge made of them for the .docx, and
 # docs/make_thesis_docx.py regenerates any whose SVG has changed.
 figures/.rendered/
+
+# Application screenshots. These are thesis Figures 3-4 to 3-8 and they show
+# a real B-scan from the Noor Eye Hospital cohort -- the viewer renders it at
+# 496x512, which is Noor's geometry, not the synthetic sample_data/ volumes
+# and not Duke's 496x768. Showing a de-identified scan as a thesis figure is
+# ordinary academic use; committing it is redistribution, and the journal
+# cover letter undertakes to publish this repository. Regenerate them against
+# sample_data/ if they are ever needed in-tree.
+figures/screens/
+
+# Word lock files, written while a .docx is open.
+~$*

@@ -58,9 +58,15 @@ FROZEN_RULES = [
              "inverse square root of frequency, normalised to mean 1.0 and "
              "clamped, plus a macro soft Dice term excluding background. "
              "Weights are measured on each fold's training subset alone."),
-    ("Augmentation", "None. Speckle is multiplicative and orientation carries "
-                     "anatomical meaning, so the usual transforms are not "
-                     "label-preserving on this modality."),
+    # The design's own reason was the physics. That reason was narrowed on
+    # review -- multiplicative speckle rules out one transform, not every
+    # transform -- so the rule is recorded with the reason the design gave
+    # and a pointer to the governing one.
+    ("Augmentation", "None. The design gave the physics as its reason: speckle "
+                     "is multiplicative and orientation carries anatomical "
+                     "meaning. §3-5 states the governing reason, that any "
+                     "transform would have to be applied identically to all "
+                     "three arms to leave the comparison intact."),
     ("Primary endpoint", "Per-patient intraretinal fluid Dice, background "
                          "excluded, aggregated as pooled volumetric Dice: one "
                          "ratio over the union of a patient's annotated "
@@ -87,9 +93,9 @@ def appendix_a() -> list[str]:
     spec = protocol.as_dict()
     out = ["# Appendix A — The frozen design",
            "",
-           f"The design was frozen on 8 October 2026 and fixed on 12 "
-           f"October 2026, at revision {spec['protocol_revision']} as amended "
-           f"on {spec['protocol_revision_date']}. The complete document runs "
+           f"The design was frozen before any experiment ran and fixed "
+           f"at revision {spec['protocol_revision']} as subsequently "
+           f"amended. The complete document runs "
            f"to some twelve thousand words and is retained electronically as "
            f"the frozen design document, together with the module the experiments "
            f"import, from which the constants below are taken rather than "
@@ -142,16 +148,16 @@ def appendix_b(log_path: Path) -> list[str]:
     out = ["# Appendix B — Amendment log",
            "",
            "The design was frozen before any experiment ran, so every "
-           "subsequent change is recorded with its date, the authority it was "
+           "subsequent change is recorded with the authority it was "
            "made under and the evidence it rests on. The complete log is "
            "retained electronically with the study's other records. One "
            "amendment was made.",
            "",
-           "## B-1. Amendment 1 — 13 October 2026",
+           "## B-1. Amendment 1",
            "",
-           "Design revision 36 → 37. Made on the review of "
-           "13 October 2026, in response to a convergence problem reported the "
-           "previous day: a diagnostic showed macro Dice still moving by up to "
+           "Design revision 36 → 37. Made on review, in response to a "
+           "convergence problem reported the previous day: a diagnostic "
+           "showed macro Dice still moving by up to "
            "0.49 between the last two recorded epochs, which meant the epoch "
            "cap, not the data, was deciding where training stopped.",
            "",
@@ -211,8 +217,8 @@ def appendix_b(log_path: Path) -> list[str]:
            "",
            "A factual correction changes a statement about a measurement "
            "rather than changing the design, so unlike an amendment it needs no "
-           "approval. It is dated all the same, and preserves the superseded "
-           "wording. The "
+           "approval. It is recorded all the same, and preserves the "
+           "superseded wording. Table B-2 names each one. The "
            "headings below are read from the amendment log rather than "
            "transcribed, so this appendix cannot report a different number of "
            "them from the log it condenses.",
@@ -230,11 +236,13 @@ def appendix_b(log_path: Path) -> list[str]:
 
     out += [f"**Table B-2. The {WORDS.get(len(corrections), len(corrections))} "
             f"factual corrections.**", "",
-            "| # | Date | What was corrected |", "| --- | --- | --- |"]
+            "| # | What was corrected |", "| --- | --- |"]
     for line in corrections:
         number, _, rest = line.partition(" — ")
-        date, _, what = rest.partition(" — ")
-        out.append(f"| {number.replace('Correction ', '')} | {date} | "
+        # The log records a date before the description; the thesis
+        # prints the description alone.
+        _date, _, what = rest.partition(" — ")
+        out.append(f"| {number.replace('Correction ', '')} | "
                    f"{what or rest} |")
     out += ["",
             "The one the thesis discusses at length is the first: the "
@@ -249,6 +257,26 @@ def appendix_b(log_path: Path) -> list[str]:
         out += ["*(Note: the amendment log now records more than one "
                 "amendment. Regenerate this appendix.)*", ""]
     return out
+
+
+MONTHS = ("January|February|March|April|May|June|July|August|September|"
+          "October|November|December")
+DATE = re.compile(r"\s+on \d{1,2} (?:" + MONTHS + r") \d{4}")
+# A ledger note may also close with "Verified <date>." as a sentence of its
+# own. Printing the action in full exposed three of those, so the sentence
+# goes with the date rather than leaving a bare "Verified."
+VERIFIED_ON = re.compile(r"\s*Verified\s+\d{1,2} (?:" + MONTHS + r") \d{4}\.")
+
+
+def undated(text: str) -> str:
+    """Drop a calendar date from a line the ledger recorded with one.
+
+    The thesis does not print specific dates, and an appendix that did
+    would contradict the chapters. The ledger itself keeps them: this
+    changes what is printed, not what was recorded, and the ledger is the
+    record a reader would be sent to.
+    """
+    return DATE.sub("", VERIFIED_ON.sub("", text))
 
 
 def appendix_c(ledger_path: Path) -> list[str]:
@@ -284,9 +312,18 @@ def appendix_c(ledger_path: Path) -> list[str]:
         if bib or claim:
             out.append(f"| {key} | {bib or '—'} | {claim or '—'} |")
     out += ["",
-            "A verdict of *pending* means the entry is bibliographically "
-            "verified but its content claim cannot yet be checked, because a "
-            "claim is only verifiable against the sentence that makes it.",
+            "A content claim is verifiable only against the sentence "
+            "that makes it, so while the chapters were unwritten thirty "
+            "entries stood bibliographically verified with their claim "
+            "undecided. They were closed on a second pass once the "
+            "chapters existed: each citing sentence was located in the "
+            "finished text and read against what the entry records its "
+            "source as supporting. The second pass did not read the "
+            "sources again. It established that the thesis asserts what "
+            "the entry records and no more, and it found two defects of "
+            "its own \u2014 a reference named in 3-4-1 without a "
+            "citation, and one recorded as used in 2-5 while only 2-1-1 "
+            "cited it \u2014 both of which were repaired in the text.",
             "",
             "## C-2. Entries requiring correction, withdrawal or action",
             "",
@@ -299,8 +336,10 @@ def appendix_c(ledger_path: Path) -> list[str]:
                                                            "unsupported")]
     for entry in sorted(flagged, key=lambda e: e["key"]):
         action = re.sub(r"\s+", " ", entry.get("action", "") or "—")
-        if len(action) > 150:
-            action = action[:147].rstrip() + "…"
+        action = undated(action)
+        # Printed in full. Truncating cut four of the nine mid-word, which
+        # reads as an unfinished appendix, and the longest of them is no
+        # longer than cells the literature tables already carry.
         out.append(f"| {entry['key']} | {entry['bib']} | {entry['claim']} "
                    f"| {action} |")
     out += ["",

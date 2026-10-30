@@ -1,0 +1,97 @@
+# JMI submission checklist
+
+Built from the Journal of Medical Imaging author guidelines (policy sections),
+the SPIE Guidelines for Ethical Publishing, and the supervisor's notes of
+30 October 2026. Items marked **BLOCKER** must be resolved before the
+manuscript can be submitted at all.
+
+## Blockers
+
+| # | Item | What is required | State |
+| --- | --- | --- | --- |
+| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER.** A determination has been drafted for the Faculty's signature: `ethics_determination.md`, built as *Ethics determination - for signature.docx*. When signed, its operative sentence replaces the bracketed note in *Use of Human Participants*. |
+| 2 | Authorship agreed in writing | Authorship and order discussed and agreed, preferably in writing, before submission. | **Settled.** Supervisor's note 2: Daher first author, Almoussawi corresponding and senior author, on the documented contributions. Applied to the manuscript. Keep his written note as the record. |
+| 3 | Coauthor review | Every coauthor must have the opportunity to review the manuscript before submission. | **In progress.** Supervisor's note 3 requires his written approval of the final version before submission. The bundle below is what he asked for. |
+| 4 | AI disclosure confirmed by the authors | Which AI tool was used and how, in Materials and Methods. SPIE's ethics page additionally asks that the prompts be described. | **Drafted to his note 7** in Sec. 2.8: what the tool did, the four kinds of prompt, what it did *not* do, and the authors' verification of every reference, value, analysis and interpretation, with full responsibility accepted. Both authors must read it and confirm it describes what actually happened. |
+
+## Required statements — all now present
+
+| Item | Requirement | State |
+| --- | --- | --- |
+| Disclosures | A **Disclosures** header **before** the Acknowledgments. | Present and correctly placed. |
+| Funding | Sources of financial support, or a statement that there were none. | His wording, verbatim: "This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors." |
+| CRediT roles | Each contributor assigned one or more of the 14 roles; published with the article. | His note 4, applied exactly. Daher: software, formal analysis, investigation, data curation, validation, visualization, writing – original draft, methodology (shared). Almoussawi: conceptualization, supervision, project administration, validation, writing – review and editing, methodology (shared). No funding acquisition. |
+| Code and data availability | Expected practice. | Drafted. **Needs the repository URL**, and a decision on whether the repository becomes public. |
+| Corresponding author | One named, with an address for correspondence. | Almoussawi named. **Needs his institutional e-mail address.** |
+| ORCID | Encouraged, not required. | Register at orcid.org if either author lacks one. |
+| Prior publication | Any prior or concurrent appearance must be disclosed at submission. | Not a proceedings paper. The thesis deposit **is** disclosed, in the cover letter. Overlap with the thesis currently measures 8.5% of 8-word sequences, longest verbatim run 33 words — ordinary for a derived paper, and declared rather than discovered. |
+
+## Scientific positioning — his note 6
+
+He required that the +0.1098 never be attributed to slice-level leakage alone,
+because the compared evaluation sets also differ in aggregation breadth and
+equal slice weighting reverses the contrast, and that the qualification be
+central in the title, abstract, methods, results and discussion. Where it now
+sits:
+
+| Place | What it says |
+| --- | --- |
+| Title | "Evaluation independence and aggregation choices move reported segmentation accuracy further than the tested architectural differences" |
+| Abstract, Results | "That figure is not attributable to patient non-independence alone … an asymmetry worth +0.1369" |
+| Abstract, Conclusions | "The two are not separable in this design, which is itself the finding" |
+| Sec. 2.4 | A fourth stated property of the design: the sets differ in pooling breadth, 17 slices from eight patients against 11 from one, and the design cannot separate the two effects |
+| Sec. 3.2 | A closing paragraph: +0.1098 is the size of both changes together, not of either alone |
+| Sec. 3.3 | "What this experiment measures is the joint effect of evaluation independence and aggregation" |
+| Sec. 4.1 | The leakage reading refused outright, with the +0.1369 decomposition |
+| Sec. 4.3 | The limitation retitled "The two evaluation decisions are not separable here" |
+| Sec. 5 | "The +0.1098 is not a measurement of leakage: the pooling asymmetry between the two evaluation sets exceeds it" |
+
+## The bundle he asked for (note 3)
+
+| Item | File |
+| --- | --- |
+| Manuscript, Word | `docs/paper/JMI manuscript - draft 2.docx` — 20 pp., double-spaced, line-numbered |
+| Manuscript, source | `docs/paper/jmi_evaluation_design.md` |
+| Figures, original vector | `figures/fig-nested-cv.svg`, `fig-leakage.svg`, `fig-aggregation-journal.svg`, `fig-paired-h1.svg` |
+| Figures, raster | `figures/png/` — the same four at ~1800 px wide |
+| Tables | Tables 1–4, in the manuscript after the references |
+| Cover letter | `docs/paper/cover_letter.md` → *Cover letter - draft.docx* |
+| Ethics determination | `docs/paper/ethics_determination.md` → *Ethics determination - for signature.docx* |
+| Data and code availability | In the manuscript, after Disclosures |
+| Funding, disclosures, CRediT | In the manuscript, after the Conclusion |
+| Supplementary material | None yet. The design document, amendment log and per-fit result files are cited as available in the repository; if he wants them submitted rather than linked, they would be the supplement. |
+
+## Still unknown — the manuscript-preparation guidelines
+
+The pasted guidelines covered policy. The preparation requirements were not in
+them and are still needed:
+
+- Article types and the length limit for a regular research paper
+- **Figure format, resolution, column widths and colour policy.** The four
+  figures exist as SVG and as ~1800 px PNG; neither may be what the journal
+  asks for
+- Manuscript template (Word or LaTeX), section conventions, reference style
+- Whether captions are set in the manuscript or embedded
+
+## Worth doing before submission
+
+- **Expand the introduction's citations.** Eight references is thin for JMI,
+  which would expect 25–40. The verified 48-entry ledger behind the thesis can
+  supply them without adding a claim.
+- **Penelope.ai** — free automated formatting check for SPIE authors,
+  `https://www.penelope.ai/journals/spie/jmi`. It needs a `.docx`, which now
+  exists.
+- **The Farsiu e-mail.** One message to the corresponding author of the source
+  dataset asking whether the original acquisition carried an institutional
+  review board approval, and under what reference. If answered, the
+  human-participants statement can name the oversight body for the source data
+  as well as for the analysis, which is what JMI's wording asks for.
+- JMI's editor-in-chief encourages using a **private or on-premise** AI tool to
+  challenge the paper's claims before submission. Note the restriction, and
+  note that this is about challenging the work, not writing it.
+
+## Not applicable
+
+- Previously rejected paper: no. Resubmission after rejection elsewhere: no.
+- medRxiv route: available, but there is no preprint.
+- Photographs of identifiable faces: none.

@@ -68,24 +68,32 @@
   },
   "confidence_intervals": {
     "sensitivity": {
-      "ci_lower": 0.24,
-      "ci_upper": 0.64,
-      "resamples": 10000
+      "ci_lower": 0.244,
+      "ci_upper": 0.6507,
+      "method": "Clopper-Pearson exact binomial",
+      "successes": 11,
+      "trials": 25
     },
     "specificity": {
-      "ci_lower": 0.88,
-      "ci_upper": 1.0,
-      "resamples": 10000
+      "ci_lower": 0.7965,
+      "ci_upper": 0.999,
+      "method": "Clopper-Pearson exact binomial",
+      "successes": 24,
+      "trials": 25
     },
     "precision": {
-      "ci_lower": 0.75,
-      "ci_upper": 1.0,
-      "resamples": 10000
+      "ci_lower": 0.6152,
+      "ci_upper": 0.9979,
+      "method": "Clopper-Pearson exact binomial",
+      "successes": 11,
+      "trials": 12
     },
     "accuracy": {
-      "ci_lower": 0.6,
-      "ci_upper": 0.8,
-      "resamples": 10000
+      "ci_lower": 0.5539,
+      "ci_upper": 0.8214,
+      "method": "Clopper-Pearson exact binomial",
+      "successes": 35,
+      "trials": 50
     },
     "youden_j": {
       "ci_lower": 0.2,
@@ -512,5 +520,10 @@
     "Not segmentation validation: this cohort has no pixel masks, so no Dice or boundary error is computable on it.",
     "The finding is a thresholded measurement of segmented fluid, reported as fluid present and consistent with oedema, never as a diagnosis."
   ],
-  "forced_rerun": false
+  "forced_rerun": false,
+  "interval_method": {
+    "proportions": "Clopper-Pearson exact binomial, 95%",
+    "youden_j": "stratified percentile bootstrap over volumes (10,000 resamples, seed 20261017), cases and controls resampled within class",
+    "changed": "Proportions moved from the stratified bootstrap to exact binomial intervals. The bootstrap is anti-conservative when the statistic can only take values on a 1/25 lattice. Recomputed from the per-volume calls already recorded here, so the held-out half was not read again. Point estimates unchanged."
+  }
 }
