@@ -121,19 +121,6 @@ terms, amended as the Faculty sees fit:
 > *[Signature]*
 > *[Name, title, body]*
 
-### Optional additional clause
-
-If the Faculty prefers to issue one determination covering the whole
-master's thesis from which the manuscript derives, rather than the manuscript
-alone, the following may be added. The thesis uses a second published dataset
-for a separate analysis; the manuscript does not.
-
-> This determination extends to the master's thesis from which the manuscript
-> derives, which additionally analyses the publicly released Noor Eye Hospital
-> macular OCT dataset of R. Rasti, H. Rabbani, A. Mehridehnavi and F.
-> Hajizadeh (*IEEE Transactions on Medical Imaging* **37**(4), 1024–1034,
-> 2018), on the same basis and subject to the same limits.
-
 ## E. What the authors will do with it
 
 The operative sentence will be reproduced in the manuscript's *Use of Human
