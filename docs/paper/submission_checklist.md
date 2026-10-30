@@ -24,7 +24,7 @@ manuscript can be submitted at all.
 | Code and data availability | Expected practice. | Drafted. **Needs the repository URL**, and a decision on whether the repository becomes public. |
 | Corresponding author | One named, with an address for correspondence. | Almoussawi named. **Needs his institutional e-mail address.** |
 | ORCID | Encouraged, not required. | Register at orcid.org if either author lacks one. |
-| Prior publication | Any prior or concurrent appearance must be disclosed at submission. | Not a proceedings paper. The thesis deposit **is** disclosed, in the cover letter. Overlap with the thesis currently measures 8.5% of 8-word sequences, longest verbatim run 33 words — ordinary for a derived paper, and declared rather than discovered. |
+| Prior publication | Any prior or concurrent appearance must be disclosed at submission. | Not a proceedings paper. The thesis deposit **is** disclosed, in the cover letter. Overlap with the thesis currently measures 8.7% of 8-word sequences, longest verbatim run 33 words — ordinary for a derived paper, and declared rather than discovered. |
 
 ## Scientific positioning — his note 6
 
