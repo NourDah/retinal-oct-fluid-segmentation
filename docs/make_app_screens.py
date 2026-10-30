@@ -103,13 +103,23 @@ PAGES = [
 AUTORUN = """
 <script>
 window.addEventListener('load', function () {
-  var volume = document.getElementById('predict-volume');
-  var choices = Array.prototype.slice.call(volume.options)
-      .filter(function (o) { return o.value; });
-  if (!choices.length) { return; }
-  // Prefer a Duke subject, which is what the promoted model was fitted on.
-  var duke = choices.filter(function (o) { return /subject/i.test(o.text); });
-  volume.value = (duke.length ? duke[0] : choices[0]).value;
+  // A synthetic volume from sample_data/, never a cohort one. This figure
+  // is published in the thesis and the repository, and the slice viewer
+  // renders the B-scan itself: a Duke or Noor volume here would put real
+  // patient imaging into both. volume_003 is used because it carries fluid
+  // on nine of its sixteen slices, so the finding and measurement lines
+  // Fig. 3-7 is about have something to report. main.js prefers this field
+  // over the dropdown, so the dropdown is left alone.
+  var named = document.getElementById('predict-volume-name');
+  if (named) {
+    named.value = 'volume_003';
+  } else {
+    var volume = document.getElementById('predict-volume');
+    var choices = Array.prototype.slice.call(volume.options)
+        .filter(function (o) { return o.value; });
+    if (!choices.length) { return; }
+    volume.value = choices[0].value;
+  }
 
   var model = document.getElementById('predict-model');
   Array.prototype.forEach.call(model.options, function (o) {
