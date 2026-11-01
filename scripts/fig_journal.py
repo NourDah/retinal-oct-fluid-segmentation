@@ -22,6 +22,7 @@ the caption described something absent. The journal variant draws it.
 """
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 
@@ -31,11 +32,29 @@ sys.path.insert(0, str(ROOT))
 from figures.make_figures import (  # noqa: E402
     INK, INNER_EDGE, INNER_FILL, LEAK_EDGE, LEAK_FILL, MUTED, RULE,
     TEST_EDGE, TEST_FILL, TRAIN_EDGE, TRAIN_FILL,
-    _dice_axis, _load, _ylabel, box, fold_assignment, patient_audit, svg,
-    text,
+    _dice_axis, _load, box, fold_assignment, patient_audit, svg,
 )
+from figures.make_figures import text as _text  # noqa: E402
 
 W = 1000
+
+# SPIE reduces a two-column figure to 6.75 inches and requires no text below
+# 8 pt at that size. One inch is 72 pt, so a canvas W units wide prints each
+# unit at 486/W pt, and the smallest font in the drawing must be at least
+# 8W/486 units. At W = 1000 that is 16.5, and these figures were composed at
+# 10.5 to 14 -- between 5.1 and 6.8 pt on the page, which is why every one of
+# them failed the check. Rather than scatter larger literals through layouts
+# that were balanced against each other, the drawing keeps the sizes it was
+# composed with and text() scales them on the way out, so the floor is set in
+# one place and main() verifies it in one place.
+MIN_PT = 8.0
+FONT_SCALE = 1.62
+
+
+def text(x, y, s, size=13, weight="normal", fill=INK, anchor="start", **kw):
+    """make_figures.text, with every font size scaled to clear 8 pt."""
+    return _text(x, y, s, round(size * FONT_SCALE, 1), weight, fill, anchor,
+                 **kw)
 
 
 # ---------------------------------------------------------------------------
@@ -60,13 +79,18 @@ def nested_cv() -> str:
     if total != n_patients * ann:
         raise SystemExit(f"partition sums to {total}, not {n_patients * ann}")
 
-    H = 600
+    H = 890
     b = []
 
+    # Panels (a) and (b) sat side by side at 430 units each, which was fine
+    # at the font sizes this was composed at and is not fine at the sizes
+    # SPIE's 8 pt floor forces. They are stacked full-width instead: height
+    # is free, width is the thing the journal fixes.
+    x0, y0, pw = 40, 46, W - 80
+
     # ---- (a) the three patient roles in one fold --------------------------
-    x0, y0 = 40, 46
     b += [text(x0, y0, "(a)  Patient roles in one outer fold", 13.5, "600"),
-          box(x0, y0 + 14, 430, 196, "#FCFCFD", RULE, r=6, sw=1)]
+          box(x0, y0 + 20, pw, 210, "#FCFCFD", RULE, r=6, sw=1)]
     roles = [(TRAIN_FILL, TRAIN_EDGE, f"{n_train} patients", "train", INK),
              (INNER_FILL, INNER_EDGE, "1 patient", "inner validation", INK),
              (TEST_FILL, TEST_EDGE, "1 patient", "held out", "#FFFFFF")]
@@ -74,34 +98,34 @@ def nested_cv() -> str:
              "early stopping and checkpoint selection",
              "scored once, after the weights are fixed"]
     for i, ((fill, edge, big, small, fg), note) in enumerate(zip(roles, notes)):
-        yy = y0 + 40 + i * 58
-        b += [box(x0 + 22, yy, 150, 44, fill, edge),
-              text(x0 + 97, yy + 20, big, 13, "600", fg, anchor="middle"),
-              text(x0 + 97, yy + 36, small, 11.5, "normal",
+        yy = y0 + 46 + i * 62
+        b += [box(x0 + 26, yy, 230, 50, fill, edge),
+              text(x0 + 141, yy + 22, big, 13, "600", fg, anchor="middle"),
+              text(x0 + 141, yy + 40, small, 11, "normal",
                    "#FFFFFF" if fg == "#FFFFFF" else MUTED, anchor="middle"),
-              text(x0 + 186, yy + 27, note, 12, "normal", INK)]
+              text(x0 + 282, yy + 31, note, 12, "normal", INK)]
 
     # ---- (b) where the annotated slices go --------------------------------
-    x1 = 530
-    b += [text(x1, y0, f"(b)  The {total} annotated slices of that fold",
+    y1 = y0 + 262
+    b += [text(x0, y1, f"(b)  The {total} annotated slices of that fold",
                13.5, "600"),
-          box(x1, y0 + 14, 430, 196, "#FCFCFD", RULE, r=6, sw=1)]
+          box(x0, y1 + 20, pw, 196, "#FCFCFD", RULE, r=6, sw=1)]
     bars = [(train, "training", TRAIN_FILL, TRAIN_EDGE, INK),
             (inner, "inner validation", INNER_FILL, INNER_EDGE, INK),
             (slice_eval, "slice-level evaluation", LEAK_FILL, LEAK_EDGE, INK),
             (patient_eval, "patient-level evaluation", TEST_FILL, TEST_EDGE,
              "#FFFFFF")]
-    bar_x, bar_w = x1 + 22, 250
+    bar_x, bar_w = x0 + 26, 330
     for i, (n, lab, fill, edge, fg) in enumerate(bars):
-        yy = y0 + 40 + i * 42
-        wpx = max(26, bar_w * n / total)
+        yy = y1 + 42 + i * 40
+        wpx = max(34, bar_w * n / total)
         b += [box(bar_x, yy, wpx, 28, fill, edge, r=3),
-              text(bar_x + wpx / 2, yy + 19, str(n), 12.5, "600", fg,
+              text(bar_x + wpx / 2, yy + 20, str(n), 12, "600", fg,
                    anchor="middle"),
-              text(bar_x + bar_w + 14, yy + 19, lab, 12, "normal", INK)]
+              text(bar_x + bar_w + 18, yy + 20, lab, 12, "normal", INK)]
 
     # ---- the ten folds ----------------------------------------------------
-    gy = 292
+    gy = 566
     b += [text(40, gy, "(c)  All ten folds", 13.5, "600")]
     patients = sorted({p for _, _, _, tr in folds for p in tr}
                       | {t for _, _, t, _ in folds})
@@ -204,7 +228,9 @@ def paired_h1() -> str:
                      f'y2="{y + 5:.1f}" stroke="{TEST_EDGE}" stroke-width="1.6"/>')
         b.append(f'<circle cx="{pt:.1f}" cy="{y:.1f}" r="4.6" '
                  f'fill="{TEST_FILL}" stroke="{TEST_EDGE}" stroke-width="1.3"/>')
-        b.append(text(x0 - 18, y + 4, label, 11.5, "normal", INK, anchor="end"))
+        # right-anchoring these at x0 ran them off the canvas once the
+        # type grew; they start at the margin instead
+        b.append(text(40, y + 4, label, 11.5, "normal", INK))
         b.append(text(960, y + 4,
                       f"{st['point']:+.4f}  [{st['ci_lower']:+.4f}, "
                       f"{st['ci_upper']:+.4f}]", 11, "normal", MUTED,
@@ -237,7 +263,9 @@ def leakage() -> str:
                       anchor="end"))
     b.append(f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" '
              f'stroke="{RULE}" stroke-width="1.2"/>')
-    b.append(_ylabel(x0 - 110, y0 - 14, "Per-patient IRF Dice"))
+    # _ylabel reaches past the scaling wrapper, so the label is drawn here
+    b.append(text(x0 - 110, y0 - 14, "Per-patient IRF Dice", 11.5,
+                  "normal", MUTED))
 
     # Neutral descriptions of the two designs. No verdict in the artwork.
     b.append(text(left_x, y0 + h + 26, "Patient-level evaluation", 13, "600",
@@ -295,8 +323,17 @@ def main() -> None:
         for word in BANNED:
             if word.lower() in low:
                 raise SystemExit(f"{name}: carries the word {word!r}")
+        # and no text the printer would set below 8 pt
+        sizes = [float(v) for v in re.findall(r'font-size="([\d.]+)', s)]
+        width = int(re.search(r'width="(\d+)"', s[:300]).group(1))
+        smallest = min(sizes) * (72 * 6.75 / width)
+        if smallest < MIN_PT - 0.05:
+            raise SystemExit(
+                f"{name}: smallest text is {smallest:.1f} pt at 6.75 in, "
+                f"under SPIE's {MIN_PT:.0f} pt floor")
         (out / name).write_text(s, encoding="utf-8")
-        print(f"  wrote {name}  ({len(s):,} bytes)")
+        print(f"  wrote {name}  ({len(s):,} bytes)  "
+              f"smallest text {smallest:.1f} pt")
     print(f"\n{len(FIGURES)} journal figures written to {out}")
 
 

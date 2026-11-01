@@ -18,6 +18,7 @@ Every number is read from results/leakage_aggregation_sensitivity.json, so
 the figure cannot disagree with the table beside it.
 """
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -34,8 +35,17 @@ PALE, EDGE = "#EDF1F5", "#AEB8C2"
 
 W = 1000
 PLOT_TOP = 88              # where the plot begins when a title is printed
-X0, X1 = 250, 760          # plot area for the Dice axis
+X0, X1 = 250, 760          # plot area for the Dice axis; see write()
 LO, HI = 0.45, 0.80        # the range the three aggregations span
+
+# Vertical positions, in the order they appear down the figure. The journal
+# variant sets its own in write(): its type is 1.62x larger, so the rows need
+# more room and everything below them moves up to close the gap that leaves.
+GRID_BOT = 400             # where the dashed gridlines stop
+ROW_Y0, ROW_STEP = 170, 75 # first row baseline, and the step between rows
+TICK_Y, AXIS_Y = 420, 442  # the 0.45..0.80 labels, and the axis caption
+KEY_Y = 462                # first key entry
+DELTA_X = 790              # the +0.1098 column, right of the plot
 
 ROWS = [
     ("pooled_volumetric", "Pooled volumetric Dice",
@@ -50,7 +60,15 @@ def x(dice):
     return X0 + (dice - LO) / (HI - LO) * (X1 - X0)
 
 
+# SPIE reduces a two-column figure to 6.75 in and sets an 8 pt floor on its
+# text. At W = 1000 that makes 16.5 units the smallest permissible size, and
+# this figure was composed at 11 to 14. The journal variant turns this scale
+# on; the thesis variant keeps 1.0 and is unchanged.
+FONT_SCALE = 1.0
+
+
 def text(s, tx, ty, size=12.5, weight="normal", fill=INK, anchor="start"):
+    size = round(size * FONT_SCALE, 1)
     return (f'<text x="{tx}" y="{ty}" font-family="{FONT}" font-size="{size}" '
             f'font-weight="{weight}" fill="{fill}" text-anchor="{anchor}">'
             f'{s}</text>')
@@ -60,21 +78,29 @@ def plot(agg) -> list[str]:
     """The plot itself, drawn from y = 88 down to y = 480."""
     s = []
     for v in [0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80]:
-        s.append(f'<line x1="{x(v):.1f}" y1="130" x2="{x(v):.1f}" y2="400" '
-                 f'stroke="{RULE}" stroke-width="0.7" stroke-dasharray="3 4"/>')
-        s.append(text(f"{v:.2f}", x(v), 420, 11, fill=MUTED, anchor="middle"))
-    s.append(text("Mean Dice across the ten runs", (X0 + X1) / 2, 442, 11.5,
+        s.append(f'<line x1="{x(v):.1f}" y1="130" x2="{x(v):.1f}" '
+                 f'y2="{GRID_BOT}" stroke="{RULE}" stroke-width="0.7" '
+                 f'stroke-dasharray="3 4"/>')
+        s.append(text(f"{v:.2f}", x(v), TICK_Y, 11, fill=MUTED,
+                      anchor="middle"))
+    s.append(text("Mean Dice across the ten runs", (X0 + X1) / 2, AXIS_Y, 11.5,
                   fill=MUTED, anchor="middle"))
 
     for i, (key, label, note) in enumerate(ROWS):
         a = agg[key]
-        y = 170 + i * 75
+        y = ROW_Y0 + i * ROW_STEP
         clean, leaky, gap = a["mean_clean"], a["mean_leaky"], a["mean_optimism"]
         up = gap > 0
         col, dark, pale = ((RED, RED_DARK, RED_PALE) if up
                            else (BLUE, BLUE_DARK, BLUE_PALE))
-        s.append(text(label, 234, y + 4, 13, "600", anchor="end"))
-        s.append(text(note, 234, y + 21, 11.5, fill=MUTED, anchor="end"))
+        if FONT_SCALE > 1:
+            # right-anchored at 234 these ran off the canvas; the note goes,
+            # the caption carrying it
+            s.append(text(label, 40, y + 4, 13, "600"))
+        else:
+            s.append(text(label, 234, y + 4, 13, "600", anchor="end"))
+            s.append(text(note, 234, y + 21, 11.5, fill=MUTED,
+                          anchor="end"))
         s.append(f'<line x1="{x(clean):.1f}" y1="{y}" x2="{x(leaky):.1f}" '
                  f'y2="{y}" stroke="{col}" stroke-width="2.6" '
                  f'marker-end="url(#{"arrR" if up else "arrL"})"/>')
@@ -82,23 +108,38 @@ def plot(agg) -> list[str]:
                  f'stroke="{EDGE}" stroke-width="1.4"/>')
         s.append(f'<circle cx="{x(leaky):.1f}" cy="{y}" r="5.2" fill="{pale}" '
                  f'stroke="{dark}" stroke-width="1.4"/>')
-        s.append(text(f"{gap:+.4f}", 790, y + 4, 14, "600", fill=col))
-        s.append(text(f"{a['n_positive']} of 10 positive", 790, y + 22, 11.5,
-                      fill=MUTED))
+        s.append(text(f"{gap:+.4f}", DELTA_X, y + 4, 14, "600", fill=col))
+        s.append(text(f"{a['n_positive']} of 10 positive", DELTA_X, y + 22,
+                      11.5, fill=MUTED))
 
-    s.append(f'<circle cx="{x(0.4625):.1f}" cy="462" r="5.2" fill="{PALE}" '
+    s.append(f'<circle cx="{x(0.4625):.1f}" cy="{KEY_Y}" r="5.2" fill="{PALE}" '
              f'stroke="{EDGE}" stroke-width="1.4"/>')
-    s.append(text("evaluated on an unseen patient", x(0.4625) + 12, 466, 11.5,
-                  fill=MUTED))
-    s.append(f'<circle cx="{x(0.625):.1f}" cy="462" r="5.2" fill="{RED_PALE}" '
+    s.append(text("evaluated on an unseen patient", x(0.4625) + 12, KEY_Y + 4,
+                  11.5, fill=MUTED))
+    # one key line in the thesis, two in the journal, where the type is wider
+    ky, kx = ((KEY_Y + 28, x(0.4625)) if FONT_SCALE > 1
+              else (KEY_Y, x(0.625)))
+    s.append(f'<circle cx="{kx:.1f}" cy="{ky}" r="5.2" fill="{RED_PALE}" '
              f'stroke="{RED_DARK}" stroke-width="1.4"/>')
     s.append(text("evaluated on held-out slices from training patients",
-                  x(0.625) + 12, 466, 11.5, fill=MUTED))
+                  kx + 12, ky + 4, 11.5, fill=MUTED))
     return s
 
 
 def write(path: Path, journal: bool, agg, dec) -> None:
-    height = 400 if journal else 560
+    global FONT_SCALE, X0, X1, GRID_BOT, ROW_Y0, ROW_STEP
+    global TICK_Y, AXIS_Y, KEY_Y, DELTA_X
+    if journal:
+        # 1.62x type: the row labels move to their own column on the left,
+        # the rows take more room, and the axis and key close up behind them
+        FONT_SCALE, X0, X1 = 1.62, 380, 772
+        GRID_BOT, ROW_Y0, ROW_STEP = 372, 172, 80
+        TICK_Y, AXIS_Y, KEY_Y, DELTA_X = 396, 424, 452, 806
+    else:
+        FONT_SCALE, X0, X1 = 1.0, 250, 760
+        GRID_BOT, ROW_Y0, ROW_STEP = 400, 170, 75
+        TICK_Y, AXIS_Y, KEY_Y, DELTA_X = 420, 442, 462, 790
+    height = 418 if journal else 560
     defs = (f'<defs><marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" '
             f'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
             f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{RED}"/></marker>'
@@ -143,11 +184,25 @@ def write(path: Path, journal: bool, agg, dec) -> None:
           f"{W}×{height})")
 
 
+def check_8pt(path: Path) -> None:
+    """Refuse a journal figure whose smallest type would print under 8 pt."""
+    s = path.read_text(encoding="utf-8")
+    width = int(re.search(r'width="(\d+)"', s[:300]).group(1))
+    sizes = [float(v) for v in re.findall(r'font-size="([\d.]+)', s)]
+    smallest = min(sizes) * (72 * 6.75 / width)
+    if smallest < 7.95:
+        raise SystemExit(
+            f"{path.name}: smallest text is {smallest:.1f} pt at 6.75 in, "
+            f"under SPIE's 8 pt floor")
+    print(f"  smallest type {smallest:.1f} pt at 6.75 in")
+
+
 def main() -> int:
     d = json.loads(DATA.read_text(encoding="utf-8"))
     agg, dec = d["aggregations"], d["decomposition"]
     write(OUT, False, agg, dec)
     write(OUT_JOURNAL, True, agg, dec)
+    check_8pt(OUT_JOURNAL)
     for key, label, _ in ROWS:
         a = agg[key]
         print(f"  {label:28} {a['mean_clean']:.4f} -> {a['mean_leaky']:.4f}"

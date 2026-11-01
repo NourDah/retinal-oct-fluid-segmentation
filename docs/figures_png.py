@@ -38,7 +38,14 @@ from pathlib import Path
 EDGE = Path(r"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 EDGE_ALT = Path(r"C:/Program Files/Microsoft/Edge/Application/msedge.exe")
 
-TARGET_WIDTH_PX = 1800          # ~290 dpi across the thesis text column
+TARGET_WIDTH_PX = 2400          # see the note below
+# 1800 px was ~290 dpi across the thesis text column, which was fine for the
+# thesis and one short of the journal. JMI reduces a two-column figure to
+# 6 3/4 in and asks for 300-600 ppi at that printed size, so the floor is
+# 2025 px; 1800 px prints at 267. At 2400 a journal figure is 355 ppi and a
+# thesis figure 383, both inside the window, and no figure exceeds the 2-3 MB
+# per-file limit. The cache key carries the width, so raising this
+# re-renders everything once.
 CACHE_NAME = "render_cache.json"
 
 PAGE = ("<!doctype html><meta charset=\"utf-8\"><style>"
