@@ -39,6 +39,21 @@ weights by +0.1098 Dice — some nine times the architectural difference under
 test — and re-aggregating the identical predictions with equal weight per slice
 reversed that contrast to −0.0271.
 
+**Why this journal.** The result is not a new segmentation method, and it would
+sit badly in a venue that asks for one. It is a measurement of how much the
+measuring instrument moves, made under the conditions a medical-imaging study
+actually runs in: one cohort, ten patients, annotations from a single public
+source, a laptop-class compute budget. The *Journal of Medical Imaging*
+publishes both the development of medical image analysis methods and their
+assessment, and its readership is the audience that compares Dice coefficients
+across papers and has to decide what a difference between two of them means. The paper is addressed to that reader
+rather than to a methods reader: it asks what a reported accuracy figure is a
+property of, and answers with an experiment rather than an argument. We also
+believe it is more useful to this readership than to a machine-learning one,
+because the confound it quantifies is specific to how imaging cohorts are built
+— many slices per patient, few patients — and not to learning algorithms in
+general.
+
 We draw the Editor's attention to what we have deliberately not claimed. Our
 two evaluation sets differ in two respects at once, patient independence and
 pooling breadth, and the pooling component alone is +0.1369, which exceeds the

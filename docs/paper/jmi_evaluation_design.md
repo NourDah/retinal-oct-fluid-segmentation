@@ -42,7 +42,7 @@ Our third result bounds what the second may be attributed to, and we give that b
 
 ### 2.1 Data
 
-The Duke diabetic macular edema cohort provides optical coherence tomography volumes from ten patients acquired on a Heidelberg Spectralis device, with fluid and layer annotations from two independent graders.^7^ Each volume holds 61 B-scans, of which 11 carry pixel-level annotation, giving 110 annotated B-scans and 41,902,080 labelled pixels in total. Grader 1 was declared the reference standard in advance. Both the union and the intersection of the two graders were rejected: the union inflates lesion volume and the intersection shrinks it, and either biases the quantity the endpoint measures.
+The Duke diabetic macular edema cohort provides optical coherence tomography volumes from ten patients acquired on a Heidelberg Spectralis device, with fluid and layer annotations from two independent graders.^7^ Each volume holds 61 B-scans, of which 11 carry pixel-level annotation, giving 110 annotated B-scans and 41,902,080 labeled pixels in total. Grader 1 was declared the reference standard in advance. Both the union and the intersection of the two graders were rejected: the union inflates lesion volume and the intersection shrinks it, and either biases the quantity the endpoint measures.
 
 Two properties of this cohort shape the analysis, and both are reported in full. Inter-grader Dice is 0.4939, ranging from 0.3427 to 0.6390 across patients, so the reference standard is itself uncertain; speckle is intrinsic to the modality and limits how sharply a fluid boundary can be defined.^16^ Lesion burden varies twenty-fold between patients, from 0.104% to 2.123% of annotated pixels, so heterogeneity between folds is a property of the cohort and not an artefact of the split.
 
@@ -148,7 +148,7 @@ The leakage literature supplies the taxonomy and the evidence that the problem i
 
 The architectural question itself has an established literature. Networks given a window of neighboring slices — variously 2.5D or pseudo-3D — are adopted on the argument that two-dimensional methods suffer slice-to-slice inconsistency while three-dimensional methods are computationally expensive.^24,25^ That argument is quantified on the accuracy axis and seldom on the cost axis. The closer of the two validated its cross-slice module partly on the same public Duke cohort used here.^24^ It segmented retinal layer boundaries and reported boundary distance, where this study segments intraretinal fluid and reports Dice, so the two sets of figures are not directly comparable. Our inconclusive result at K = 3 on ten patients is not evidence against those designs; it is a statement about what ten patients can resolve.
 
-Deep learning on retinal OCT is established clinically as well as methodologically. A large labelled corpus with published classification baselines exists,^26^ as does a system that turns a tissue map into a referral urgency.^27^ This paper adds nothing to that line of work; it asks a narrower question about how any of it is scored.
+Deep learning on retinal OCT is established clinically as well as methodologically. A large labeled corpus with published classification baselines exists,^26^ as does a system that turns a tissue map into a referral urgency.^27^ This paper adds nothing to that line of work; it asks a narrower question about how any of it is scored.
 
 ### 4.3 Limitations
 
@@ -206,33 +206,33 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 
 ## References
 
-1. L. R. Dice, "Measures of the amount of ecologic association between species," *Ecology* **26**(3), 297–302 (1945).
-2. D. Huang et al., "Optical coherence tomography," *Science* **254**(5035), 1178–1181 (1991).
-3. A. F. Fercher et al., "Optical coherence tomography — principles and applications," *Rep. Prog. Phys.* **66**(2), 239–303 (2003).
-4. F. G. Venhuizen et al., "Deep learning approach for the detection and quantification of intraretinal cystoid fluid in multivendor optical coherence tomography," *Biomed. Opt. Express* **9**(4), 1545–1569 (2018).
-5. R. Rasti et al., "RetiFluidNet: a self-adaptive and multi-attention deep convolutional network for retinal OCT fluid segmentation," *IEEE Trans. Med. Imaging* **42**(5), 1413–1423 (2023).
-6. H. Bogunović et al., "RETOUCH: the retinal OCT fluid detection and segmentation benchmark and challenge," *IEEE Trans. Med. Imaging* **38**(8), 1858–1874 (2019).
-7. S. J. Chiu et al., "Kernel regression based segmentation of optical coherence tomography images with diabetic macular edema," *Biomed. Opt. Express* **6**(4), 1172–1194 (2015).
-8. X. He et al., "Intra- and inter-slice contrastive learning for point supervised OCT fluid segmentation," *IEEE Trans. Image Process.* **31**, 1870–1881 (2022).
-9. E. López-Varela et al., "Generation of synthetic intermediate slices in 3D OCT cubes for improving pathology detection and monitoring," *Comput. Biol. Med.* **163**, 107214 (2023).
-10. S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," *Patterns* **4**(9), 100804 (2023).
-11. A. A. Taha and A. Hanbury, "Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool," *BMC Med. Imaging* **15**(1), Article 29 (2015).
-12. O. E. Gundersen and S. Kjensmo, "State of the art: reproducibility in artificial intelligence," in *Proc. AAAI Conf. Artif. Intell.* **32**(1) (2018).
-13. A. Das, P. G. McGuire, and S. Rangasamy, "Diabetic macular edema: pathophysiology and novel therapeutic targets," *Ophthalmology* **122**(7), 1375–1394 (2015).
-14. Z. L. Teo et al., "Global prevalence of diabetic retinopathy and projection of burden through 2045," *Ophthalmology* **128**(11), 1580–1591 (2021).
-15. K. Tsuboi et al., "Automated macular fluid volume as a treatment indicator for diabetic macular edema," *J. Vitreoretin. Dis.* **7**(3), 226–231 (2023).
-16. J. M. Schmitt, S. H. Xiang, and K. M. Yung, "Speckle in optical coherence tomography," *J. Biomed. Opt.* **4**(1), 95–105 (1999).
-17. O. Ronneberger, P. Fischer, and T. Brox, "U-Net: convolutional networks for biomedical image segmentation," in *MICCAI 2015*, 234–241 (2015).
-18. K. He et al., "Deep residual learning for image recognition," in *CVPR 2016*, 770–778 (2016).
-19. F. Isensee et al., "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation," *Nat. Methods* **18**(2), 203–211 (2021).
-20. H. Cao et al., "Swin-Unet: Unet-like pure transformer for medical image segmentation," in *ECCV 2022 Workshops*, 205–218 (2022).
-21. A. Paszke et al., "PyTorch: an imperative style, high-performance deep learning library," in *Adv. Neural Inf. Process. Syst.* **32** (2019).
-22. C. R. Harris et al., "Array programming with NumPy," *Nature* **585**(7825), 357–362 (2020).
-23. P. Virtanen et al., "SciPy 1.0: fundamental algorithms for scientific computing in Python," *Nat. Methods* **17**(3), 261–272 (2020).
-24. H. Kim et al., "Retinal layer segmentation in OCT images with a 2.5D cross-slice feature fusion module for glaucoma assessment," *Biomed. Opt. Express* **17**(7), 3576–3591 (2026).
-25. Z. Jiang et al., "Rethinking the neighborhood information for deep learning-based optical coherence tomography angiography," *Med. Phys.* **49**(6), 3705–3716 (2022).
-26. D. S. Kermany et al., "Identifying medical diagnoses and treatable diseases by image-based deep learning," *Cell* **172**(5), 1122–1131.e9 (2018).
-27. J. De Fauw et al., "Clinically applicable deep learning for diagnosis and referral in retinal disease," *Nat. Med.* **24**(9), 1342–1350 (2018).
+1. L. R. Dice, "Measures of the amount of ecologic association between species," *Ecology* **26**(3), 297–302 (1945) [doi: 10.2307/1932409].
+2. D. Huang et al., "Optical coherence tomography," *Science* **254**(5035), 1178–1181 (1991) [doi: 10.1126/science.1957169].
+3. A. F. Fercher et al., "Optical coherence tomography — principles and applications," *Rep. Prog. Phys.* **66**(2), 239–303 (2003) [doi: 10.1088/0034-4885/66/2/204].
+4. F. G. Venhuizen et al., "Deep learning approach for the detection and quantification of intraretinal cystoid fluid in multivendor optical coherence tomography," *Biomed. Opt. Express* **9**(4), 1545–1569 (2018) [doi: 10.1364/BOE.9.001545].
+5. R. Rasti et al., "RetiFluidNet: a self-adaptive and multi-attention deep convolutional network for retinal OCT fluid segmentation," *IEEE Trans. Med. Imaging* **42**(5), 1413–1423 (2023) [doi: 10.1109/TMI.2022.3228285].
+6. H. Bogunović et al., "RETOUCH: the retinal OCT fluid detection and segmentation benchmark and challenge," *IEEE Trans. Med. Imaging* **38**(8), 1858–1874 (2019) [doi: 10.1109/TMI.2019.2901398].
+7. S. J. Chiu et al., "Kernel regression based segmentation of optical coherence tomography images with diabetic macular edema," *Biomed. Opt. Express* **6**(4), 1172–1194 (2015) [doi: 10.1364/BOE.6.001172].
+8. X. He et al., "Intra- and inter-slice contrastive learning for point supervised OCT fluid segmentation," *IEEE Trans. Image Process.* **31**, 1870–1881 (2022) [doi: 10.1109/TIP.2022.3148814].
+9. E. López-Varela et al., "Generation of synthetic intermediate slices in 3D OCT cubes for improving pathology detection and monitoring," *Comput. Biol. Med.* **163**, 107214 (2023) [doi: 10.1016/j.compbiomed.2023.107214].
+10. S. Kapoor and A. Narayanan, "Leakage and the reproducibility crisis in machine-learning-based science," *Patterns* **4**(9), 100804 (2023) [doi: 10.1016/j.patter.2023.100804].
+11. A. A. Taha and A. Hanbury, "Metrics for evaluating 3D medical image segmentation: analysis, selection, and tool," *BMC Med. Imaging* **15**(1), Article 29 (2015) [doi: 10.1186/s12880-015-0068-x].
+12. O. E. Gundersen and S. Kjensmo, "State of the art: reproducibility in artificial intelligence," in *Proc. AAAI Conf. Artif. Intell.* **32**(1) (2018) [doi: 10.1609/aaai.v32i1.11503].
+13. A. Das, P. G. McGuire, and S. Rangasamy, "Diabetic macular edema: pathophysiology and novel therapeutic targets," *Ophthalmology* **122**(7), 1375–1394 (2015) [doi: 10.1016/j.ophtha.2015.03.024].
+14. Z. L. Teo et al., "Global prevalence of diabetic retinopathy and projection of burden through 2045," *Ophthalmology* **128**(11), 1580–1591 (2021) [doi: 10.1016/j.ophtha.2021.04.027].
+15. K. Tsuboi et al., "Automated macular fluid volume as a treatment indicator for diabetic macular edema," *J. Vitreoretin. Dis.* **7**(3), 226–231 (2023) [doi: 10.1177/24741264231164846].
+16. J. M. Schmitt, S. H. Xiang, and K. M. Yung, "Speckle in optical coherence tomography," *J. Biomed. Opt.* **4**(1), 95–105 (1999) [doi: 10.1117/1.429925].
+17. O. Ronneberger, P. Fischer, and T. Brox, "U-Net: convolutional networks for biomedical image segmentation," in *MICCAI 2015*, 234–241 (2015) [doi: 10.1007/978-3-319-24574-4_28].
+18. K. He et al., "Deep residual learning for image recognition," in *CVPR 2016*, 770–778 (2016) [doi: 10.1109/CVPR.2016.90].
+19. F. Isensee et al., "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation," *Nat. Methods* **18**(2), 203–211 (2021) [doi: 10.1038/s41592-020-01008-z].
+20. H. Cao et al., "Swin-Unet: Unet-like pure transformer for medical image segmentation," in *ECCV 2022 Workshops*, 205–218 (2022) [doi: 10.1007/978-3-031-25066-8_9].
+21. A. Paszke et al., "PyTorch: an imperative style, high-performance deep learning library," in *Adv. Neural Inf. Process. Syst.* **32** (2019) [doi: 10.48550/arXiv.1912.01703].
+22. C. R. Harris et al., "Array programming with NumPy," *Nature* **585**(7825), 357–362 (2020) [doi: 10.1038/s41586-020-2649-2].
+23. P. Virtanen et al., "SciPy 1.0: fundamental algorithms for scientific computing in Python," *Nat. Methods* **17**(3), 261–272 (2020) [doi: 10.1038/s41592-019-0686-2].
+24. H. Kim et al., "Retinal layer segmentation in OCT images with a 2.5D cross-slice feature fusion module for glaucoma assessment," *Biomed. Opt. Express* **17**(7), 3576–3591 (2026) [doi: 10.1364/BOE.599609].
+25. Z. Jiang et al., "Rethinking the neighborhood information for deep learning-based optical coherence tomography angiography," *Med. Phys.* **49**(6), 3705–3716 (2022) [doi: 10.1002/mp.15618].
+26. D. S. Kermany et al., "Identifying medical diagnoses and treatable diseases by image-based deep learning," *Cell* **172**(5), 1122–1131.e9 (2018) [doi: 10.1016/j.cell.2018.02.010].
+27. J. De Fauw et al., "Clinically applicable deep learning for diagnosis and referral in retinal disease," *Nat. Med.* **24**(9), 1342–1350 (2018) [doi: 10.1038/s41591-018-0107-6].
 28. Vision and Image Processing Laboratory, Duke University, "Chiu_BOE_2015 dataset," https://people.duke.edu/~sf59/Chiu_BOE_2014_dataset.htm (accessed 30 October 2026).
 
 ---
@@ -274,12 +274,12 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 
 ## Figures
 
-**Fig. 1** `figures/fig-nested-cv-journal.svg` — *Nested leave-one-patient-out, and the two evaluation sets drawn from one fold.* Within each of ten outer folds, eight patients train, one drives early stopping and checkpoint selection, and one is read once after the weights are fixed. Twenty per cent of the eight training patients' annotated slices are withheld from the training index before any gradient step and form the slice-level evaluation set; the held-out patient's eleven annotated slices form the patient-level set.
+**Fig. 1** `figures/fig-nested-cv-journal.svg` — *Nested leave-one-patient-out, and the two evaluation sets drawn from one fold.* (a) The three roles a patient takes in one outer fold: eight patients supply the gradient steps, one drives early stopping and checkpoint selection, and one is scored once after the weights are fixed. (b) How that fold's 110 annotated slices divide between those roles: 71 are trained on, 11 belong to the inner validation patient, 17 are withheld from the eight training patients' slices before any gradient step and form the slice-level evaluation set, and the held-out patient's 11 form the patient-level set. The 17 is twenty percent of the 88 slices the eight training patients contribute. (c) The role of each of the ten patients, P01 to P10, in each of the ten outer folds; every patient is held out exactly once.
 
-**Fig. 2** `figures/fig-paired-h1-journal.svg` — *Per-patient architectural differences with their paired intervals.* The ten patients split five to five on inter-slice context, and every interval contains zero.
+**Fig. 2** `figures/fig-paired-h1-journal.svg` — *Per-patient architectural differences with their paired intervals.* Upper panel: for each of the ten patients, the Dice difference between the two-dimensional ResNet-18 arm and the 2.5-dimensional ResNet-18 arm on that patient, drawn from the vertical zero line, positive to the right where the two-dimensional arm scores higher. Lower panel: the three paired contrasts, written as r18 for ResNet-18 and r50 for ResNet-50, each with its mean difference and 95% confidence interval. The ten patients split five to five on inter-slice context, and every interval contains zero.
 
-**Fig. 3** `figures/fig-leakage-journal.svg` — *The same ten sets of weights, scored under both splitting protocols.* Each line joins one fold's patient-level score to its slice-level score. Only the scoring differs; no model was refitted. Mean optimism +0.1098 Dice (95% CI +0.0388 to +0.1883), positive in nine of ten.
+**Fig. 3** `figures/fig-leakage-journal.svg` — *The same ten sets of weights, scored under both splitting protocols.* Each line joins one fold's intraretinal fluid Dice on the held-out patient to the same fold's Dice on slices held out from its own training patients; the one fold that falls rather than rises is drawn dashed. The two heavy horizontal marks are the means of the two columns. Only the scoring differs; no model was refitted. Mean optimism +0.1098 Dice (95% CI +0.0388 to +0.1883), positive in nine of ten.
 
-**Fig. 4** `figures/fig-aggregation-journal.svg` — *The same predictions, aggregated three ways.* Each row shows the move from the patient-level mean to the slice-level mean for one aggregation of the identical ten pairs of runs, with no model refitted. The gap is +0.1098 under the pooled endpoint declared in advance, −0.0271 under an equal-weight slice mean, and +0.0590 under a mean of per-batch scores; the second points the other way. The decomposition of these gaps is given in Sec. 3.3.
+**Fig. 4** `figures/fig-aggregation-journal.svg` — *The same predictions, aggregated three ways.* Each row shows the move from the patient-level mean to the slice-level mean for one aggregation of the identical ten pairs of runs, with no model refitted; the arrowhead points to the slice-level mean and the figure beside each row is the gap, with the count of folds in which it is positive. The gap is +0.1098 under the pooled endpoint declared in advance, −0.0271 under an equal-weight slice mean, and +0.0590 under a mean of per-batch scores; the second points the other way. The decomposition of these gaps is given in Sec. 3.3.
 
-*Figure files: all four are journal variants, carrying no embedded title or commentary, since the captions are set here. Each is regenerated from the recorded per-fit results rather than drawn by hand — Figs 1 to 3 by `scripts/fig_journal.py`, Fig. 4 by `scripts/fig_aggregation.py` — so no figure can drift from the table beside it. Conversion to the journal's required raster or vector format is pending its author guidelines.*
+Figure files: all four are journal variants, carrying no embedded title or commentary, since the captions are set here. Each is generated from the recorded per-fit results rather than drawn by hand — Figs. 1 to 3 by `scripts/fig_journal.py`, Fig. 4 by `scripts/fig_aggregation.py` — so no figure can disagree with the table beside it. They are supplied as PNG at 2400 px across, which is 356 ppi at the two-column width of 6 3/4 in; the smallest type in any of them sets at 8.3 pt at that width, and all four were checked for legibility in greyscale.
