@@ -27,12 +27,23 @@ purpose of journal submission.
 ## A. Why this is being asked for
 
 We are preparing a manuscript for submission to the *Journal of Medical
-Imaging*, published by SPIE. That journal requires every submission
-reporting work with human subjects or human data to carry a statement that
-**names the institutional body** which reviewed the work and says what that
-body determined, including where it determined that review was not required.
-A statement that merely argues the work is exempt, with no named body behind
-it, does not satisfy the requirement.
+Imaging*, published by SPIE. Its requirement, quoted in full so that
+it is not taken on our characterisation of it, is this:
+
+> "A brief statement must be included in the manuscript identifying the
+> institutional oversight or licensing body that approved the studies. For
+> studies involving human participants, a statement must also be included
+> confirming that informed consent was either obtained from all subjects or
+> this requirement was waived by the oversight body."
+
+Two things follow, and we state both rather than only the convenient one. The
+journal asks for a named body, so a statement that merely argues the work is
+exempt, with no body behind it, will not do. But the requirement is written
+for a study that was approved, and it does not say in terms what is expected
+where a body determines that review was not required at all. We therefore do
+not claim that the journal demands this document. We ask for it because a
+named institutional determination is what the requirement is built around,
+and a submission offering nothing in its place invites the question.
 
 The work uses no new human-participant data. We nonetheless need a
 determination on record, because the journal asks for the body and not for
@@ -169,9 +180,19 @@ approval and consent do not apply to it; or it is, and the consent
 requirement is waived. A determination that says both — not required, and
 waived — is internally inconsistent, because a waiver presupposes a
 requirement to set aside. If the Faculty's practice is to issue waivers, the
-second framing should replace the first rather than be combined with it. The
-authors have no preference between the two and will reproduce whichever is
-issued.
+second framing should replace the first rather than be combined with it.
+
+The authors have no preference between the two and will reproduce whichever is
+issued. They note only this, it being the signatory's to weigh and not theirs:
+the requirement quoted in Part A speaks of consent being "obtained" or "waived
+by the oversight body", and says nothing about consent being inapplicable. The
+second framing therefore maps onto the journal's wording more neatly. The
+first is nonetheless the more accurate description of this study, in which
+there were no participants to consent and so nothing to waive. Whichever is
+chosen, the authors ask that the determination say something explicit about
+informed consent, because the journal asks for a statement on it and a
+determination silent on the point leaves the authors with nothing to
+reproduce.
 
 ## E. What the authors will do with it
 
