@@ -74,8 +74,8 @@ published sources and the per-fit result files. The authors accept full
 responsibility for the entire content of the manuscript.
 
 The analysis code, the design document that fixed the hypotheses and endpoints
-before any experiment ran, the amendment log and the per-fit result files are
-available at *[repository URL]*. The held-out predictions and their
+before any experiment ran together with its amendment record, and the per-fit
+result files are available at *[repository URL]*. The held-out predictions and their
 identifiers are retained, so any statistic reported in the paper can be
 recomputed without retraining.
 

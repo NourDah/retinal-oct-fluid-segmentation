@@ -179,7 +179,7 @@ The authors declare no financial interests or other conflicts of interest. This 
 
 ## Code and Data Availability
 
-The Duke diabetic macular oedema cohort is publicly available from its original publication.^3^ The analysis code, the frozen design document, the amendment log and the per-fit result files are available at [repository URL to be inserted]. Neither the source images nor the derived annotation masks are redistributed, in accordance with the terms under which the source data were released. Held-out predictions and their identifiers are retained and available on request, enabling any statistic reported here to be recomputed without retraining.
+The Duke diabetic macular oedema cohort is publicly available from its original publication.^3^ The analysis code, the frozen design document with its amendment record, and the per-fit result files are available at [repository URL to be inserted]. Neither the source images nor the derived annotation masks are redistributed, in accordance with the terms under which the source data were released. Held-out predictions and their identifiers are retained and available on request, enabling any statistic reported here to be recomputed without retraining.
 
 ## Use of Human Participants
 
