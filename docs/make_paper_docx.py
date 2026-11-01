@@ -5,9 +5,10 @@ WHY A SECOND BUILDER
 `make_thesis_docx.py` is formatted to the faculty manual: 1.5 spacing,
 justified text, a first-line indent, roman front matter and arabic body. A
 manuscript under review wants none of that. It wants double spacing so a
-reviewer can write between the lines, line numbers so they can say *which*
-line, left-aligned text so the word spacing does not lie about where a line
-breaks, and one continuous page numbering. Overriding six globals in the
+reviewer can write between the lines, left-aligned text so the word spacing
+does not lie about where a line breaks, and one continuous page numbering.
+Line numbers are available behind ``--line-numbers`` and are off by default:
+SPIE does not ask for them, and they clutter a copy meant to be read. Overriding six globals in the
 thesis builder would have produced a file whose format depended on which
 build ran last, so the manuscript gets its own renderer and the two share
 only the parts that are genuinely shared: the OOXML helpers in `docx_parts`
@@ -76,6 +77,16 @@ PAGE = PAGE_BASE + LINE_NUMBERS
 PARA = DOUBLE
 
 RE_INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\^[^\^]+\^)")
+
+# A bracketed field the authors still have to fill: an e-mail address, the
+# repository URL, the institutional determination. Matched on the opening
+# capital and a reasonable length so that an ordinary bracketed aside is not
+# mistaken for one.
+OPEN_FIELD = re.compile(r"\*?\[[A-Za-z][^\]]{9,}\]\*?")
+
+# The working note in the title block, which says of itself that it goes.
+WORKING_NOTE = re.compile(
+    r"^\*Target:.*removed before submission\.\*\s*", re.MULTILINE)
 
 IMAGES: list = []            # (relationship id, png path)
 
@@ -359,18 +370,45 @@ def main() -> int:
                     help="manuscript: double-spaced with numbered lines, "
                          "for review. letter: single-spaced, unnumbered, "
                          "for a document that will be printed and signed.")
+    ap.add_argument("--submission", action="store_true",
+                    help="Build the copy that goes to the journal: drop "
+                         "the working note in the title block, and refuse to "
+                         "build at all while any bracketed field is still "
+                         "unfilled. Without it the build is a reading copy "
+                         "and merely counts them.")
+    ap.add_argument("--line-numbers", action="store_true",
+                    help="Number every line down the margin. Useful when a "
+                         "reader is going to cite line numbers back at you; "
+                         "off by default, because SPIE does not ask for it "
+                         "and it is noise on a reading copy.")
     args = ap.parse_args()
 
     global PAGE, PARA
     if args.style == "letter":
         PAGE, PARA = PAGE_BASE, LETTER
+    elif not args.line_numbers:
+        PAGE = PAGE_BASE
 
     if not args.src.exists():
         raise SystemExit(f"no manuscript at {args.src}")
+
+    manuscript = args.src.read_text(encoding="utf-8")
+    if args.submission:
+        # A placeholder reaching the journal is the one failure this script
+        # can prevent outright, so it does, rather than printing a count
+        # that a tired author scrolls past at one in the morning.
+        left = OPEN_FIELD.findall(manuscript)
+        if left:
+            raise SystemExit(
+                "refusing to build a submission copy: "
+                f"{len(left)} field(s) are still unfilled.\n  "
+                + "\n  ".join(" ".join(f.split())[:96] + " ..."
+                              for f in left))
+        manuscript = WORKING_NOTE.sub("", manuscript)
     if not args.shell.exists():
         raise SystemExit(f"no shell document at {args.shell}")
 
-    blocks = render(fold(args.src.read_text(encoding="utf-8")),
+    blocks = render(fold(manuscript),
                     title_block=(args.style == "manuscript"))
     document = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
                 + DOCUMENT_NS + "<w:body>" + "".join(blocks)
@@ -429,12 +467,16 @@ def main() -> int:
           f"{len(IMAGES)} embedded figure(s), "
           f"{args.out.stat().st_size:,} bytes")
     print(f"  {args.style}: "
-          + ("double-spaced, line-numbered" if args.style == "manuscript"
-             else "single-spaced, no line numbers")
+          + ("double-spaced" if args.style == "manuscript"
+             else "single-spaced")
+          + (", line-numbered" if LINE_NUMBERS in PAGE
+             else ", no line numbers")
           + ", A4 with 2.54 cm margins")
-    open_items = len(re.findall(r"\*?\[[A-Z][^\]]{20,}\]\*?",
-                                args.src.read_text(encoding="utf-8")))
-    print(f"  {open_items} bracketed open item(s) still in the text")
+    if args.submission:
+        print("  submission copy: no open fields, working note dropped")
+    else:
+        print(f"  {len(OPEN_FIELD.findall(manuscript))} bracketed open "
+              "item(s) still in the text")
     return 0
 
 

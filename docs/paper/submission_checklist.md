@@ -141,6 +141,67 @@ sits:
   the only three additions are 400, 20% and 30%, the survey figures from
   ref. 12, each verified against its abstract.
 
+## Pre-submission pass, 1 November 2026
+
+- **Line numbers removed.** They were on because a reviewer who wants to cite
+  a line needs them; SPIE does not ask for them, and they clutter a copy meant
+  to be read. `--line-numbers` puts them back for anyone who wants them.
+- **A submission build that cannot carry a placeholder.** `--submission`
+  refuses to build while any bracketed field is unfilled, and drops the
+  "Target: SPIE Journal of Medical Imaging … removed before submission"
+  working note from the title block. It currently refuses, naming five fields.
+  This is the step most likely to be forgotten at one in the morning, so it is
+  now enforced rather than remembered.
+- **Every reported number re-checked against the file it derives from.** The
+  three architectural differences and their six interval bounds; the mean,
+  median, both arm means and the nine-of-ten count for the evaluation
+  contrast; all twelve cells of Table 4 and the three decomposition terms; the
+  cohort (ten patients, 61 B-scans each, 110 annotated, 610 converted,
+  41,902,080 labelled pixels at 496 x 768, inter-grader Dice 0.4939 ranging
+  0.3427 to 0.6390, lesion burden 0.104% to 2.123%); the baseline spread
+  0.3336 to 0.7531; the configuration; 90 rows and no failed fits. No
+  discrepancy.
+- Two ratios checked as ratios, not as numbers: "nearly nine times" is 8.78x
+  and "about four times" is 4.14x. "Twenty-fold" lesion burden is 20.4x.
+- **0.2285 traced.** Sec. 4.4's single-fold pooled-against-per-slice gap is not
+  recoverable from the aggregation file, which stores differences rather than
+  sides. It is sourced in the thesis at 4-8-2: the 2.5D arm scored 0.7116
+  pooled against 0.4831 as the mean of its per-slice scores. Correct.
+- **Three citations re-checked against the sources, not the ledger.** The
+  ledger recorded Teo as supporting the 2045 projection; the manuscript cites
+  it for working-age preventable blindness, which its abstract also states.
+  Das's abstract gives "the major cause of vision loss in diabetic persons",
+  and "central" follows from the oedema being macular. Kim's content claims
+  are all carried by its abstract. All three records updated to say what the
+  manuscript actually asserts.
+- **Kim's end page is still the one unconfirmed detail.** Crossref carries
+  volume 17, issue 7, start page 3576, issued 11 June 2026 — and no end page.
+  3591 wants a glance at the article's first page.
+- References, figures and tables all verified numbered by order of first
+  citation, with 28 listed, 28 cited, none orphaned and none missing.
+- Word reports 23 pages, 6,121 words, 4 tables, 4 images. All 40 spelling
+  flags are British spellings, surnames or technical terms; the 10 grammar
+  flags are long sentences.
+
+## The ethics determination — a standing problem, now stated in it
+
+The determination was addressed to the Dean of a faculty of economics and
+business administration, and it concerns human-participant involvement in
+medical imaging. JMI asks for the body that reviewed the work. An editor may
+reasonably ask whether a business faculty is a body that exercises
+human-subjects oversight, and a determination that does not anticipate the
+question is weaker than one that does.
+
+The request now asks, in Part A, that it be referred to Lebanese University's
+research ethics committee, institutional review board or equivalent if one
+has jurisdiction, and that the Faculty issue it only if no such body exists
+or it declines — and, in that case, that the determination say so in those
+terms. The Faculty is now the route rather than the presumed signatory, and
+every "the Faculty" that presumed otherwise has become "the issuing body".
+
+**This is the item to raise with Dr. Almoussawi first**, because he will know
+what body exists and the authors do not.
+
 ## Still unknown — the manuscript-preparation guidelines
 
 The pasted guidelines covered policy. The preparation requirements were not in

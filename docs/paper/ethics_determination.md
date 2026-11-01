@@ -1,16 +1,20 @@
 # Request for an institutional determination on human-participant involvement
 
-**Status: a draft prepared by the authors for the Faculty's consideration.**
+**Status: a draft prepared by the authors for the issuing body's consideration.**
 Nothing below has been determined. The determination in Part D is written out
-only so that the Faculty has a form of words in front of it; the Faculty is
-asked to amend it, replace it with its own, or refuse it. If the Faculty keeps
+only so that the reader has a form of words in front of them; the issuing
+body is asked to amend it, replace it with its own, or refuse it. If it keeps
 its own template for determinations of this kind, that template governs and
 this draft should be discarded.
 
 ---
 
-**To:** *[exact title and name of the signatory — e.g. Prof. Said …, Dean,
-Faculty of Economics and Business Administration, Lebanese University]*
+**To:** *[exact title and name of the signatory, and the exact name of the
+body they sign for — see the note on standing in Part A below before this is
+addressed]*
+
+**Through:** The Dean, Faculty of Economics and Business Administration,
+Lebanese University.
 
 **From:** Nour Mostapha Daher, master's candidate; Dr. Ali Almoussawi,
 supervisor.
@@ -33,9 +37,25 @@ determined, including where it determined that review was not required. A
 statement that merely argues the work is exempt, with no named body behind it,
 does not satisfy the requirement.
 
-The work uses no new human-participant data. We nonetheless need the Faculty's
+The work uses no new human-participant data. We nonetheless need a
 determination on record, because the journal asks for the body and not for our
 reasoning.
+
+**A note on standing, which the authors raise themselves.** This study is
+registered in a faculty of economics and business administration, and its
+subject matter is medical imaging. A determination on human-participant
+involvement signed by that faculty alone may be questioned by the journal on
+the ground that the signing body is not one that ordinarily exercises
+human-subjects oversight. If Lebanese University has a research ethics
+committee, an institutional review board or an equivalent body with
+jurisdiction over human-participant research, the authors ask that this
+request be referred to it and that it, rather than the Faculty, issue the
+determination. If no such body exists, or if it declines on the ground that
+the study falls outside its remit, the authors ask that the Faculty issue the
+determination itself and say so in those terms — a determination that records
+why it was made at faculty level is stronger before an editor than one that
+leaves the question open. The authors have no standing to decide this and do
+not presume it.
 
 ## B. What the study is
 
@@ -94,12 +114,12 @@ analysis.
 
 ## D. The determination requested
 
-The Faculty is asked to record a determination in substantially the following
-terms, amended as the Faculty sees fit:
+The issuing body is asked to record a determination in substantially the
+following terms, amended as it sees fit:
 
-> The *[exact name of the issuing body]* of the Faculty of Economics and
-> Business Administration, Lebanese University, has reviewed the study
-> described above, being a secondary analysis of a published, fully
+> The *[exact name of the issuing body, and the institution or faculty it
+> belongs to]*, Lebanese University, has reviewed the study described above,
+> being a secondary analysis of a published, fully
 > de-identified retinal imaging dataset obtained from its originating
 > laboratory under that laboratory's stated terms of use.
 >
@@ -120,16 +140,16 @@ terms, amended as the Faculty sees fit:
 > *[Signature]*
 > *[Name, title, body]*
 
-*A note on the wording, for the Faculty's attention.* Two different
+*A note on the wording, for the issuing body's attention.* Two different
 determinations are available here, and the draft above uses only the first.
 Either the study is not research with human participants, in which case
 approval and consent do not apply to it; or it is, and the consent
 requirement is waived. A determination that says both — not required, and
 waived — is internally inconsistent, because a waiver presupposes a
-requirement to set aside. If the Faculty's practice is to issue waivers, it
+requirement to set aside. If the body's practice is to issue waivers, it
 should replace the first framing with the second rather than combine them.
 The authors have no preference between the two and will reproduce whichever
-the Faculty issues.
+is issued.
 
 ## E. What the authors will do with it
 
@@ -139,9 +159,9 @@ and its reference number, as the journal requires. A copy of the signed
 determination will be uploaded with the submission if the journal asks for
 one.
 
-No part of this request should be read as asking the Faculty to endorse the
-study's findings, its methods or its suitability for publication. The request
-concerns human-participant involvement only.
+No part of this request should be read as asking the issuing body to endorse
+the study's findings, its methods or its suitability for publication. The
+request concerns human-participant involvement only.
 
 ---
 
