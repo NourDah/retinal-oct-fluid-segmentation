@@ -104,6 +104,18 @@ sits:
   by Dice — so the two are not mistaken for comparable numbers.
 - Caption-to-image pairing re-verified inside the built `.docx` after the
   renumbering, which is where a renumber would most easily go wrong.
+- **The training configuration is now machine-checked**, not read by eye. The
+  arithmetic suite used to die part-way through on a stale assumption about
+  `results/crossval.json`, so every check after that point had never run.
+  With it fixed the suite completes: ten folds, three seeds, three arms,
+  image size 256, batch size 4 with 2 accumulation steps, patience 15,
+  minimum 20 and maximum 100 epochs, base seed 42, and 90 rows in
+  `crossval.csv` all agree with what Secs. 2.2 and 2.3 state. 33 checks, no
+  failures.
+- **No reported figure moved during the reference expansion.** Comparing the
+  manuscript's numerals against the pre-expansion commit: nothing lost, and
+  the only three additions are 400, 20% and 30%, the survey figures from
+  ref. 12, each verified against its abstract.
 
 ## Still unknown — the manuscript-preparation guidelines
 
