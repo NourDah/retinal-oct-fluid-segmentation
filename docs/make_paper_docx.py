@@ -386,6 +386,12 @@ def main() -> int:
     global PAGE, PARA
     if args.style == "letter":
         PAGE, PARA = PAGE_BASE, LETTER
+    elif args.submission:
+        # What JMI actually asks for, which is not what a reading copy wants:
+        # "Type manuscript single-spaced in a single column" and "Page numbers
+        # and line numbers must be included". The review copy stays
+        # double-spaced and unnumbered because a supervisor marks it up.
+        PAGE, PARA = PAGE_BASE + LINE_NUMBERS, SINGLE
     elif not args.line_numbers:
         PAGE = PAGE_BASE
 
@@ -473,7 +479,8 @@ def main() -> int:
              else ", no line numbers")
           + ", A4 with 2.54 cm margins")
     if args.submission:
-        print("  submission copy: no open fields, working note dropped")
+        print("  submission copy: single-spaced and line-numbered to JMI's "
+              "requirement; no open fields, working note dropped")
     else:
         print(f"  {len(OPEN_FIELD.findall(manuscript))} bracketed open "
               "item(s) still in the text")

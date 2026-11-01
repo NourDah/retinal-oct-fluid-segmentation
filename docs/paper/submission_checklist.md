@@ -382,19 +382,59 @@ journal directly what the charge is, whether a non-open-access route exists
 for this paper, and whether SPIE operates a waiver or discount for authors in
 Lebanon. An acceptance followed by an unpayable invoice is a bad surprise.
 
-## Still unknown — the manuscript-preparation guidelines
+## The preparation guidelines, finally obtained — 2 November 2026
 
-The pasted guidelines covered policy. The preparation requirements were not in
-them and are still needed. SPIE's author-guidelines page sits behind a CAPTCHA,
-so it has to be fetched by hand — one of you opening it in a browser is the
-only way to settle the points below:
+They were marked "still unknown" for weeks because
+`spie.org/publications/journals/author-information` sits behind a CAPTCHA.
+**The SPIE Digital Library copy of the same guidelines is not behind one.** It
+is rendered by JavaScript, so a plain fetch returns an empty page and only a
+real browser gets the text. Saved to `docs/paper/jmi_author_guidelines.md` so
+it is read once rather than hunted for again.
 
-- Article types and the length limit for a regular research paper
-- **Figure format, resolution, column widths and colour policy.** The four
-  figures exist as SVG and as ~1800 px PNG; neither may be what the journal
-  asks for
-- Manuscript template (Word or LaTeX), section conventions, reference style
-- Whether captions are set in the manuscript or embedded
+`https://www.spiedigitallibrary.org/journals/journal-of-medical-imaging/author-guidelines`,
+"Preparing Manuscript".
+
+### What they settle, that had been guessed at
+
+- **No page or word limit** for a Research Paper. 23 pages is not a problem.
+- The structured abstract is required and is the form already used, 250 words
+  maximum. The abstract is 249.
+- 3–6 keywords required; there are 6.
+- Reference formatting is **copyedited after acceptance**, so "et al." in
+  place of "First, Second, Third, … Last" is not worth fixing by hand. DOIs
+  are worth adding, since the ledger has all 28.
+
+### Conformed on this pass
+
+| Requirement | Was | Now |
+| --- | --- | --- |
+| American English | British throughout | 23 substitutions in the body; reference titles left verbatim |
+| Acronyms spelled out in the title | "… on retinal OCT" | "… on retinal optical coherence tomography" |
+| No bold or italic for emphasis in text | 7 instances | removed; table emphasis kept, which the guidelines sanction |
+| Conflicts wording | our own sentence | SPIE's exact sentence |
+| Availability heading | "Code and Data Availability" | "Code, Data, and Materials Availability" |
+| Single-spaced, single column | double-spaced | `--submission` builds single-spaced |
+| **Line and page numbers required** | removed on request | `--submission` puts them back |
+
+**On the line numbers.** They were taken out because JMI did not appear to ask
+for them. It does: "Include line numbers and page numbers" is a stated
+requirement of the initial PDF. The review copy stays unnumbered and
+double-spaced, which is what a supervisor marking it up wants; `--submission`
+produces what the journal wants. The two differ in format only.
+
+### Not yet conformed
+
+| Requirement | State |
+| --- | --- |
+| **Figure text ≥ 8 pt at final size** | **All four figures fail.** At the 6¾ in two-column width the smallest text is 5.1–5.3 pt. The canvases are 1000 px wide and would have to be ≤ ~640 px for the present font sizes to reach 8 pt. The figures need redrawing with larger type, not rescaling. |
+| **300–600 ppi** | 1800 px across 6¾ in is 267 ppi. 300 ppi needs 2025 px, 600 needs 4050. A one-line change to the rasteriser. |
+| **Full affiliation** | Institution, department, city and country are given. **Street address and postal code are missing** and only the authors can supply them. |
+| **Author biographies, 75 words each** | Absent. Required. Both authors must write their own. |
+| **Initial submission is PDF, not .docx** | A merged PDF with figures and tables in-line has to be produced. |
+| DOIs in the reference list | Absent; all 28 are in `audit/reference_ledger.json`. |
+| Cover letter: why it belongs in *this* journal | The letter gives significance and the problem. It does not say why JMI specifically. One paragraph. |
+| Greyscale legibility of figures | Not yet checked. Colour line art must also be distinguishable in greyscale. |
+| Plain-language summary, 200 words | Optional, entered on the submission form, not in the manuscript. Worth drafting. |
 
 ## Worth doing before submission
 
