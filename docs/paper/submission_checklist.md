@@ -202,6 +202,50 @@ every "the Faculty" that presumed otherwise has become "the issuing body".
 **This is the item to raise with Dr. Almoussawi first**, because he will know
 what body exists and the authors do not.
 
+## Bundle check before it goes to Dr. Almoussawi and Dr. Said, 1 November 2026
+
+The Farsiu enquiry has been sent. Both documents that referred to it as
+pending now say so:
+
+- The determination said "the authors have prepared an enquiry". They sent
+  one, so it now says so, adds that no reply had been received when the
+  request was signed, and states that nothing in the determination waits on a
+  reply. The date sent is a field rather than a guess — it goes in from the
+  sent mail.
+- The manuscript's note is no longer "OPTIONAL, AND WORTH DOING" but "SENT,
+  AWAITING REPLY", and spells out both outcomes: a reference arriving is one
+  added sentence, no reply is a deleted note. The paragraph above it is
+  accurate either way, so this item now blocks nothing at all.
+- The manuscript's blocker note still said the determination was "drafted for
+  signature by the faculty", which contradicted the determination's own Part A
+  after the standing question was put into it. Both now say the same thing.
+
+Cross-document check, three documents against each other and against the data:
+
+- The cover letter quotes the manuscript title character for character.
+- The three quoted Duke phrases are identical in the manuscript and the
+  determination, and both were verified against the live page.
+- Both give the same dataset URL. No document now calls the dataset public
+  domain.
+- +0.1098, 0.0265, −0.0271 and +0.1369 agree between manuscript and cover
+  letter.
+- All three call it a secondary analysis, state that no new human-participant
+  data were collected, and spell both authors and the institution the same way.
+- All three audit suites pass; every figure regenerates byte-identically;
+  caption-to-image pairing re-verified inside the rebuilt `.docx`.
+
+As built: manuscript 23 pp, 6,138 words, 4 tables, 4 figures. Determination
+4 pp, 1,569 words. Cover letter 2 pp, 749 words. Word's spelling flags are
+British spellings and surnames throughout; the cover letter raises none.
+
+**One thing only Dr. Almoussawi can settle.** The determination is addressed
+to a signatory left blank, and routed "Through: The Dean, Faculty of Economics
+and Business Administration". If Dr. Said is the Dean *and* there is no
+university-level ethics committee with jurisdiction, then he is both the route
+and the signatory and the "Through" line should be deleted before it is sent.
+If a university body does exist, he is the route and that body is the
+addressee. Ask before filling the addressee in.
+
 ## Last pass before the determination goes for signature, 1 November 2026
 
 Everything in the determination was checked against its source, because it is

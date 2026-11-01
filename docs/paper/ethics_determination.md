@@ -116,14 +116,15 @@ text of the publication was read for any such statement and none appears
 anywhere in it. The authors make no assertion about one on that laboratory's
 behalf, and note that a retrospective identification of patients from a
 clinic's own records of the kind described above would ordinarily attract
-institutional oversight, whether or not the publication records it. The authors have prepared an enquiry to the
-originating laboratory asking whether the original acquisition carried an
-institutional review board approval and under what reference. If a
-reference is supplied it will be added to the manuscript; if none is
-supplied, the manuscript will say so rather than imply otherwise. The
-present determination is sought independently of that enquiry, which
-concerns the oversight of the source data and not this secondary
-analysis.
+institutional oversight, whether or not the publication records it. The authors have sent an enquiry to the
+originating laboratory, on *[date sent — from the authors' sent mail]*,
+asking whether the original acquisition carried an institutional review board
+approval and under what reference. No reply had been received when this
+request was signed. If a reference is supplied it will be added to the
+manuscript; if none is supplied, the manuscript will say so rather than imply
+otherwise. The present determination is sought independently of that enquiry,
+which concerns the oversight of the source data and not this secondary
+analysis, and nothing in it waits on a reply.
 
 ## D. The determination requested
 
