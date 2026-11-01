@@ -7,6 +7,20 @@ manuscript can be submitted at all.
 
 ## Blockers
 
+- **Figs 1 to 3 are the thesis artwork, not journal artwork.** Only
+  `fig-aggregation-journal.svg` exists as a journal variant; the other three
+  published files carry an embedded title and explanatory commentary that the
+  manuscript captions duplicate. Fig. 3's embedded title — "How the data is
+  split matters more than which architecture is chosen" — states a conclusion
+  inside the artwork, and it labels one series "leaky"; Fig. 2's embedded text
+  argues what is never reported. A typeset caption beside a figure that
+  already titles and argues for itself reads badly and can contradict the
+  caption. `scripts/fig_aggregation.py` takes a `journal` flag;
+  `figures/make_figures.py`, which draws the other three, has no such mode, so
+  this is drawing work, not a switch. The manuscript's figure note previously
+  claimed all four were journal variants; it has been corrected to say what is
+  actually true.
+
 | # | Item | What is required | State |
 | --- | --- | --- | --- |
 | 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER.** A determination has been drafted for the Faculty's signature: `ethics_determination.md`, built as *Ethics determination - for signature.docx*. When signed, its operative sentence replaces the bracketed note in *Use of Human Participants*. |

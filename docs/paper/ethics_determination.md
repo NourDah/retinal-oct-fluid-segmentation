@@ -108,8 +108,7 @@ terms, amended as the Faculty sees fit:
 > participant was recruited or contacted, no intervention was performed, no
 > identifiable private information was accessed, and no new human-participant
 > data were collected. Accordingly, **institutional review board approval and
-> participant informed consent are not required** for this study, and the
-> requirement for informed consent is **waived** on that basis.
+> participant informed consent are not required** for this study.
 >
 > This determination covers the secondary analysis described above and the
 > manuscript arising from it. It does not extend to any collection of new
@@ -120,6 +119,17 @@ terms, amended as the Faculty sees fit:
 >
 > *[Signature]*
 > *[Name, title, body]*
+
+*A note on the wording, for the Faculty's attention.* Two different
+determinations are available here, and the draft above uses only the first.
+Either the study is not research with human participants, in which case
+approval and consent do not apply to it; or it is, and the consent
+requirement is waived. A determination that says both — not required, and
+waived — is internally inconsistent, because a waiver presupposes a
+requirement to set aside. If the Faculty's practice is to issue waivers, it
+should replace the first framing with the second rather than combine them.
+The authors have no preference between the two and will reproduce whichever
+the Faculty issues.
 
 ## E. What the authors will do with it
 
