@@ -61,10 +61,46 @@ sits:
 | Funding, disclosures, CRediT | In the manuscript, after the Conclusion |
 | Supplementary material | None yet. `docs/frozen_design.md` and the per-fit result files are cited as available in the repository; if he wants them submitted rather than linked, they would be the supplement. |
 
+## Deep re-check before the supervisor and the journal — resolved
+
+- **All eight references verified against publisher metadata**, via Crossref
+  and the publishers' own records: authors, title, journal, volume, issue,
+  pages and year. All eight are correct as printed. Ref. 6's end page (3591)
+  is the single detail no index confirms — Crossref carries only the start
+  page, 3576 — so it is worth a glance at the article's first page. Sec. 2.8
+  claims "Every reference cited here was checked by the authors against the
+  published source"; before this pass only two had been, so the claim was
+  running ahead of the work. It now holds.
+- **Claims attributed to references checked against the sources.** Ref. 1's
+  three figures — seventeen fields, 294 papers, eight types — match the
+  published *Patterns* version. Worth knowing: the arXiv preprint says 329
+  papers, so citing the preprint's number against the published paper would
+  have been a visible error. Refs 2, 6 and 7 support what is attributed to
+  them, ref. 6 almost word for word.
+- **Figures renumbered into order of first citation** (they ran 1, 3, 4, 2).
+  The aggregation figure had been pulled early by Sec. 2.8 naming it, which
+  would have placed it beside the software disclosure instead of beside the
+  section that analyses it; the disclosure now names it by section rather
+  than by number, and says the same thing.
+- **References renumbered into order of first citation** (they ran 3, 1, 2).
+  Chiu is cited first and is now numbered first.
+- **The aggregation figure is now cited in Sec. 3.3**, which analyses exactly
+  what it shows and previously cited only Table 4. It had no citation in the
+  results at all.
+- **Prior work on the same cohort now acknowledged.** Ref. 6 validated its
+  2.5D module partly on this same public Duke cohort. Sec. 4.2 did not say
+  so; a reviewer would have seen it at once. It is now stated and
+  distinguished — layer boundaries scored by distance, against fluid scored
+  by Dice — so the two are not mistaken for comparable numbers.
+- Caption-to-image pairing re-verified inside the built `.docx` after the
+  renumbering, which is where a renumber would most easily go wrong.
+
 ## Still unknown — the manuscript-preparation guidelines
 
 The pasted guidelines covered policy. The preparation requirements were not in
-them and are still needed:
+them and are still needed. SPIE's author-guidelines page sits behind a CAPTCHA,
+so it has to be fetched by hand — one of you opening it in a browser is the
+only way to settle the points below:
 
 - Article types and the length limit for a regular research paper
 - **Figure format, resolution, column widths and colour policy.** The four
