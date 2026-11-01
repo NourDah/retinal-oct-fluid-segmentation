@@ -404,7 +404,7 @@ it is read once rather than hunted for again.
   place of "First, Second, Third, … Last" is not worth fixing by hand. DOIs
   are worth adding, since the ledger has all 28.
 
-### Conformed on this pass
+### Conformed mechanically, as soon as they were read
 
 | Requirement | Was | Now |
 | --- | --- | --- |
@@ -422,19 +422,30 @@ requirement of the initial PDF. The review copy stays unnumbered and
 double-spaced, which is what a supervisor marking it up wants; `--submission`
 produces what the journal wants. The two differ in format only.
 
-### Not yet conformed
+### Conformed on the pass after, once the figures had been redrawn
+
+| Requirement | What was done |
+| --- | --- |
+| **Figure text ≥ 8 pt at final size** | All four redrawn. Type is scaled 1.62× on the journal variants, which at the 6¾ in two-column width puts the smallest text at 8.3 pt (Fig. 1) and 8.7 pt (Figs. 2–4). Both generator scripts now refuse to write a journal figure whose smallest type would print under 8 pt, so the fault cannot come back silently. |
+| **300–600 ppi** | The rasteriser went from 1800 px to 2400. That is 356 ppi at 6¾ in. The largest of the four PNGs is 270 KB against a 2–3 MB limit. |
+| **All line art distinguishable in greyscale** | Checked by converting each rendered figure to greyscale and reading it. Fig. 1 separates its three roles by value and labels every cell in words; Fig. 2 encodes everything by position; Fig. 3 marks its one descending fold with a dash pattern rather than a colour; Fig. 4 carries direction in the arrowheads and the sign in the printed number. |
+| **Captions describe every labelled part** | Fig. 1 is a three-panel figure whose caption named no panel; it now walks (a), (b) and (c). Fig. 2's caption says which contrast the upper panel draws and expands r18 and r50. Fig. 3's expands IRF and names the dashed line and the two mean marks. Fig. 4's says what the arrowhead and the right-hand column are. |
+| **DOIs in the reference list** | All 27 journal and conference entries now carry `[doi: …]` at the end, taken from the verification ledger. The 28th is a dataset page with no DOI and keeps its URL. |
+| **Cover letter: why it belongs in *this* journal** | A paragraph added. It says the result is not a new method, that it is a measurement of the instrument made under the conditions a medical-imaging study runs in, and that the readership is the audience that compares Dice coefficients across papers. |
+| **American English** | Three spellings had survived the earlier sweep: two "labelled" and one "per cent". |
+| **No bold or italic for emphasis** | The italic note under the figures is now plain text. |
+
+### Still open
 
 | Requirement | State |
 | --- | --- |
-| **Figure text ≥ 8 pt at final size** | **All four figures fail.** At the 6¾ in two-column width the smallest text is 5.1–5.3 pt. The canvases are 1000 px wide and would have to be ≤ ~640 px for the present font sizes to reach 8 pt. The figures need redrawing with larger type, not rescaling. |
-| **300–600 ppi** | 1800 px across 6¾ in is 267 ppi. 300 ppi needs 2025 px, 600 needs 4050. A one-line change to the rasteriser. |
 | **Full affiliation** | Institution, department, city and country are given. **Street address and postal code are missing** and only the authors can supply them. |
 | **Author biographies, 75 words each** | Absent. Required. Both authors must write their own. |
-| **Initial submission is PDF, not .docx** | A merged PDF with figures and tables in-line has to be produced. |
-| DOIs in the reference list | Absent; all 28 are in `audit/reference_ledger.json`. |
-| Cover letter: why it belongs in *this* journal | The letter gives significance and the problem. It does not say why JMI specifically. One paragraph. |
-| Greyscale legibility of figures | Not yet checked. Colour line art must also be distinguishable in greyscale. |
+| **Initial submission is PDF, not .docx** | The layout is built and proofed: `docs/make_paper_docx.py --submission` produces the single-spaced, line- and page-numbered copy with figures and tables in-line, and it is exported to PDF. It refuses to build while any bracketed field is unfilled, so the uploadable PDF waits on the four below. `--allow-open-fields` builds the same layout as a proof, marked as one. |
+| **Four bracketed fields** | The corresponding author's e-mail; the repository URL; the signed institutional determination; the date the Farsiu enquiry was sent. |
 | Plain-language summary, 200 words | Optional, entered on the submission form, not in the manuscript. Worth drafting. |
+| The journal's topical section | The submission form asks which section the paper belongs to. The Digital Library's journal and about pages were blocked by its security service on 2 November after the guidelines page had been read, so the section list has not been seen. One look from an ordinary browser settles it. |
+
 
 ## Worth doing before submission
 

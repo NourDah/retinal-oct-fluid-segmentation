@@ -12,13 +12,13 @@
 
 ## Abstract
 
-**Purpose.** Segmentation accuracy is reported as a property of a model, yet the same predictions yield different figures depending on how the data were split and how per-slice scores were combined. Both are often unstated. We measure how far they move a reported Dice coefficient within the same experiment as an architectural comparison.
+**Purpose.** Segmentation accuracy is reported as a property of a model, yet the same predictions yield different figures depending on how the data were split and how per-slice scores were combined, and both are often unstated. We measure how far they move a reported Dice coefficient within the same experiment as an architectural comparison.
 
 **Approach.** Three configurations differing in one variable each — a ResNet-18 U-Net, the same network given seven contiguous B-scans, and a ResNet-50 version — were fitted to the Duke diabetic macular edema cohort (10 patients, 110 annotated B-scans) under nested leave-one-patient-out cross-validation at three seeds: 90 fits. The selected weights were then scored on withheld slices from training patients and on an unseen patient, and re-scored under three aggregations without refitting.
 
-**Results.** Every architectural difference was inconclusive, none exceeding +0.0265 Dice and every interval containing zero. Changing the evaluation design moved the same weights by +0.1098 Dice (95% CI +0.0388 to +0.1883), nearly nine times the single-variable contrast under test. That figure is not attributable to patient non-independence alone: the two evaluation sets also differ in pooling breadth, eight patients against one, an asymmetry worth +0.1369. The identical predictions aggregated with equal weight per slice reversed the contrast to −0.0271.
+**Results.** No architectural difference exceeded +0.0265 Dice, and every interval contained zero. Changing the evaluation design moved the same weights by +0.1098 Dice (95% CI +0.0388 to +0.1883), nearly nine times the single-variable contrast under test. That figure is not attributable to patient non-independence alone: the two sets also differ in pooling breadth, eight patients against one, an asymmetry worth +0.1369. The identical predictions aggregated with equal weight per slice reversed the contrast to −0.0271.
 
-**Conclusions.** Evaluation independence and aggregation choices moved reported performance further than the tested architectural differences, and one defensible aggregation inverted that movement. The two are not separable in this design, which is itself the finding: a segmentation result reported without its splitting protocol and its aggregation rule is incompletely specified.
+**Conclusions.** Evaluation independence and aggregation moved reported performance further than the tested architectural differences, and one defensible aggregation inverted that movement. The two are not separable in this design, which is itself the finding: a segmentation result reported without its splitting protocol and aggregation rule is incompletely specified.
 
 **Keywords:** retinal optical coherence tomography; fluid segmentation; evaluation methodology; data leakage; aggregation; reproducibility.
 
@@ -255,7 +255,7 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 | A − B (inter-slice context) | +0.0125 | −0.0326 to +0.0661 | −0.0260 to +0.0812 | 0.0844 |
 | C − B | +0.0265 | −0.0123 to +0.0740 | −0.0074 to +0.0857 | 0.0743 |
 
-**Table 3** The same weights under two evaluation designs, primary endpoint.
+**Table 3** The same weights under two evaluation designs, primary endpoint. Bold marks the endpoint declared before any experiment ran.
 
 | Statistic | Estimate | 95% CI |
 | --- | --- | --- |
@@ -264,7 +264,7 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 | Mean slice-level Dice | 0.7632 | — |
 | Mean patient-level Dice | 0.6533 | 0.5807 to 0.7158 |
 
-**Table 4** The same ten pairs of runs under three aggregations. No model was refitted.
+**Table 4** The same ten pairs of runs under three aggregations. No model was refitted. Bold marks the two differences the text turns on: the one produced by the declared endpoint, and the one that reverses its sign.
 
 | Aggregation | Slice-level | Patient-level | Difference | Positive in |
 | --- | --- | --- | --- | --- |

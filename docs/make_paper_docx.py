@@ -81,8 +81,9 @@ RE_INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\^[^\^]+\^)")
 # A bracketed field the authors still have to fill: an e-mail address, the
 # repository URL, the institutional determination. Matched on the opening
 # capital and a reasonable length so that an ordinary bracketed aside is not
-# mistaken for one.
-OPEN_FIELD = re.compile(r"\*?\[[A-Za-z][^\]]{9,}\]\*?")
+# mistaken for one. A reference's trailing "[doi: ...]" looks exactly like
+# one and is not, so it is excluded by name.
+OPEN_FIELD = re.compile(r"\*?\[(?!doi: )[A-Za-z][^\]]{9,}\]\*?")
 
 # The working note in the title block, which says of itself that it goes.
 WORKING_NOTE = re.compile(
@@ -376,6 +377,12 @@ def main() -> int:
                          "build at all while any bracketed field is still "
                          "unfilled. Without it the build is a reading copy "
                          "and merely counts them.")
+    ap.add_argument("--allow-open-fields", action="store_true",
+                    help="Build the submission layout while bracketed "
+                         "fields are still unfilled, leaving them visible. "
+                         "For showing a co-author what the submitted PDF "
+                         "will look like; never for the file that is "
+                         "actually uploaded.")
     ap.add_argument("--line-numbers", action="store_true",
                     help="Number every line down the margin. Useful when a "
                          "reader is going to cite line numbers back at you; "
@@ -404,6 +411,12 @@ def main() -> int:
         # can prevent outright, so it does, rather than printing a count
         # that a tired author scrolls past at one in the morning.
         left = OPEN_FIELD.findall(manuscript)
+        if left and args.allow_open_fields:
+            print(f"PROOF ONLY -- {len(left)} field(s) still unfilled, "
+                  "left visible in the build:")
+            for f in left:
+                print("  " + " ".join(f.split())[:96] + " ...")
+            left = []
         if left:
             raise SystemExit(
                 "refusing to build a submission copy: "
@@ -473,17 +486,19 @@ def main() -> int:
           f"{len(IMAGES)} embedded figure(s), "
           f"{args.out.stat().st_size:,} bytes")
     print(f"  {args.style}: "
-          + ("double-spaced" if args.style == "manuscript"
-             else "single-spaced")
+          + ("double-spaced" if PARA is DOUBLE else "single-spaced")
           + (", line-numbered" if LINE_NUMBERS in PAGE
              else ", no line numbers")
           + ", A4 with 2.54 cm margins")
+    remaining = len(OPEN_FIELD.findall(manuscript))
     if args.submission:
-        print("  submission copy: single-spaced and line-numbered to JMI's "
-              "requirement; no open fields, working note dropped")
+        print("  submission layout: single-spaced and line-numbered to "
+              "JMI's requirement, working note dropped")
+        print("  " + (f"PROOF ONLY: {remaining} open field(s) left "
+                      "visible -- do not upload this file"
+                      if remaining else "no open fields: uploadable"))
     else:
-        print(f"  {len(OPEN_FIELD.findall(manuscript))} bracketed open "
-              "item(s) still in the text")
+        print(f"  {remaining} bracketed open item(s) still in the text")
     return 0
 
 
