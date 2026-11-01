@@ -19,7 +19,7 @@ Lebanese University.
 **From:** Nour Mostapha Daher, master's candidate; Dr. Ali Almoussawi,
 supervisor.
 
-**Date of request:** 30 October 2026
+**Date of request:** *[date of signature of the request below]*
 
 **Subject:** Determination on human-participant involvement in a secondary
 analysis of a published, de-identified retinal imaging dataset, for the
@@ -72,7 +72,10 @@ properties of an algorithm and of an evaluation protocol.
 
 ## C. What data are used, and where they came from
 
-The study analyses one dataset, already published and in the public domain:
+The study analyses one dataset, already published and publicly available
+from its originating laboratory under that laboratory's stated terms of use.
+It is not in the public domain: the terms below restrict what may be done
+with it, and this study was conducted within them.
 
 | | |
 | --- | --- |
@@ -82,7 +85,8 @@ The study analyses one dataset, already published and in the public domain:
 | Obtained from | `https://people.duke.edu/~sf59/Chiu_BOE_2014_dataset.htm` |
 | Content | Imaging volumes from 10 patients, 61 B-scans each; 11 B-scans per patient carry pixel-level annotation by each of two independent graders |
 | Identifiers | None. The releasing laboratory states that the images "have been fully de-identified" and that any dates they carry "do not relate to the subject or to date of image acquisition" |
-| Stated terms of use | "intended for use in research and educational settings"; redistribution prohibited; citation of the originating publication required |
+| Stated terms of use | The releasing page states that the images "are intended for use in research and educational settings", that "Commercialization/redistribution of the images is prohibited", and that "All use of the images should include citation and credit to this paper" |
+| A further stated term | "In the unlikely event that you identify any remaining identifiers in the images, you are prohibited from further disclosure and should destroy all copies of the image." No such identifier was encountered, and the authors did not look for one |
 
 The authors state, as a matter of fact and not of argument:
 
@@ -98,12 +102,21 @@ The authors state, as a matter of fact and not of argument:
 5. The data were used only under the terms quoted above. Neither the source
    images nor the masks derived from them are redistributed by this study.
 6. The dataset was not assembled for this study. It was assembled by the
-   originating laboratory and released by it before this study began.
+   originating laboratory and released by it before this study began. Its
+   originating publication records how: patients with a diabetic macular
+   oedema billing code were identified retrospectively from the records of
+   the Duke Eye Center Medical Retina practice, and imaged under that
+   clinic's standard sixty-one-line volume-scan protocol.
 
 The authors also state, so that the record is complete: the originating
 publication does not itself report an institutional review board
-determination, and the authors make no assertion about one on that
-laboratory's behalf. The authors have prepared an enquiry to the
+determination, an informed-consent procedure or an ethics approval of any
+kind. That is an assertion of absence, so the basis for it is given: the full
+text of the publication was read for any such statement and none appears
+anywhere in it. The authors make no assertion about one on that laboratory's
+behalf, and note that a retrospective identification of patients from a
+clinic's own records of the kind described above would ordinarily attract
+institutional oversight, whether or not the publication records it. The authors have prepared an enquiry to the
 originating laboratory asking whether the original acquisition carried an
 institutional review board approval and under what reference. If a
 reference is supplied it will be added to the manuscript; if none is

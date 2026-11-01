@@ -202,6 +202,53 @@ every "the Faculty" that presumed otherwise has become "the issuing body".
 **This is the item to raise with Dr. Almoussawi first**, because he will know
 what body exists and the authors do not.
 
+## Last pass before the determination goes for signature, 1 November 2026
+
+Everything in the determination was checked against its source, because it is
+a document in which the authors assert facts to an institutional body.
+
+- **One contradiction found and fixed.** Part C opened "already published and
+  in the public domain" and the table below it recorded that redistribution is
+  prohibited. Those cannot both hold: a dataset whose terms restrict
+  redistribution is not in the public domain. It now reads "publicly available
+  from its originating laboratory under that laboratory's stated terms of
+  use", and says explicitly that it is not in the public domain.
+- **The terms of use are now quoted rather than paraphrased.** The releasing
+  page says "Commercialization/redistribution of the images is prohibited",
+  which the draft had compressed to "redistribution prohibited", and "All use
+  of the images should include citation and credit to this paper".
+- **A term the draft had omitted is now stated**: the page requires anyone who
+  finds a remaining identifier not to disclose it and to destroy all copies.
+  Recorded, with the fact that no such identifier was encountered and that the
+  authors did not look for one. It costs nothing and it is the kind of thing
+  an ethics body notices is missing.
+- **The three quoted phrases verified against the live page**, word for word.
+- **The assertion that Chiu et al. report no ethics determination is now
+  evidenced.** The full text was read on PubMed Central (PMC4399658): no
+  mention of an institutional review board, ethics approval, informed consent,
+  HIPAA or the Declaration of Helsinki appears anywhere in it, reference list
+  included. The determination now says so and says how it was established,
+  because an assertion of absence that does not is worth little. It also notes
+  that a retrospective identification of patients from clinic records would
+  ordinarily attract oversight whether or not the publication records it —
+  which is the honest framing and the reason the Farsiu enquiry is worth
+  sending.
+- **The provenance of the images is now in the determination**, not only in
+  the manuscript: patients with a diabetic macular oedema billing code
+  identified retrospectively from the Duke Eye Center Medical Retina practice,
+  imaged under that clinic's standard sixty-one-line volume-scan protocol.
+  Verified against the source paper. A signatory should not have to take the
+  provenance on trust.
+- **Chiu's author list verified** against the published paper: six authors, in
+  order, as printed.
+- **The date of request is now a field.** It was fixed at 30 October 2026 and
+  the document had not yet been sent; it is signed and dated when it goes.
+
+Eight bracketed spots remain, which is correct — four are the issuing body's
+to fill, four are the authors'. The signatory fills the body name, the date,
+the reference number and the signature block; the authors fill the addressee
+and the date of request, and sign the two request lines.
+
 ## Who signs what
 
 Only one document needs a signature from outside the two authors.
