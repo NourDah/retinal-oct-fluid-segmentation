@@ -61,8 +61,21 @@ has not appeared in any conference proceedings.
 **Human participants.** The study is a secondary analysis of a published,
 fully de-identified imaging dataset obtained from its originating laboratory
 under that laboratory's stated terms of use. No new human-participant data
-were collected. The institutional determination is stated in the manuscript's
-*Use of Human Participants* section and names the issuing body.
+were collected, no participant was recruited or contacted, and no identifiable
+record was accessed. The institutional determination is stated in the
+manuscript's *Use of Human Participants* section and names the issuing body.
+
+We draw one feature of that determination to your attention rather than let
+you find it. It was made at faculty level, by the Faculty of Economics and
+Business Administration of the Lebanese University, in which this work is
+registered and which is the authors' institution. Before requesting it we
+asked whether a university-level ethics committee or institutional review
+board had jurisdiction, and were directed to the Faculty's administration.
+The determination records that it was made at faculty level, and says on what
+basis. We have also written to the originating laboratory to ask whether the
+source acquisition carried an institutional review board approval and under
+what reference; if a reference is supplied it will be added, and if none is,
+the manuscript will say so rather than imply otherwise.
 
 **Use of a generative AI assistant.** This is disclosed in Sec. 2.8 of the
 Materials and Methods, as the journal requires, including what the tool was
