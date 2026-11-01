@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import csv
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -613,6 +614,24 @@ def _ylabel(x, y, s, size=11.5, fill=MUTED):
     return text(x, y, s, size, "normal", fill, anchor="start")
 
 
+def _dice_axis(values, step=0.05, pad=0.02):
+    """A y range and tick list guaranteed to contain every value.
+
+    The leakage figure's range was written in by hand as 0.50 to 0.85, and
+    the lowest per-patient Dice in that experiment is 0.4002. That patient was
+    drawn a hundred pixels below the axis, in the footnote, across the
+    confidence interval printed there -- visible in the figure and in the
+    thesis, and silent in every check, because nothing was looking at whether
+    a hand-written range still contained the data. Deriving it cannot drift
+    away from the results the way a literal can.
+    """
+    lo = math.floor(min(values) / step) * step
+    hi = math.ceil(max(values) / step) * step
+    ticks = [round(lo + i * step, 2)
+             for i in range(int(round((hi - lo) / step)) + 1)]
+    return lo - pad, hi + pad, ticks
+
+
 # ---------------------------------------------------------------------------
 # Figure 6 -- H2, the accuracy-resource frontier
 # ---------------------------------------------------------------------------
@@ -847,7 +866,8 @@ def figure_leakage() -> str:
 
     W, H = 1000, 560
     x0, y0, w, h = 150, 150, 700, 280
-    ylo, yhi = 0.50, 0.85
+    ylo, yhi, yticks = _dice_axis([r[k] for r in rows
+                                   for k in ("clean_dice", "leaky_dice")])
     left_x, right_x = x0 + w * 0.26, x0 + w * 0.74
 
     opt = leak["mean_optimism"]
@@ -865,7 +885,7 @@ def figure_leakage() -> str:
     def ymap(v):
         return y0 + h - (v - ylo) / (yhi - ylo) * h
 
-    for v in (0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85):
+    for v in yticks:
         y = ymap(v)
         b.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x0 + w}" y2="{y:.1f}" '
                  f'stroke="{RULE}" stroke-width="0.7" stroke-dasharray="3 4"/>')

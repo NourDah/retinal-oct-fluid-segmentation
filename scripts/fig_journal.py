@@ -1,0 +1,304 @@
+# -*- coding: utf-8 -*-
+"""Journal variants of Figs 1 to 3.
+
+The thesis figures title and explain themselves, which is right for a thesis
+and wrong for a journal, where the caption is typeset beside the artwork. A
+figure that carries its own title duplicates that caption; worse, the thesis
+leakage figure carries a conclusion in its title and labels one series
+"leaky", while the manuscript states in Secs. 3.3, 4.1 and 5 that the
++0.1098 is *not* a measurement of leakage. The artwork asserted what the text
+denies.
+
+These variants carry no title, no commentary and no conclusion. Every number
+is read from the same result files the thesis figures use, so the two cannot
+disagree.
+
+One is not merely a strip-down. The manuscript's Fig. 1 caption promises
+"the two evaluation sets drawn from one fold" and describes the 110 annotated
+slices partitioned four ways; the thesis figure never drew that partition, so
+the caption described something absent. The journal variant draws it.
+
+    python scripts/fig_journal.py
+"""
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from figures.make_figures import (  # noqa: E402
+    INK, INNER_EDGE, INNER_FILL, LEAK_EDGE, LEAK_FILL, MUTED, RULE,
+    TEST_EDGE, TEST_FILL, TRAIN_EDGE, TRAIN_FILL,
+    _dice_axis, _load, _ylabel, box, fold_assignment, patient_audit, svg,
+    text,
+)
+
+W = 1000
+
+
+# ---------------------------------------------------------------------------
+# Fig. 1 -- the fold, and the four sets the 110 annotated slices fall into
+# ---------------------------------------------------------------------------
+def nested_cv() -> str:
+    folds = fold_assignment()
+    audit = patient_audit()
+    n_patients = len(audit)
+    per_patient = {int(r["n_annotated"]) for r in audit.values()}
+    if len(per_patient) != 1:
+        raise SystemExit(f"patients differ in annotated slices: {per_patient}")
+    ann = per_patient.pop()
+    n_train = len(folds[0][3])
+
+    # the partition, derived rather than asserted
+    pool = n_train * ann                       # training patients' annotated slices
+    slice_eval = int(pool * 0.20)              # withheld before any gradient step
+    train = pool - slice_eval
+    inner, patient_eval = ann, ann
+    total = train + inner + slice_eval + patient_eval
+    if total != n_patients * ann:
+        raise SystemExit(f"partition sums to {total}, not {n_patients * ann}")
+
+    H = 600
+    b = []
+
+    # ---- (a) the three patient roles in one fold --------------------------
+    x0, y0 = 40, 46
+    b += [text(x0, y0, "(a)  Patient roles in one outer fold", 13.5, "600"),
+          box(x0, y0 + 14, 430, 196, "#FCFCFD", RULE, r=6, sw=1)]
+    roles = [(TRAIN_FILL, TRAIN_EDGE, f"{n_train} patients", "train", INK),
+             (INNER_FILL, INNER_EDGE, "1 patient", "inner validation", INK),
+             (TEST_FILL, TEST_EDGE, "1 patient", "held out", "#FFFFFF")]
+    notes = ["gradient steps",
+             "early stopping and checkpoint selection",
+             "scored once, after the weights are fixed"]
+    for i, ((fill, edge, big, small, fg), note) in enumerate(zip(roles, notes)):
+        yy = y0 + 40 + i * 58
+        b += [box(x0 + 22, yy, 150, 44, fill, edge),
+              text(x0 + 97, yy + 20, big, 13, "600", fg, anchor="middle"),
+              text(x0 + 97, yy + 36, small, 11.5, "normal",
+                   "#FFFFFF" if fg == "#FFFFFF" else MUTED, anchor="middle"),
+              text(x0 + 186, yy + 27, note, 12, "normal", INK)]
+
+    # ---- (b) where the annotated slices go --------------------------------
+    x1 = 530
+    b += [text(x1, y0, f"(b)  The {total} annotated slices of that fold",
+               13.5, "600"),
+          box(x1, y0 + 14, 430, 196, "#FCFCFD", RULE, r=6, sw=1)]
+    bars = [(train, "training", TRAIN_FILL, TRAIN_EDGE, INK),
+            (inner, "inner validation", INNER_FILL, INNER_EDGE, INK),
+            (slice_eval, "slice-level evaluation", LEAK_FILL, LEAK_EDGE, INK),
+            (patient_eval, "patient-level evaluation", TEST_FILL, TEST_EDGE,
+             "#FFFFFF")]
+    bar_x, bar_w = x1 + 22, 250
+    for i, (n, lab, fill, edge, fg) in enumerate(bars):
+        yy = y0 + 40 + i * 42
+        wpx = max(26, bar_w * n / total)
+        b += [box(bar_x, yy, wpx, 28, fill, edge, r=3),
+              text(bar_x + wpx / 2, yy + 19, str(n), 12.5, "600", fg,
+                   anchor="middle"),
+              text(bar_x + bar_w + 14, yy + 19, lab, 12, "normal", INK)]
+
+    # ---- the ten folds ----------------------------------------------------
+    gy = 292
+    b += [text(40, gy, "(c)  All ten folds", 13.5, "600")]
+    patients = sorted({p for _, _, _, tr in folds for p in tr}
+                      | {t for _, _, t, _ in folds})
+    cell_w, cell_h, gap = 84, 22, 5
+    left, top = 108, gy + 22
+    for j, p in enumerate(patients):
+        b.append(text(left + j * (cell_w + gap) + cell_w / 2, top - 7,
+                      p.replace("Subject_", "P"), 10.5, "normal", MUTED,
+                      anchor="middle"))
+    for i, (fold, innerp, testp, _tr) in enumerate(folds):
+        ty = top + i * (cell_h + gap)
+        b.append(text(96, ty + 15, f"fold {fold}", 11, "normal", MUTED,
+                      anchor="end"))
+        for j, p in enumerate(patients):
+            cx = left + j * (cell_w + gap)
+            if p == testp:
+                fill, edge, lab, fg = TEST_FILL, TEST_EDGE, "test", "#FFFFFF"
+            elif p == innerp:
+                fill, edge, lab, fg = INNER_FILL, INNER_EDGE, "inner", "#5E430F"
+            else:
+                fill, edge, lab, fg = TRAIN_FILL, TRAIN_EDGE, "train", MUTED
+            b += [box(cx, ty, cell_w, cell_h, fill, edge, r=3, sw=1),
+                  text(cx + cell_w / 2, ty + 15, lab, 10.5, "600", fg,
+                       anchor="middle")]
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# Fig. 2 -- per-patient architectural differences, and the paired intervals
+# ---------------------------------------------------------------------------
+def paired_h1() -> str:
+    arms = _load("results/analysis_arms.json")
+    key = "2D:resnet18 minus 2.5D:resnet18"
+    comp = arms["comparisons"][key]
+    rows = sorted(comp["per_patient"].items(), key=lambda kv: kv[1]["difference"])
+
+    H = 472
+    x0, y0, w, h = 150, 54, 700, 250
+    spread = [v["difference"] for v in comp["per_patient"].values()]
+    spread += [arms["comparisons"][k]["mean_difference"][e]
+               for k in arms["comparisons"] for e in ("ci_lower", "ci_upper")]
+    reach = max(abs(min(spread)), abs(max(spread))) * 1.18
+    xlo, xhi = -reach, reach
+
+    def xmap(v):
+        return x0 + (v - xlo) / (xhi - xlo) * w
+
+    b, zero = [], xmap(0.0)
+    for t in range(-25, 26, 5):
+        v = t / 100
+        if abs(v) > reach * 0.92:
+            continue
+        x = xmap(v)
+        if v == 0:
+            b.append(f'<line x1="{x:.1f}" y1="{y0 - 6}" x2="{x:.1f}" '
+                     f'y2="{y0 + h + 6}" stroke="{INK}" stroke-width="1.2"/>')
+        else:
+            b.append(f'<line x1="{x:.1f}" y1="{y0}" x2="{x:.1f}" '
+                     f'y2="{y0 + h}" stroke="{RULE}" stroke-width="0.7" '
+                     f'stroke-dasharray="3 4"/>')
+        b.append(text(x, y0 + h + 22, f"{v:+.2f}", 11, "normal", MUTED,
+                      anchor="middle"))
+    b.append(text(zero - 112, y0 - 16, "← 2.5D better", 11.5, "normal",
+                  MUTED, anchor="middle", style="italic"))
+    b.append(text(zero + 112, y0 - 16, "2D better →", 11.5, "normal",
+                  MUTED, anchor="middle", style="italic"))
+
+    step = h / (len(rows) + 0.5)
+    for i, (patient, vals) in enumerate(rows):
+        y = y0 + step * (i + 0.75)
+        d = vals["difference"]
+        x = xmap(d)
+        b.append(f'<line x1="{zero:.1f}" y1="{y:.1f}" x2="{x:.1f}" '
+                 f'y2="{y:.1f}" stroke="{MUTED}" stroke-width="1.1"/>')
+        fill = INNER_FILL if d > 0 else TRAIN_FILL
+        edge = INNER_EDGE if d > 0 else TRAIN_EDGE
+        b.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="6" fill="{fill}" '
+                 f'stroke="{edge}" stroke-width="1.5"/>')
+        b.append(text(x0 - 18, y + 4, patient.replace("Subject_", "Patient "),
+                      11.5, "normal", INK, anchor="end"))
+        b.append(text(x + (14 if d > 0 else -14), y + 4, f"{d:+.3f}", 11,
+                      "normal", MUTED, anchor="start" if d > 0 else "end"))
+
+    rule_y = y0 + h + 44
+    b.append(f'<line x1="40" y1="{rule_y}" x2="960" y2="{rule_y}" '
+             f'stroke="{RULE}" stroke-width="1"/>')
+    pretty = [("2D:resnet18 minus 2.5D:resnet18", "2D r18 − 2.5D r18"),
+              ("2D:resnet50 minus 2D:resnet18", "2D r50 − 2D r18"),
+              ("2D:resnet50 minus 2.5D:resnet18", "2D r50 − 2.5D r18")]
+    for i, (name, label) in enumerate(pretty):
+        st = arms["comparisons"][name]["mean_difference"]
+        y = rule_y + 34 + i * 26
+        lo, hi, pt = xmap(st["ci_lower"]), xmap(st["ci_upper"]), xmap(st["point"])
+        b.append(f'<line x1="{zero:.1f}" y1="{y - 12:.1f}" x2="{zero:.1f}" '
+                 f'y2="{y + 12:.1f}" stroke="{RULE}" stroke-width="1"/>')
+        b.append(f'<line x1="{lo:.1f}" y1="{y:.1f}" x2="{hi:.1f}" y2="{y:.1f}" '
+                 f'stroke="{TEST_EDGE}" stroke-width="1.6"/>')
+        for ex in (lo, hi):
+            b.append(f'<line x1="{ex:.1f}" y1="{y - 5:.1f}" x2="{ex:.1f}" '
+                     f'y2="{y + 5:.1f}" stroke="{TEST_EDGE}" stroke-width="1.6"/>')
+        b.append(f'<circle cx="{pt:.1f}" cy="{y:.1f}" r="4.6" '
+                 f'fill="{TEST_FILL}" stroke="{TEST_EDGE}" stroke-width="1.3"/>')
+        b.append(text(x0 - 18, y + 4, label, 11.5, "normal", INK, anchor="end"))
+        b.append(text(960, y + 4,
+                      f"{st['point']:+.4f}  [{st['ci_lower']:+.4f}, "
+                      f"{st['ci_upper']:+.4f}]", 11, "normal", MUTED,
+                      anchor="end"))
+    return svg(W, H, "".join(b))
+
+
+# ---------------------------------------------------------------------------
+# Fig. 3 -- the same weights under the two evaluation designs
+# ---------------------------------------------------------------------------
+def leakage() -> str:
+    leak = _load("results/leakage_2D_analysis.json")
+    rows = leak["per_patient"]
+
+    H = 430
+    x0, y0, w, h = 150, 54, 700, 280
+    ylo, yhi, yticks = _dice_axis([r[k] for r in rows
+                                   for k in ("clean_dice", "leaky_dice")])
+    left_x, right_x = x0 + w * 0.26, x0 + w * 0.74
+
+    def ymap(v):
+        return y0 + h - (v - ylo) / (yhi - ylo) * h
+
+    b = []
+    for v in yticks:
+        y = ymap(v)
+        b.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x0 + w}" y2="{y:.1f}" '
+                 f'stroke="{RULE}" stroke-width="0.7" stroke-dasharray="3 4"/>')
+        b.append(text(x0 - 10, y + 4, f"{v:.2f}", 11, "normal", MUTED,
+                      anchor="end"))
+    b.append(f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" '
+             f'stroke="{RULE}" stroke-width="1.2"/>')
+    b.append(_ylabel(x0 - 110, y0 - 14, "Per-patient IRF Dice"))
+
+    # Neutral descriptions of the two designs. No verdict in the artwork.
+    b.append(text(left_x, y0 + h + 26, "Patient-level evaluation", 13, "600",
+                  INK, anchor="middle"))
+    b.append(text(left_x, y0 + h + 44, "an unseen patient", 11.5, "normal",
+                  MUTED, anchor="middle"))
+    b.append(text(right_x, y0 + h + 26, "Slice-level evaluation", 13, "600",
+                  INK, anchor="middle"))
+    b.append(text(right_x, y0 + h + 44,
+                  "held-out slices from training patients", 11.5, "normal",
+                  MUTED, anchor="middle"))
+
+    for r in rows:
+        y1, y2 = ymap(r["clean_dice"]), ymap(r["leaky_dice"])
+        rose = r["optimism"] > 0
+        dash = "" if rose else ' stroke-dasharray="5 3"'
+        b.append(f'<line x1="{left_x:.1f}" y1="{y1:.1f}" x2="{right_x:.1f}" '
+                 f'y2="{y2:.1f}" stroke="{MUTED if rose else INK}" '
+                 f'stroke-width="{1.0 if rose else 1.7}"{dash}/>')
+        b.append(f'<circle cx="{left_x:.1f}" cy="{y1:.1f}" r="4.4" '
+                 f'fill="{TRAIN_FILL}" stroke="{TRAIN_EDGE}" stroke-width="1.3"/>')
+        b.append(f'<circle cx="{right_x:.1f}" cy="{y2:.1f}" r="4.4" '
+                 f'fill="{LEAK_FILL}" stroke="{LEAK_EDGE}" stroke-width="1.3"/>')
+
+    clean, leaky = leak["mean_clean_dice"]["point"], leak["mean_leaky_dice"]
+    cy, ly = ymap(clean), ymap(leaky)
+    b.append(f'<line x1="{left_x - 58:.1f}" y1="{cy:.1f}" '
+             f'x2="{left_x + 58:.1f}" y2="{cy:.1f}" stroke="{INK}" '
+             f'stroke-width="2.4"/>')
+    b.append(f'<line x1="{right_x - 58:.1f}" y1="{ly:.1f}" '
+             f'x2="{right_x + 58:.1f}" y2="{ly:.1f}" stroke="{TEST_EDGE}" '
+             f'stroke-width="2.4"/>')
+    b.append(text(left_x - 66, cy + 4, f"mean {clean:.4f}", 12, "600", INK,
+                  anchor="end"))
+    b.append(text(right_x + 66, ly + 4, f"mean {leaky:.4f}", 12, "600",
+                  TEST_EDGE, anchor="start"))
+    return svg(W, H, "".join(b))
+
+
+FIGURES = {
+    "fig-nested-cv-journal.svg": nested_cv,
+    "fig-paired-h1-journal.svg": paired_h1,
+    "fig-leakage-journal.svg": leakage,
+}
+
+BANNED = ("leaky", "leakage", "matters more", "clean Dice", "Why Patient")
+
+
+def main() -> None:
+    out = ROOT / "figures"
+    for name, fn in FIGURES.items():
+        s = fn()
+        # a journal figure states no verdict and carries no title
+        low = s.lower()
+        for word in BANNED:
+            if word.lower() in low:
+                raise SystemExit(f"{name}: carries the word {word!r}")
+        (out / name).write_text(s, encoding="utf-8")
+        print(f"  wrote {name}  ({len(s):,} bytes)")
+    print(f"\n{len(FIGURES)} journal figures written to {out}")
+
+
+if __name__ == "__main__":
+    main()

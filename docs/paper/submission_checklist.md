@@ -7,19 +7,29 @@ manuscript can be submitted at all.
 
 ## Blockers
 
-- **Figs 1 to 3 are the thesis artwork, not journal artwork.** Only
-  `fig-aggregation-journal.svg` exists as a journal variant; the other three
-  published files carry an embedded title and explanatory commentary that the
-  manuscript captions duplicate. Fig. 3's embedded title — "How the data is
-  split matters more than which architecture is chosen" — states a conclusion
-  inside the artwork, and it labels one series "leaky"; Fig. 2's embedded text
-  argues what is never reported. A typeset caption beside a figure that
-  already titles and argues for itself reads badly and can contradict the
-  caption. `scripts/fig_aggregation.py` takes a `journal` flag;
-  `figures/make_figures.py`, which draws the other three, has no such mode, so
-  this is drawing work, not a switch. The manuscript's figure note previously
-  claimed all four were journal variants; it has been corrected to say what is
-  actually true.
+- ~~**Figs 1 to 3 are the thesis artwork, not journal artwork.**~~ **Resolved.**
+  `scripts/fig_journal.py` now draws journal variants of all three, from the
+  same result files, with no embedded title, no commentary and no conclusion.
+  Fig. 3's series are labelled by what they are -- "an unseen patient" against
+  "held-out slices from training patients" -- rather than "leaky", which the
+  manuscript's own Secs. 3.3, 4.1 and 5 refuse. All four figures in the built
+  `.docx` are now journal variants, and caption-to-image pairing was
+  re-verified inside it.
+
+  Two further faults were found in the redraw and fixed:
+
+  - **Fig. 1's caption described a partition the figure never drew.** The
+    caption promises "the two evaluation sets drawn from one fold" and the
+    twenty-per-cent split; the thesis figure showed only patient roles. The
+    journal variant draws the 71 / 11 / 17 / 11 partition of the 110
+    annotated slices, derived from `audit/duke_audit.csv` rather than typed in.
+  - **The leakage figure drew one patient outside its own axis** -- in the
+    thesis as well as here. The y range was written in by hand as 0.50 to
+    0.85 and the lowest per-patient Dice is 0.4002, so that patient's point
+    landed in the footnote, across the printed confidence interval. The range
+    is now derived from the data in `figures/make_figures.py` (`_dice_axis`),
+    which both figures use, so it cannot drift from the results again. The
+    thesis figure and its PNG have been regenerated.
 
 | # | Item | What is required | State |
 | --- | --- | --- | --- |
