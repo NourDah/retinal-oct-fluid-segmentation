@@ -48,7 +48,7 @@
       }
     },
     "batch_mean": {
-      "what_it_is": "The superseded statistic described in 3-2-4, kept here because it shows the same conclusion moving with the aggregation.",
+      "what_it_is": "The superseded statistic: the mean of per-batch scores, which varies with the evaluation batch size. Kept here because it shows the same conclusion moving with the aggregation.",
       "mean_leaky": 0.6198,
       "mean_clean": 0.5607,
       "mean_optimism": 0.059,
@@ -74,6 +74,6 @@
     "pooling_lifts_clean_side_by": 0.1297,
     "asymmetry": 0.1369,
     "reported_optimism": 0.1098,
-    "reading": "The asymmetry is what pooling does to the eight-patient side over and above what it does to the one-patient side. It is of the same size as the reported optimism, so the reported figure cannot be attributed to patient non-independence alone, and the sign does not survive the change of aggregation."
+    "reading": "The asymmetry is what pooling does to the eight-patient side over and above what it does to the one-patient side. It exceeds the reported optimism, so the reported figure cannot be attributed to patient non-independence alone, and under equal slice weighting the contrast reverses."
   }
 }

@@ -38,8 +38,9 @@ AGGREGATIONS = [
      "Every slice weighted equally, which removes the lesion-area "
      "weighting that the pooling asymmetry acts through."),
     ("batch_mean", "leaky_dice_batch_mean", "clean_dice_batch_mean",
-     "The superseded statistic described in 3-2-4, kept here because it "
-     "shows the same conclusion moving with the aggregation."),
+     "The superseded statistic: the mean of per-batch scores, which "
+     "varies with the evaluation batch size. Kept here because it shows "
+     "the same conclusion moving with the aggregation."),
 ]
 
 
@@ -95,10 +96,10 @@ def main() -> int:
         "reported_optimism": pooled["mean_optimism"],
         "reading": "The asymmetry is what pooling does to the eight-patient "
                    "side over and above what it does to the one-patient "
-                   "side. It is of the same size as the reported optimism, "
-                   "so the reported figure cannot be attributed to patient "
-                   "non-independence alone, and the sign does not survive "
-                   "the change of aggregation.",
+                   "side. It exceeds the reported optimism, so the "
+                   "reported figure cannot be attributed to patient "
+                   "non-independence alone, and under equal slice "
+                   "weighting the contrast reverses.",
     }
 
     args.out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")

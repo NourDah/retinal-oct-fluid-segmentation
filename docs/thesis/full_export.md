@@ -86,8 +86,6 @@ The faculty's own wording, as the model thesis reproduces it.
 
 ### Page iii — Acknowledgments
 
-*\[ Draft. The names in brackets are to be filled, and the closing paragraph replaced with your own. \]*
-
 This thesis owes its shape to my supervisor, Dr. Ali Almoussawi, whose insistence that the design be frozen before any experiment ran is the reason its results can be defended at all. The decisions that mattered most here were not mine. To raise the epoch budget rather than let an arbitrary cap decide an outcome. To rerun ninety fits, at considerable cost in time, once the primary endpoint proved to depend on the evaluation batch size. To select the clinical threshold by a rule that could not be accused of having been tuned toward either kind of error. To document a literature search rather than assert a gap, which cost this review one of its claims and left the rest stronger. Each of those corrections made the work harder and better, in that order.
 
 I thank Dr. Said Abdalah and Dr. Kassem Akil for serving as reader and reviewer, and for the time that reading a thesis of this length properly demands.
@@ -96,11 +94,7 @@ This study could not have been carried out at all without two groups of research
 
 I thank the Faculty of Economics and Business Administration at the Lebanese University for a programme in which a management information systems thesis could be a measurement study, and for a structure of supervision that caught three errors no output of mine would have revealed.
 
-&#91; Closing paragraph — family, friends, anyone who carried the parts of this year that do not appear in any chapter. This one should be yours. \]
-
 ### Page iv — Dedication
-
-*\[ Draft, and a placeholder only: a dedication written by somebody else is not a dedication. Replace it. \]*
 
 > To my family, who carried the parts of this year that appear in none of these chapters.
 
@@ -712,7 +706,7 @@ The most directly relevant methodological literature concerns leakage, and it is
 
 Their taxonomy names two failure modes this thesis encountered, which is the reason the paper matters here, not as general context.
 
-The first is **non-independence between training and test samples**: splitting data in a way that places closely related observations on both sides of the boundary. In OCT this is immediate, because adjacent B-scans from one eye are highly correlated — they image tissue a few micrometres apart — so a slice-level split places near-duplicates in both training and validation. H4 of this study measures the inflation that produces, on this task and this cohort instead of assuming it.
+The first is **non-independence between training and test samples**: splitting data in a way that places closely related observations on both sides of the boundary. In OCT this is immediate, because adjacent B-scans from one eye are highly correlated — in the Duke cohort they image tissue 118 to 128 micrometres apart, a little over a tenth of a millimetre (Chiu et al., 2015) — so a slice-level split places near-duplicates in both training and validation. H4 of this study measures the inflation that produces, on this task and this cohort instead of assuming it.
 
 The second is **using the test set during the training procedure**, which is subtler and was present in this study's own first implementation. Early stopping and checkpoint selection ran on the same held-out patient whose score was then reported, so the reported figure was a maximum over epochs taken on the data meant to estimate generalisation. No patient-level disjointness check detects this, because no patient crosses a boundary; the leak runs through the stopping rule, not through the data. It was fixed by nesting the cross-validation, and the correction is documented in §3-2-4.
 
@@ -1232,7 +1226,7 @@ That single comparison explains why the design was rewritten to report estimatio
 
 Subject\_09 is worth examining, not averaging away. The 2.5D arm scores 0.1231 on it against 0.3336 for 2D, a deficit of 0.2104 — by far the largest per-patient difference in the table and the only one above 0.09.
 
-Subject\_09 is also the patient with the least fluid in the cohort. A plausible reading, offered as a hypothesis, not a result, is that stacking seven B-scans as input channels dilutes a small, spatially confined signal: the centre slice's fluid occupies a small fraction of the input, and six neighbouring slices in which the fluid is smaller still or absent contribute mostly background. On the patients with substantial fluid, 2.5D is level with or ahead of 2D — Subject\_01, Subject\_03, Subject\_07 and Subject\_10 all favour it. Testing that reading would require stratifying by lesion burden with more patients than this cohort has, and it is listed in Chapter V as the clearest line for further work.
+Subject\_09 is also the patient with the least fluid in the cohort. A plausible reading, offered as a hypothesis, not a result, is that stacking seven B-scans as input channels dilutes a small, spatially confined signal: the centre slice's fluid occupies a small fraction of the input, and six neighbouring slices in which the fluid is smaller still or absent contribute mostly background. The cohort does not corroborate that reading beyond Subject\_09 itself. On the five patients carrying the most fluid — Subject\_05 at 2.123% of annotated pixels, Subject\_01 at 1.897%, Subject\_06 at 1.213%, Subject\_10 at 1.113% and Subject\_04 at 0.933% — the 2.5D arm is ahead on two and behind on three, its deficits there reaching 0.0270 at most. Its largest gain outside those five falls on Subject\_03, which carries the second least fluid of all ten. No ordering by burden therefore survives among the nine patients other than Subject\_09, and the hypothesis rests on that one patient. Testing that reading would require stratifying by lesion burden with more patients than this cohort has, and it is listed in Chapter V as the clearest line for further work.
 
 #### 4-3-5- What the Dice does not separate
 
