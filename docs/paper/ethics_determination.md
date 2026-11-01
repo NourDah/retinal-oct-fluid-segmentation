@@ -1,19 +1,16 @@
 # Request for an institutional determination on human-participant involvement
 
-**Status: a draft prepared by the authors for the issuing body's consideration.**
+**Status: a draft prepared by the authors for the signatory's consideration.**
 Nothing below has been determined. The determination in Part D is written out
-only so that the reader has a form of words in front of them; the issuing
-body is asked to amend it, replace it with its own, or refuse it. If it keeps
+only so that the reader has a form of words in front of them; the signatory
+is asked to amend it, replace it with its own, or refuse it. If it keeps
 its own template for determinations of this kind, that template governs and
 this draft should be discarded.
 
 ---
 
-**To:** *[exact title and name of the signatory, and the exact name of the
-body they sign for — see the note on standing in Part A below before this is
-addressed]*
-
-**Through:** The Dean, Faculty of Economics and Business Administration,
+**To:** Dr. Said Hussein, *[his exact official title, as it appears on
+faculty correspondence]*, Faculty of Economics and Business Administration,
 Lebanese University.
 
 **From:** Nour Mostapha Daher, master's candidate; Dr. Ali Almoussawi,
@@ -41,21 +38,25 @@ The work uses no new human-participant data. We nonetheless need a
 determination on record, because the journal asks for the body and not for our
 reasoning.
 
-**A note on standing, which the authors raise themselves.** This study is
-registered in a faculty of economics and business administration, and its
-subject matter is medical imaging. A determination on human-participant
-involvement signed by that faculty alone may be questioned by the journal on
-the ground that the signing body is not one that ordinarily exercises
-human-subjects oversight. If Lebanese University has a research ethics
-committee, an institutional review board or an equivalent body with
-jurisdiction over human-participant research, the authors ask that this
-request be referred to it and that it, rather than the Faculty, issue the
-determination. If no such body exists, or if it declines on the ground that
-the study falls outside its remit, the authors ask that the Faculty issue the
-determination itself and say so in those terms — a determination that records
-why it was made at faculty level is stronger before an editor than one that
-leaves the question open. The authors have no standing to decide this and do
-not presume it.
+**A note on standing, and how this office came to be the one asked.** This
+study is registered in a faculty of economics and business administration, and
+its subject matter is medical imaging. A journal may reasonably ask why a
+determination on human-participant involvement comes from this faculty rather
+than from a medical ethics committee, and the authors would rather answer that
+question here than leave it to be asked later.
+
+Before preparing this request the authors asked, through the supervisor,
+whether Lebanese University has a research ethics committee, an institutional
+review board or an equivalent body with jurisdiction over human-participant
+research to which it should be directed. They were advised that it should come
+to this office. The authors have accordingly addressed it here, and record how
+they came to do so.
+
+The authors therefore ask that the determination, if made, say plainly that it
+is made at faculty level and on what basis. A determination that states where
+in the institution it sits is stronger before an editor than one that leaves
+it to be inferred. If this office considers that the request belongs elsewhere
+after all, the authors ask that it be redirected rather than refused.
 
 ## B. What the study is
 
@@ -128,16 +129,18 @@ analysis, and nothing in it waits on a reply.
 
 ## D. The determination requested
 
-The issuing body is asked to record a determination in substantially the
-following terms, amended as it sees fit:
+The determination is asked for in substantially the following terms,
+amended as the signatory sees fit. It is written so that the Faculty is the
+body of record and the signatory acts for it, which is the form the journal
+asks for: it requires a named institutional body, not an individual opinion.
 
-> The *[exact name of the issuing body, and the institution or faculty it
-> belongs to]*, Lebanese University, has reviewed the study described above,
-> being a secondary analysis of a published, fully
-> de-identified retinal imaging dataset obtained from its originating
-> laboratory under that laboratory's stated terms of use.
+> The Faculty of Economics and Business Administration, Lebanese University,
+> acting through the undersigned, has reviewed the study described above,
+> being a secondary analysis of a published, fully de-identified retinal
+> imaging dataset obtained from its originating laboratory under that
+> laboratory's stated terms of use.
 >
-> The body determines that the study involves **no research with human
+> The Faculty determines that the study involves **no research with human
 > participants as defined for the purposes of institutional review**: no
 > participant was recruited or contacted, no intervention was performed, no
 > identifiable private information was accessed, and no new human-participant
@@ -149,12 +152,13 @@ following terms, amended as it sees fit:
 > patient data, to any clinical use of the methods described, or to any use of
 > the dataset outside the terms under which it was released.
 >
-> Determined on *[date]* under reference *[number]*.
+> Determined at faculty level on *[date]* under reference *[number]*.
 >
 > *[Signature]*
-> *[Name, title, body]*
+> Dr. Said Hussein, *[title]*
+> Faculty of Economics and Business Administration, Lebanese University
 
-*A note on the wording, for the issuing body's attention.* Two different
+*A note on the wording, for the signatory's attention.* Two different
 determinations are available here, and the draft above uses only the first.
 Either the study is not research with human participants, in which case
 approval and consent do not apply to it; or it is, and the consent
@@ -168,12 +172,13 @@ is issued.
 ## E. What the authors will do with it
 
 The operative sentence will be reproduced in the manuscript's *Use of Human
-Participants* section, naming the issuing body, the determination, its date
-and its reference number, as the journal requires. A copy of the signed
+Participants* section, naming the Faculty as the body of record together
+with the determination, its date and its reference number, as the journal
+requires. A copy of the signed
 determination will be uploaded with the submission if the journal asks for
 one.
 
-No part of this request should be read as asking the issuing body to endorse
+No part of this request should be read as asking the signatory to endorse
 the study's findings, its methods or its suitability for publication. The
 request concerns human-participant involvement only.
 

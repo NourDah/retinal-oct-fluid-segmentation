@@ -202,6 +202,53 @@ every "the Faculty" that presumed otherwise has become "the issuing body".
 **This is the item to raise with Dr. Almoussawi first**, because he will know
 what body exists and the authors do not.
 
+## The signatory is settled: Dr. Said Hussein, 2 November 2026
+
+Dr. Almoussawi was asked and answered: the determination goes to **Dr. Said
+Hussein, an administrator of the Faculty of Economics and Business
+Administration** — not to the Dean, and not to a university ethics committee.
+The document assumed a Dean as the route and a committee as the signatory, so
+four things changed.
+
+- **Addressed to him by name**, and the "Through: The Dean" routing line
+  deleted. It was wrong and would have looked careless to the person reading
+  it.
+- **The standing note now records an answered question rather than an open
+  one.** It used to ask whether a university body with jurisdiction exists and
+  request referral if so. That question has been put and answered, so the note
+  now states that the authors asked through the supervisor, were advised to
+  come to this office, and have done so. *That is a materially stronger
+  record.* An editor who asks why a business faculty issued the determination
+  gets an answer on the page: the authors enquired, and this is where the
+  institution sent them.
+- **Part D no longer presupposes a committee.** An individual administrator
+  cannot be a "body", and JMI asks for a named institutional body rather than
+  an individual's opinion. The wording is now "The Faculty of Economics and
+  Business Administration, Lebanese University, acting through the
+  undersigned, has reviewed …", so the Faculty is the body of record and
+  Dr. Hussein signs for it. The signature block names him.
+- **"Determined at faculty level"** is now in the operative sentence, and the
+  authors ask explicitly that it say so. A determination that states where in
+  the institution it sits is far stronger before an editor than one that
+  leaves it to be inferred — and this one has to survive exactly that question.
+- The request adds that if this office considers the matter belongs elsewhere
+  after all, it should be redirected rather than refused.
+
+The manuscript's paste-in frame now names the Faculty rather than carrying a
+`[exact name of the issuing body]` field, so the sentence is ready to use.
+
+Open fields are down to three in the determination: his exact title, in two
+places, and the date of request. **His title is the one thing still to
+confirm** — "administrator" is a description, not the formal title that
+belongs on a signature block. Ask Dr. Almoussawi, or read it off any faculty
+letter.
+
+Still true and still the weaker framing, stated so it is not forgotten: this
+is a faculty-level administrative determination, not a medical ethics
+committee review. The document now makes that plain and explains how it came
+to be so, which is the best that can be done from here. If JMI pushes back,
+the answer is on the page rather than improvised.
+
 ## Bundle check before it goes to Dr. Almoussawi and Dr. Said, 1 November 2026
 
 The Farsiu enquiry has been sent. Both documents that referred to it as
