@@ -1,11 +1,11 @@
 # Request for an institutional determination on human-participant involvement
 
-**Status: a draft prepared by the authors for the signatory's consideration.**
-Nothing below has been determined. The determination in Part D is written out
-only so that the reader has a form of words in front of them; the signatory
-is asked to amend it, replace it with its own, or refuse it. If it keeps
-its own template for determinations of this kind, that template governs and
-this draft should be discarded.
+**Status: a draft prepared by the authors for the signatory's
+consideration.** Nothing below has been determined. The determination in
+Part D is written out only so that the reader has a form of words in front
+of them; the signatory is asked to amend it, replace it with its own, or
+refuse it. If it keeps its own template for determinations of this kind,
+that template governs and this draft should be discarded.
 
 ---
 
@@ -27,49 +27,50 @@ purpose of journal submission.
 ## A. Why this is being asked for
 
 We are preparing a manuscript for submission to the *Journal of Medical
-Imaging*, published by SPIE. That journal requires every submission reporting
-work with human subjects or human data to carry a statement that **names the
-institutional body** which reviewed the work and says what that body
-determined, including where it determined that review was not required. A
-statement that merely argues the work is exempt, with no named body behind it,
-does not satisfy the requirement.
+Imaging*, published by SPIE. That journal requires every submission
+reporting work with human subjects or human data to carry a statement that
+**names the institutional body** which reviewed the work and says what that
+body determined, including where it determined that review was not required.
+A statement that merely argues the work is exempt, with no named body behind
+it, does not satisfy the requirement.
 
 The work uses no new human-participant data. We nonetheless need a
-determination on record, because the journal asks for the body and not for our
-reasoning.
+determination on record, because the journal asks for the body and not for
+our reasoning.
 
 **A note on standing, and how this office came to be the one asked.** This
-study is registered in a faculty of economics and business administration, and
-its subject matter is medical imaging. A journal may reasonably ask why a
-determination on human-participant involvement comes from this faculty rather
-than from a medical ethics committee, and the authors would rather answer that
-question here than leave it to be asked later.
+study is registered in a faculty of economics and business administration,
+and its subject matter is medical imaging. A journal may reasonably ask why
+a determination on human-participant involvement comes from this faculty
+rather than from a medical ethics committee, and the authors would rather
+answer that question here than leave it to be asked later.
 
 Before preparing this request the authors asked, through the supervisor,
-whether Lebanese University has a research ethics committee, an institutional
-review board or an equivalent body with jurisdiction over human-participant
-research to which it should be directed. They were advised that it should come
-to this office. The authors have accordingly addressed it here, and record how
-they came to do so.
+whether Lebanese University has a research ethics committee, an
+institutional review board or an equivalent body with jurisdiction over
+human-participant research to which it should be directed. They were advised
+that it should come to this office. The authors have accordingly addressed
+it here, and record how they came to do so.
 
-The authors therefore ask that the determination, if made, say plainly that it
-is made at faculty level and on what basis. A determination that states where
-in the institution it sits is stronger before an editor than one that leaves
-it to be inferred. If this office considers that the request belongs elsewhere
-after all, the authors ask that it be redirected rather than refused.
+The authors therefore ask that the determination, if made, say plainly that
+it is made at faculty level and on what basis. A determination that states
+where in the institution it sits is stronger before an editor than one that
+leaves it to be inferred. If this office considers that the request belongs
+elsewhere after all, the authors ask that it be redirected rather than
+refused.
 
 ## B. What the study is
 
 The study is a methodological experiment in medical image analysis. It
-compares three neural-network configurations for segmenting intraretinal fluid
-in retinal optical coherence tomography images, and then measures how much the
-reported accuracy of those same fitted models moves when only the evaluation
-procedure is changed. Its finding concerns measurement practice, not any
-patient, diagnosis or treatment.
+compares three neural-network configurations for segmenting intraretinal
+fluid in retinal optical coherence tomography images, and then measures how
+much the reported accuracy of those same fitted models moves when only the
+evaluation procedure is changed. Its finding concerns measurement practice,
+not any patient, diagnosis or treatment.
 
 No clinical decision, recommendation or diagnosis is made or supported. No
-patient is characterised. No subgroup is described. The quantities reported are
-properties of an algorithm and of an evaluation protocol.
+patient is characterised. No subgroup is described. The quantities reported
+are properties of an algorithm and of an evaluation protocol.
 
 ## C. What data are used, and where they came from
 
@@ -112,27 +113,30 @@ The authors state, as a matter of fact and not of argument:
 The authors also state, so that the record is complete: the originating
 publication does not itself report an institutional review board
 determination, an informed-consent procedure or an ethics approval of any
-kind. That is an assertion of absence, so the basis for it is given: the full
-text of the publication was read for any such statement and none appears
-anywhere in it. The authors make no assertion about one on that laboratory's
-behalf, and note that a retrospective identification of patients from a
-clinic's own records of the kind described above would ordinarily attract
-institutional oversight, whether or not the publication records it. The authors have sent an enquiry to the
-originating laboratory, on *[date sent — from the authors' sent mail]*,
-asking whether the original acquisition carried an institutional review board
-approval and under what reference. No reply had been received when this
-request was signed. If a reference is supplied it will be added to the
-manuscript; if none is supplied, the manuscript will say so rather than imply
-otherwise. The present determination is sought independently of that enquiry,
-which concerns the oversight of the source data and not this secondary
-analysis, and nothing in it waits on a reply.
+kind. That is an assertion of absence, so the basis for it is given: the
+full text of the publication was read for any such statement and none
+appears anywhere in it. The authors make no assertion about one on that
+laboratory's behalf, and note that a retrospective identification of
+patients from a clinic's own records of the kind described above would
+ordinarily attract institutional oversight, whether or not the publication
+records it.
+
+The authors have sent an enquiry to the originating laboratory, on *[date
+sent — from the authors' sent mail]*, asking whether the original
+acquisition carried an institutional review board approval and under what
+reference. No reply had been received when this request was signed. If a
+reference is supplied it will be added to the manuscript; if none is
+supplied, the manuscript will say so rather than imply otherwise. The
+present determination is sought independently of that enquiry, which
+concerns the oversight of the source data and not this secondary analysis,
+and nothing in it waits on a reply.
 
 ## D. The determination requested
 
-The determination is asked for in substantially the following terms,
-amended as the signatory sees fit. It is written so that the Faculty is the
-body of record and the signatory acts for it, which is the form the journal
-asks for: it requires a named institutional body, not an individual opinion.
+The determination is asked for in substantially the following terms, amended
+as the signatory sees fit. It is written so that the Faculty is the body of
+record and the signatory acts for it, which is the form the journal asks
+for: it requires a named institutional body, not an individual opinion.
 
 > The Faculty of Economics and Business Administration, Lebanese University,
 > acting through the undersigned, has reviewed the study described above,
@@ -164,19 +168,18 @@ Either the study is not research with human participants, in which case
 approval and consent do not apply to it; or it is, and the consent
 requirement is waived. A determination that says both — not required, and
 waived — is internally inconsistent, because a waiver presupposes a
-requirement to set aside. If the body's practice is to issue waivers, it
-should replace the first framing with the second rather than combine them.
-The authors have no preference between the two and will reproduce whichever
-is issued.
+requirement to set aside. If the Faculty's practice is to issue waivers, the
+second framing should replace the first rather than be combined with it. The
+authors have no preference between the two and will reproduce whichever is
+issued.
 
 ## E. What the authors will do with it
 
 The operative sentence will be reproduced in the manuscript's *Use of Human
 Participants* section, naming the Faculty as the body of record together
 with the determination, its date and its reference number, as the journal
-requires. A copy of the signed
-determination will be uploaded with the submission if the journal asks for
-one.
+requires. A copy of the signed determination will be uploaded with the
+submission if the journal asks for one.
 
 No part of this request should be read as asking the signatory to endorse
 the study's findings, its methods or its suitability for publication. The
