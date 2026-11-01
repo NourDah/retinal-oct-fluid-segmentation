@@ -202,6 +202,48 @@ every "the Faculty" that presumed otherwise has become "the issuing body".
 **This is the item to raise with Dr. Almoussawi first**, because he will know
 what body exists and the authors do not.
 
+## Who signs what
+
+Only one document needs a signature from outside the two authors.
+
+| Document | Who signs | When |
+| --- | --- | --- |
+| **Ethics determination** | **Lebanese University — the body with human-subjects jurisdiction, or the Faculty if none has it.** The only institutional signature in the whole set. | Before submission. Hard blocker. |
+| The same determination, "Requested by" | Daher and Almoussawi, to request it | Before it goes to the signing body |
+| SPIE publication agreement | The corresponding author, electronically in SPIE's system | At acceptance, not at submission |
+| Authorship and order | Agreed in writing already (supervisor's note 2). No signature required. | Done |
+| CRediT roles | Supplied in writing by the supervisor (note 4). No signature required. | Done |
+| Coauthor approval of the final version | The supervisor, in writing (his note 3). No signature required. | Outstanding |
+
+Two statements in the submitted text assert written confirmation and must be
+true on the day: Sec. CRediT says "Both authors confirmed these roles in
+writing before submission", and the cover letter says "Both authors have read
+and approved the submitted manuscript". The supervisor's notes cover the
+first; the second needs his approval of *this* version, not an earlier one.
+
+## Not yet established — the publication agreement and any fee
+
+The policy guidelines supplied covered ethics and authorship. They said
+nothing about the publication agreement or about money, and the checklist had
+no entry for either. What is known from public sources, SPIE's own pages being
+CAPTCHA-protected:
+
+- SPIE journals run two routes: a copyright transfer, or a CC BY 4.0 licence
+  under open access with the author keeping copyright. JMI articles currently
+  appear under CC BY 4.0.
+- The agreement is signed by the **corresponding author**, electronically,
+  effective on acceptance. It is not an institutional signature and is not
+  needed at submission.
+- Open access carries an article processing charge unless an institutional
+  read-and-publish agreement covers it. Those agreements are institution by
+  institution, and whether Lebanese University holds one is unknown. The
+  current JMI charge could not be read from public sources.
+
+**Worth settling before submission rather than after acceptance.** Ask the
+journal directly what the charge is, whether a non-open-access route exists
+for this paper, and whether SPIE operates a waiver or discount for authors in
+Lebanon. An acceptance followed by an unpayable invoice is a bad surprise.
+
 ## Still unknown — the manuscript-preparation guidelines
 
 The pasted guidelines covered policy. The preparation requirements were not in
