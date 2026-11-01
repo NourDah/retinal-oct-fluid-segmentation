@@ -63,14 +63,24 @@ sits:
 
 ## Deep re-check before the supervisor and the journal — resolved
 
-- **All eight references verified against publisher metadata**, via Crossref
-  and the publishers' own records: authors, title, journal, volume, issue,
-  pages and year. All eight are correct as printed. Ref. 6's end page (3591)
-  is the single detail no index confirms — Crossref carries only the start
-  page, 3576 — so it is worth a glance at the article's first page. Sec. 2.8
-  claims "Every reference cited here was checked by the authors against the
-  published source"; before this pass only two had been, so the claim was
-  running ahead of the work. It now holds.
+- **All 28 references verified against publisher metadata**, via Crossref and
+  the publishers' own records: authors, title, journal, volume, issue, pages
+  and year. All 28 are correct as printed. Three apparent mismatches in the
+  20 added entries were each already adjudicated in `audit/reference_ledger.json`
+  and are deliberate: Cao is cited by workshop year (2022) where the
+  proceedings volume carries 2023, Isensee by issue year (2021) where Crossref
+  records the online date (2020), and Schmitt's issue is printed `(1)` where
+  the journal's own metadata zero-pads it. Kim's end page (3591) is the single
+  detail no index confirms — Crossref carries only the start page, 3576 — so
+  it is worth a glance at the article's first page. Sec. 2.8 claims "Every
+  reference cited here was checked by the authors against the published
+  source"; it now holds for all 28.
+- **Attributed claims re-checked against the ledger's verified content
+  records**, not only against abstracts. This caught one of our own: the
+  Introduction had described López-Varela as a segmentation method exploiting
+  adjacent-slice correlation, when it is a slice-synthesis method. Corrected.
+  Two further attributions were tightened to match exactly what the ledger
+  records each source as supporting.
 - **Claims attributed to references checked against the sources.** Ref. 1's
   three figures — seventeen fields, 294 papers, eight types — match the
   published *Patterns* version. Worth knowing: the arXiv preprint says 329
