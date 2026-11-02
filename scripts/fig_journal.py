@@ -60,8 +60,51 @@ def text(x, y, s, size=13, weight="normal", fill=INK, anchor="start", **kw):
 # ---------------------------------------------------------------------------
 # Fig. 1 -- the fold, and the four sets the 110 annotated slices fall into
 # ---------------------------------------------------------------------------
+def evaluation_folds():
+    """The folds the evaluation-design experiment actually ran, from its
+    result file.
+
+    Fig. 1 is cited once, in Sec. 2.4, for that experiment -- which is its
+    own ten fits of the baseline arm, not the 90 of the architectural
+    comparison, because 20% of the training slices have to be withheld
+    before any gradient step. It therefore drew its own inner-validation
+    patient per fold, and that draw agrees with the architectural
+    experiment's seed-42 draw in only two folds of ten. Reading the fold
+    table out of `results/leakage_2D.json` keeps all three panels of the
+    figure describing one experiment, and makes every cell checkable
+    against a released file.
+    """
+    lk = _load("results/leakage_2D.json")
+    runs = lk["runs"]
+    patients = sorted(r["held_out_volume"] for r in runs)
+    if len(set(patients)) != len(patients):
+        raise SystemExit("a patient is held out more than once")
+    rows = []
+    for i, r in enumerate(sorted(runs, key=lambda r: r["held_out_volume"])):
+        test, inner = r["held_out_volume"], r["inner_val_volume"]
+        if test == inner:
+            raise SystemExit(f"fold {i}: held-out patient is also the inner one")
+        rows.append((i, inner, test,
+                     [p for p in patients if p not in (test, inner)]))
+    return rows
+
+
+def evaluation_partition():
+    """(train, inner, slice-level, patient-level) slice counts, as recorded.
+
+    Taken from the run records rather than recomputed from a percentage, so
+    panel (b) cannot drift from what the experiment did.
+    """
+    runs = _load("results/leakage_2D.json")["runs"]
+    shapes = {(r["n_train_slices"], r["n_inner_val_slices"],
+               r["n_leaky_slices"], r["n_clean_slices"]) for r in runs}
+    if len(shapes) != 1:
+        raise SystemExit(f"folds partition their slices differently: {shapes}")
+    return shapes.pop()
+
+
 def nested_cv() -> str:
-    folds = fold_assignment()
+    folds = evaluation_folds()
     audit = patient_audit()
     n_patients = len(audit)
     per_patient = {int(r["n_annotated"]) for r in audit.values()}
@@ -70,14 +113,14 @@ def nested_cv() -> str:
     ann = per_patient.pop()
     n_train = len(folds[0][3])
 
-    # the partition, derived rather than asserted
-    pool = n_train * ann                       # training patients' annotated slices
-    slice_eval = int(pool * 0.20)              # withheld before any gradient step
-    train = pool - slice_eval
-    inner, patient_eval = ann, ann
+    train, inner, slice_eval, patient_eval = evaluation_partition()
     total = train + inner + slice_eval + patient_eval
     if total != n_patients * ann:
         raise SystemExit(f"partition sums to {total}, not {n_patients * ann}")
+    if inner != ann or patient_eval != ann:
+        raise SystemExit("the inner and held-out patients should each "
+                         f"contribute {ann} slices, not {inner} and "
+                         f"{patient_eval}")
 
     H = 890
     b = []

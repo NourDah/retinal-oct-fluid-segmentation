@@ -1,0 +1,358 @@
+# -*- coding: utf-8 -*-
+r"""Check every number the JMI manuscript reports against its source file.
+
+Run from the project root:
+    .venv/Scripts/python.exe scripts/verify_paper.py
+
+Nothing here reads a value out of the manuscript's prose and compares it with
+itself. Each expected figure is written out in this file and checked against
+the result file it came from, so a typo in the paper shows as a mismatch.
+Exits non-zero if anything fails.
+
+The last part checks what a numeric sweep misses: that the architectural
+comparison and the evaluation-design comparison are two experiments, and that
+the paper says so. Slices cannot be withheld from training without training
+again, so the ten evaluation fits are not among the 90. The paper claimed the
+two shared checkpoints for several drafts, and they never did.
+"""
+import csv
+import json
+import os
+import re
+import statistics
+import sys
+from pathlib import Path
+
+ROOT = Path(".").resolve()
+MD = (ROOT / "docs/paper/jmi_evaluation_design.md").read_text(encoding="utf-8")
+
+fails: list[str] = []
+checks = 0
+
+
+def load(p):
+    return json.loads((ROOT / p).read_text(encoding="utf-8"))
+
+
+def eq(label, got, want, tol=5e-5):
+    global checks
+    checks += 1
+    ok = abs(got - want) <= tol if isinstance(got, float) else got == want
+    print(f"  {'ok ' if ok else 'FAIL'}  {label:<58} {got!r:>24}  vs  {want!r}")
+    if not ok:
+        fails.append(label)
+
+
+def in_md(label, text):
+    global checks
+    checks += 1
+    ok = text in MD
+    print(f"  {'ok ' if ok else 'FAIL'}  {label:<58} "
+          + ("present" if ok else f"MISSING: {text[:70]!r}"))
+    if not ok:
+        fails.append(label)
+
+
+print("\n-- Arms (results/analysis_arms.json) --")
+arms = load("results/analysis_arms.json")
+C = arms["comparisons"]
+# as Table 2 prints them
+ROWS = [
+    ("C - A (encoder depth)", "2D:resnet50 minus 2D:resnet18",
+     0.0140, -0.0146, 0.0468, -0.0129, 0.0491, 0.0508),
+    ("A - B (inter-slice context)", "2D:resnet18 minus 2.5D:resnet18",
+     0.0125, -0.0326, 0.0661, -0.0260, 0.0812, 0.0844),
+    ("C - B", "2D:resnet50 minus 2.5D:resnet18",
+     0.0265, -0.0123, 0.0740, -0.0074, 0.0857, 0.0743),
+]
+for label, key, point, lo, hi, blo, bhi, sd in ROWS:
+    c = C[key]
+    eq(f"{label}: point", round(c["mean_difference"]["point"], 4), point)
+    eq(f"{label}: pct lower", round(c["mean_difference"]["ci_lower"], 4), lo)
+    eq(f"{label}: pct upper", round(c["mean_difference"]["ci_upper"], 4), hi)
+    eq(f"{label}: BCa lower", round(c["mean_difference_bca"]["ci_lower"], 4), blo)
+    eq(f"{label}: BCa upper", round(c["mean_difference_bca"]["ci_upper"], 4), bhi)
+    eq(f"{label}: SD", round(c["sd_difference"], 4), sd)
+    eq(f"{label}: interval contains zero",
+       c["mean_difference"]["ci_lower"] < 0 < c["mean_difference"]["ci_upper"], True)
+
+eq("largest arm difference is C - B",
+   max(round(C[k]["mean_difference"]["point"], 4) for k in C), 0.0265)
+eq("A - B splits five to five",
+   C["2D:resnet18 minus 2.5D:resnet18"]["n_favouring_b"], 5)
+
+base = {k: v["mean"] for k, v in arms["per_patient"]["2D:resnet18"].items()}
+eq("baseline per-patient minimum", round(min(base.values()), 4), 0.3336)
+eq("baseline per-patient maximum", round(max(base.values()), 4), 0.7531)
+eq("ten patients in every arm",
+   {len(v) for v in arms["per_patient"].values()}, {10})
+eq("three arms", len(arms["per_patient"]), 3)
+eq("resamples", arms["resamples"], 10000)
+
+p = arms["protocol"]
+eq("image size", p["img_size"], 256)
+eq("batch size", p["batch_size"], 4)
+eq("accumulation steps", p["accum_steps"], 2)
+eq("effective batch", p["effective_batch_size"], 8)
+eq("learning rate", p["learning_rate"], 0.001)
+eq("K = 3, so 2K+1 = 7 slices", 2 * p["k_slices"] + 1, 7)
+eq("patience", p["patience"], 15)
+eq("minimum epochs", p["min_epochs"], 20)
+eq("maximum epochs", p["epochs_max"], 100)
+eq("selection tolerance", p["selection_tolerance"], 1e-06, tol=0)
+
+print("\n-- Evaluation designs and aggregations "
+      "(results/leakage_aggregation_sensitivity.json) --")
+agg = load("results/leakage_aggregation_sensitivity.json")
+A, D = agg["aggregations"], agg["decomposition"]
+eq("n runs", agg["n_runs"], 10)
+eq("pooled: slice-level mean", A["pooled_volumetric"]["mean_leaky"], 0.7632)
+eq("pooled: patient-level mean", A["pooled_volumetric"]["mean_clean"], 0.6533)
+eq("pooled: mean optimism", A["pooled_volumetric"]["mean_optimism"], 0.1098)
+eq("pooled: median optimism", A["pooled_volumetric"]["median_optimism"], 0.1256)
+eq("pooled: positive in", A["pooled_volumetric"]["n_positive"], 9)
+eq("slice mean: gap", A["slice_mean"]["mean_optimism"], -0.0271)
+eq("slice mean: positive in", A["slice_mean"]["n_positive"], 3)
+eq("slice mean: slice-level", A["slice_mean"]["mean_leaky"], 0.4966)
+eq("slice mean: patient-level", A["slice_mean"]["mean_clean"], 0.5236)
+eq("batch mean: gap", A["batch_mean"]["mean_optimism"], 0.0590)
+eq("batch mean: positive in", A["batch_mean"]["n_positive"], 7)
+eq("batch mean: slice-level", A["batch_mean"]["mean_leaky"], 0.6198)
+eq("batch mean: patient-level", A["batch_mean"]["mean_clean"], 0.5607)
+eq("pooling lifts slice-level side", D["pooling_lifts_leaky_side_by"], 0.2666)
+eq("pooling lifts patient-level side", D["pooling_lifts_clean_side_by"], 0.1297)
+eq("asymmetry", D["asymmetry"], 0.1369)
+eq("asymmetry = difference of the two lifts",
+   round(D["pooling_lifts_leaky_side_by"] - D["pooling_lifts_clean_side_by"], 4),
+   D["asymmetry"])
+eq("asymmetry exceeds reported optimism",
+   D["asymmetry"] > D["reported_optimism"], True)
+eq("reported optimism matches the pooled row",
+   D["reported_optimism"], A["pooled_volumetric"]["mean_optimism"])
+# the reported optimism is the mean of the ten per-run differences, which is
+# not the difference of the two rounded means (0.7632 - 0.6533 = 0.1099)
+eq("optimism = mean of the ten per-run differences",
+   round(statistics.fmean(A["pooled_volumetric"]["per_run"].values()), 4), 0.1098)
+eq("median optimism = median of the same ten",
+   round(statistics.median(A["pooled_volumetric"]["per_run"].values()), 4), 0.1256)
+eq("nine of the ten are positive",
+   sum(v > 0 for v in A["pooled_volumetric"]["per_run"].values()), 9)
+
+print("\n-- The leakage confidence interval (results/leakage_2D_analysis.json) --")
+lk = load("results/leakage_2D_analysis.json")
+flat = json.dumps(lk)
+# full precision in the file, four decimals in the paper: round, don't grep
+for path, want in [(("mean_optimism", "ci_lower"), 0.0388),
+                   (("mean_optimism", "ci_upper"), 0.1883),
+                   (("median_optimism", "point"), 0.1256),
+                   (("median_optimism", "ci_lower"), 0.0427),
+                   (("median_optimism", "ci_upper"), 0.1598),
+                   (("mean_clean_dice", "point"), 0.6533),
+                   (("mean_clean_dice", "ci_lower"), 0.5807),
+                   (("mean_clean_dice", "ci_upper"), 0.7158)]:
+    eq(" / ".join(path), round(lk[path[0]][path[1]], 4), want)
+eq("mean leaky Dice", round(lk["mean_leaky_dice"], 4), 0.7632)
+eq("the leakage interval excludes zero", lk["mean_optimism"]["excludes_zero"], True)
+
+print("\n-- Quantifiers --")
+opt = A["pooled_volumetric"]["mean_optimism"]
+single = round(C["2D:resnet18 minus 2.5D:resnet18"]["mean_difference"]["point"], 4)
+largest = 0.0265
+eq("'nearly nine times' the single-variable contrast",
+   8.0 <= opt / single < 9.0, True)
+print(f"        ratio = {opt / single:.2f}")
+eq("'about four times' the largest arm difference",
+   3.5 <= opt / largest < 4.5, True)
+print(f"        ratio = {opt / largest:.2f}")
+
+print("\n-- Cohort (audit/duke_audit.json) --")
+try:
+    S = load("audit/duke_audit.json")["subjects"]
+    ig = [s["inter_grader_mean_dice"] for s in S]
+    bur = [s["lesion_prevalence_pct"] for s in S]
+    eq("patients in the cohort", len(S), 10)
+    eq("B-scans per volume", {s["n_slices"] for s in S}, {61})
+    eq("annotated per volume", {s["n_annotated"] for s in S}, {11})
+    eq("B-scan geometry", {(s["height"], s["width"]) for s in S}, {(496, 768)})
+    eq("annotated pixels", sum(s["annotated_px"] for s in S), 41902080)
+    eq("inter-grader Dice", round(statistics.fmean(ig), 4), 0.4939)
+    eq("inter-grader minimum", round(min(ig), 4), 0.3427)
+    eq("inter-grader maximum", round(max(ig), 4), 0.6390)
+    eq("lesion burden minimum (%)", round(min(bur), 3), 0.104)
+    eq("lesion burden maximum (%)", round(max(bur), 3), 2.123)
+except FileNotFoundError:
+    print("  -- audit/duke_audit.json not found")
+
+eq("41,902,080 = 110 slices x 496 x 768", 110 * 496 * 768, 41902080)
+eq("610 B-scans = 10 patients x 61", 10 * 61, 610)
+eq("110 annotated = 10 patients x 11", 10 * 11, 110)
+eq("500 unannotated = 610 - 110", 610 - 110, 500)
+eq("90 fits = 3 arms x 3 seeds x 10 folds", 3 * 3 * 10, 90)
+eq("fold partition sums to 110", 71 + 11 + 17 + 11, 110)
+eq("17 is 20% of the 88 training-patient slices", int(0.20 * 88), 17)
+eq("88 = 8 patients x 11", 8 * 11, 88)
+eq("71 = 88 - 17", 88 - 17, 71)
+eq("burden spread is twenty-fold", round(2.123 / 0.104), 20)
+
+print("\n-- Internal consistency of the manuscript --")
+in_md("abstract optimism matches results",
+      "+0.1098 Dice (95% CI +0.0388 to +0.1883)")
+in_md("abstract asymmetry matches Sec. 3.3", "an asymmetry worth +0.1369")
+in_md("abstract reversal matches Table 4", "reversed the contrast to −0.0271")
+in_md("abstract largest difference matches Table 2",
+      "No architectural difference exceeded +0.0265 Dice")
+in_md("Fig. 1 caption names all three panels", "(c) The role of each of the ten")
+in_md("Fig. 3 caption expands IRF", "intraretinal\nfluid Dice".replace("\n", " "))
+in_md("Table 3 caption explains its bold", "Bold marks the endpoint declared")
+in_md("Table 4 caption explains its bold", "Bold marks the two differences")
+
+# abstract length
+ab = MD.split("## Abstract", 1)[1].split("**Keywords", 1)[0]
+n = len(re.sub(r"\*+|\^[\d,\\*ab]+\^|`", "", ab).split())
+checks += 1
+ok = n <= 250
+print(f"  {'ok ' if ok else 'FAIL'}  {'abstract word count (limit 250)':<58} {n}")
+if not ok:
+    fails.append("abstract word count")
+
+kw = MD.split("**Keywords:**", 1)[1].split("\n", 1)[0]
+nk = len([k for k in kw.split(";") if k.strip()])
+checks += 1
+ok = 3 <= nk <= 6
+print(f"  {'ok ' if ok else 'FAIL'}  {'keyword count (3 to 6)':<58} {nk}")
+if not ok:
+    fails.append("keyword count")
+
+print("\n-- Citations --")
+cited = set()
+for m in re.findall(r"\^([\d,–\-]+)\^", MD):
+    for part in m.split(","):
+        part = part.strip()
+        if part.isdigit():
+            cited.add(int(part))
+refs = re.findall(r"^(\d+)\. ", MD.split("## References", 1)[1]
+                  .split("\n---", 1)[0], re.M)
+listed = {int(r) for r in refs}
+eq("every listed reference is cited", sorted(listed - cited), [])
+eq("every citation is listed", sorted(cited - listed), [])
+eq("reference count", len(listed), 28)
+
+order = []
+for m in re.finditer(r"\^([\d,–\-]+)\^", MD.split("## References", 1)[0]):
+    for part in m.group(1).split(","):
+        part = part.strip()
+        if part.isdigit() and int(part) not in order:
+            order.append(int(part))
+eq("references numbered in order of first citation",
+   order, sorted(order))
+if order != sorted(order):
+    bad = [(i, v) for i, v in enumerate(order) if i and v < order[i - 1]]
+    print("        first out of order:", bad[:5])
+
+print("\n-- Cross-references --")
+for sec in sorted(set(re.findall(r"Sec\. (\d(?:\.\d)?)", MD))):
+    checks += 1
+    head = re.search(rf"^#+ {re.escape(sec)} ", MD, re.M)
+    ok = head is not None
+    print(f"  {'ok ' if ok else 'FAIL'}  section {sec} exists{'':<44}")
+    if not ok:
+        fails.append(f"Sec. {sec}")
+for n_ in sorted(set(int(x) for x in re.findall(r"Fig\. (\d)", MD))):
+    checks += 1
+    ok = f"**Fig. {n_}**" in MD
+    print(f"  {'ok ' if ok else 'FAIL'}  Fig. {n_} has a caption{'':<40}")
+    if not ok:
+        fails.append(f"Fig. {n_} caption")
+for n_ in sorted(set(int(x) for x in re.findall(r"Table (\d)", MD))):
+    checks += 1
+    ok = f"**Table {n_}**" in MD
+    print(f"  {'ok ' if ok else 'FAIL'}  Table {n_} has a caption{'':<38}")
+    if not ok:
+        fails.append(f"Table {n_} caption")
+
+print("\n-- Figure files --")
+for f in re.findall(r"`(figures/[^`]+\.svg)`", MD):
+    checks += 1
+    ok = (ROOT / f).exists()
+    print(f"  {'ok ' if ok else 'FAIL'}  {f} exists")
+    if not ok:
+        fails.append(f)
+
+
+def chk(label, ok, note=""):
+    global checks
+    checks += 1
+    print(f"  {'ok ' if ok else 'FAIL'}  {label:<62} {note}")
+    if not ok:
+        fails.append(label)
+
+
+print("-- The two experiments really are distinct --")
+cv = list(csv.DictReader(open("results/crossval.csv", encoding="utf-8")))
+lk = json.loads(Path("results/leakage_2D.json").read_text(encoding="utf-8"))
+runs = lk["runs"]
+chk("architectural experiment is 90 fits", len(cv) == 90, f"{len(cv)}")
+chk("evaluation experiment is 10 fits", len(runs) == 10, f"{len(runs)}")
+chk("evaluation experiment is the baseline arm only",
+    (lk["config"]["mode"], lk["config"]["encoder"]) == ("2D", "resnet18"),
+    f"{lk['config']['mode']}:{lk['config']['encoder']}")
+chk("evaluation experiment is one seed", lk["config"]["seed"] == 42,
+    f"seed {lk['config']['seed']}")
+chk("architectural fits train on 88 slices",
+    {int(r["n_items_train"]) for r in cv} == {88})
+chk("evaluation fits train on 71 slices",
+    {r["n_train_slices"] for r in runs} == {71})
+cv42 = {r["val_groups"]: r for r in cv
+        if r["seed"] == "42" and r["arm"] == "2D:resnet18"}
+shared = sum(abs(r["clean_dice"] - round(float(cv42[r["held_out_volume"]]
+                                              ["test_dice_pooled"]), 4)) < 5e-5
+             for r in runs)
+chk("they do NOT share checkpoints", shared == 0,
+    f"{shared}/10 held-out scores coincide")
+chk("the paper no longer claims they share checkpoints",
+    "the same checkpoints" not in MD)
+chk("the paper says the evaluation fits are their own experiment",
+    "it is its own experiment" in MD)
+chk("the paper gives the 71-against-88 difference",
+    "they train on 71 annotated slices where those train on 88" in MD)
+chk("the paper names the seed of the evaluation experiment",
+    "refitted ten times at seed 42" in MD)
+
+print("\n-- Fig. 1 panel (c) draws the experiment it is cited for --")
+svg = (ROOT / "figures/fig-nested-cv-journal.svg").read_text(encoding="utf-8")
+cells = re.findall(r'<text x="([\d.]+)" y="([\d.]+)"[^>]*>(train|inner|test)</text>',
+                   svg)
+rows: dict[float, list] = {}
+for x, y, lab in cells:
+    rows.setdefault(round(float(y)), []).append((float(x), lab))
+# panel (a) also carries the word "train", as the caption of a role box; the
+# grid is the rows that hold one cell per patient
+rows = {y: cs for y, cs in rows.items() if len(cs) == 10}
+ordered = sorted(runs, key=lambda r: r["held_out_volume"])
+patients = sorted(r["held_out_volume"] for r in ordered)
+ok = len(rows) == 10
+for i, (_, cs) in enumerate(sorted(rows.items())):
+    r = ordered[i]
+    want = ["test" if p == r["held_out_volume"]
+            else "inner" if p == r["inner_val_volume"] else "train"
+            for p in patients]
+    ok &= [c[1] for c in sorted(cs)] == want
+chk("every cell matches results/leakage_2D.json", ok, f"{len(rows)} rows")
+chk("the caption says whose folds these are",
+    "outer folds of this experiment" in MD)
+
+print("\n-- The storage figure --")
+d = ROOT / "results/predictions"
+tot = sum(os.path.getsize(d / f) for f in os.listdir(d))
+chk("retained predictions match the reported byte count",
+    f"{tot:,} bytes" in MD, f"{tot:,} bytes on disk")
+
+print("\n-- Nothing claims one experiment any more --")
+for phrase in ("same experiment", "the same checkpoints",
+               "score the same selected weights"):
+    chk(f"absent: {phrase!r}", phrase not in MD)
+
+print(f"\n{checks} checks, {len(fails)} failed")
+for f in fails:
+    print("  FAILED:", f)
+sys.exit(1 if fails else 0)
