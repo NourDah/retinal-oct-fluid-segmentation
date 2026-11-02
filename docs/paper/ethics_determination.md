@@ -28,7 +28,7 @@ purpose of journal submission.
 
 We are preparing a manuscript for submission to the *Journal of Medical
 Imaging*, published by SPIE. Its requirement, quoted in full so that
-it is not taken on our characterisation of it, is this:
+it is not taken on our characterization of it, is this:
 
 > "A brief statement must be included in the manuscript identifying the
 > institutional oversight or licensing body that approved the studies. For
@@ -80,7 +80,7 @@ evaluation procedure is changed. Its finding concerns measurement practice,
 not any patient, diagnosis or treatment.
 
 No clinical decision, recommendation or diagnosis is made or supported. No
-patient is characterised. No subgroup is described. The quantities reported
+patient is characterized. No subgroup is described. The quantities reported
 are properties of an algorithm and of an evaluation protocol.
 
 ## C. What data are used, and where they came from

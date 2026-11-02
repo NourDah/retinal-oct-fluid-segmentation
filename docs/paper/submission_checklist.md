@@ -447,6 +447,57 @@ produces what the journal wants. The two differ in format only.
 | The journal's topical section | The submission form asks which section the paper belongs to. The Digital Library's journal and about pages were blocked by its security service on 2 November after the guidelines page had been read, so the section list has not been seen. One look from an ordinary browser settles it. |
 
 
+## Verification pass, 2 November 2026 — one real fault
+
+`scripts/verify_paper.py` now runs 142 checks and is kept in the repository.
+Each expected figure is written out in the script and compared against the
+result file it came from, so a typo in the paper shows as a mismatch rather
+than agreeing with itself. Everything numeric passed. The fault it found was
+not a number.
+
+**The two comparisons are two experiments, and the paper said they were one.**
+
+| | Architectural comparison | Evaluation-design comparison |
+| --- | --- | --- |
+| Fits | 90 | 10 |
+| Arms | three | the baseline only |
+| Seeds | 42, 43, 44 | 42 |
+| Training slices per fold | 88 | 71 |
+| Source | `results/crossval.csv` | `results/leakage_2D.json` |
+
+Seventeen slices have to be withheld before any gradient step, and that
+cannot be done without training again, so the two could never have shared
+checkpoints. Their held-out scores differ on all ten patients and their
+inner-validation draws agree on two of ten. The introduction nevertheless
+said they used "the same data, the same pipeline and the same checkpoints",
+the abstract said it in miniature, and Sec. 2.4 never said whose fits these
+were. Corrected: Sec. 2.4 now states that the ten evaluation fits are their
+own experiment, names the seed, gives the 71-against-88 difference, and the
+introduction says what actually makes the magnitudes comparable — one
+cohort, one pipeline, one frozen protocol, one endpoint, and paired
+differences over the same ten patients. Four further "same experiment"
+phrasings are gone, and the cover letter carried the same error and is
+fixed too.
+
+Fig. 1 was mixed the same way: panels (a) and (b) described the evaluation
+experiment's partition while panel (c) drew the architectural experiment's
+seed-42 fold table, and the figure is cited only in Sec. 2.4. Panel (c) now
+reads `results/leakage_2D.json`, so all three panels describe one experiment
+and every cell is checkable against a released file. The thesis figure is a
+different composition, in a section about fold construction, and is
+unaffected.
+
+Two smaller things. The storage figure for the retained predictions was 664
+kilobytes; the directory holds 478,557 bytes in 90 files, and that is what
+it now says. The abstract was over the 250-word limit twice during the pass
+and is now 248.
+
+Word's checker reports 51 spellings and 12 grammar flags on the manuscript:
+every spelling is a proper name, a journal abbreviation, `doi`, or a
+superscript affiliation marker read as part of the preceding word, and every
+grammar flag is a long sentence rather than an error. The determination had
+two British spellings and now has none.
+
 ## Worth doing before submission
 
 - **Expand the introduction's citations.** Eight references is thin for JMI,

@@ -26,18 +26,23 @@ predictions yield different figures depending on how the data were split and
 how per-slice scores were combined. The leakage and metrics literatures
 establish that both choices matter. What has been missing is a figure for how
 much they matter *relative to the effect a study is actually testing*, measured
-in the same experiment, on the same cohort, with the same pipeline and the same
-fitted weights.
+on the same cohort, with the same pipeline and the same frozen protocol, so
+that the two magnitudes can be set side by side.
 
 We supply that comparison for one task. Three configurations differing in a
 single variable each were fitted under nested leave-one-patient-out
-cross-validation at three seeds, and the selected weights were then scored
-under two evaluation designs and three aggregation rules with no model
-refitted. The architectural differences were inconclusive at ten patients, none
-larger than +0.0265 Dice. Changing the evaluation design moved the identical
-weights by +0.1098 Dice — some nine times the architectural difference under
-test — and re-aggregating the identical predictions with equal weight per slice
-reversed that contrast to −0.0271.
+cross-validation at three seeds: ninety fits. The baseline was then refitted
+ten times with a fifth of its training slices withheld before any gradient
+step, and each of those checkpoints was scored under two evaluation designs
+and, with no model refitted, three aggregation rules. The two comparisons are
+separate sets of fits, as they have to be — slices cannot be withheld from
+training without training again — and what makes their magnitudes comparable
+is that both are paired differences over the same ten patients, on the same
+task, under the same endpoint. The architectural differences were inconclusive
+at ten patients, none larger than +0.0265 Dice. Changing the evaluation design
+moved the identical weights by +0.1098 Dice — some nine times the
+architectural difference under test — and re-aggregating the identical
+predictions with equal weight per slice reversed that contrast to −0.0271.
 
 **Why this journal.** The result is not a new segmentation method, and it would
 sit badly in a venue that asks for one. It is a measurement of how much the
