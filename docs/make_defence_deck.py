@@ -877,8 +877,8 @@ def threshold_numbers(prs):
                            "read exactly once on the held-out half"),
         ("0.44", "sensitivity \u2014 it missed fourteen of twenty-five affected "
                  "eyes"),
-        ("0.96", "specificity \u2014 perfect on controls, and blind to the mild "
-                 "cases"),
+        ("0.96", "specificity \u2014 one control flagged of twenty-five, and "
+                 "blind to the mild cases"),
     ]):
         tile(slide, x, Inches(2.15), THIRD, Inches(2.05), value, caption,
              number=True, dark=(index == 1))

@@ -1,0 +1,287 @@
+"""Check the thesis against the result files it was written from.
+
+Same discipline as scripts/verify_paper.py: every expected value is written
+out here and compared against the source file, so a typo in the thesis shows
+up as a mismatch rather than quietly agreeing with itself. Run from the
+repository root.
+"""
+from __future__ import annotations
+
+import json
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+THESIS = (ROOT / "docs/thesis/full_export.md").read_text(encoding="utf8")
+
+checks: list[tuple[bool, str, str]] = []
+
+
+def load(name: str):
+    return json.loads((ROOT / name).read_text(encoding="utf8"))
+
+
+def ok(passed: bool, label: str, detail: str = "") -> None:
+    checks.append((bool(passed), label, detail))
+
+
+def says(needle: str, label: str) -> None:
+    """The thesis contains this string exactly once."""
+    n = THESIS.count(needle)
+    ok(n == 1, label, "" if n == 1 else f"found {n} times")
+
+
+def r4(x: float) -> str:
+    return f"{x:.4f}"
+
+
+# --------------------------------------------------------------- arms -----
+arms = load("results/analysis_arms.json")
+per = arms["per_patient"]
+
+print("-- Per-patient Dice, Table 4-3 --")
+LABEL = {"2D:resnet18": "2D R-18", "2.5D:resnet18": "2.5D R-18",
+         "2D:resnet50": "2D R-50"}
+for key, label in LABEL.items():
+    bad = []
+    for subject, rec in per[key].items():
+        mean = rec["mean"] if "mean" in rec else rec.get("mean_dice")
+        # The thesis escapes the underscore for Markdown, so the needle is
+        # built literally and escaped, not written as a pattern.
+        head = re.escape(f"| {subject.replace('_', chr(92) + '_')} |")
+        row = re.search(head + r"([^\n]+)", THESIS)
+        if not row:
+            bad.append(f"{subject}: no row")
+            continue
+        cells = [c.strip() for c in row.group(1).split("|")]
+        want = r4(mean)
+        column = list(LABEL).index(key)
+        if cells[column] != want:
+            bad.append(f"{subject}: thesis {cells[column]} vs file {want}")
+    ok(not bad, f"{label} column matches analysis_arms.json",
+       "; ".join(bad[:3]))
+
+for key, label in LABEL.items():
+    mean = sum(r["mean"] for r in per[key].values()) / len(per[key])
+    # Not "exactly once": Dice and F1 are the same quantity, so the arm mean
+    # legitimately appears in Table 4-3, Table 4-6 and the frontier table.
+    ok(f"**{r4(mean)}**" in THESIS,
+       f"{label} arm mean {r4(mean)} appears bolded")
+
+print()
+print("-- Paired comparisons, Table 4-4 --")
+WANT = {
+    "2D:resnet18 minus 2.5D:resnet18": "2D − 2.5D",
+    "2D:resnet50 minus 2D:resnet18": "R-50 − R-18 (2D)",
+    "2D:resnet50 minus 2.5D:resnet18": "R-50 − 2.5D",
+}
+for key, label in WANT.items():
+    c = arms["comparisons"][key]
+    mean = c["mean_difference"]
+    lo, hi = mean["ci_lower"], mean["ci_upper"]
+    bca = c["mean_difference_bca"]
+    row = re.search(rf"\| {re.escape(label)} \|([^\n]+)", THESIS)
+    if not row:
+        ok(False, f"{label}: row present", "no such row")
+        continue
+    cells = [c2.strip() for c2 in row.group(1).split("|")]
+    sign = lambda v: ("+" if v >= 0 else "−") + f"{abs(v):.4f}"
+    ok(cells[0] == sign(mean["point"]), f"{label} mean difference",
+       f"thesis {cells[0]} vs file {sign(mean['point'])}")
+    want_ci = f"\\[{sign(lo)}, {sign(hi)}\\]"
+    ok(cells[1] == want_ci, f"{label} percentile interval",
+       f"thesis {cells[1]} vs file {want_ci}")
+    want_bca = f"\\[{sign(bca['ci_lower'])}, {sign(bca['ci_upper'])}\\]"
+    ok(cells[2] == want_bca, f"{label} BCa interval",
+       f"thesis {cells[2]} vs file {want_bca}")
+    ok(cells[4] == f"{c['sd_difference']:.4f}", f"{label} SD",
+       f"thesis {cells[4]} vs file {c['sd_difference']:.4f}")
+    n = c["n_favouring_b"]
+    ok(str(n) in cells[3], f"{label} favours-count", f"{cells[3]} vs {n}")
+
+print()
+print("-- The leakage experiment, Table 4-9 --")
+lk = load("results/leakage_2D_analysis.json")
+
+
+def find(d, *keys):
+    for k in keys:
+        if isinstance(d, dict) and k in d:
+            d = d[k]
+        else:
+            return None
+    return d
+
+
+opt = find(lk, "optimism") or lk
+for name, path in [("Mean optimism", ("mean",)), ("Median optimism", ("median",))]:
+    node = find(opt, *path)
+    if isinstance(node, dict) and "point" in node:
+        e, lo, hi = node["point"], node["ci_lower"], node["ci_upper"]
+        s = ("+" if e >= 0 else "−") + f"{abs(e):.4f}"
+        ok(s in THESIS, f"{name} {s} appears in the thesis")
+        want = (f"\\[{'+' if lo >= 0 else '−'}{abs(lo):.4f}, "
+                f"{'+' if hi >= 0 else '−'}{abs(hi):.4f}\\]")
+        ok(want in THESIS, f"{name} interval {want} appears")
+
+print()
+print("-- The three aggregations, Table 4-10 --")
+agg = load("results/leakage_aggregation_sensitivity.json")
+for name, rec in agg["aggregations"].items():
+    for field in ("mean_leaky", "mean_clean", "mean_optimism"):
+        v = rec[field]
+        s = f"{v:.4f}" if abs(v) < 1 else f"{v:.4f}"
+        s = s if v >= 0 else "−" + f"{abs(v):.4f}"
+        ok(s.lstrip("+") in THESIS or f"{v:.4f}".lstrip("-") in THESIS,
+           f"{name}.{field} = {v} appears", s)
+    ok(str(rec["n_positive"]) in THESIS,
+       f"{name} positive-run count {rec['n_positive']} appears")
+ok(agg["n_runs"] == 10, "the aggregation sensitivity covers ten runs")
+ok("No model was refitted" in THESIS,
+   "the thesis says no model was refitted where it reports Table 4-10")
+
+print()
+print("-- H5, the locked threshold --")
+h5 = load("results/h5_heldout_result.json")
+thr = h5["threshold_px2"]
+ok(f"{int(thr)} px" in THESIS, f"threshold {int(thr)} px² appears",
+   str(thr))
+ok(h5["rule"] == "youden" and "Youden" in THESIS,
+   "the rule is named as Youden's in both")
+ok(h5["model"]["arm"] == "2D:resnet18",
+   "H5 ran on the baseline arm", h5["model"]["arm"])
+ok(len(h5["model"]["training_groups"]) == 10,
+   "the H5 model trained on all ten Duke patients")
+c = h5["confusion"]
+met = h5["metrics"]
+ok(abs(c["tp"] / (c["tp"] + c["fn"]) - met["sensitivity"]) < 5e-3,
+   "sensitivity follows from the confusion matrix",
+   f"{c['tp']}/{c['tp'] + c['fn']}")
+ok(abs(c["tn"] / (c["tn"] + c["fp"]) - met["specificity"]) < 5e-3,
+   "specificity follows from the confusion matrix",
+   f"{c['tn']}/{c['tn'] + c['fp']}")
+ok(abs(met["sensitivity"] + met["specificity"] - 1 - met["youden_j"]) < 5e-3,
+   "Youden J is sensitivity + specificity - 1")
+ok(f"fourteen of twenty-five" in THESIS or str(c["fn"]) in THESIS,
+   f"the {c['fn']} missed cases are stated")
+# Specificity is 0.96 on the held-out half: one control was flagged. Only the
+# calibration half was perfect, and the two must not be run together.
+held = re.search(r"[^.]*held-out[^.]*perfect specificity[^.]*", THESIS)
+ok(held is None, "no claim of perfect specificity on the held-out half",
+   held.group(0)[:70] if held else "")
+ok(c["fp"] == 1, "exactly one control was flagged", str(c["fp"]))
+
+m = re.search(r"\| Youden's J \| \*\*([\d.]+)\*\* \| \\\[([\d.]+), ([\d.]+)\\\]",
+              THESIS)
+ok(bool(m), "the Youden J row is present and parseable")
+if m:
+    j, lo, hi = (float(x) for x in m.groups())
+    ok(lo > 0, "H5's J interval excludes zero, which is why the H4 "
+               "quantifier had to narrow", f"[{lo}, {hi}]")
+
+print()
+print("-- The cohort, as Chapter III states it --")
+for needle, label in [
+    ("41,902,080", "total labelled pixels"),
+    ("0.4939", "inter-grader Dice"),
+    ("0.3427", "inter-grader lower bound"),
+    ("0.6390", "inter-grader upper bound"),
+    ("0.104%", "smallest lesion burden"),
+    ("2.123%", "largest lesion burden"),
+    ("61 B-scans", "slices per volume"),
+    ("110 annotated", "annotated slices"),
+]:
+    ok(needle in THESIS, f"{label} ({needle}) appears")
+ok(10 * 61 * 496 * 768 == 232_366_080,
+   "sanity: ten full volumes are 232,366,080 pixels")
+ok(10 * 11 * 496 * 768 == 41_902_080,
+   "41,902,080 is ten patients x eleven annotated slices x 496 x 768")
+
+print()
+print("-- Compute, as Chapter IV states it --")
+ok("+24.4%" in THESIS or "24.4%" in THESIS, "the 2.5D per-epoch cost")
+ok("+122%" in THESIS, "the ResNet-50 per-epoch cost")
+for mb in ("997.7 MB", "1004.0 MB", "1728.4 MB", "730.7 MB"):
+    ok(mb in THESIS, f"peak memory {mb} appears")
+
+print()
+print("-- Arithmetic the prose states --")
+# The ratio the whole argument turns on.
+mean_h1 = arms["comparisons"]["2D:resnet18 minus 2.5D:resnet18"][
+    "mean_difference"]["point"]
+ratio = 0.1098 / abs(mean_h1)
+ok(8.5 <= ratio < 9.5, "optimism / H1 difference rounds to nine",
+   f"{ratio:.2f}")
+says("roughly nine times larger", "§4-6-2 says nine times")
+
+# Peak memory, which the Arabic abstract reports as a percentage.
+mem = {"A": 997.7, "B": 1004.0, "C": 1728.4}
+delta = mem["C"] - mem["A"]
+ok(abs(delta - 730.7) < 0.05, "C − A peak memory is 730.7 MB", f"{delta:.1f}")
+pct = 100 * delta / mem["A"]
+ok(72.5 <= pct < 73.5, "which is the 73% the abstracts state", f"{pct:.1f}%")
+
+# Every arm mean must sit above the inter-grader Dice, as §4-9 claims.
+grader = 0.4939
+mins = {label: sum(r["mean"] for r in per[k].values()) / len(per[k])
+        for k, label in LABEL.items()}
+ok(all(v > grader for v in mins.values()),
+   "all three arm means exceed inter-grader Dice 0.4939",
+   ", ".join(f"{k} {v:.4f}" for k, v in mins.items()))
+
+print()
+print("-- Quantifiers, the class of error numbers checks miss --")
+# H5's Youden J interval excludes zero too, so only the narrower claim holds.
+ok("the only one in this study that excludes zero" not in THESIS,
+   "no claim that H4's is the only interval excluding zero")
+ok("only one on the accuracy axis that excludes zero" in THESIS,
+   "the narrower, true version is the one stated")
+ok("only hypothesis whose interval excludes zero on the accuracy axis"
+   in THESIS, "Chapter V states it the same way")
+
+# The Chapter IV claim that was false and is now bounded to one patient.
+ok("ahead on two and behind on three" in THESIS,
+   "§4-3-4 reports the high-burden split correctly")
+ok("Subject\\_01, Subject\\_03, Subject\\_07 and Subject\\_10 all favour it"
+   not in THESIS, "the false high-burden claim is gone")
+
+# H4's rejection carries its bound in the same place it is made.
+m = re.search(r"H4-null is rejected[^\n]*", THESIS)
+ok(bool(m) and "reverses the gap to −0.0271" in m.group(0),
+   "the H4 rejection carries its reversal immediately")
+
+print()
+print("-- Structure --")
+heads = re.findall(r"^#{2,5}\s+([0-9]+(?:-[0-9]+)*)-\s", THESIS, re.M)
+ok(len(heads) == len(set(heads)), "no duplicated section number")
+refs = sorted(set(re.findall(r"§([0-9]+(?:-[0-9]+)+)", THESIS)))
+dangling = [r for r in refs if r not in heads]
+ok(not dangling, f"all {len(refs)} section cross-references resolve",
+   ", ".join(dangling))
+tbl = set(re.findall(r"\*\*Table ([A-Z0-9-]+)\.", THESIS))
+bad_t = [r for r in set(re.findall(r"Table ([0-9]+-[0-9]+)", THESIS))
+         if r not in tbl]
+ok(not bad_t, "every table reference is defined", ", ".join(bad_t))
+fig = set(re.findall(r"^Figure ([A-Z0-9-]+)\.", THESIS, re.M))
+bad_f = [r for r in set(re.findall(r"Figure ([0-9]+-[0-9]+)", THESIS))
+         if r not in fig]
+ok(not bad_f, "every figure reference is defined", ", ".join(bad_f))
+
+print()
+print("-- The two abstracts carry the same figures --")
+en = THESIS.split("### Abstract", 1)[1].split("### Résumé", 1)[0]
+ar = THESIS.split("### Résumé", 1)[1].split("### Keywords", 1)[0]
+num = lambda s: set(re.findall(r"\d+(?:[.,]\d+)?%?", s))
+only_ar = num(ar) - num(en)
+ok(not only_ar, "no figure appears in the Arabic but not the English",
+   ", ".join(sorted(only_ar)))
+
+# ---------------------------------------------------------------- report --
+print()
+fails = [c for c in checks if not c[0]]
+for passed, label, detail in checks:
+    if not passed:
+        print(f"  FAIL {label:<58} {detail}")
+print(f"{len(checks)} checks, {len(fails)} failed")
+sys.exit(1 if fails else 0)
