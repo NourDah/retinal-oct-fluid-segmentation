@@ -1,4 +1,4 @@
-"""Build the defence presentation: fifteen minutes, with speaker notes.
+"""Build the defence presentation: about twenty minutes, with speaker notes.
 
 WHY A SCRIPT
 ------------
@@ -256,7 +256,7 @@ def title_slide(prs):
 
 
 def agenda(prs):
-    slide = page(prs, "Overview", "What I will cover in fifteen minutes")
+    slide = page(prs, "Overview", "What I will cover")
     items = [
         ("The problem", "Why a fluid measurement, and not retinal "
                         "thickness, is what a treatment decision needs"),
