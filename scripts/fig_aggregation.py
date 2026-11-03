@@ -184,17 +184,41 @@ def write(path: Path, journal: bool, agg, dec) -> None:
           f"{W}×{height})")
 
 
-def check_8pt(path: Path) -> None:
-    """Refuse a journal figure whose smallest type would print under 8 pt."""
+MIN_STROKE_PT = 0.5      # SPIE's floor on line weight at final printed size
+
+
+def journal_limits(path: Path) -> None:
+    """Enforce SPIE's two floors, and raise any hairline to the second.
+
+    At W = 1000 reduced to 6.75 in, one canvas unit prints at 0.486 pt, so
+    the 0.7-unit gridlines set at 0.34 pt. Only the strokes under the floor
+    move, and they move to exactly the floor.
+    """
     s = path.read_text(encoding="utf-8")
     width = int(re.search(r'width="(\d+)"', s[:300]).group(1))
-    sizes = [float(v) for v in re.findall(r'font-size="([\d.]+)', s)]
-    smallest = min(sizes) * (72 * 6.75 / width)
+    pt = 72 * 6.75 / width
+
+    smallest = min(float(v) for v in
+                   re.findall(r'font-size="([\d.]+)', s)) * pt
     if smallest < 7.95:
         raise SystemExit(
             f"{path.name}: smallest text is {smallest:.1f} pt at 6.75 in, "
             f"under SPIE's 8 pt floor")
-    print(f"  smallest type {smallest:.1f} pt at 6.75 in")
+
+    floor = MIN_STROKE_PT / pt
+    before = min(float(v) for v in
+                 re.findall(r'stroke-width="([\d.]+)"', s)) * pt
+    s = re.sub(r'stroke-width="([\d.]+)"',
+               lambda m: f'stroke-width="{max(float(m.group(1)), floor):.3f}"',
+               s)
+    after = min(float(v) for v in
+                re.findall(r'stroke-width="([\d.]+)"', s)) * pt
+    if after < MIN_STROKE_PT - 0.005:
+        raise SystemExit(f"{path.name}: a stroke is still under "
+                         f"{MIN_STROKE_PT} pt")
+    path.write_text(s, encoding="utf-8")
+    print(f"  smallest type {smallest:.1f} pt, thinnest line "
+          f"{before:.2f} -> {after:.2f} pt, at 6.75 in")
 
 
 def main() -> int:
@@ -202,7 +226,7 @@ def main() -> int:
     agg, dec = d["aggregations"], d["decomposition"]
     write(OUT, False, agg, dec)
     write(OUT_JOURNAL, True, agg, dec)
-    check_8pt(OUT_JOURNAL)
+    journal_limits(OUT_JOURNAL)
     for key, label, _ in ROWS:
         a = agg[key]
         print(f"  {label:28} {a['mean_clean']:.4f} -> {a['mean_leaky']:.4f}"

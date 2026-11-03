@@ -2,7 +2,7 @@
 
 **Nour Mostapha Daher**^a^ and **Ali Almoussawi**^a,\*^
 
-^a^Lebanese University, Faculty of Economics and Business Administration, Beirut, Lebanon
+^a^Lebanese University, Faculty of Economics and Business Administration, *[street address]*, Beirut, *[postal code]*, Lebanon
 
 ^\*^Address all correspondence to Ali Almoussawi, *[corresponding author's institutional e-mail address]*
 
@@ -16,7 +16,7 @@
 
 **Approach.** Three configurations differing in one variable each — a ResNet-18 U-Net, the same network given seven contiguous B-scans, and a ResNet-50 version — were fitted to the Duke diabetic macular edema cohort (10 patients, 110 annotated B-scans) under nested leave-one-patient-out cross-validation at three seeds: 90 fits. The baseline was refitted ten times with a fifth of its training slices withheld before any gradient step, each checkpoint then scored on those slices and on an unseen patient, and re-scored under three aggregations.
 
-**Results.** No architectural difference exceeded +0.0265 Dice, and every interval contained zero. Changing the evaluation design moved the same weights by +0.1098 Dice (95% CI +0.0388 to +0.1883), nearly nine times the single-variable contrast. That is not non-independence alone: the two sets differ in pooling breadth too, eight patients against one, an asymmetry worth +0.1369. The identical predictions, aggregated with equal weight per slice, reversed the contrast to −0.0271.
+**Results.** No architectural difference exceeded +0.0265 Dice, and every interval contained zero. Changing the evaluation design moved the same weights by +0.1098 Dice (95% confidence interval +0.0388 to +0.1883), nearly nine times the single-variable contrast. That is not non-independence alone: the two sets differ in pooling breadth too, eight patients against one, an asymmetry worth +0.1369. The identical predictions, aggregated with equal weight per slice, reversed the contrast to −0.0271.
 
 **Conclusions.** Evaluation independence and aggregation moved reported performance further than the tested architectural differences, and one defensible aggregation inverted it. The two are not separable here, which is itself the finding: a segmentation result reported without its splitting protocol and aggregation rule is incompletely specified.
 
@@ -26,7 +26,7 @@
 
 ## 1 Introduction
 
-Reported accuracy in medical image segmentation is routinely treated as a property of a model. A paper proposes an architecture, scores it against a benchmark, and compares the resulting Dice coefficient^1^ with figures from other papers. That comparison carries two assumptions: that the number is a property of the network, and that it was produced in a way comparable to the numbers beside it. Retinal fluid segmentation on optical coherence tomography^2,3^ follows that pattern. Cascaded and attention-based architectures have been proposed for the task,^4,5^ and a multi-vendor benchmark was organized to compare such methods on common data.^6^
+Reported accuracy in medical image segmentation is routinely treated as a property of a model. A paper proposes an architecture, scores it against a benchmark, and compares the resulting Dice coefficient^1^ with figures from other papers. That comparison carries two assumptions: that the number is a property of the network, and that it was produced in a way comparable to the numbers beside it. Retinal fluid segmentation on optical coherence tomography (OCT)^2,3^ follows that pattern. Cascaded and attention-based architectures have been proposed for the task,^4,5^ and a multi-vendor benchmark was organized to compare such methods on common data.^6^
 
 Two choices make those assumptions fragile. The first is the splitting protocol. Adjacent B-scans from one eye image tissue a little over a tenth of a millimeter apart — 118 to 128 micrometers in the cohort used here^7^ — and are correspondingly correlated. That correlation is not merely assumed; it is exploited deliberately. A fluid-segmentation method learns representations from the similarity of adjacent slices within a volume,^8^ and a separate line of work synthesizes intermediate slices from it.^9^ A split performed at the level of the slice therefore places near-duplicates on both sides of the training boundary. Kapoor and Narayanan surveyed machine-learning-based science and found leakage reported in seventeen fields, collectively affecting 294 papers. Their taxonomy names non-independence between training and test samples as one of its eight types, and describes the case in which training and test samples come from the same people or units as a common one.^10^ The second choice is aggregation. A Dice coefficient computed per slice and averaged is not the quantity obtained by accumulating the same predictions into one ratio per patient: the first gives a slice containing four fluid pixels the same weight as one containing four thousand, while the second weights by lesion area. Taha and Hanbury argued that metric selection should follow from the properties of the task and noted that incompatible definitions of the same metric circulate in the literature.^11^ Neither choice is commonly reported. Across 400 papers from two major artificial-intelligence conference series, between 20% and 30% of the variables needed to reproduce an experiment were documented. Not one documented all of them.^12^
 
@@ -62,7 +62,7 @@ The nesting is not incidental. An earlier implementation ran early stopping, che
 
 The checkpoint is the epoch of highest inner-validation macro Dice, ties breaking to the earliest such epoch at a tolerance of 1 × 10⁻⁶. Early stopping uses the same signal, with patience 15 epochs, a minimum of 20 and a maximum of 100. Training loss is never consulted for either purpose. The loss is a cross-entropy weighted by measured pixel frequency — the inverse square root of frequency, normalized to mean 1.0 and clamped — plus a macro soft Dice term excluding background. Those frequency weights are measured on each fold's training subset alone.
 
-The experiment is 90 fits: three arms by three seeds (42, 43, 44) by ten folds, each in its own process.
+The architectural experiment is 90 fits: three arms by three seeds (42, 43, 44) by ten folds, each in its own process.
 
 ### 2.4 The two evaluation designs
 
@@ -76,7 +76,7 @@ That contrast is therefore between two whole evaluation designs — a patient-no
 
 ### 2.5 The three aggregations
 
-Each fit records its held-out predictions, their targets and their identifiers — volume and slice index for every scored B-scan — so that any statistic can be recomputed without retraining. The same predictions were therefore scored three ways, with no model refitted:
+Each of the 90 architectural fits records its held-out predictions, their targets and their identifiers — volume and slice index for every scored B-scan — so that any statistic can be recomputed from them without retraining. The ten evaluation fits instead compute all three aggregations as they score, and record the three figures for each of their two evaluation sets. Either way the same predictions are scored three ways, with no model refitted:
 
 1. Pooled volumetric Dice, the primary endpoint declared in advance: the annotated slices of a patient are concatenated and one ratio is computed over the union, so a slice contributes in proportion to its lesion area.
 2. Equal weight per slice: a Dice computed per slice and averaged, so every slice counts the same regardless of how much fluid it holds.
@@ -86,7 +86,7 @@ The third is included because it is not a hypothetical. A previous version of th
 
 ### 2.6 Statistical treatment
 
-With ten annotated patients a superiority test cannot be powered to detect the differences at stake, and a null result would be indistinguishable from an underpowered one. Every comparison is therefore reported as a point estimate with a confidence interval, and an interval containing zero is reported as an inconclusive difference at this sample size and never as evidence that two configurations perform alike.
+With ten annotated patients a superiority test cannot be powered to detect the differences at stake, and a null result would be indistinguishable from an underpowered one. Every comparison is therefore reported as a point estimate with a confidence interval (CI), and an interval containing zero is reported as an inconclusive difference at this sample size and never as evidence that two configurations perform alike.
 
 Patients are the resampling unit and are paired across arms. Intervals are percentile bootstrap at 10,000 resamples with a bias-corrected and accelerated interval reported beside them.
 
@@ -98,9 +98,9 @@ Determinism was verified rather than assumed. An earlier pipeline seeded fold as
 
 ### 2.8 Software and tools
 
-The pipeline is Python 3.13.3 with PyTorch 2.13.0 (CPU build),^21^ NumPy 2.5.1^22^ and SciPy 1.18.1,^23^ pinned in a lock file and recorded in every result row. All fits ran on a single eight-core, sixteen-thread CPU host with 6.3 GB of usable memory and no CUDA device; one fit per process.
+The pipeline is Python 3.13.3 with PyTorch 2.13.0 built for the central processing unit (CPU),^21^ NumPy 2.5.1^22^ and SciPy 1.18.1,^23^ pinned in a lock file and recorded in every result row. All fits ran on a single eight-core, sixteen-thread CPU host with 6.3 gigabytes of usable memory and no graphics processing unit (GPU) available to it; one fit per process.
 
-A generative AI assistant, Claude (Anthropic), was used during this study and during preparation of this manuscript. Its use was as follows. It drafted and revised manuscript text under the authors' direction and edited that text for language and consistency. It wrote analysis and verification scripts — among them the aggregation sensitivity analysis of Sec. 2.5 and the scripts that check every figure reported here against the per-fit result files — which the authors reviewed, executed and read the output of. It generated the vector source of the figures from the recorded results. Prompts fell into four kinds: requests to draft or revise a named section; requests to write or run a named analysis or verification script; requests to check stated figures against the result files and report any mismatch; and requests to reduce repetition in the prose.
+A generative artificial intelligence (AI) assistant, Claude (Anthropic), was used during this study and during preparation of this manuscript. Its use was as follows. It drafted and revised manuscript text under the authors' direction and edited that text for language and consistency. It wrote analysis and verification scripts — among them the aggregation sensitivity analysis of Sec. 2.5 and the scripts that check every figure reported here against the per-fit result files — which the authors reviewed, executed and read the output of. It generated the vector source of the figures from the recorded results. Prompts fell into four kinds: requests to draft or revise a named section; requests to write or run a named analysis or verification script; requests to check stated figures against the result files and report any mismatch; and requests to reduce repetition in the prose.
 
 The limits of that use are as follows. No AI tool selected, generated, altered or filtered any research datum. None set a hypothesis, an endpoint, an aggregation rule, a threshold or a model-selection criterion; those were fixed in a design document before any experiment ran (Sec. 2.7) and every subsequent change to them is logged. Every reference cited here was checked by the authors against the published source. Every numerical value reported here was verified by the authors against the per-fit result files from which it derives. Every analysis was re-executed by the authors, and every interpretation of a result is the authors' own and is asserted by them. The authors accept full responsibility for the entire content of this manuscript, including any part of it that was drafted or revised with the assistance of an AI tool.
 
@@ -181,7 +181,7 @@ The authors declare that there are no financial interests, commercial affiliatio
 
 ## Code, Data, and Materials Availability
 
-The Duke diabetic macular edema cohort is publicly available from its original publication.^7^ The analysis code, the frozen design document with its amendment record, and the per-fit result files are available at [repository URL to be inserted]. Neither the source images nor the derived annotation masks are redistributed, in accordance with the terms under which the source data were released. Held-out predictions and their identifiers are retained and available on request, enabling any statistic reported here to be recomputed without retraining.
+The Duke diabetic macular edema cohort is publicly available from its original publication.^7^ The analysis code, the frozen design document with its amendment record, and the per-fit result files are available at [repository URL to be inserted]. Neither the source images nor the derived annotation masks are redistributed, in accordance with the terms under which the source data were released. The held-out predictions of the 90 architectural fits, with their identifiers, are retained and available on request, so that any statistic drawn from them can be recomputed without retraining. The ten evaluation fits did not retain prediction arrays; they recorded all three aggregations of both of their evaluation sets at scoring time, and those per-run figures are in the released result file, which is what Tables 3 and 4 and Figs. 3 and 4 are computed from.
 
 ## Use of Human Participants
 
@@ -234,6 +234,15 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 26. D. S. Kermany et al., "Identifying medical diagnoses and treatable diseases by image-based deep learning," *Cell* **172**(5), 1122–1131.e9 (2018) [doi: 10.1016/j.cell.2018.02.010].
 27. J. De Fauw et al., "Clinically applicable deep learning for diagnosis and referral in retinal disease," *Nat. Med.* **24**(9), 1342–1350 (2018) [doi: 10.1038/s41591-018-0107-6].
 28. Vision and Image Processing Laboratory, Duke University, "Chiu_BOE_2015 dataset," https://people.duke.edu/~sf59/Chiu_BOE_2014_dataset.htm (accessed 30 October 2026).
+
+
+## Biographies
+
+*[Nour Mostapha Daher's professional biography, 75 words maximum: degrees with
+field, institution and year, present position, and research interests.]*
+
+*[Ali Almoussawi's professional biography, 75 words maximum, in the same form.]*
+
 
 ---
 

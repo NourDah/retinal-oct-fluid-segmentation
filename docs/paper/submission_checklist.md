@@ -439,10 +439,10 @@ produces what the journal wants. The two differ in format only.
 
 | Requirement | State |
 | --- | --- |
-| **Full affiliation** | Institution, department, city and country are given. **Street address and postal code are missing** and only the authors can supply them. |
-| **Author biographies, 75 words each** | Absent. Required. Both authors must write their own. |
-| **Initial submission is PDF, not .docx** | The layout is built and proofed: `docs/make_paper_docx.py --submission` produces the single-spaced, line- and page-numbered copy with figures and tables in-line, and it is exported to PDF. It refuses to build while any bracketed field is unfilled, so the uploadable PDF waits on the four below. `--allow-open-fields` builds the same layout as a proof, marked as one. |
-| **Four bracketed fields** | The corresponding author's e-mail; the repository URL; the signed institutional determination; the date the Farsiu enquiry was sent. |
+| **Full affiliation** | Institution, department, city and country are given. The street address and postal code were missing and nothing flagged them; they are now bracketed fields in the manuscript, so the build names them. Only the authors can supply them. |
+| **Author biographies, 75 words each** | Required, and absent entirely until 3 November, when a Biographies section was added after the references with a bracketed slot for each author, so the build counts them among the unfilled fields. Both authors must write their own. |
+| **Initial submission is PDF, not .docx** | The layout is built and proofed: `docs/make_paper_docx.py --submission` produces the single-spaced, line- and page-numbered copy with figures and tables in-line, and it is exported to PDF. It refuses to build while any bracketed field is unfilled, so the uploadable PDF waits on the eight below. `--allow-open-fields` builds the same layout as a proof, marked as one. |
+| **Eight bracketed fields** | The street address; the postal code; the corresponding author's e-mail; the repository URL; the signed institutional determination; the date the Farsiu enquiry was sent; and the two biographies. |
 | Plain-language summary, 200 words | Optional, entered on the submission form, not in the manuscript. Worth drafting. |
 | The journal's topical section | The submission form asks which section the paper belongs to. The Digital Library's journal and about pages were blocked by its security service on 2 November after the guidelines page had been read, so the section list has not been seen. One look from an ordinary browser settles it. |
 
@@ -500,9 +500,9 @@ two British spellings and now has none.
 
 ## Worth doing before submission
 
-- **Expand the introduction's citations.** Eight references is thin for JMI,
-  which would expect 25–40. The verified 48-entry ledger behind the thesis can
-  supply them without adding a claim.
+- ~~Expand the introduction's citations.~~ Done. The reference list is 28 entries,
+  inside the 25–40 JMI would expect; the introduction cites 15 of them, and every
+  one of the 28 is cited in the body.
 - **Penelope.ai** — free automated formatting check for SPIE authors,
   `https://www.penelope.ai/journals/spie/jmi`. It needs a `.docx`, which now
   exists.
@@ -520,3 +520,55 @@ two British spellings and now has none.
 - Previously rejected paper: no. Resubmission after rejection elsewhere: no.
 - medRxiv route: available, but there is no preprint.
 - Photographs of identifiable faces: none.
+
+
+## Requirements pass, 3 November 2026 — two omissions, four undefined abbreviations
+
+Read line by line against `jmi_author_guidelines.md` before sending the draft
+to the supervisor. Everything in the guidelines was checked, not only what had
+been checked before.
+
+Two required items were missing and, worse, were missing silently: the
+**street address and postal code** of the affiliation, and the **author
+biographies**, which were not in the manuscript in any form. Both are now
+bracketed fields, which is what makes them countable — the build reports eight
+unfilled fields where it reported four, and that rise is the point.
+
+Four abbreviations were used without ever being spelled out, against the
+guidelines' "spell out every abbreviation and acronym at first use":
+
+| Abbreviation | Where it was | What it says now |
+| --- | --- | --- |
+| CI | `95% CI` in the abstract and Sec. 3.2; "confidence interval" appeared in full only in Fig. 2's caption, after both | The abstract spells it out, since an abstract has to stand alone; Sec. 2.6 introduces "confidence interval (CI)" and the body uses CI after that |
+| AI | `A generative AI assistant` opening Sec. 2.8 | "A generative artificial intelligence (AI) assistant" |
+| CPU | `PyTorch 2.13.0 (CPU build)` | "built for the central processing unit (CPU)" |
+| GPU | absent; the text said `no CUDA device` | "no graphics processing unit (GPU) available to it" |
+
+Spelling CI out in the abstract cost a word, taking it from 248 to 249 against
+the 250 limit. `6.3 GB` became `6.3 gigabytes` in the same pass, which avoids
+a fifth abbreviation rather than defining one.
+
+Checked and already conforming: 6 keywords against the 3–6 required; 12-point
+body type; four tables, each with a caption, and Tables 3 and 4 explaining
+their bold; four figures, each 0.12 to 0.27 MB against the 2–3 MB ceiling,
+each with a full-canvas white background rect, none carrying a caption or
+title inside the image file, Fig. 1 labelled (a) to (c) and its caption
+describing each part; 28 references, all cited, all listed, numbered in order
+of first citation, every one with a DOI; Disclosures followed by Code, Data,
+and Materials Availability; the corresponding-author footnote present and no
+other footnote; no page or word limit to breach, the submission PDF running to
+16 pages.
+
+One judgment call left standing. Section 4.3 opens its five limitations with
+bold run-in labels ("**Ten patients.**"), and the CRediT section bolds the two
+author names. The guidelines forbid bold "to emphasise words in the text".
+These are paragraph labels rather than emphasis, the same device the journal
+itself requires in the structured abstract, and reference formatting is
+copyedited after acceptance in any case. Left as it is, and recorded here so
+the decision is visible rather than assumed.
+
+The paragraph beginning "Figure files: all four are journal variants" is
+addressed to the production editor, not the reader, and should be moved to the
+cover letter or deleted before the file is uploaded. It is left in draft 2
+because it documents the figure conformance a supervisor is being asked to
+check.

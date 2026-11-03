@@ -188,12 +188,13 @@ def table(rows: list[list[str]]) -> str:
     for index, row in enumerate(rows):
         cells = []
         for cell in row:
-            shade = ('<w:shd w:val="clear" w:color="auto" w:fill="F2F2F2"/>'
-                     if index == 0 else "")
+            # The header row was shaded. JMI does not allow it: "Do not use
+            # shading in tables." Bold alone marks the header, which is also
+            # what the journal asks for, colour being dropped in typesetting.
             para = (f'<w:p><w:pPr>{SINGLE}{LEFT}</w:pPr>'
                     f"{runs(cell, bold=(index == 0), size=SMALL)}</w:p>")
             cells.append(f'<w:tc><w:tcPr><w:tcW w:w="{width}" w:type="dxa"/>'
-                         f"{shade}</w:tcPr>{para}</w:tc>")
+                         f"</w:tcPr>{para}</w:tc>")
         header = "<w:trPr><w:tblHeader/></w:trPr>" if index == 0 else ""
         out.append(f"<w:tr>{header}{''.join(cells)}</w:tr>")
     return ('<w:tbl><w:tblPr><w:tblStyle w:val="TableGrid"/>'

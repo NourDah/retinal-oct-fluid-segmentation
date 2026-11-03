@@ -357,6 +357,31 @@ FIGURES = {
 BANNED = ("leaky", "leakage", "matters more", "clean Dice", "Why Patient")
 
 
+MIN_STROKE_PT = 0.5      # SPIE's floor on line weight at final printed size
+
+
+def thicken(svg: str, width: int) -> tuple[str, float]:
+    """Raise every hairline to SPIE's 0.5 pt floor at the printed width.
+
+    These figures were composed in canvas units; at W = 1000 reduced to
+    6.75 in one unit prints at 0.486 pt, so the 0.7-unit gridlines set at
+    0.34 pt and even a 1.0-unit rule falls a hair short of the floor. Only
+    the strokes under the floor move, and they move to exactly the floor,
+    so nothing that was already legal changes weight.
+    """
+    pt = 72 * 6.75 / width
+    floor = MIN_STROKE_PT / pt
+    seen = []
+
+    def fix(m):
+        v = float(m.group(1))
+        seen.append(v)
+        return f'stroke-width="{max(v, floor):.3f}"'
+
+    out = re.sub(r'stroke-width="([\d.]+)"', fix, svg)
+    return out, min(seen) * pt if seen else 0.0
+
+
 def main() -> None:
     out = ROOT / "figures"
     for name, fn in FIGURES.items():
@@ -374,9 +399,17 @@ def main() -> None:
             raise SystemExit(
                 f"{name}: smallest text is {smallest:.1f} pt at 6.75 in, "
                 f"under SPIE's {MIN_PT:.0f} pt floor")
+        s, thinnest = thicken(s, width)
+        after = min(float(v) for v in
+                    re.findall(r'stroke-width="([\d.]+)"', s))
+        if after * (72 * 6.75 / width) < MIN_STROKE_PT - 0.005:
+            raise SystemExit(f"{name}: a stroke is still under "
+                             f"{MIN_STROKE_PT} pt")
         (out / name).write_text(s, encoding="utf-8")
         print(f"  wrote {name}  ({len(s):,} bytes)  "
-              f"smallest text {smallest:.1f} pt")
+              f"smallest text {smallest:.1f} pt, "
+              f"thinnest line {thinnest:.2f} -> "
+              f"{after * (72 * 6.75 / width):.2f} pt")
     print(f"\n{len(FIGURES)} journal figures written to {out}")
 
 
