@@ -1,4 +1,7 @@
-"""Build the defence presentation: about twenty minutes, with speaker notes.
+"""Build the defence presentation, with speaker notes.
+
+The spoken length is printed at the end of a build, summed from the notes
+themselves, so it cannot drift from what the deck actually says.
 
 WHY A SCRIPT
 ------------
@@ -31,6 +34,7 @@ in Presenter View on the speaker's screen and never on the projector.
 """
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 from PIL import Image
@@ -68,6 +72,9 @@ HALF = (BODY_W - Inches(0.25)) / 2
 THIRD = (BODY_W - Inches(0.5)) / 3
 
 RUNNING = "OCT retina image recognition and machine learning"
+# The notes carry their own budget; main() adds it up rather than
+# letting the docstring claim a length nobody checked.
+TIMING = re.compile(r"\[~(\d+) seconds")
 _page = [0]
 
 
@@ -264,8 +271,9 @@ def agenda(prs):
                        "each, frozen before any experiment ran"),
         ("Four results", "What context costs, what accuracy costs, what "
                          "evaluation costs, and a rule the system declines"),
-        ("What it establishes", "Together with what this study cannot "
-                                "claim, declared in advance"),
+        ("What it establishes", "Together with what it cannot claim, "
+                                "declared in advance, and what I "
+                                "would do next"),
     ]
     width = (BODY_W - Inches(0.75)) / 4
     x = LEFT
@@ -289,7 +297,7 @@ def agenda(prs):
           "before any experiment ran.\n\n"
           "Then four results. I will flag now that the third is the most "
           "important, and it is not about architecture at all.\n\n"
-          "And finally what the study establishes and what it cannot claim.")
+          "And finally what the study establishes, what it cannot claim, and where I would take it next.")
 
 
 def problem(prs):
@@ -1049,6 +1057,75 @@ def limits(prs):
           "existed.")
 
 
+def future_work(prs):
+    slide = page(prs, "Further work", "What I would do next")
+    # The order is the thesis's own order of priority (\u00a75-5-3), and the
+    # first one is dark because the thesis calls it the clearest single lead.
+    # Two lines of caption is what a tile of this height holds, and a
+    # headline past about forty characters wraps and steals one of them.
+    leads = [
+        ("Stratify by lesion burden",
+         "The 2.5D arm's worst patient, \u22120.2104, is the one carrying the "
+         "least fluid."),
+        ("Recover physical spacing",
+         "Pixel areas do not transfer between devices. Millimetres would "
+         "make the H5 threshold portable."),
+        ("Re-calibrate to a clinical cost",
+         "Youden's J assumes symmetric errors. Screening is not: a miss "
+         "costs more than a referral."),
+        ("A validation cohort with masks",
+         "H5 validates the decision rule, not the segmentation beneath "
+         "it. Structural, not incidental."),
+        ("Cross-vendor evaluation",
+         "Both cohorts are Heidelberg Spectralis. RETOUCH would test the "
+         "frontier on other devices."),
+        ("Repeat the measurements on a GPU",
+         "Every resource finding here is CPU-bound and single-host, where "
+         "memory pressure differs."),
+    ]
+    for index, (head, detail) in enumerate(leads):
+        x = LEFT if index % 2 == 0 else LEFT + HALF + Inches(0.25)
+        y = Inches(1.98) + Inches(1.62) * (index // 2)
+        tile(slide, x, y, HALF, Inches(1.52), head, detail,
+             dark=(index == 0))
+    notes(slide,
+          "[~75 seconds]\n\n"
+          "Six things follow, in the order I would pursue them.\n\n"
+          "The first I would start tomorrow. The two-and-a-half-"
+          "dimensional arm's worst patient, by a wide margin, is Subject "
+          "09 \u2014 minus 0.2104 Dice \u2014 and Subject 09 also carries the "
+          "least fluid of the ten. The obvious reading is that stacking "
+          "seven channels dilutes a small, confined signal.\n\n"
+          "I want to be careful, though. The cohort does not corroborate "
+          "that beyond Subject 09 itself, and no ordering by burden "
+          "survives across the other nine. The hypothesis rests on one "
+          "patient \u2014 which is exactly why it is further work and not a "
+          "finding.\n\n"
+          "Second, physical spacing: everything in H5 is in pixels, and "
+          "recovering millimetres is what would make the threshold "
+          "portable between machines.\n\n"
+          "Third, the operating point \u2014 a sensitivity-weighted threshold "
+          "rather than Youden's J, because screening is asymmetric and a "
+          "miss costs more than an over-referral.\n\n"
+          "Fourth, masks for the validation cohort. Fifth, a second "
+          "device family. And sixth, the resource measurements on a GPU, "
+          "where memory pressure behaves differently.\n\n"
+          "The first is the thesis. The rest is the programme after it.\n\n"
+          "LIKELY QUESTIONS \u2014 Is the burden reading supported by the "
+          "cohort? Only by Subject 09. On the five patients carrying the "
+          "most fluid the arm is ahead on two and behind by at most "
+          "0.027 on the other three, and its largest gain outside those "
+          "five falls on Subject 03, which carries the second least fluid "
+          "of all ten. \u00a74-3-5 says exactly that, and calls the reading a "
+          "hypothesis rather than a result. \u2014 Why not stratify this "
+          "cohort and find out? The split was frozen and stratified by "
+          "class; re-stratifying by measured burden after the fact would "
+          "break the single-look rule. It needs new patients, not a new "
+          "cut of these ten. \u2014 Subject 09's burden is 0.104% of "
+          "annotated pixels, against 2.123% for Subject 05: a twentyfold "
+          "range across the cohort.")
+
+
 def conclusion(prs):
     slide = page(prs, "Conclusion", "What this study establishes", dark=True)
     items = [
@@ -1131,7 +1208,7 @@ SLIDES = [
     cohorts, fig_lineage, arms, fig_window, evaluation, fig_nested,
     h1, fig_paired, frontier_numbers, fig_frontier,
     leakage_numbers, fig_leakage, threshold_numbers, fig_calibration,
-    application, fig_app, limits, conclusion,
+    application, fig_app, limits, future_work, conclusion,
 ]
 
 
@@ -1144,7 +1221,11 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     prs.save(str(OUT))
     print(f"Wrote {OUT}")
+    spoken = sum(int(m) for m in TIMING.findall(
+        "\n".join(s.notes_slide.notes_text_frame.text for s in prs.slides)))
     print(f"  {len(SLIDES)} slides, {OUT.stat().st_size:,} bytes")
+    print(f"  {spoken // 60} min {spoken % 60:02d} s of speaker notes, "
+          f"before questions")
     return 0
 
 
