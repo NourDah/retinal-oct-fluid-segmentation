@@ -407,6 +407,11 @@ def main() -> int:
         raise SystemExit(f"no manuscript at {args.src}")
 
     manuscript = args.src.read_text(encoding="utf-8")
+    open_fields = len(OPEN_FIELD.findall(manuscript))
+    proof_mark = ""
+    if args.submission and open_fields:
+        proof_mark = (f"proof only -- {open_fields} field"
+                      f"{'s' if open_fields != 1 else ''} unfilled -- do not submit")
     if args.submission:
         # A placeholder reaching the journal is the one failure this script
         # can prevent outright, so it does, rather than printing a count
@@ -477,7 +482,7 @@ def main() -> int:
             else:
                 out.writestr(name, source.read(name))
         out.writestr("word/footer1.xml",
-                     parts.footer_part("decimal").encode("utf-8"))
+                     parts.footer_part("decimal", proof_mark).encode("utf-8"))
         for target, _, png in media:
             out.writestr(target, png.read_bytes())
 
@@ -491,7 +496,7 @@ def main() -> int:
           + (", line-numbered" if LINE_NUMBERS in PAGE
              else ", no line numbers")
           + ", A4 with 2.54 cm margins")
-    remaining = len(OPEN_FIELD.findall(manuscript))
+    remaining = open_fields
     if args.submission:
         print("  submission layout: single-spaced and line-numbered to "
               "JMI's requirement, working note dropped")

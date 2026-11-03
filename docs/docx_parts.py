@@ -210,12 +210,24 @@ FIGURES_FIELD = 'TOC \\h \\z \\t "Figure Caption,1"'
 # ---------------------------------------------------------------------------
 # Footers and sections
 # ---------------------------------------------------------------------------
-def footer_part(fmt: str) -> str:
-    """Page number, bottom-centre, in the given numbering format."""
+def footer_part(fmt: str, proof: str = "") -> str:
+    """Page number, bottom-centre, in the given numbering format.
+
+    `proof` adds a line above it. A build with fields still unfilled says so
+    only on the console, which is lost the moment the file is e-mailed on;
+    the warning has to travel with the file.
+    """
     size = '<w:sz w:val="24"/><w:szCs w:val="24"/>'
     run = f'<w:rPr>{FONT}{size}</w:rPr>'
+    small = '<w:sz w:val="18"/><w:szCs w:val="18"/>'
+    mark = ""
+    if proof:
+        caps = f'<w:rPr>{FONT}{small}<w:b/><w:caps/></w:rPr>'
+        mark = ('<w:p><w:pPr><w:jc w:val="center"/></w:pPr>'
+                f'<w:r>{caps}<w:t xml:space="preserve">{proof}</w:t></w:r></w:p>')
     return ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
             '<w:ftr xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            f'{mark}'
             '<w:p><w:pPr><w:jc w:val="center"/></w:pPr>'
             f'<w:r>{run}<w:fldChar w:fldCharType="begin"/></w:r>'
             f'<w:r>{run}<w:instrText xml:space="preserve"> PAGE </w:instrText></w:r>'
