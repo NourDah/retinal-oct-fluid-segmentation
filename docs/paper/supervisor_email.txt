@@ -1,0 +1,95 @@
+Subject: JMI manuscript, draft 2 — ready for your review, and six items that need you
+
+
+Dear Dr. Almoussawi,
+
+Draft 2 of the Journal of Medical Imaging manuscript is ready for your
+review. Three files are attached:
+
+  1. "JMI manuscript - draft 2.docx" — the manuscript, double-spaced, for
+     your comments.
+
+  2. "Cover letter - draft.docx" — the cover letter to the Editor-in-Chief,
+     for your approval.
+
+  3. "jmi_submission_proof.pdf" — the same manuscript in SPIE's submission
+     layout (single-spaced, line- and page-numbered, figures and tables
+     in-line), so you can see what the journal will actually receive. Every
+     page is stamped PROOF ONLY: nine fields are still empty, and it is not
+     the file we upload.
+
+One substantive correction since the last draft. The paper had stated that
+the architectural comparison and the evaluation-design comparison scored the
+same checkpoints. They do not and cannot: withholding a fifth of the
+training slices requires its own fits, so the two are separate experiments —
+ninety fits on 88 training slices against ten fits on 71. I verified this
+against the per-fit result files; the held-out scores differ on all ten
+patients. The manuscript, the abstract and the cover letter now say so
+plainly, and Fig. 1 has been redrawn to show the folds of the experiment it
+is actually cited for. Nothing in the reported results changes.
+
+The manuscript has since been read line by line against SPIE's author
+guidelines. The figures were redrawn to the journal's floors (no type below
+8 pt and no line below 0.5 pt at printed size, 356 ppi, legible in
+grayscale), table shading was removed, every abbreviation is now defined at
+first use, and the abstract is 249 words against the 250-word limit.
+
+
+WHAT I NEED FROM YOU
+
+  1. Your professional biography, 75 words maximum. SPIE requires one for
+     each author; I will write mine.
+
+  2. Your institutional e-mail address and telephone number, for the
+     corresponding-author line.
+
+  3. The Faculty's street address and postal code. The guidelines ask for
+     institution, department, street address, city, postal code and country,
+     and we currently give four of the six.
+
+
+THE ONE REMAINING BLOCKER
+
+  4. The institutional determination on human-participant involvement. JMI
+     will not accept the paper without a named oversight body. I have
+     drafted the request — "Ethics determination - for signature.docx",
+     addressed to Dr. Said Hussein at the Faculty — but it asks the question
+     rather than assuming the answer, and it needs your signature alongside
+     mine before it goes anywhere. I also need Dr. Hussein's exact official
+     title as it appears on faculty correspondence.
+
+     I would rather send nothing than submit a paper that implies an
+     approval we do not have, so this governs the timetable.
+
+
+DECISIONS I WOULD RATHER NOT TAKE ALONE
+
+  5. Whether the analysis repository is made public, and under what URL. The
+     cover letter and the availability statement both point to it. Neither
+     the source images nor the derived masks would be redistributed, in
+     keeping with the terms the Duke dataset was released under.
+
+  6. Three smaller calls:
+
+     — Section 4.3 opens each of its five limitations with a bold label
+       ("Ten patients.", "Sparse annotation.", and so on). The guidelines
+       say bold may not be used for emphasis in the text. I read these as
+       paragraph labels rather than emphasis, the same device the journal
+       itself requires in the structured abstract, and left them. Please
+       overrule me if you disagree.
+
+     — SPIE invites an optional 200-word plain-language summary on the
+       submission form. I think it is worth writing.
+
+     — The cover letter leaves room for three suggested reviewers, which is
+       optional. You would know better than I would whom to propose.
+
+
+Everything above is recorded in docs/paper/submission_checklist.md, with the
+reasoning behind each decision, should you want the detail.
+
+Thank you for your time with this.
+
+With respect,
+
+Nour Mostapha Daher
