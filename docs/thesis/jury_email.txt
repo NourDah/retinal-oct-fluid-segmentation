@@ -1,0 +1,67 @@
+Subject: Corrected copy of the thesis, replacing the copy of 30 October
+
+
+Dear Dr. Abdalah, dear Dr. Akil,
+
+Thank you both for agreeing to read and review this thesis.
+
+I am writing to send a corrected copy, attached, which replaces the one you
+received on 30 October. Please read from this copy. My supervisor,
+Dr. Almoussawi, is copied here.
+
+One of the corrections concerns a claim rather than a typographical matter,
+and I would rather bring it to your attention myself than let you find it:
+
+   Chapter IV, around page 89 of your copy (§4-3-4). The text stated that
+   on the patients carrying substantial fluid the 2.5D arm is level with or
+   ahead of the 2D arm, naming Subject_01, Subject_03, Subject_07 and
+   Subject_10. That is false. Subject_03 and Subject_07 carry the second
+   and third *least* fluid of the ten patients. On the five patients with
+   the most fluid the 2.5D arm is ahead on two and behind on three, and no
+   ordering by lesion burden survives among the nine patients other than
+   Subject_09. The passage now says so, and the hypothesis it offers is
+   explicitly limited to that one patient.
+
+   Chapter V had stated this correctly. The thesis was internally
+   inconsistent on the point, not uniformly wrong, and the corrected
+   Chapter IV now agrees with the conclusion that was already drawn from it.
+
+The remaining corrections are smaller, and are listed so that you need not
+re-read what has not changed:
+
+   Chapter II, around page 52 (§2-6-2). Adjacent B-scans were described as
+   imaging tissue "a few micrometres apart". The source cohort's authors
+   give 118 to 128 micrometres, which is about an eighth of a millimetre.
+   Nothing downstream depended on the figure, but it was wrong by roughly
+   thirty times and is now stated correctly.
+
+   Chapter IV, §4-6-1. The rejection of the H4 null is now immediately
+   followed by its bound: re-scoring the same ten pairs of runs with every
+   slice weighted equally reverses the gap to -0.0271, so the result cannot
+   be attributed to patient non-independence alone. This was already stated
+   in the summary table and in Chapter V; it now appears where the
+   rejection is first made, rather than later.
+
+   Chapter IV, §4-3-3. A sentence had broken off mid-clause and is complete.
+
+   Front matter. Two drafting notes printed on pages iii and iv have been
+   removed. If the contents page, list of tables and list of figures
+   appeared blank in your copy, they are populated in this one.
+
+   The Arabic and English abstracts each carried figures the other did not,
+   and both now carry the same set. Every figure in them was checked against
+   the body of the thesis.
+
+No experimental result has changed, and no figure in any table has been
+altered. The corrections are to claims and to wording, with the single
+exception of the inter-slice distance in Chapter II.
+
+I am sorry to ask you to set aside a copy you may already have begun. If it
+would help, I can send a list of every page that differs, or a copy with the
+changes marked.
+
+With thanks and respect,
+
+Nour Mostapha Daher
+Master's candidate, Faculty of Economics and Business Administration
+Lebanese University

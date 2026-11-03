@@ -1,0 +1,109 @@
+Subject: Thesis — your four corrections applied, three further defects found, and two questions
+
+
+Dear Dr. Almoussawi,
+
+Your four corrections are applied. The corrected thesis is attached in both
+Word and PDF.
+
+Please work from these files rather than the copy you have. The copy sent on
+30 October predates two rounds of correction, and several of the things you
+flagged are fixed in the build but not in the file in front of you.
+
+
+YOUR FOUR POINTS
+
+1. Drafting instructions in the Acknowledgements and Dedication.
+
+   Removed on 1 November, so the copy you read does carry them and you were
+   right to raise it. I want to be exact about the date rather than claim
+   more than happened: on 17 October those pages were written and the
+   original "to be written by the author" instructions removed — but a new
+   note was left in their place saying the text was a placeholder to be
+   replaced. That note is what prints on pages iii and iv of your copy. It
+   took the second pass, on 1 November, to clear it. Both pages are now
+   complete and carry nothing but their own text.
+
+2. The incomplete sentence in §4-3-3.
+
+   It ended "which is the architecture does". It now reads: "...that within
+   a single arm, the choice of seed moved a patient's score further than the
+   choice of architecture did between arms." I kept the qualification that
+   precedes it — that a range and a mean difference are not the same kind of
+   quantity, so this is a descriptive comparison and not a test — so the
+   repaired sentence claims nothing the passage was not already entitled to.
+
+3. The H4 summaries.
+
+   You are right that the rejection was being stated without its bound
+   beside it. §4-6-1 was the place: it gave the rejection, then waited two
+   sentences before qualifying it, and the qualification it gave was not the
+   one that matters. It now reads, immediately after the rejection: "That
+   rejection is bounded in the same breath... re-scoring the identical ten
+   pairs of runs with every slice weighted equally reverses the gap to
+   -0.0271 (§4-6-5), so the result cannot be attributed to patient
+   non-independence alone."
+
+   The summary table in §4-8-1 and the RQ3 answer in Chapter V already
+   carried the caveat, and are unchanged.
+
+4. The final check.
+
+   Clean: 120 section numbers, none duplicated, all in sequence; 40 section
+   cross-references, all resolving; every table and figure reference
+   defined; 29 tables and 14 numbered figures in sequence; 20 equations,
+   sequential within each chapter. Of 268 spelling flags, 140 are Arabic
+   words and 128 are proper names, British spellings or technical terms —
+   no actual misspelling. All 48 grammar flags are long sentences or table
+   fragments.
+
+   Three things were not clean, and are described below.
+
+
+THREE FURTHER DEFECTS, NOW FIXED
+
+   The PDF's contents page, list of tables and list of figures were empty.
+   All three printed "Right-click and choose Update Field" where their
+   entries belong. Word fills those fields when a person opens the document
+   but not when a script exports it, and the export step never updated them.
+   The fields are now updated before export and saved back into the Word
+   file as well. The thesis gained four pages in the process, which is the
+   three lists taking up their real space.
+
+   The Arabic and English abstracts were not consistent with each other.
+   Each carried facts the other did not: the Arabic gave the ResNet-50
+   result with its interval, the 73% peak-memory cost and the ninety fits
+   in 24.0 hours; the English gave the 24.4% per-epoch cost of the 2.5D
+   arm, the reason the threshold is expressed in pixels, and the closing
+   sentence on the nature of the contribution. I verified every figure in
+   the Arabic against the body of the thesis before changing anything —
+   730.7 MB against a 997.7 MB baseline is indeed 73%, and +122% per epoch
+   is indeed more than double — and then gave both abstracts the union.
+   Every number in one now appears in the other.
+
+   The title page read "to fulfill the requirements" in a thesis that uses
+   British spelling throughout. Now "fulfil".
+
+
+TWO QUESTIONS FOR YOU
+
+   Length. The five chapters run from page 1 to page 102. The faculty manual
+   gives 75 to 100 pages. Does that limit count the chapters alone, or the
+   whole document including front matter, references and the three
+   appendices? If it is the chapters, I am two pages over and can bring
+   §4-3-4 and §4-6-3 down. If it is the whole document, which stands at 134
+   pages, the appendices are the obvious place to cut and I would rather
+   agree what goes before cutting it.
+
+   The Arabic abstract sits under a heading reading "Résumé", which is a
+   French word over Arabic text, and it appears that way on the contents
+   page. I have left it untouched because the model thesis may set it that
+   way deliberately. Should it read "ملخص"?
+
+
+Thank you for the four corrections. The second and third in particular were
+defects I would not have found by rereading my own sentences.
+
+With respect,
+
+Nour Mostapha Daher

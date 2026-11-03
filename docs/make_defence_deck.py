@@ -795,8 +795,8 @@ def leakage_numbers(prs):
     slide = page(prs, "Result 3 of 4",
                  "H4 \u2014 the only difference that resolved")
     tile(slide, LEFT, Inches(2.15), HALF, Inches(2.05), "+0.110 Dice",
-         "inflation from slice-level splitting, 95% CI +0.039 to +0.188 \u2014 "
-         "the one interval in this entire study that excludes zero",
+         "inflation from the evaluation design, 95% CI +0.039 to +0.188 \u2014 "
+         "the one interval on the accuracy axis that excludes zero",
          number=True, dark=True)
     tile(slide, LEFT + HALF + Inches(0.25), Inches(2.15), HALF, Inches(2.05),
          "Same weights, different scoring",
@@ -804,18 +804,19 @@ def leakage_numbers(prs):
          "against leaky 0.763. Nine of ten patients inflated. A lower "
          "bound \u2014 selection still ran on a separate patient.")
     text(slide,
-         "The architectures differ by about 0.013. The evaluation protocol "
-         "moves the number by 0.110 \u2014 roughly eight times more.",
+         "The architectures differ by about 0.013. The evaluation design "
+         "moves the number by 0.110 \u2014 nearly nine times more.",
          LEFT, Inches(4.5), BODY_W, Inches(0.9), size=19, colour=NAVY,
          bold=True, font=HEAD, line=1.26)
     text(slide,
-         "Slice-level splitting lets B-scans from one eye appear in training "
-         "and in test at once. It is common in the published literature, and "
-         "nothing about the models changes \u2014 only the way they are scored.",
+         "Slice-level splitting puts B-scans from one eye in training and test "
+         "at once. But the same predictions, weighted equally per slice, "
+         "reverse the gap to \u22120.027 \u2014 so this is evaluation design, "
+         "not patient non-independence alone.",
          LEFT, Inches(5.5), BODY_W, Inches(1.1), size=16, colour=INK,
          line=1.28)
     notes(slide,
-          "[~65 seconds]\n\n"
+          "[~90 seconds]\n\n"
           "This is the result I would most like the committee to take "
           "away.\n\n"
           "I took the same ten sets of weights \u2014 the identical trained "
@@ -825,11 +826,17 @@ def leakage_numbers(prs):
           "and test.\n\n"
           "Nothing about the models changed. Only the scoring. Dice went "
           "from 0.653 to 0.763 \u2014 an inflation of 0.110, with an interval "
-          "from 0.039 to 0.188. This is the only interval in the entire "
-          "study that excludes zero.\n\n"
+          "from 0.039 to 0.188. This is the only interval on the accuracy "
+          "axis that excludes zero.\n\n"
           "Put the two facts side by side: the architectures differ by about "
           "0.013, and the evaluation protocol moves the number by 0.110 \u2014 "
-          "roughly eight times more than which architecture you chose.\n\n"
+          "nearly nine times more than which architecture you chose.\n\n"
+          "I have to bound that immediately. The two evaluation sets "
+          "differ in two ways at once: whether the model had seen the "
+          "patient, and how widely slices are pooled. Re-scored with every "
+          "slice weighted equally, the same predictions reverse the gap to "
+          "minus 0.027. So this is a result about evaluation design. It is "
+          "not a measurement of leakage on its own.\n\n"
           "And this is a lower bound, because selection here still ran on a "
           "separate patient.")
 
@@ -841,7 +848,7 @@ def fig_leakage(prs):
         "+0.110 Dice from the splitting protocol alone \u2014 the one interval "
         "that excludes zero.")
     notes(slide,
-          "[~60 seconds]\n\n"
+          "[~65 seconds]\n\n"
           "This is the slide I would most like you to remember.\n\n"
           "Left column: each patient's Dice under patient-level splitting \u2014 "
           "the rule fixed in advance. Right column: the SAME ten sets of "
@@ -854,9 +861,11 @@ def fig_leakage(prs):
           "The caption carries the number that matters: that inflation is "
           "4.1 times the largest mean difference between any two "
           "architectures in this study.\n\n"
-          "One patient runs the other way \u2014 the dashed line. Leakage "
+          "One patient runs the other way \u2014 the dashed line. The gap "
           "inflates the mean; it does not inflate every patient. That is "
-          "worth saying honestly.")
+          "worth saying honestly \u2014 as is the fact that the whole gap "
+          "reverses sign if the same predictions are aggregated with equal "
+          "weight per slice.")
 
 
 def threshold_numbers(prs):
@@ -1047,8 +1056,9 @@ def conclusion(prs):
          "+0.013 Dice, interval crossing zero \u2014 and the cheapest arm sits "
          "on the frontier."),
         ("Evaluation moved the number more than architecture did",
-         "+0.110 from slice-level splitting: the one interval that excluded "
-         "zero, and the result that travels furthest beyond this dataset."),
+         "+0.110 from the evaluation design \u2014 the one interval on the "
+         "accuracy axis that excluded zero, and it reverses under equal "
+         "slice weighting."),
         ("A calibrated rule is not automatically a usable one",
          "0.44 sensitivity, so the system loads it, verifies it, declines "
          "it \u2014 and says why on the report."),
@@ -1090,9 +1100,10 @@ def conclusion(prs):
           "One: on this task, at this size, inter-slice context did not pay "
           "for itself \u2014 and the cheapest arm sits on the frontier.\n\n"
           "Two, and this is the one I would defend hardest: how you evaluate "
-          "moved the reported number roughly eight times more than which "
-          "architecture you picked. That is a methodological result and it "
-          "applies well beyond this dataset.\n\n"
+          "moved the reported number nearly nine times more than which "
+          "architecture you picked \u2014 and it reverses under a different "
+          "aggregation, which is why I state it as a result about "
+          "evaluation design rather than about leakage.\n\n"
           "Three: a calibrated threshold is not automatically a deployable "
           "one. Mine reached 0.44 sensitivity, and the system refuses to act "
           "on it and says why.\n\n"
@@ -1106,7 +1117,13 @@ def conclusion(prs):
           "frontier is built from it. \u2014 Would a GPU change the conclusion? "
           "It would change feasibility, not the comparison. \u2014 Why Youden's "
           "J? It is the right default with no declared clinical asymmetry; "
-          "Chapter V recommends a sensitivity-weighted rule instead.")
+          "Chapter V recommends a sensitivity-weighted rule instead. "
+          "\u2014 Is the 0.110 just an aggregation artefact? Partly, and the "
+          "thesis says so: the two sets differ in pooling breadth as well "
+          "as independence, and the pooling component alone is +0.137, "
+          "which exceeds the headline. That is why the claim is about "
+          "evaluation design, and why \u00a74-6-5 reports the decomposition "
+          "in the Results and not in a limitation.")
 
 
 SLIDES = [
