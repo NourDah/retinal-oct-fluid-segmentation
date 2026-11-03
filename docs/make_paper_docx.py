@@ -83,7 +83,7 @@ RE_INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\^[^\^]+\^)")
 # capital and a reasonable length so that an ordinary bracketed aside is not
 # mistaken for one. A reference's trailing "[doi: ...]" looks exactly like
 # one and is not, so it is excluded by name.
-OPEN_FIELD = re.compile(r"\*?\[(?!doi: )[A-Za-z][^\]]{9,}\]\*?")
+OPEN_FIELD = re.compile(r"\*?\[(?!doi: )[A-Za-z][^\]]{4,}\]\*?")
 
 # The working note in the title block, which says of itself that it goes.
 WORKING_NOTE = re.compile(

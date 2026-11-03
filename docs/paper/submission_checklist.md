@@ -567,8 +567,38 @@ itself requires in the structured abstract, and reference formatting is
 copyedited after acceptance in any case. Left as it is, and recorded here so
 the decision is visible rather than assumed.
 
-The paragraph beginning "Figure files: all four are journal variants" is
-addressed to the production editor, not the reader, and should be moved to the
-cover letter or deleted before the file is uploaded. It is left in draft 2
-because it documents the figure conformance a supervisor is being asked to
-check.
+The paragraph that began "Figure files: all four are journal variants" has been
+split and removed. Every sentence of it answered a question the journal had
+asked the authors, not one a reader has, so the resolution, width, caption
+placement, type size, line weight and greyscale checks now sit in the cover
+letter, where the editor reads them. One sentence of it was not production
+trivia -- that every figure is generated from the recorded per-fit results, so
+no figure can disagree with the table beside it -- and that is a reproducibility
+control, so it moved to Sec. 2.7 beside the determinism check.
+
+### American English, a second time
+
+Moving that sentence exposed "greyscale", which had been sitting in the
+manuscript through the earlier sweep. A proper sweep over the submitted text
+then found three more:
+
+| Was | Now | Where |
+| --- | --- | --- |
+| catalogues | catalogs | Sec. 1, of what the leakage literature does with its forms |
+| artefact | artifact | Sec. 1 and Sec. 2.1, twice |
+| greyscale | grayscale | the cover letter, having arrived there from the manuscript |
+| analyses | analyzes | the ethics determination |
+
+The lesson is the same one the earlier sweep should have taught: a spell checker
+set to American English does not flag a British spelling that is also a word,
+and "artefact", "catalogues", "greyscale" and "analyses" are all words. The
+sweep has to be a list of known pairs, not a reading.
+
+### The unfilled-field guard was too loose
+
+The guard required ten characters inside the brackets, which was long enough to
+miss `*[e-mail]*` and `*[telephone]*` in the cover letter -- precisely the two
+fields a letter must not go out carrying. It now requires five, which catches
+them and raises no false positive across the manuscript, the letter or the
+determination. The reported counts rose accordingly: nine open fields in the
+manuscript, four in the letter, eight in the determination.

@@ -85,7 +85,7 @@ are properties of an algorithm and of an evaluation protocol.
 
 ## C. What data are used, and where they came from
 
-The study analyses one dataset, already published and publicly available
+The study analyzes one dataset, already published and publicly available
 from its originating laboratory under that laboratory's stated terms of use.
 It is not in the public domain: the terms below restrict what may be done
 with it, and this study was conducted within them.

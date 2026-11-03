@@ -112,6 +112,12 @@ result files are available at *[repository URL]*. The held-out predictions and t
 identifiers are retained, so any statistic reported in the paper can be
 recomputed without retraining.
 
+The four figures are supplied as PNG at 2400 px across, which is 356 ppi at the
+two-column width of 6 3/4 in. None carries an embedded title or commentary, the
+captions being set in the manuscript; the smallest type in any of them sets at
+8.3 pt at that width, no line is lighter than 0.5 pt, and all four were checked
+for legibility in grayscale.
+
 We declare no conflicts of interest. This research received no specific grant
 from any funding agency in the public, commercial, or not-for-profit sectors.
 Both authors have read and approved the submitted manuscript and agree to its
