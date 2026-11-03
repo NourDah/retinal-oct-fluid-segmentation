@@ -228,7 +228,7 @@ def title_slide(prs):
          "Master's Degree in Economics and Business Administration",
          Inches(1.4), Inches(4.16), W - Inches(2.8), Inches(0.4), size=14,
          colour=INK, align=PP_ALIGN.CENTER)
-    text(slide, "Major: Business Computer", 0, Inches(4.62), W, Inches(0.34),
+    text(slide, "Major: Management Information Systems", 0, Inches(4.62), W, Inches(0.34),
          size=14, colour=NAVY, bold=True, align=PP_ALIGN.CENTER)
     text(slide, "PREPARED BY", Inches(1.3), Inches(5.22), Inches(4.6),
          Inches(0.3), size=11.5, colour=GOLD, bold=True,

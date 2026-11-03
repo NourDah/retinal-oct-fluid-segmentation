@@ -240,7 +240,7 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 
 ## Biographies
 
-Nour Mostapha Daher is a master's candidate at the Faculty of Economics and Business Administration, Lebanese University, and holds a BS degree in *[bachelor's field]* from *[institution]*, awarded in *[year]*. The master's thesis develops the segmentation pipeline and the evaluation harness reported in this paper. Current research interests are medical image analysis, intraretinal fluid segmentation in optical coherence tomography, and how splitting and aggregation choices affect reported accuracy.
+Nour Mostapha Daher is a candidate for the Master 2 in management information systems at the Faculty of Economics and Business Administration, Lebanese University, expected in 2026. *[One sentence on the bachelor's degree: field, institution and year, or say to leave it out.]* The master's thesis develops the segmentation pipeline and the evaluation harness reported in this paper. Current research interests are medical image analysis, intraretinal fluid segmentation in optical coherence tomography, and how splitting and aggregation choices affect reported accuracy.
 
 *[Ali Almoussawi's professional biography, 75 words maximum, in the same form.]*
 

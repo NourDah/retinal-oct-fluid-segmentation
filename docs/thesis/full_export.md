@@ -16,7 +16,7 @@ Master's thesis, Lebanese University, Faculty of Economics and Business Administ
 
 > A thesis submitted in partial fulfilment of the requirements for the degree of
 >
-> **\[ Master's in Business Computer / Management Information Systems — to confirm the exact awarded title \]**
+> **Master's in Management Information Systems**
 
 > **Submitted by**
 >
@@ -54,7 +54,7 @@ Text only, centred. The model thesis carries no logo, so one is optional rather 
 
 > {16} **Senior Research Project to fulfil the requirements of the Master's Degree in Economics and Business Administration**
 >
-> {16} **Major: Business Computer**
+> {16} **Major: Management Information Systems**
 
 [SPACE 180]
 
@@ -104,7 +104,7 @@ I thank the Faculty of Economics and Business Administration at the Lebanese Uni
 >
 > {16} **Nour Mostapha Daher**
 >
-> Master's Thesis (Research) — Business Computer
+> Master's Thesis (Research) — Management Information Systems
 
 ### Pages vi onward — Table of contents
 
