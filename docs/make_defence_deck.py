@@ -288,7 +288,7 @@ def agenda(prs):
          LEFT, Inches(5.25), BODY_W, Inches(0.9), size=18, colour=NAVY,
          font=HEAD, line=1.26)
     notes(slide,
-          "[~30 seconds]\n\n"
+          "[~40 seconds]\n\n"
           "Briefly, the shape of the talk.\n\n"
           "First the problem: why measuring the fluid itself matters, and "
           "why the number clinics use today does not answer it.\n\n"
@@ -594,7 +594,7 @@ def fig_window(prs):
         FIGURES / "fig-25d-input.png",
         "Seven contiguous B-scans in; one annotated centre slice supervised.")
     notes(slide,
-          "[~35 seconds \u2014 this is the slide to skip if you are running "
+          "[~45 seconds \u2014 this is the slide to skip if you are running "
           "long]\n\n"
           "This is the only difference between Arm A and Arm B.\n\n"
           "Top row, the 2D arm: one B-scan goes in, and that B-scan is "
