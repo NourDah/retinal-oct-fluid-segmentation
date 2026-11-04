@@ -1,0 +1,48 @@
+Subject: Your 75-word biography for the JMI submission
+
+Dear Dr. Almoussawi,
+
+SPIE requires a professional biography of each author, 75 words maximum,
+printed after the Acknowledgements. Mine is written; yours is the one
+section of the manuscript still blank, and the submission cannot be
+uploaded while any field is unfilled.
+
+Could you send me four things, and I will put them into the same form and
+check the word count?
+
+  1. Your highest degree - the field, the institution, and the year.
+  2. Your current post and department, as you would like it to read.
+  3. Two or three current research interests.
+  4. Anything else you want included - editorial or society roles, a
+     laboratory or group, earlier positions.
+
+Mine is below as the pattern. The house style is third person, present
+tense, no title in the opening words, and it runs to 65 words:
+
+  Nour Mostapha Daher is a candidate for the Master 2 in management
+  information systems at the Faculty of Economics and Business
+  Administration, Lebanese University, expected in 2026. The master's
+  thesis develops the segmentation pipeline and the evaluation harness
+  reported in this paper. Current research interests are medical image
+  analysis, intraretinal fluid segmentation in optical coherence
+  tomography, and how splitting and aggregation choices affect reported
+  accuracy.
+
+If you would rather write it yourself, that is just as good - 75 words is
+the only hard constraint.
+
+Three smaller items are outstanding alongside it, and all three are yours
+rather than mine, so it may be easiest to send them together:
+
+  - The Faculty's street address and postal code, for the affiliation line.
+  - Your institutional e-mail address, which appears as the corresponding
+    author's contact.
+  - A telephone number for the cover letter, if you are willing for one to
+    appear there.
+
+That would leave only the signed institutional determination and the
+repository link before the manuscript is ready to upload.
+
+Thank you,
+
+Nour Mostapha Daher
