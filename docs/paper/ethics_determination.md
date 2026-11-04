@@ -208,6 +208,10 @@ request concerns human-participant involvement only.
 
 **Requested by:**
 
-Nour Mostapha Daher — *[signature]* — *[date]*
+Nour Mostapha Daher, master's candidate
 
-Dr. Ali Almoussawi, supervisor — *[signature]* — *[date]*
+Signature: ______________________________    Date: ______________________
+
+Dr. Ali Almoussawi, supervisor
+
+Signature: ______________________________    Date: ______________________
