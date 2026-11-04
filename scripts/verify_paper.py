@@ -468,6 +468,44 @@ in_md("2.6 says which level it does not fix",
 in_md("2.6 says Table 3 cannot have one",
       "The ten evaluation fits retained no per-slice output")
 
+# The referee asked for the loss's clamp bounds, its Dice smoothing
+# constant, whether it sees logits or probabilities, and how empty slices
+# are handled. The paper now states all four, and they are checked against
+# training/losses.py as text rather than by importing it, which would pull
+# in torch for four numbers.
+print()
+print("-- The loss, as the paper states it, against training/losses.py --")
+LOSS = (ROOT / "training/losses.py").read_text(encoding="utf-8")
+
+
+def default(name, where=""):
+    m = re.search(rf"{where}.*?{name}: float = ([\d.]+)", LOSS, re.S)
+    return float(m.group(1)) if m else None
+
+
+eq("Dice smoothing constant", default("smooth", "MulticlassDiceCELoss"), 1.0)
+eq("cross-entropy weight", default("ce_weight"), 0.5)
+eq("Dice weight", default("dice_weight", "MulticlassDiceCELoss"), 0.5)
+eq("presence threshold", default("presence_threshold"), 0.5)
+eq("class-weight power", default("power"), 0.5)
+eq("class-weight cap", default("cap"), 50.0)
+chk("weights sample at most 200 items", "max_items: int = 200" in LOSS)
+chk("the Dice term is fed softmax, not logits",
+    "self._soft_dice(torch.softmax(logits, dim=1), targets)" in LOSS)
+chk("the cross-entropy is fed logits",
+    "F.cross_entropy(logits, targets" in LOSS)
+chk("smoothing is added to numerator and denominator",
+    "(2 * intersection + self.smooth) / (denom + self.smooth)" in LOSS)
+in_md("the paper gives the clamp", "clamped to the range 1/50 to 50")
+in_md("the paper gives the smoothing",
+      "smoothing constant of 1.0 added to both the numerator and the denominator")
+in_md("the paper says probabilities, not labels",
+      "computed on softmax probabilities rather than on thresholded labels")
+in_md("the paper says how an empty slice is treated",
+      "is not scored a spurious 1.0")
+in_md("and that a hallucinated class is still penalized",
+      "a hallucinated compartment is still penalized")
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)

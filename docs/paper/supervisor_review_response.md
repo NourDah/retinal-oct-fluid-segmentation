@@ -123,14 +123,40 @@ comparison with architecture, which is the paper's actual contribution.
 A title that keeps the comparison and loses the overclaim would serve
 better than either.
 
-## E. One thing to put back to him
+## E. The loss function — done, 4 Nov
 
-He asks for the loss function's clamp bounds, the Dice smoothing constant,
-whether logits or probabilities were used, and how empty slices were
-treated. These are in the frozen design document and in the code, and they
-belong in the manuscript. That is a straightforward addition, not a
-disagreement — but it will cost words, and the manuscript is already at
-6,837. Which section he wants them in is worth asking.
+He asks for the clamp bounds, the Dice smoothing constant, whether logits
+or probabilities were used, and how empty slices were treated. He is right
+that the manuscript omitted all four, and nothing needed to be asked: the
+thesis already states every one of them in §3-5, with the clamp inside the
+weight formula, s = 1 inside the Dice formula, softmax probabilities as
+the Dice term's argument, and the skip rule in the sentence above. Only
+the paper's compressed version had dropped them.
+
+§2.4 now gives: an equal split between cross-entropy and Dice; the
+cross-entropy on raw logits, weighted by the inverse square root of pixel
+frequency, normalised to mean 1.0 and clamped to 1/50 to 50, measured on
+each fold's training subset from at most 200 sampled items; the Dice term
+on softmax probabilities rather than thresholded labels, smoothing 1.0 in
+both numerator and denominator; and the empty-slice rule — a class absent
+from the annotation with summed predicted probability at most 0.5
+contributes no term, so an empty slice is not scored 1.0, while a class
+predicted above that mass is retained so hallucination is penalised.
+
+Fifteen checks in `verify_paper.py` now read those six constants out of
+`training/losses.py` and compare them with the sentences, so the paper and
+the code cannot drift apart on this again.
+
+## Status, 4 November
+
+| Item | State |
+| --- | --- |
+| A. Wording corrections | Done |
+| B. B-scan spacing | Was already there; clause repaired |
+| C.1 Intervals on the three differences | Done, with a deletion check beside them |
+| C.2 Hierarchical bootstrap | Done for the architectural comparison; H4's needs its ten fits re-run |
+| D. The title | Open — the authors' |
+| E. Loss function | Done |
 
 ## Order of work
 
