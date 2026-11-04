@@ -1,0 +1,49 @@
+Subject: Thesis for your reading - OCT retina image recognition and machine learning
+
+
+Dear Dr. Abdalah,
+
+Thank you for agreeing to read this thesis. The copy I will be defending
+from is attached, and it is the one I would ask you to work from. My
+supervisor, Dr. El Moussaoui, is copied.
+
+It is 135 pages. If your time is short, the three places where the work
+actually turns are these, and the rest supports them:
+
+   Section 4-3 compares the three architectural configurations. None of
+   the differences between them is distinguishable from zero on this
+   cohort, and the thesis says so rather than naming a winner.
+
+   Section 4-6 is the finding I would most like a reader's eye on. Two
+   decisions that are usually treated as reporting conventions - whether
+   the evaluation split keeps patients whole, and whether the Dice
+   coefficient is pooled over voxels or averaged over slices - move the
+   measured accuracy further than the architecture does. One of them
+   changes the sign of the comparison.
+
+   Section 5-4 is where I set out what the study cannot support: ten
+   patients, one centre, one reference annotator, and intervals that are
+   too narrow because the ten models share most of their training data.
+   Which of those limitations actually materialised is reported
+   separately, in Section 4-8-4. I have tried to be straightforward about
+   this rather than defensive, and I would far rather be told that I have
+   overstated something than discover it at the defence.
+
+Two conventions are worth knowing before you read. Accuracy is reported as
+the Dice coefficient on intraretinal fluid only, not as pixel accuracy,
+because the fluid occupies a small fraction of each image and pixel
+accuracy flatters any model on it. And the intervals on the segmentation
+results are bootstrap percentile intervals over the ten patients of the
+training cohort, each stated with its own limitation attached, so an
+interval that excludes zero should not be read there as a confirmatory
+test. The validation cohort later in Chapter IV is a different set of
+patients and is labelled exploratory.
+
+I am at your disposal for anything that is unclear, and grateful for the
+time this takes.
+
+With thanks and respect,
+
+Nour Mostapha Daher
+Master's in Management Information Systems
+Faculty of Economics and Business Administration, Lebanese University

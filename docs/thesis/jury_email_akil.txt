@@ -1,0 +1,60 @@
+Subject: Thesis for your review - OCT retina image recognition and machine learning
+
+
+Dear Dr. Akil,
+
+Thank you for agreeing to review this thesis. The copy I will be defending
+from is attached, and it is the one I would ask you to work from. My
+supervisor, Dr. El Moussaoui, is copied.
+
+Since you are reviewing rather than reading, let me point you straight at
+the parts that carry the risk, including the ones I expect you to press on.
+
+   The design is in Section 3-5, and the frozen protocol itself is
+   Appendix A with its amendment log in Appendix B. Every hypothesis,
+   threshold, splitting rule and model-selection step was fixed before any
+   result was visible, and each later amendment is dated and reasoned in
+   that log. If anything there looks as though it were decided after the
+   fact, I would want to know.
+
+   Section 4-6 is the main claim and also the most contestable. Two
+   evaluation decisions - whether the split keeps patients whole, and
+   whether Dice is pooled over voxels or averaged per slice - move the
+   measured accuracy further than the choice of architecture does. The two
+   figures come from different fitting experiments, so this is a
+   comparison of magnitudes and not a controlled contrast, and Section
+   4-6-2 says so rather than leaving it to be noticed.
+
+   The statistical weakness is stated and not hidden, in Sections 3-8 and
+   5-5-3. The intervals over the ten leave-one-patient-out folds resample
+   those folds as though they were independent, when the ten fits share
+   nine of ten training patients each, so those intervals are too narrow.
+   The error runs one way only: an interval that still contains zero would
+   contain zero if it were drawn correctly, so "contains zero" is the safe
+   reading and "excludes zero" is not confirmatory. I have added a
+   two-level bootstrap for the architectural comparison, reported beside
+   the pre-specified interval rather than in place of it, and Section
+   5-5-3 records plainly what it still does not fix.
+
+   The negative results are reported in place rather than gathered into a
+   limitations paragraph. Section 4-5 reports that the three-dimensional
+   configuration was not feasible on this host at full resolution, and
+   argues that this is itself a finding about resources constraining
+   architecture. Section 4-7-6 reports that part of the drop on the
+   validation cohort is a covariate difference I could not remove, and
+   Section 4-7-8 states what that validation therefore does not show.
+
+Two conventions, so the numbers read as intended. Accuracy is the Dice
+coefficient on intraretinal fluid alone, not pixel accuracy. And through
+Sections 4-3 to 4-6 the folds are leave-one-patient-out, so n is ten
+patients and never a count of slices; Section 4-7 is measured on a
+different cohort and states its own n.
+
+I would rather have a hard review now than a gentle one at the defence, so
+please do not soften anything on my account.
+
+With thanks and respect,
+
+Nour Mostapha Daher
+Master's in Management Information Systems
+Faculty of Economics and Business Administration, Lebanese University
