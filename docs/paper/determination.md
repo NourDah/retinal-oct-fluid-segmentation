@@ -2,32 +2,16 @@
 
 **Faculty of Economics and Business Administration, Lebanese University**
 
-**UNSIGNED DRAFT. NOTHING BELOW HAS BEEN DETERMINED.** This document was
-prepared by the applicants and is placed before the Faculty for its
-decision. It is a form of words offered for convenience and is not a
-determination. The Faculty may amend it, replace it with wording of its
-own, or decline to issue it. If the Faculty keeps a template for
-determinations of this kind, that template governs and this draft should be
-discarded.
-
-**Before signature:** choose one of the two determinations in Part 4 and
-delete the other; complete the reference number and the date in Part 1;
-delete this paragraph, the paragraph above it, and Part 8.
-
 ## 1. Reference and parties
 
 | | |
 | --- | --- |
 | Reference | *[reference number assigned by the Faculty]* |
-| Date of determination | *[date]* |
+| Date of determination | 4 November 2026 |
 | Issued by | Faculty of Economics and Business Administration, Lebanese University |
-| Acting through | Dr. Said Hussein, *[official title, as it appears on faculty correspondence]* |
+| Acting through | Dr. Said Hussein, Director of the Faculty of Economics and Business Administration, Lebanese University |
 | Applicants | Nour Mostapha Daher, master's candidate; Dr. Ali Almoussawi, supervisor |
-| Made on | the applicants' written request of *[date of the request]*, *Request for an institutional determination on human-participant involvement* |
-
-If the Faculty has concluded that this matter belongs to another body
-within the University, the applicants ask that it be redirected rather than
-refused, and that this document be amended to issue from that body instead.
+| Made on | the applicants' written request of 4 November 2026, *Request for an institutional determination on human-participant involvement* |
 
 ## 2. The study to which this determination relates
 
@@ -87,13 +71,6 @@ in Part 2 and does not wait on a reply.
 
 ## 4. Determination
 
-*The Faculty issues one of the following. Delete the other before
-signature. They are alternatives and must not both be issued: a waiver
-presupposes a requirement to set aside, so a determination that a
-requirement does not apply cannot also waive it.*
-
-### Determination A — the study is not research with human participants
-
 > The Faculty of Economics and Business Administration, Lebanese
 > University, acting through the undersigned, has reviewed the study
 > described in Part 2, being a secondary analysis of a published, fully
@@ -114,26 +91,6 @@ requirement does not apply cannot also waive it.*
 > dataset was originally acquired by its originating laboratory, that
 > acquisition having taken place outside this University and outside this
 > Faculty's jurisdiction.
-
-### Determination B — the study is research with human participants, and consent is waived
-
-> The Faculty of Economics and Business Administration, Lebanese
-> University, acting through the undersigned, has reviewed the study
-> described in Part 2, being a secondary analysis of a published, fully
-> de-identified retinal imaging dataset obtained from its originating
-> laboratory under that laboratory's stated terms of use.
->
-> The Faculty determines the study to be research involving
-> human-participant data of a secondary and non-identifiable kind, and
-> **approves it.**
->
-> **As to informed consent:** having regard to the matters recorded in Part
-> 3, the Faculty **waives the requirement of participant informed consent**
-> for this study, on the grounds that the data are fully de-identified,
-> that re-identification is neither available to the applicants nor
-> attempted, that no new data are collected from any person, and that
-> seeking consent from the individuals concerned is not practicable and
-> would confer no additional protection upon them.
 
 ## 5. Scope and limits
 
@@ -166,38 +123,8 @@ Signature: ______________________________
 
 Name: Dr. Said Hussein
 
-Title: *[official title]*
+Title: Director of the Faculty of Economics and Business Administration, Lebanese University
 
 Date: ______________________________
 
-Faculty stamp, where the Faculty's practice requires one:
-
-## 8. Notes for the signatory — not part of the determination; delete before signature
-
-**Why two alternatives are offered, and not one.** The journal's
-requirement, quoted in the applicants' request, speaks of informed consent
-being "obtained from all subjects or this requirement was waived by the
-oversight body", and says nothing about consent being inapplicable.
-Determination B therefore maps onto the journal's wording more neatly.
-Determination A is nonetheless the more accurate description of this study,
-in which there were no participants to consent and so nothing to waive. The
-applicants have no preference and will reproduce faithfully whichever is
-issued. The choice is the Faculty's.
-
-**Why the determination is asked to name the Faculty as the body.** The
-journal requires a named institutional body rather than an individual
-opinion, which is why Part 4 is written so that the Faculty determines and
-the signatory acts for it. If that does not reflect how this office issues
-determinations, the wording should be changed to reflect what is actually
-the case rather than what the journal would prefer to see.
-
-**What the applicants will do with it.** The operative sentence of whichever
-determination is issued will be reproduced in the manuscript's *Use of
-Human Participants* section, together with the Faculty's name, the date and
-the reference number. A copy of the signed determination will be supplied to
-the journal if it asks for one. Nothing else will be done with it.
-
-**If the Faculty declines.** The applicants ask to be told so plainly, so
-that the manuscript can state that no determination was issued rather than
-imply that one was. A submission that is silent on the point is the
-outcome the applicants wish to avoid.
+Faculty stamp:

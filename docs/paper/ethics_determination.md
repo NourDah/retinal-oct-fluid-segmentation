@@ -9,14 +9,12 @@ that template governs and this draft should be discarded.
 
 ---
 
-**To:** Dr. Said Hussein, *[his exact official title, as it appears on
-faculty correspondence]*, Faculty of Economics and Business Administration,
-Lebanese University.
+**To:** Dr. Said Hussein, Director of the Faculty of Economics and Business Administration, Lebanese University.
 
 **From:** Nour Mostapha Daher, master's candidate; Dr. Ali Almoussawi,
 supervisor.
 
-**Date of request:** *[date of signature of the request below]*
+**Date of request:** 4 November 2026
 
 **Subject:** Determination on human-participant involvement in a secondary
 analysis of a published, de-identified retinal imaging dataset, for the
@@ -132,8 +130,8 @@ patients from a clinic's own records of the kind described above would
 ordinarily attract institutional oversight, whether or not the publication
 records it.
 
-The authors have sent an enquiry to the originating laboratory, on *[date
-sent — from the authors' sent mail]*, asking whether the original
+The authors have sent an enquiry to the originating laboratory, on 30 October 2026,
+asking whether the original
 acquisition carried an institutional review board approval and under what
 reference. No reply had been received when this request was signed. If a
 reference is supplied it will be added to the manuscript; if none is
@@ -170,7 +168,7 @@ for: it requires a named institutional body, not an individual opinion.
 > Determined at faculty level on *[date]* under reference *[number]*.
 >
 > *[Signature]*
-> Dr. Said Hussein, *[title]*
+> Dr. Said Hussein, Director of the Faculty of Economics and Business Administration, Lebanese University
 > Faculty of Economics and Business Administration, Lebanese University
 
 *A note on the wording, for the signatory's attention.* Two different
