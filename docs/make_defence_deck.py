@@ -247,7 +247,7 @@ def title_slide(prs):
          Inches(0.3), size=11.5, colour=GOLD, bold=True,
          align=PP_ALIGN.CENTER, spacing=1.6)
     text(slide,
-         ["Supervisor: Dr. Ali Almoussawi", "Reader: Dr. Said Abdalah",
+         ["Supervisor: Dr. Ali Ahmad El Moussaoui", "Reader: Dr. Said Abdalah",
           "Reviewer: Dr. Kassem Akil"],
          Inches(7.4), Inches(5.58), Inches(4.6), Inches(1.0), size=14,
          colour=INK, align=PP_ALIGN.CENTER, space_after=2)
@@ -258,7 +258,7 @@ def title_slide(prs):
           "Good morning. My name is Nour Daher, and this is my Master's "
           "research project: OCT retina image recognition and machine "
           "learning for increasing diagnosis accuracy.\n\n"
-          "Thank you to my supervisor Dr. Ali Almoussawi, and to Dr. Said "
+          "Thank you to my supervisor Dr. Ali Ahmad El Moussaoui, and to Dr. Said "
           "Abdalah and Dr. Kassem Akil for reading and reviewing.")
 
 

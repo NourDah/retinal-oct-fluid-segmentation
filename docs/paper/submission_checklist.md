@@ -33,8 +33,8 @@ manuscript can be submitted at all.
 
 | # | Item | What is required | State |
 | --- | --- | --- | --- |
-| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER.** One document goes to the Faculty: `determination.md`, built as *Determination - for signature.docx*. Part 3 is the applicants' declaration, signed by Daher and Almoussawi; Part 4 is the Faculty's determination, signed by Dr. Said Hussein as Director. It determines that the study is not research with human participants, so approval and consent do not apply; SPIE's consent limb is conditional on human participants and therefore does not bite. When signed, Part 4's operative sentence replaces the bracketed note in *Use of Human Participants*. |
-| 2 | Authorship agreed in writing | Authorship and order discussed and agreed, preferably in writing, before submission. | **Settled.** Supervisor's note 2: Daher first author, Almoussawi corresponding and senior author, on the documented contributions. Applied to the manuscript. Keep his written note as the record. |
+| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER.** One document goes to the Faculty: `determination.md`, built as *Determination - for signature.docx*. Part 3 is the applicants' declaration, signed by Daher and El Moussaoui; Part 4 is the Faculty's determination, signed by Dr. Said Hussein as Director. It determines that the study is not research with human participants, so approval and consent do not apply; SPIE's consent limb is conditional on human participants and therefore does not bite. When signed, Part 4's operative sentence replaces the bracketed note in *Use of Human Participants*. |
+| 2 | Authorship agreed in writing | Authorship and order discussed and agreed, preferably in writing, before submission. | **Settled.** Supervisor's note 2: Daher first author, El Moussaoui corresponding and senior author, on the documented contributions. Applied to the manuscript. Keep his written note as the record. |
 | 3 | Coauthor review | Every coauthor must have the opportunity to review the manuscript before submission. | **In progress.** Supervisor's note 3 requires his written approval of the final version before submission. The bundle below is what he asked for. |
 | 4 | AI disclosure confirmed by the authors | Which AI tool was used and how, in Materials and Methods. SPIE's ethics page additionally asks that the prompts be described. | **Drafted to his note 7** in Sec. 2.8: what the tool did, the four kinds of prompt, what it did *not* do, and the authors' verification of every reference, value, analysis and interpretation, with full responsibility accepted. Both authors must read it and confirm it describes what actually happened. |
 
@@ -44,9 +44,9 @@ manuscript can be submitted at all.
 | --- | --- | --- |
 | Disclosures | A **Disclosures** header **before** the Acknowledgments. | Present and correctly placed. |
 | Funding | Sources of financial support, or a statement that there were none. | His wording, verbatim: "This research received no specific grant from any funding agency in the public, commercial, or not-for-profit sectors." |
-| CRediT roles | Each contributor assigned one or more of the 14 roles; published with the article. | His note 4, applied exactly. Daher: software, formal analysis, investigation, data curation, validation, visualization, writing – original draft, methodology (shared). Almoussawi: conceptualization, supervision, project administration, validation, writing – review and editing, methodology (shared). No funding acquisition. |
+| CRediT roles | Each contributor assigned one or more of the 14 roles; published with the article. | His note 4, applied exactly. Daher: software, formal analysis, investigation, data curation, validation, visualization, writing – original draft, methodology (shared). El Moussaoui: conceptualization, supervision, project administration, validation, writing – review and editing, methodology (shared). No funding acquisition. |
 | Code and data availability | Expected practice. | Drafted. **Needs the repository URL**, and a decision on whether the repository becomes public. The frozen design document is now in the repository as `docs/frozen_design.md`, carrying the hypotheses, the frozen experiment table, all four amendments and all three factual corrections. Calendar dates and the programme's own review and scheduling record are omitted from it by decision. `docs/protocol_amendments.md` has been stripped the same way and keeps every amendment and correction in full substance; only two numerals left it, both from the superseded sign-off line. The availability sentences name the design document rather than listing the log separately. **The supervisor's call, and it turns on how the repository is published:** the dated copy is recoverable from commits `d5922a3` and `e8d636a`, so publishing with history publishes the dates and the approvals regardless and the stripping is cosmetic. Publishing a fresh snapshot without history makes it effective. Keeping the record is the third option and the strongest for the pre-registration claim, since dates are what evidence the ordering. Nothing is published yet — there is no remote — so all three are still open. |
-| Corresponding author | One named, with an address for correspondence. | Almoussawi named. **Needs his institutional e-mail address.** |
+| Corresponding author | One named, with an address for correspondence. | El Moussaoui named. **Needs his institutional e-mail address.** |
 | ORCID | Encouraged, not required. | Register at orcid.org if either author lacks one. |
 | Prior publication | Any prior or concurrent appearance must be disclosed at submission. | Not a proceedings paper. The thesis deposit **is** disclosed, in the cover letter. Overlap with the thesis currently measures 8.7% of 8-word sequences, longest verbatim run 33 words — ordinary for a derived paper, and declared rather than discovered. |
 
@@ -199,12 +199,12 @@ or it declines — and, in that case, that the determination say so in those
 terms. The Faculty is now the route rather than the presumed signatory, and
 every "the Faculty" that presumed otherwise has become "the issuing body".
 
-**This is the item to raise with Dr. Almoussawi first**, because he will know
+**This is the item to raise with Dr. El Moussaoui first**, because he will know
 what body exists and the authors do not.
 
 ## The signatory is settled: Dr. Said Hussein, 2 November 2026
 
-Dr. Almoussawi was asked and answered: the determination goes to **Dr. Said
+Dr. El Moussaoui was asked and answered: the determination goes to **Dr. Said
 Hussein, an administrator of the Faculty of Economics and Business
 Administration** — not to the Dean, and not to a university ethics committee.
 The document assumed a Dean as the route and a committee as the signatory, so
@@ -240,7 +240,7 @@ The manuscript's paste-in frame now names the Faculty rather than carrying a
 Open fields are down to three in the determination: his exact title, in two
 places, and the date of request. **His title is the one thing still to
 confirm** — "administrator" is a description, not the formal title that
-belongs on a signature block. Ask Dr. Almoussawi, or read it off any faculty
+belongs on a signature block. Ask Dr. El Moussaoui, or read it off any faculty
 letter.
 
 Still true and still the weaker framing, stated so it is not forgotten: this
@@ -249,7 +249,7 @@ committee review. The document now makes that plain and explains how it came
 to be so, which is the best that can be done from here. If JMI pushes back,
 the answer is on the page rather than improvised.
 
-## Bundle check before it goes to Dr. Almoussawi and Dr. Said, 1 November 2026
+## Bundle check before it goes to Dr. El Moussaoui and Dr. Said, 1 November 2026
 
 The Farsiu enquiry has been sent. Both documents that referred to it as
 pending now say so:
@@ -285,7 +285,7 @@ As built: manuscript 23 pp, 6,138 words, 4 tables, 4 figures. Determination
 4 pp, 1,569 words. Cover letter 2 pp, 749 words. Word's spelling flags are
 British spellings and surnames throughout; the cover letter raises none.
 
-**One thing only Dr. Almoussawi can settle.** The determination is addressed
+**One thing only Dr. El Moussaoui can settle.** The determination is addressed
 to a signatory left blank, and routed "Through: The Dean, Faculty of Economics
 and Business Administration". If Dr. Said is the Dean *and* there is no
 university-level ethics committee with jurisdiction, then he is both the route
@@ -347,7 +347,7 @@ Only one document needs a signature from outside the two authors.
 | Document | Who signs | When |
 | --- | --- | --- |
 | **Ethics determination** | **Lebanese University — the body with human-subjects jurisdiction, or the Faculty if none has it.** The only institutional signature in the whole set. | Before submission. Hard blocker. |
-| The same determination, "Requested by" | Daher and Almoussawi, to request it | Before it goes to the signing body |
+| The same determination, "Requested by" | Daher and El Moussaoui, to request it | Before it goes to the signing body |
 | SPIE publication agreement | The corresponding author, electronically in SPIE's system | At acceptance, not at submission |
 | Authorship and order | Agreed in writing already (supervisor's note 2). No signature required. | Done |
 | CRediT roles | Supplied in writing by the supervisor (note 4). No signature required. | Done |

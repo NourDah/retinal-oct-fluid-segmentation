@@ -1,10 +1,10 @@
 # Evaluation independence and aggregation choices move reported segmentation accuracy further than the tested architectural differences: a controlled measurement on retinal optical coherence tomography
 
-**Nour Mostapha Daher**^a^ and **Ali Almoussawi**^a,\*^
+**Nour Mostapha Daher**^a^ and **Ali Ahmad El Moussaoui**^a,\*^
 
 ^a^Lebanese University, Faculty of Economics and Business Administration, Place du Musée, Badaro, P.O. Box 6573/14, Beirut, Lebanon
 
-^\*^Address all correspondence to Ali Almoussawi, ali.elmoussaoui@ul.edu.lb
+^\*^Address all correspondence to Ali Ahmad El Moussaoui, ali.elmoussaoui@ul.edu.lb
 
 *Target: SPIE Journal of Medical Imaging. Draft 2, revised to the supervisor's notes of 30 October 2026. This line is a working note and is removed before submission.*
 
@@ -198,7 +198,7 @@ The source cohort was assembled at the Duke Eye Center, where patients carrying 
 ## CRediT Contributor Roles
 
 **Nour Mostapha Daher:** software, formal analysis, investigation, data curation, validation, visualization, writing – original draft; and methodology, shared with the second author.
-**Ali Almoussawi:** conceptualization, supervision, project administration, validation, writing – review and editing; and methodology, shared with the first author.
+**Ali Ahmad El Moussaoui:** conceptualization, supervision, project administration, validation, writing – review and editing; and methodology, shared with the first author.
 
 Neither author claims funding acquisition, no funding having supported the work. Both authors confirmed these roles in writing before submission.
 
@@ -242,7 +242,7 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 
 Nour Mostapha Daher is a candidate for the Master 2 in management information systems at the Faculty of Economics and Business Administration, Lebanese University, expected in 2026. The master's thesis develops the segmentation pipeline and the evaluation harness reported in this paper. Current research interests are medical image analysis, intraretinal fluid segmentation in optical coherence tomography, and how splitting and aggregation choices affect reported accuracy.
 
-*[Ali Almoussawi's professional biography, 75 words maximum, in the same form.]*
+*[Ali Ahmad El Moussaoui's professional biography, 75 words maximum, in the same form.]*
 
 
 ---
