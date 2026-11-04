@@ -1192,13 +1192,15 @@ The spread across patients is the first thing to notice: from 0.33 to 0.75 in th
 
 #### 4-3-2- The paired comparison
 
-**Table 4-4. Paired comparisons between arms, with percentile and BCa intervals. Each difference is the first-named configuration minus the second, so a positive value favours the first.**
+**Table 4-4. Paired comparisons between arms, with percentile, BCa and hierarchical intervals. Each difference is the first-named configuration minus the second, so a positive value favours the first. The hierarchical column resamples patients and then slices within each drawn patient, so it carries the sampling variation inside a patient which the other two ignore; it addresses that level only, and the overlap between folds described in §3-8 remains in all three.**
 
-| Comparison | Mean difference | 95% percentile CI | 95% BCa CI | Favours | SD |
-| --- | --- | --- | --- | --- | --- |
-| 2D − 2.5D | +0.0125 | \[−0.0326, +0.0661\] | \[−0.0260, +0.0812\] | 2D in 5 of 10 | 0.0844 |
-| R-50 − R-18 (2D) | +0.0140 | \[−0.0146, +0.0468\] | \[−0.0129, +0.0491\] | R-50 in 7 of 10 | 0.0508 |
-| R-50 − 2.5D | +0.0265 | \[−0.0123, +0.0740\] | \[−0.0074, +0.0857\] | R-50 in 6 of 10 | 0.0743 |
+| Comparison | Mean difference | 95% percentile CI | 95% BCa CI | 95% hierarchical CI | Favours | SD |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2D − 2.5D | +0.0125 | \[−0.0326, +0.0661\] | \[−0.0260, +0.0812\] | \[−0.0361, +0.0720\] | 2D in 5 of 10 | 0.0844 |
+| R-50 − R-18 (2D) | +0.0140 | \[−0.0146, +0.0468\] | \[−0.0129, +0.0491\] | \[−0.0184, +0.0464\] | R-50 in 7 of 10 | 0.0508 |
+| R-50 − 2.5D | +0.0265 | \[−0.0123, +0.0740\] | \[−0.0074, +0.0857\] | \[−0.0155, +0.0770\] | R-50 in 6 of 10 | 0.0743 |
+
+Resampling the slice level as well as the patient level widens the three intervals by 6% to 10% and changes no verdict: all three still contain zero. The between-patient spread dominates, and the variation inside a patient adds little on top of it. That is worth stating because it bounds one of the two objections to these intervals. It does not touch the other. Each of the ten models trains on nine of the same ten patients, and no resampling of stored predictions can undo that, so these intervals are wider and still descriptive rather than confirmatory.
 
 All three intervals contain zero. H1-null is therefore not rejected, and under the reading rules of §4-1 that is reported as an inconclusive difference, not as equivalence.
 
@@ -1659,7 +1661,7 @@ In the order the author would pursue them.
 
 **Cross-vendor evaluation.** Both cohorts here are from one manufacturer. RETOUCH, or any multi-device cohort, would test whether the frontier measured on this hardware and these images holds elsewhere.
 
-**Resample hierarchically.** The H4 interval is computed over ten outer folds whose fits share nine of ten training patients each, so its units are dependent and the interval understates the uncertainty (§3-8). A bootstrap resampling patients first and slices within them would replace a descriptive interval with an inferential one. The retained per-slice predictions are sufficient for it; no model needs refitting.
+**Resample hierarchically.** The H4 interval is computed over ten outer folds whose fits share nine of ten training patients each, so its units are dependent and the interval understates the uncertainty (§3-8). For the architectural comparison this has now been done, and §4-3 reports it: resampling patients and then slices within each drawn patient widens those intervals by 6% to 10% and changes no verdict. H4 cannot be treated the same way yet, for a reason worth recording. Its ten fits saved no per-slice output — the same omission that §5-4 records costing a re-run of ninety fits when the endpoint was corrected — so the analysis needs those ten fits run again, about seventy-five minutes at the rate the record shows. Even then it would address the slice level only. The overlap between folds survives any resampling of stored predictions, and removing it would need the fits repeated under a resampling scheme, which is a larger experiment than this one.
 
 **Repeat the resource measurements on a GPU host.** Every resource finding is CPU-bound and single-host. Whether the dimensionality-is-nearly-free-in-memory result survives on accelerator hardware, where memory pressure behaves differently, is an open and practically important question.
 

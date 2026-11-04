@@ -442,6 +442,32 @@ eq("which carries 93% of its magnitude",
    round(sm["share_of_the_difference_it_carries"] * 100), 93)
 in_md("3.3 says so", "one patient carries 93% of its magnitude")
 
+# The hierarchical interval Table 2 gained on 4 November. It resamples
+# patients and then slices within them, so it addresses the within-patient
+# level the flat bootstrap ignores. It does not address the overlap between
+# folds, and Sec. 2.6 has to keep saying so.
+print()
+print("-- Table 2's hierarchical column --")
+hier = load("results/analysis_hierarchical.json")["comparisons"]
+for key, row in (("2D:resnet50 minus 2D:resnet18", "C - A"),
+                 ("2D:resnet18 minus 2.5D:resnet18", "A - B"),
+                 ("2D:resnet50 minus 2.5D:resnet18", "C - B")):
+    h = hier[key]
+    in_md(f"Table 2 prints {row}'s hierarchical interval",
+          span(h["ci_lower"], h["ci_upper"]))
+    eq(f"{row}: it agrees with analysis_arms.py's point estimate",
+       round(h["point"], 4),
+       round(C[key]["mean_difference"]["point"], 4))
+    chk(f"{row}: still contains zero", not h["excludes_zero"])
+ratios = [hier[k]["width_ratio"] for k in hier]
+eq("the narrowest widening is 6%", round(min(ratios) * 100) - 100, 6)
+eq("the widest widening is 10%", round(max(ratios) * 100) - 100, 10)
+in_md("2.6 reports that range", "widens the three intervals by 6% to 10%")
+in_md("2.6 says which level it does not fix",
+      "The overlap between folds remains")
+in_md("2.6 says Table 3 cannot have one",
+      "The ten evaluation fits retained no per-slice output")
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)

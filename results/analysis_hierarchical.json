@@ -1,0 +1,84 @@
+{
+  "purpose": "Post hoc sensitivity analysis requested by the review of 4 November 2026. Reported beside the pre-specified interval of analysis_arms.py, never instead of it, and not transferable to H4, whose fits saved no per-slice output.",
+  "addresses": "Sampling variation within a patient, which the flat bootstrap ignores by treating each patient's pooled Dice as one observation.",
+  "does_not_address": "The overlap between folds. Each of the ten models trains on nine of the same ten patients, and no resampling of stored predictions can undo that. These intervals are wider and still not confirmatory.",
+  "bootstrap_seed": 20261017,
+  "resamples": 10000,
+  "patients": [
+    "Subject_01",
+    "Subject_02",
+    "Subject_03",
+    "Subject_04",
+    "Subject_05",
+    "Subject_06",
+    "Subject_07",
+    "Subject_08",
+    "Subject_09",
+    "Subject_10"
+  ],
+  "comparisons": {
+    "2D:resnet18 minus 2.5D:resnet18": {
+      "point": 0.012515948420070954,
+      "ci_lower": -0.036108378156340444,
+      "ci_upper": 0.071987791211161,
+      "method": "hierarchical percentile: patients, then slices within",
+      "resamples": 10000,
+      "n_patients": 10,
+      "slices_per_patient": [
+        11
+      ],
+      "resamples_used": 10000,
+      "patient_draws_with_the_class_absent": 79,
+      "excludes_zero": false,
+      "flat_interval": {
+        "ci_lower": -0.03260261576339908,
+        "ci_upper": 0.06611202522760545,
+        "width": 0.09871464099100453
+      },
+      "width": 0.10809616936750144,
+      "width_ratio": 1.0950368484584956
+    },
+    "2D:resnet50 minus 2.5D:resnet18": {
+      "point": 0.026509700439528966,
+      "ci_lower": -0.015484892294361851,
+      "ci_upper": 0.07702099744204627,
+      "method": "hierarchical percentile: patients, then slices within",
+      "resamples": 10000,
+      "n_patients": 10,
+      "slices_per_patient": [
+        11
+      ],
+      "resamples_used": 10000,
+      "patient_draws_with_the_class_absent": 79,
+      "excludes_zero": false,
+      "flat_interval": {
+        "ci_lower": -0.012262377222727803,
+        "ci_upper": 0.0739559562688359,
+        "width": 0.0862183334915637
+      },
+      "width": 0.09250588973640812,
+      "width_ratio": 1.0729259774599986
+    },
+    "2D:resnet50 minus 2D:resnet18": {
+      "point": 0.013993752019458012,
+      "ci_lower": -0.01838432631567518,
+      "ci_upper": 0.046428563325347755,
+      "method": "hierarchical percentile: patients, then slices within",
+      "resamples": 10000,
+      "n_patients": 10,
+      "slices_per_patient": [
+        11
+      ],
+      "resamples_used": 10000,
+      "patient_draws_with_the_class_absent": 77,
+      "excludes_zero": false,
+      "flat_interval": {
+        "ci_lower": -0.014588873716291098,
+        "ci_upper": 0.046759094763005694,
+        "width": 0.06134796847929679
+      },
+      "width": 0.06481288964102294,
+      "width_ratio": 1.056479802797308
+    }
+  }
+}

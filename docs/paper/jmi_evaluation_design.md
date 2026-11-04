@@ -92,7 +92,7 @@ Patients are the resampling unit and are paired across arms. Intervals are perce
 
 What is resampled differs between the two experiments, and the second case carries a limitation that we state rather than leave to be inferred. For the architectural comparison (Table 2) the unit is the patient: a patient's scores under the arms being compared are held together, the paired difference is formed first, and the ten differences are then resampled with replacement. For the evaluation-design comparison (Table 3) the unit is the outer fold: each fold contributes one difference between its two scorings, and those ten fold-level differences are resampled with replacement as if they were independent.
 
-They are not independent. Each of the ten fits trains on nine of the same ten patients, so the ten models share most of their training data, and the held-out slices that form the slice-level set are drawn from those same overlapping training patients. The ten differences are therefore not ten independent experimental units, and an interval computed over them understates the true uncertainty by an amount this design cannot quantify. The interval in Table 3 should be read as a descriptive cross-validation interval that summarizes the spread across folds, not as an inferential interval over a population of studies; in particular, its excluding zero is not confirmatory evidence. A hierarchical analysis resampling patients and then slices within them would address this, and is the first thing we would add with a cohort large enough to support it.
+They are not independent. Each of the ten fits trains on nine of the same ten patients, so the ten models share most of their training data, and the held-out slices that form the slice-level set are drawn from those same overlapping training patients. The ten differences are therefore not ten independent experimental units, and an interval computed over them understates the true uncertainty by an amount this design cannot quantify. The interval in Table 3 should be read as a descriptive cross-validation interval that summarizes the spread across folds, not as an inferential interval over a population of studies; in particular, its excluding zero is not confirmatory evidence. A hierarchical analysis addresses part of this, and we report one. For the architectural comparison, where the per-slice predictions were retained, resampling patients and then slices within each drawn patient widens the three intervals by 6% to 10% and changes no verdict (Table 2): the between-patient level dominates and the slice level adds little. It fixes that level only. The overlap between folds remains, because the stored predictions came from models which had already shared their training data, so the hierarchical intervals are wider and still not confirmatory. The same analysis is not available for Table 3. The ten evaluation fits retained no per-slice output, so computing it would require running them again, and we report that limitation rather than substitute the architectural figure for it.
 
 ### 2.7 Reproducibility controls
 
@@ -114,7 +114,7 @@ The limits of that use are as follows. No AI tool selected, generated, altered o
 
 ### 3.1 The architectural comparison is inconclusive
 
-Table 2 gives the three paired comparisons and Fig. 2 the per-patient differences behind them. No interval excludes zero. The deepest encoder is nominally ahead of the baseline by +0.0140 Dice (95% CI −0.0146 to +0.0468); inter-slice context is nominally behind it by 0.0125 (95% CI for the baseline-minus-2.5D difference, −0.0326 to +0.0661), and splits five to five across the ten patients. The third row, +0.0265 (95% CI −0.0123 to +0.0740), is the largest figure in the table and the only one that is not a single-variable contrast: Arms B and C differ from each other in input dimensionality and in encoder depth at once. We report it because it bounds how large an architectural difference these three configurations produced at all, and because the evaluation effects below are set against it. The per-patient spread dwarfs all three: pooled Dice runs from 0.3336 to 0.7531 across patients in the baseline arm.
+Table 2 gives the three paired comparisons and Fig. 2 the per-patient differences behind them. No interval excludes zero under any of the three resampling schemes. The deepest encoder is nominally ahead of the baseline by +0.0140 Dice (95% CI −0.0146 to +0.0468); inter-slice context is nominally behind it by 0.0125 (95% CI for the baseline-minus-2.5D difference, −0.0326 to +0.0661), and splits five to five across the ten patients. The third row, +0.0265 (95% CI −0.0123 to +0.0740), is the largest figure in the table and the only one that is not a single-variable contrast: Arms B and C differ from each other in input dimensionality and in encoder depth at once. We report it because it bounds how large an architectural difference these three configurations produced at all, and because the evaluation effects below are set against it. The per-patient spread dwarfs all three: pooled Dice runs from 0.3336 to 0.7531 across patients in the baseline arm.
 
 With ten patients the intervals are wide relative to the observed mean differences, which limits the ability to resolve a difference of this size; the result is reported as inconclusive rather than as equivalence. Its role here is to supply the scale against which the next two results are read.
 
@@ -263,13 +263,13 @@ Nour Mostapha Daher is a candidate for the Master 2 in management information sy
 | B | 7 contiguous B-scans (K = 3) | ResNet-18 | input dimensionality |
 | C | one B-scan | ResNet-50 | encoder depth |
 
-**Table 2** Paired architectural comparisons, pooled per-patient Dice, ten patients, three seeds. Percentile bootstrap, 10,000 resamples; BCa interval beside it.
+**Table 2** Paired architectural comparisons, pooled per-patient Dice, ten patients, three seeds. Percentile bootstrap, 10,000 resamples, with the BCa interval beside it and a hierarchical interval that resamples patients and then slices within each drawn patient. The hierarchical column addresses the within-patient level only; the overlap between folds described in Sec. 2.6 remains in all three.
 
-| Comparison | Mean difference | 95% percentile CI | 95% BCa CI | SD |
-| --- | --- | --- | --- | --- |
-| C − A (encoder depth) | +0.0140 | −0.0146 to +0.0468 | −0.0129 to +0.0491 | 0.0508 |
-| A − B (inter-slice context) | +0.0125 | −0.0326 to +0.0661 | −0.0260 to +0.0812 | 0.0844 |
-| C − B | +0.0265 | −0.0123 to +0.0740 | −0.0074 to +0.0857 | 0.0743 |
+| Comparison | Mean difference | 95% percentile CI | 95% BCa CI | 95% hierarchical CI | SD |
+| --- | --- | --- | --- | --- | --- |
+| C − A (encoder depth) | +0.0140 | −0.0146 to +0.0468 | −0.0129 to +0.0491 | −0.0184 to +0.0464 | 0.0508 |
+| A − B (inter-slice context) | +0.0125 | −0.0326 to +0.0661 | −0.0260 to +0.0812 | −0.0361 to +0.0720 | 0.0844 |
+| C − B | +0.0265 | −0.0123 to +0.0740 | −0.0074 to +0.0857 | −0.0155 to +0.0770 | 0.0743 |
 
 **Table 3** The same weights under two evaluation designs, primary endpoint. Bold marks the endpoint declared before any experiment ran.
 

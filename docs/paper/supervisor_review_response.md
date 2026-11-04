@@ -73,19 +73,44 @@ intervals in the cohort used here". The manuscript already says "118 to
 128 micrometers in the cohort used here", with the citation. Only the
 clause before it needs the grammatical repair.
 
-## C. Needs computation — feasible, nothing refitted
+## C. Needs computation
 
-1. **Intervals for the three aggregation differences.** Per-slice
-   predictions are retained in `results/predictions/` (664 KB, one `.npz`
-   per arm, seed and fold). The three differences can be bootstrapped the
-   same way the existing figures are, and added to Fig. 4 and Table 4.
+1. **Intervals for the three aggregation differences.** *Done, 4 Nov.*
+   The ten fold-level differences each run recorded were bootstrapped the
+   same way the existing figures are, and added to Table 4, Fig. 4 and
+   the thesis's Table 4-10, with a leave-one-fold-out pass beside them
+   that assumes no independence. Two of the three intervals contain zero.
 2. **A hierarchical bootstrap** resampling patients first and slices
-   within them. Also computable from the retained predictions. This is the
-   answer to his statistical objection rather than a disclosure of it.
+   within them. **This is not computable from what was retained, and the
+   claim above that it was is withdrawn.** `results/predictions/` holds
+   the architectural experiment only — three arms by three seeds by ten
+   folds, eleven held-out slices each. `scripts/leakage_experiment.py`
+   contains no prediction-saving of any kind, so the ten evaluation fits
+   left nothing per-slice behind: `results/leakage_2D.json` records four
+   aggregate Dice figures per run and no slice-level array. A hierarchical
+   bootstrap of H4 therefore needs those ten fits run again, about
+   seventy-five minutes of CPU at the 450 s per run the record shows.
 
-Doing (1) is clearly worth it. Doing (2) converts an admitted weakness
-into a result, but it is a new analysis on a frozen design, so what it
-may and may not be used for needs settling before it is run, not after.
+   This is the second instance of a failure the thesis already records in
+   §5-4: correcting the endpoint cost a re-run of ninety fits purely
+   because nothing had been saved from which the correct statistic could
+   be recomputed. The same omission now blocks the referee's request.
+
+   What *is* computable today is the hierarchical interval for the
+   architectural comparison, where the per-slice predictions were kept.
+   It cannot stand in for H4's — a factor measured on one experiment
+   does not transfer to another, which is the referee's own objection to
+   the "nine times" ratio — but it establishes the direction and the
+   rough scale of what the fold-level intervals understate.
+
+**Before the H4 re-run is authorised**, note what it can do. The frozen
+interval is anti-conservative; a correct one is wider. If it widens
+through zero, H4's rejection becomes inconclusive and the thesis's
+headline result changes shape. That is a reason to run it and report
+whatever it shows, not a reason to avoid it — but it has to be agreed
+in advance that the result is reported either way, and that the frozen
+pre-specified analysis stays in the thesis beside it rather than being
+replaced by a post hoc one.
 
 ## D. The authors' call
 

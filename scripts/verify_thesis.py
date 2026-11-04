@@ -77,6 +77,7 @@ for key, label in LABEL.items():
 
 print()
 print("-- Paired comparisons, Table 4-4 --")
+hier = load("results/analysis_hierarchical.json")["comparisons"]
 WANT = {
     "2D:resnet18 minus 2.5D:resnet18": "2D − 2.5D",
     "2D:resnet50 minus 2D:resnet18": "R-50 − R-18 (2D)",
@@ -101,10 +102,18 @@ for key, label in WANT.items():
     want_bca = f"\\[{sign(bca['ci_lower'])}, {sign(bca['ci_upper'])}\\]"
     ok(cells[2] == want_bca, f"{label} BCa interval",
        f"thesis {cells[2]} vs file {want_bca}")
-    ok(cells[4] == f"{c['sd_difference']:.4f}", f"{label} SD",
-       f"thesis {cells[4]} vs file {c['sd_difference']:.4f}")
+    h = hier[key]
+    want_h = f"\\[{sign(h['ci_lower'])}, {sign(h['ci_upper'])}\\]"
+    ok(cells[3] == want_h, f"{label} hierarchical interval",
+       f"thesis {cells[3]} vs file {want_h}")
+    ok(abs(h["point"] - mean["point"]) < 5e-4,
+       f"{label}: the hierarchical point matches the flat one")
+    ok(not h["excludes_zero"],
+       f"{label}: the hierarchical interval still contains zero")
+    ok(cells[5] == f"{c['sd_difference']:.4f}", f"{label} SD",
+       f"thesis {cells[5]} vs file {c['sd_difference']:.4f}")
     n = c["n_favouring_b"]
-    ok(str(n) in cells[3], f"{label} favours-count", f"{cells[3]} vs {n}")
+    ok(str(n) in cells[4], f"{label} favours-count", f"{cells[4]} vs {n}")
 
 print()
 print("-- The leakage experiment, Table 4-9 --")
@@ -330,5 +339,20 @@ fails = [c for c in checks if not c[0]]
 for passed, label, detail in checks:
     if not passed:
         print(f"  FAIL {label:<58} {detail}")
+print()
+print("-- What the hierarchical analysis can and cannot reach --")
+# 5-5-3 claimed the retained predictions were enough for H4's hierarchical
+# interval. They are not: leakage_experiment.py saves no per-slice output.
+# The claim is withdrawn and must not come back.
+ok("The retained per-slice predictions are sufficient for it" not in THESIS,
+   "5-5-3 no longer claims H4 needs no refitting")
+ok("saved no per-slice output" in THESIS,
+   "5-5-3 says why H4 cannot have one yet")
+ok("widens the three intervals by 6% to 10%" in THESIS
+   or "widens those intervals by 6% to 10%" in THESIS,
+   "the thesis reports how much the slice level widens them")
+ok("no resampling of stored predictions can undo that" in THESIS,
+   "and that the overlap between folds is untouched by it")
+
 print(f"{len(checks)} checks, {len(fails)} failed")
 sys.exit(1 if fails else 0)
