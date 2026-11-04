@@ -2,7 +2,7 @@
 
 *Draft for the supervisor's approval. The bracketed fields are the ones still
 outstanding. Not to be sent until the institutional determination of
-`ethics_determination.md` is signed and inserted into the manuscript.*
+`determination.md` is signed and inserted into the manuscript.*
 
 ---
 
@@ -88,11 +88,12 @@ manuscript's *Use of Human Participants* section and names the issuing body.
 We draw one feature of that determination to your attention rather than let
 you find it. It was made at faculty level, by the Faculty of Economics and
 Business Administration of the Lebanese University, in which this work is
-registered and which is the authors' institution. Before requesting it we
-asked whether a university-level ethics committee or institutional review
-board had jurisdiction, and were directed to the Faculty's administration.
-The determination records that it was made at faculty level, and says on what
-basis. We have also written to the originating laboratory to ask whether the
+registered and which is the authors' institution, and it states on its face
+that it is made at faculty level. Before requesting it we asked whether a
+university-level ethics committee or institutional review board had
+jurisdiction over the question, and were directed to the Faculty's
+administration. We record that here rather than in the determination, which
+determines and does not argue. We have also written to the originating laboratory to ask whether the
 source acquisition carried an institutional review board approval and under
 what reference; if a reference is supplied it will be added, and if none is,
 the manuscript will say so rather than imply otherwise.
