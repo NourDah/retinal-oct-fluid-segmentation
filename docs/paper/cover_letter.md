@@ -135,6 +135,6 @@ Yours sincerely,
 **Ali Almoussawi**, PhD
 Corresponding author
 Faculty of Economics and Business Administration, Lebanese University
-*[e-mail]* · *[telephone]*
+ali.elmoussaoui@ul.edu.lb · +961 3 088288
 
 on behalf of both authors: Nour Mostapha Daher and Ali Almoussawi.

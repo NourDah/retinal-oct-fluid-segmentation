@@ -2,9 +2,9 @@
 
 **Nour Mostapha Daher**^a^ and **Ali Almoussawi**^a,\*^
 
-^a^Lebanese University, Faculty of Economics and Business Administration, *[street address]*, Beirut, *[postal code]*, Lebanon
+^a^Lebanese University, Faculty of Economics and Business Administration, Place du Musée, Badaro, P.O. Box 6573/14, Beirut, Lebanon
 
-^\*^Address all correspondence to Ali Almoussawi, *[corresponding author's institutional e-mail address]*
+^\*^Address all correspondence to Ali Almoussawi, ali.elmoussaoui@ul.edu.lb
 
 *Target: SPIE Journal of Medical Imaging. Draft 2, revised to the supervisor's notes of 30 October 2026. This line is a working note and is removed before submission.*
 
