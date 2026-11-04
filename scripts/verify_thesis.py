@@ -288,10 +288,16 @@ ok(all(v > grader for v in mins.values()),
 print()
 print("-- Quantifiers, the class of error numbers checks miss --")
 # H5's Youden J interval excludes zero too, so only the narrower claim holds.
+claims = [s for s in re.split(r"(?<=[.;]) +", THESIS.replace(chr(10), " "))
+          if "only" in s and "excludes zero" in s]
+ok(bool(claims), f"{len(claims)} exclusivity claim(s) found to audit")
+SCOPES = ("accuracy axis", "of the two intervals", "of the three")
+unbounded = [s for s in claims if not any(k in s.lower() for k in SCOPES)]
+ok(not unbounded,
+   "every 'only ... excludes zero' claim names the set it is only within",
+   "; ".join(s[:90] for s in unbounded))
 ok("the only one in this study that excludes zero" not in THESIS,
-   "no claim that H4's is the only interval excluding zero")
-ok("only one on the accuracy axis that excludes zero" in THESIS,
-   "the narrower, true version is the one stated")
+   "no unbounded claim that H4's is the only one")
 ok("only hypothesis whose interval excludes zero on the accuracy axis"
    in THESIS, "Chapter V states it the same way")
 
@@ -353,6 +359,29 @@ ok("widens the three intervals by 6% to 10%" in THESIS
    "the thesis reports how much the slice level widens them")
 ok("no resampling of stored predictions can undo that" in THESIS,
    "and that the overlap between folds is untouched by it")
+
+print()
+print("-- Chapter V must not out-claim Chapter IV --")
+# This thesis has twice had a conclusion that said more than its chapter.
+# Every mention of the equal-weight figure outside the abstract has to
+# carry the bound Chapter IV puts on it: the sign changes, the size does
+# not differ from zero.
+MINUS_ = chr(0x2212)
+FIG = MINUS_ + "0.0271"
+body = THESIS.split("### Abstract", 1)[-1]
+body = body.split("### R" + chr(0xe9) + "sum" + chr(0xe9), 1)
+body = body[0][:0] + (body[1] if len(body) > 1 else body[0])
+sentences = [s for s in re.split(r"(?<=[.;]) +", body.replace(chr(10), " "))
+             if FIG in s]
+ok(len(sentences) >= 4, f"{len(sentences)} sentence(s) cite {FIG} in the body")
+BOUNDS = ("contains zero", "interval", "changes sign", "3 of 10",
+          "93%", "Table 4-10", "0.0247")
+bare = [s for s in sentences if not any(b in s for b in BOUNDS)]
+ok(not bare,
+   "every mention of the equal-weight figure carries its bound",
+   " || ".join(s.strip()[:110] for s in bare))
+ok("reverses to " + FIG not in body,
+   "and none of them says it simply reverses")
 
 print(f"{len(checks)} checks, {len(fails)} failed")
 sys.exit(1 if fails else 0)
