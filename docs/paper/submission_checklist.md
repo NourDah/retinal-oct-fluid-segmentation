@@ -33,7 +33,7 @@ manuscript can be submitted at all.
 
 | # | Item | What is required | State |
 | --- | --- | --- | --- |
-| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER.** A determination has been drafted for the Faculty's signature: `ethics_determination.md`, built as *Ethics determination - for signature.docx*. When signed, its operative sentence replaces the bracketed note in *Use of Human Participants*. |
+| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER.** Two documents go to the Faculty together: the request (`ethics_determination.md`, built as *Ethics determination - for signature.docx*), which asks for the determination and explains why this office was approached; and the determination itself (`determination.md`, built as *Determination - for the Faculty's signature.docx*), which the signatory chooses between, dates and signs. When signed, its operative sentence replaces the bracketed note in *Use of Human Participants*. |
 | 2 | Authorship agreed in writing | Authorship and order discussed and agreed, preferably in writing, before submission. | **Settled.** Supervisor's note 2: Daher first author, Almoussawi corresponding and senior author, on the documented contributions. Applied to the manuscript. Keep his written note as the record. |
 | 3 | Coauthor review | Every coauthor must have the opportunity to review the manuscript before submission. | **In progress.** Supervisor's note 3 requires his written approval of the final version before submission. The bundle below is what he asked for. |
 | 4 | AI disclosure confirmed by the authors | Which AI tool was used and how, in Materials and Methods. SPIE's ethics page additionally asks that the prompts be described. | **Drafted to his note 7** in Sec. 2.8: what the tool did, the four kinds of prompt, what it did *not* do, and the authors' verification of every reference, value, analysis and interpretation, with full responsibility accepted. Both authors must read it and confirm it describes what actually happened. |
@@ -80,7 +80,8 @@ sits:
 | Figures, raster | `figures/png/` — the same four at ~1800 px wide |
 | Tables | Tables 1–4, in the manuscript after the references |
 | Cover letter | `docs/paper/cover_letter.md` → *Cover letter - draft.docx* |
-| Ethics determination | `docs/paper/ethics_determination.md` → *Ethics determination - for signature.docx* |
+| Ethics determination, the request | `docs/paper/ethics_determination.md` → *Ethics determination - for signature.docx* |
+| Ethics determination, the document to be signed | `docs/paper/determination.md` → *Determination - for the Faculty's signature.docx* |
 | Data and code availability | In the manuscript, after Disclosures |
 | Funding, disclosures, CRediT | In the manuscript, after the Conclusion |
 | Supplementary material | None yet. `docs/frozen_design.md` and the per-fit result files are cited as available in the repository; if he wants them submitted rather than linked, they would be the supplement. |
