@@ -74,3 +74,6 @@ figures/screens/
 
 # Word lock files, written while a .docx is open.
 ~$*
+
+# Throwaway runner scripts for long background jobs.
+scratch_*.sh
