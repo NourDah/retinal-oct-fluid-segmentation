@@ -1,0 +1,120 @@
+Subject: Two decisions on the JMI manuscript - the title, and whether to re-run the leakage fits
+
+Dear Dr. El Moussaoui,
+
+Thank you for the review. I have applied it, and two points are left that
+I do not think I should settle on my own.
+
+Everything else is done: the causal wording about aggregation is gone,
+"reference standard" is now "reference annotation", the unsupported claims
+about what the literature reports are bounded, Figure 3's title is
+replaced with your wording, Section 2.6 now discloses that the ten folds
+are dependent, and the loss function's clamp bounds, smoothing constant,
+use of probabilities and empty-slice rule are stated in Section 2.3.
+
+
+1. THE TITLE
+
+Your objections are right and I am not defending the present title. My
+only hesitation is about which replacement.
+
+Your more cautious one -
+
+  Sensitivity of Retinal OCT Segmentation Results to Patient Independence
+  and Metric Aggregation
+
+- is safer, as you say, but it drops the comparison with architecture.
+That comparison is the reason the evaluation figure means anything: on its
+own, +0.1098 is a number, and it is only informative because the
+architectural differences on the same cohort and pipeline were +0.0125 to
++0.0265 with every interval containing zero. A title that omits it
+describes a sensitivity analysis rather than the paper.
+
+Your recommended one keeps the comparison, and I would be glad to use it.
+May I suggest one small change to it, which takes the precise naming of
+the two variables from your cautious title:
+
+  Patient Independence and Metric Aggregation Can Outweigh Architecture
+  in Retinal OCT Fluid Segmentation
+
+"Patient independence" and "metric aggregation" say exactly which two
+decisions are meant, where "evaluation design" is broader than what we
+varied. "Can outweigh" is the claim the evidence supports - one instance
+establishes possibility, not prevalence. And "fluid segmentation" keeps
+Dice rather than pixel accuracy in the reader's mind, which was your
+fourth objection.
+
+Any of the three is fine with me. Please tell me which you prefer and I
+will set it.
+
+
+2. THE HIERARCHICAL BOOTSTRAP
+
+You are right that the ten fold-level differences are resampled as though
+independent when the ten models share nine of ten training patients. I
+have done three things about it.
+
+First, Section 2.6 now says so plainly, and the manuscript no longer
+treats the interval's excluding zero as confirmatory.
+
+Second, Table 4 and Figure 4 now carry intervals for the three aggregation
+differences, which you asked for:
+
+  Pooled volumetric (declared)   +0.1098   [+0.0388, +0.1883]
+  Equal weight per slice         -0.0271   [-0.0884, +0.0247]
+  Batch mean                     +0.0590   [-0.0094, +0.1291]
+
+Two of the three contain zero. That asymmetry matters, and the paper now
+states it: because these intervals are too narrow, an interval that still
+contains zero would also contain zero if it were drawn correctly, so the
+two containing zero are the safe readings while the declared endpoint's
+exclusion of zero is not. I also dropped each fold in turn, which needs no
+independence assumption at all. No single deletion changes any of the
+three signs - but removing Subject_07 alone takes the equal-weight
+difference from -0.0271 to -0.0019, so one patient carries 93% of its
+magnitude. The change of sign is stable; its size is not.
+
+Third, the hierarchical bootstrap itself. I ran it for the architectural
+comparison, resampling patients and then slices within each drawn patient.
+It widens those three intervals by 6% to 10% and changes no verdict: the
+between-patient level dominates and the slice level adds little.
+
+Here is the decision I need from you. I cannot do the same for Table 3.
+The ten evaluation fits saved no per-slice output - the script writes
+none, and the result file keeps only four aggregate Dice figures per run -
+so H4's hierarchical interval needs those ten fits run again. That is
+about ninety-five minutes of CPU on this host, which is affordable.
+
+What makes me want your view is what it might show. A correct interval is
+wider than the one we report. For H4's lower bound to reach zero the
+interval would have to widen by about 55%, and the architectural
+comparison widened by 6% to 10%, so I expect it to survive comfortably.
+But I cannot promise that, and if it does not survive, H4 becomes
+inconclusive and Chapter IV of the thesis changes shape. I would rather
+agree in advance that we report whatever it shows, and that the frozen
+pre-specified interval stays in the thesis beside it rather than being
+replaced by an analysis run after the results were visible.
+
+I should add one limitation either way. Re-running buys only the slice
+level. The overlap between folds survives any resampling of stored
+predictions, so even the new interval would be wider and still not
+confirmatory. Removing that would need the fits repeated under a
+resampling scheme, which is a larger experiment than this one.
+
+So: shall I run it?
+
+I should also record that not saving those predictions is the second time
+that omission has cost us. The thesis already reports that correcting the
+primary endpoint forced a re-run of ninety fits purely because nothing had
+been kept from which the right statistic could be recomputed. Section
+5-5-3 now says the same about this.
+
+
+Two smaller items are still outstanding. One is yours: the 75-word
+biography for the submission, which is the last blank field in the
+manuscript. The other is the institutional determination - could you tell
+me where it stands, and whether the Director has been able to sign it?
+
+Thank you,
+
+Nour Mostapha Daher

@@ -89,7 +89,8 @@ clause before it needs the grammatical repair.
    left nothing per-slice behind: `results/leakage_2D.json` records four
    aggregate Dice figures per run and no slice-level array. A hierarchical
    bootstrap of H4 therefore needs those ten fits run again, about
-   seventy-five minutes of CPU at the 450 s per run the record shows.
+   ninety-five minutes of CPU at the 565 s mean per run the record shows
+   (450 s is Subject_01 alone, the fastest of the ten).
 
    This is the second instance of a failure the thesis already records in
    §5-4: correcting the endpoint cost a re-run of ninety fits purely
