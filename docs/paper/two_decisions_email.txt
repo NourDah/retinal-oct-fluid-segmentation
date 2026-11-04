@@ -1,9 +1,9 @@
-Subject: Two decisions on the JMI manuscript - the title, and whether to re-run the leakage fits
+Subject: Three decisions on the JMI manuscript before I can submit it
 
 Dear Dr. El Moussaoui,
 
-Thank you for the review. I have applied it, and two points are left that
-I do not think I should settle on my own.
+Thank you for the review. I have applied it, and three points are left
+that I do not think I should settle on my own.
 
 Everything else is done: the causal wording about aggregation is gone,
 "reference standard" is now "reference annotation", the unsupported claims
@@ -11,6 +11,12 @@ about what the literature reports are bounded, Figure 3's title is
 replaced with your wording, Section 2.6 now discloses that the ten folds
 are dependent, and the loss function's clamp bounds, smoothing constant,
 use of probabilities and empty-slice rule are stated in Section 2.3.
+Figure 1's caption now carries the four points of your section 9: that the
+seventeen slices come from the eight training patients, about two from
+each; that the two evaluation sets differ in patient count and slice count
+as well as in independence; and that no input window crosses the boundary,
+because that experiment is two-dimensional and every input is a single
+B-scan, so the question does not arise.
 
 
 1. THE TITLE
@@ -108,6 +114,22 @@ that omission has cost us. The thesis already reports that correcting the
 primary endpoint forced a re-run of ninety fits purely because nothing had
 been kept from which the right statistic could be recomputed. Section
 5-5-3 now says the same about this.
+
+
+3. THE CODE REPOSITORY
+
+Section 5 says the analysis code, the frozen design document with its
+amendment record and the per-fit result files are available at a URL I
+have not yet filled in, and it is one of five fields still blank in the
+manuscript. I have checked that the repository can be made public: no
+patient image, no derived mask, no prediction array and no credential has
+ever been committed, and the only images in its history are rendered
+figures and the university logo. Neither the Duke images nor their
+annotation masks are in it, which is what Section 5 already promises.
+
+Would you like it published, and if so under whose account - mine, or an
+institutional one? If you would rather it were not public, I will change
+that sentence to say the code is available from the authors on request.
 
 
 Two smaller items are still outstanding. One is yours: the 75-word

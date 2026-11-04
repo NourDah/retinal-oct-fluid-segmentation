@@ -506,6 +506,26 @@ in_md("the paper says how an empty slice is treated",
 in_md("and that a hallucinated class is still penalized",
       "a hallucinated compartment is still penalized")
 
+# Section 9 of the referee report asked Fig. 1 to state four things. The
+# first was already in the caption; these are the other three.
+print()
+print("-- Fig. 1's caption answers the four points of review section 9 --")
+in_md("17 slices come from the eight training patients",
+      "withheld from the eight training patients' slices")
+in_md("about two annotated B-scans per training patient",
+      "about two annotated B-scans from each of them")
+chk("and 17 over 8 patients really is about two", round(17 / 8) == 2, "2.125")
+in_md("the two evaluation sets differ in both dimensions",
+      "differ in both dimensions, not only in patient independence")
+in_md("and the caption names both counts",
+      "seventeen slices drawn from eight patients against eleven drawn from one")
+in_md("no input window crosses the boundary",
+      "No input window crosses the boundary")
+in_md("because the evaluation experiment is two-dimensional",
+      "this experiment is two-dimensional and every input is a single B-scan")
+chk("which the run record confirms",
+    load("results/leakage_2D.json")["config"]["mode"] == "2D")
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)
