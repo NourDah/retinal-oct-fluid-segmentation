@@ -2,38 +2,105 @@
   "purpose": "Sensitivity of the H4 optimism to the aggregation, on the ten runs as already fitted and scored. No model was refitted and the primary endpoint is unchanged.",
   "source": "results\\leakage_2D.json",
   "n_runs": 10,
+  "bootstrap_seed": 20261013,
   "leaky_set": "17 slices from 8 training patients, withheld from gradient descent",
   "clean_set": "11 slices from 1 patient, never trained on",
   "aggregations": {
     "pooled_volumetric": {
       "what_it_is": "The frozen primary endpoint: one ratio over all slices in the set, so a slice counts in proportion to its lesion area.",
+      "difference_from": "optimism_absolute",
       "mean_leaky": 0.7632,
       "mean_clean": 0.6533,
       "mean_optimism": 0.1098,
       "median_optimism": 0.1256,
       "n_positive": 9,
       "n_runs": 10,
+      "mean_optimism_ci": {
+        "ci_lower": 0.0388,
+        "ci_upper": 0.1883,
+        "ci_level": 0.95,
+        "resamples": 10000,
+        "n_units": 10,
+        "excludes_zero": true,
+        "units_are_dependent": true,
+        "reading": "The ten fold-level differences are resampled as whole units. Each of the ten models trains on nine of the same ten patients, so the units are not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
+      },
+      "jackknife": {
+        "leave_one_out_mean": {
+          "Subject_01": 0.1331,
+          "Subject_02": 0.1052,
+          "Subject_03": 0.1071,
+          "Subject_04": 0.1015,
+          "Subject_05": 0.1172,
+          "Subject_06": 0.1086,
+          "Subject_07": 0.1216,
+          "Subject_08": 0.1173,
+          "Subject_09": 0.0792,
+          "Subject_10": 0.1076
+        },
+        "min": 0.0792,
+        "max": 0.1331,
+        "sign_survives_every_single_deletion": true,
+        "single_folds_that_flip_the_sign": [],
+        "most_influential_fold": "Subject_09",
+        "mean_without_it": 0.0792,
+        "shift_without_it": -0.0306,
+        "share_of_the_difference_it_carries": 0.2789
+      },
       "per_run": {
         "Subject_01": -0.0999,
-        "Subject_02": 0.1517,
+        "Subject_02": 0.1518,
         "Subject_03": 0.1344,
         "Subject_04": 0.1852,
         "Subject_05": 0.0435,
         "Subject_06": 0.1211,
-        "Subject_07": 0.004,
-        "Subject_08": 0.0428,
+        "Subject_07": 0.0039,
+        "Subject_08": 0.0427,
         "Subject_09": 0.3855,
         "Subject_10": 0.1301
       }
     },
     "slice_mean": {
-      "what_it_is": "Every slice weighted equally, which removes the lesion-area weighting that the pooling asymmetry acts through.",
+      "what_it_is": "Every slice weighted equally, which removes the lesion-area weighting that the pooled statistic applies.",
+      "difference_from": "leaky_dice_slice_mean - clean_dice_slice_mean",
       "mean_leaky": 0.4966,
       "mean_clean": 0.5236,
       "mean_optimism": -0.0271,
       "median_optimism": -0.0198,
       "n_positive": 3,
       "n_runs": 10,
+      "mean_optimism_ci": {
+        "ci_lower": -0.0884,
+        "ci_upper": 0.0247,
+        "ci_level": 0.95,
+        "resamples": 10000,
+        "n_units": 10,
+        "excludes_zero": false,
+        "units_are_dependent": true,
+        "reading": "The ten fold-level differences are resampled as whole units. Each of the ten models trains on nine of the same ten patients, so the units are not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
+      },
+      "jackknife": {
+        "leave_one_out_mean": {
+          "Subject_01": -0.0311,
+          "Subject_02": -0.0295,
+          "Subject_03": -0.0345,
+          "Subject_04": -0.0277,
+          "Subject_05": -0.0263,
+          "Subject_06": -0.0281,
+          "Subject_07": -0.0019,
+          "Subject_08": -0.0264,
+          "Subject_09": -0.0441,
+          "Subject_10": -0.0213
+        },
+        "min": -0.0441,
+        "max": -0.0019,
+        "sign_survives_every_single_deletion": true,
+        "single_folds_that_flip_the_sign": [],
+        "most_influential_fold": "Subject_07",
+        "mean_without_it": -0.0019,
+        "shift_without_it": 0.0252,
+        "share_of_the_difference_it_carries": 0.9298
+      },
       "per_run": {
         "Subject_01": 0.0095,
         "Subject_02": -0.0052,
@@ -49,12 +116,45 @@
     },
     "batch_mean": {
       "what_it_is": "The superseded statistic: the mean of per-batch scores, which varies with the evaluation batch size. Kept here because it shows the same conclusion moving with the aggregation.",
+      "difference_from": "leaky_dice_batch_mean - clean_dice_batch_mean",
       "mean_leaky": 0.6198,
       "mean_clean": 0.5607,
       "mean_optimism": 0.059,
       "median_optimism": 0.0459,
       "n_positive": 7,
       "n_runs": 10,
+      "mean_optimism_ci": {
+        "ci_lower": -0.0094,
+        "ci_upper": 0.1291,
+        "ci_level": 0.95,
+        "resamples": 10000,
+        "n_units": 10,
+        "excludes_zero": false,
+        "units_are_dependent": true,
+        "reading": "The ten fold-level differences are resampled as whole units. Each of the ten models trains on nine of the same ten patients, so the units are not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
+      },
+      "jackknife": {
+        "leave_one_out_mean": {
+          "Subject_01": 0.0466,
+          "Subject_02": 0.0491,
+          "Subject_03": 0.0515,
+          "Subject_04": 0.0675,
+          "Subject_05": 0.0625,
+          "Subject_06": 0.0584,
+          "Subject_07": 0.0731,
+          "Subject_08": 0.0653,
+          "Subject_09": 0.0369,
+          "Subject_10": 0.0794
+        },
+        "min": 0.0369,
+        "max": 0.0794,
+        "sign_survives_every_single_deletion": true,
+        "single_folds_that_flip_the_sign": [],
+        "most_influential_fold": "Subject_09",
+        "mean_without_it": 0.0369,
+        "shift_without_it": -0.0221,
+        "share_of_the_difference_it_carries": 0.3747
+      },
       "per_run": {
         "Subject_01": 0.1709,
         "Subject_02": 0.1485,
@@ -74,6 +174,6 @@
     "pooling_lifts_clean_side_by": 0.1297,
     "asymmetry": 0.1369,
     "reported_optimism": 0.1098,
-    "reading": "The asymmetry is what pooling does to the eight-patient side over and above what it does to the one-patient side. It exceeds the reported optimism, so the reported figure cannot be attributed to patient non-independence alone, and under equal slice weighting the contrast reverses."
+    "reading": "The difference between the two lifts is algebraic: the two sides differ in patient count, slice count and lesion burden as well as in aggregation rule, so it cannot be read as the effect of the aggregation rule on its own. What it does show is that the reported figure is the same size as a quantity that moves with the aggregation, so it cannot be attributed to patient non-independence alone; and under equal slice weighting the contrast reverses."
   }
 }

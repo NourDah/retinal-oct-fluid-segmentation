@@ -12,6 +12,12 @@ import pathlib
 import re
 import sys
 
+try:                                        # a failure must be printable
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:                           # older stream, or none at all
+    pass
+
+
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 THESIS = (ROOT / "docs/thesis/full_export.md").read_text(encoding="utf8")
 
@@ -137,6 +143,46 @@ for name, rec in agg["aggregations"].items():
            f"{name}.{field} = {v} appears", s)
     ok(str(rec["n_positive"]) in THESIS,
        f"{name} positive-run count {rec['n_positive']} appears")
+# Table 4-10 gained a 95% interval column after the review of 4 November.
+# Each is checked against the file, and the frozen endpoint's has to be the
+# interval H4 itself reports, or the thesis would print two values for one
+# quantity. Sec. 4-6-5 then has to carry the deletion check as well, because
+# that is the part which assumes no independence.
+MINUS = chr(0x2212)
+BRA, KET = chr(92) + "[", chr(92) + "]"
+
+
+def interval(lo, hi):
+    return (BRA + f"{lo:+.4f}".replace("-", MINUS) + ", "
+            + f"{hi:+.4f}".replace("-", MINUS) + KET)
+
+
+for name, rec in agg["aggregations"].items():
+    c = rec["mean_optimism_ci"]
+    ok(interval(c["ci_lower"], c["ci_upper"]) in THESIS,
+       f"{name} interval appears in Table 4-10",
+       interval(c["ci_lower"], c["ci_upper"]))
+    ok(c["n_units"] == 10 and c["units_are_dependent"] is True,
+       f"{name} interval is ten dependent fold-level units")
+    j = rec["jackknife"]
+    ok(f"{j['min']:+.4f}".replace("-", MINUS) in THESIS
+       and f"{j['max']:+.4f}".replace("-", MINUS) in THESIS,
+       f"{name} range under deletion appears in 4-6-5")
+    ok(j["sign_survives_every_single_deletion"],
+       f"{name} keeps its sign under every single deletion")
+
+h4ci = load("results/leakage_2D_analysis.json")["mean_optimism"]
+pooled = agg["aggregations"]["pooled_volumetric"]["mean_optimism_ci"]
+ok(round(pooled["ci_lower"], 4) == round(h4ci["ci_lower"], 4)
+   and round(pooled["ci_upper"], 4) == round(h4ci["ci_upper"], 4),
+   "Table 4-10's frozen-endpoint interval is H4's own")
+ok([agg["aggregations"][k]["mean_optimism_ci"]["excludes_zero"]
+    for k in ("pooled_volumetric", "slice_mean", "batch_mean")]
+   == [True, False, False],
+   "only the frozen endpoint's interval excludes zero")
+ok("one patient carries 93% of its magnitude" in THESIS,
+   "4-6-5 says one patient carries 93% of the sign change")
+
 ok(agg["n_runs"] == 10, "the aggregation sensitivity covers ten runs")
 ok("No model was refitted" in THESIS,
    "the thesis says no model was refitted where it reports Table 4-10")
@@ -248,8 +294,9 @@ ok("Subject\\_01, Subject\\_03, Subject\\_07 and Subject\\_10 all favour it"
 
 # H4's rejection carries its bound in the same place it is made.
 m = re.search(r"H4-null is rejected[^\n]*", THESIS)
-ok(bool(m) and "reverses the gap to −0.0271" in m.group(0),
-   "the H4 rejection carries its reversal immediately")
+ok(bool(m) and "−0.0271" in m.group(0)
+   and "contains zero" in m.group(0),
+   "the H4 rejection carries its bound, and that bound's caveat")
 
 print()
 print("-- Structure --")

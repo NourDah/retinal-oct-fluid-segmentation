@@ -23,6 +23,12 @@ import statistics
 import sys
 from pathlib import Path
 
+try:                                        # a failure must be printable
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+except Exception:                           # older stream, or none at all
+    pass
+
+
 ROOT = Path(".").resolve()
 MD = (ROOT / "docs/paper/jmi_evaluation_design.md").read_text(encoding="utf-8")
 
@@ -198,7 +204,8 @@ print("\n-- Internal consistency of the manuscript --")
 in_md("abstract optimism matches results",
       "+0.1098 Dice (95% CI +0.0388 to +0.1883)")
 in_md("abstract difference matches Sec. 3.3", "a difference of +0.1369")
-in_md("abstract reversal matches Table 4", "reversed the contrast to −0.0271")
+in_md("abstract qualifies its sign change",
+      "changed its sign, to a −0.0271 whose interval contains zero")
 in_md("abstract largest difference matches Table 2",
       "No architectural difference exceeded +0.0265 Dice")
 in_md("Fig. 1 caption names all three panels", "(c) The role of each of the ten")
@@ -363,7 +370,9 @@ for phrase in ("pooling lifts", "is what pooling does",
                "reference standard", "nearly nine times",
                "roughly nine times", "volumetric Dice", "near-duplicates",
                "Both are often unstated", "Neither choice is commonly",
-               "the expected outcome", "both splitting protocols"):
+               "the expected outcome", "both splitting protocols",
+               "reversed the contrast", "reverses the contrast",
+               "aggregation inverted it"):
     chk(f"absent: {phrase!r}", phrase not in MD)
 
 # Table 3's ten fold differences share training data, so the interval over
@@ -375,6 +384,63 @@ for phrase in ("as if they were independent",
                "its excluding zero is not confirmatory",
                "share most of their training data"):
     in_md(f"2.6 says {phrase[:38]!r}", phrase)
+
+# The referee of 4 November asked for intervals on the three aggregation
+# differences, so Table 4 and Fig. 4 now carry them. The pooled row has to
+# be the interval H4 already reports: the stored Dice values are rounded to
+# four decimals, so subtracting them rounds twice and shifts the upper bound
+# by a digit, which would print two values for one quantity.
+MINUS = chr(0x2212)
+
+
+def span(lo, hi):
+    return (f"{lo:+.4f}".replace("-", MINUS) + " to "
+            + f"{hi:+.4f}".replace("-", MINUS))
+
+
+AGGS = (("pooled_volumetric", "pooled volumetric"),
+        ("slice_mean", "equal weight per slice"),
+        ("batch_mean", "batch mean"))
+
+print()
+print("-- Table 4's three intervals --")
+for key, label in AGGS:
+    c = A[key]["mean_optimism_ci"]
+    in_md(f"Table 4 prints {label}'s interval",
+          span(c["ci_lower"], c["ci_upper"]))
+    chk(f"{label}: ten fold-level units, declared dependent",
+        c["n_units"] == 10 and c["units_are_dependent"] is True)
+
+h4 = load("results/leakage_2D_analysis.json")["mean_optimism"]
+pc = A["pooled_volumetric"]["mean_optimism_ci"]
+eq("the pooled interval is H4's own, lower", pc["ci_lower"],
+   round(h4["ci_lower"], 4))
+eq("the pooled interval is H4's own, upper", pc["ci_upper"],
+   round(h4["ci_upper"], 4))
+chk("only the declared endpoint's interval excludes zero",
+    [A[k]["mean_optimism_ci"]["excludes_zero"] for k, _ in AGGS]
+    == [True, False, False])
+in_md("3.3 reads the two containing zero as the safe ones",
+      "the two containing zero are the safe readings")
+in_md("3.3 says the exclusion is not confirmatory",
+      "exclusion of zero is not confirmatory")
+
+# Dropping a fold assumes no independence, so it is the check the dependent
+# intervals cannot be.
+print()
+print("-- And the deletion check, which assumes nothing --")
+for key, label in AGGS:
+    j = A[key]["jackknife"]
+    in_md(f"3.3 prints {label}'s range under deletion",
+          span(j["min"], j["max"]))
+    chk(f"{label}: the sign survives every single deletion",
+        j["sign_survives_every_single_deletion"])
+sm = A["slice_mean"]["jackknife"]
+eq("the sign change rests most on Subject_07",
+   sm["most_influential_fold"], "Subject_07")
+eq("which carries 93% of its magnitude",
+   round(sm["share_of_the_difference_it_carries"] * 100), 93)
+in_md("3.3 says so", "one patient carries 93% of its magnitude")
 
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:

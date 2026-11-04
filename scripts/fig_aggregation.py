@@ -9,6 +9,14 @@ rather than read it, so each aggregation is drawn as the move from the
 patient-level mean to the slice-level mean: two rows point right, one
 points left.
 
+Each row carries a percentile interval over the ten fold-level
+differences. The folds are not independent -- the ten models train on nine
+of the same ten patients -- so the intervals are anti-conservative and are
+a descriptive spread rather than a test. That cuts one way only: an
+interval too narrow that still contains zero would contain zero if it were
+drawn correctly, so the two rows containing zero are the safe readings and
+the row excluding it is not confirmatory.
+
 Two versions are written from one description. The thesis version carries
 its own title and the decomposition beneath it, as the other figures in
 that document do. The journal version carries neither, because a journal
@@ -46,6 +54,9 @@ ROW_Y0, ROW_STEP = 170, 75 # first row baseline, and the step between rows
 TICK_Y, AXIS_Y = 420, 442  # the 0.45..0.80 labels, and the axis caption
 KEY_Y = 462                # first key entry
 DELTA_X = 790              # the +0.1098 column, right of the plot
+DELTA_ANCHOR = "start"     # the journal variant right-anchors it: its type
+                           # is 1.62x larger and an interval set from 806
+                           # would run off a 1000-unit canvas
 
 ROWS = [
     ("pooled_volumetric", "Pooled volumetric Dice",
@@ -54,6 +65,16 @@ ROWS = [
     ("batch_mean", "Mean of per-batch scores",
      "varies with the evaluation batch size"),
 ]
+
+
+def signed(v: float) -> str:
+    """A signed figure set with a true minus, as the running text has it.
+
+    Python's format gives the hyphen-minus, which is narrower than the plus
+    it alternates with in this column and lighter than the minus used
+    everywhere else in the thesis and the manuscript.
+    """
+    return f"{v:+.4f}".replace("-", "−")
 
 
 def x(dice):
@@ -108,9 +129,14 @@ def plot(agg) -> list[str]:
                  f'stroke="{EDGE}" stroke-width="1.4"/>')
         s.append(f'<circle cx="{x(leaky):.1f}" cy="{y}" r="5.2" fill="{pale}" '
                  f'stroke="{dark}" stroke-width="1.4"/>')
-        s.append(text(f"{gap:+.4f}", DELTA_X, y + 4, 14, "600", fill=col))
-        s.append(text(f"{a['n_positive']} of 10 positive", DELTA_X, y + 22,
-                      11.5, fill=MUTED))
+        s.append(text(signed(gap), DELTA_X, y + 4, 14, "600", fill=col,
+                      anchor=DELTA_ANCHOR))
+        ci = a["mean_optimism_ci"]
+        dy1, dy2 = (26, 48) if FONT_SCALE > 1 else (22, 39)
+        s.append(text(f"[{signed(ci['ci_lower'])}, {signed(ci['ci_upper'])}]",
+                      DELTA_X, y + dy1, 11, fill=MUTED, anchor=DELTA_ANCHOR))
+        s.append(text(f"{a['n_positive']} of 10 positive", DELTA_X, y + dy2,
+                      11, fill=MUTED, anchor=DELTA_ANCHOR))
 
     s.append(f'<circle cx="{x(0.4625):.1f}" cy="{KEY_Y}" r="5.2" fill="{PALE}" '
              f'stroke="{EDGE}" stroke-width="1.4"/>')
@@ -128,18 +154,20 @@ def plot(agg) -> list[str]:
 
 def write(path: Path, journal: bool, agg, dec) -> None:
     global FONT_SCALE, X0, X1, GRID_BOT, ROW_Y0, ROW_STEP
-    global TICK_Y, AXIS_Y, KEY_Y, DELTA_X
+    global TICK_Y, AXIS_Y, KEY_Y, DELTA_X, DELTA_ANCHOR
     if journal:
         # 1.62x type: the row labels move to their own column on the left,
         # the rows take more room, and the axis and key close up behind them
         FONT_SCALE, X0, X1 = 1.62, 380, 772
         GRID_BOT, ROW_Y0, ROW_STEP = 372, 172, 80
-        TICK_Y, AXIS_Y, KEY_Y, DELTA_X = 396, 424, 452, 806
+        TICK_Y, AXIS_Y, KEY_Y, DELTA_X = 396, 424, 452, 980
+        DELTA_ANCHOR = "end"
     else:
         FONT_SCALE, X0, X1 = 1.0, 250, 760
         GRID_BOT, ROW_Y0, ROW_STEP = 400, 170, 75
         TICK_Y, AXIS_Y, KEY_Y, DELTA_X = 420, 442, 462, 790
-    height = 418 if journal else 560
+        DELTA_ANCHOR = "start"
+    height = 418 if journal else 580
     defs = (f'<defs><marker id="arrR" viewBox="0 0 10 10" refX="8" refY="5" '
             f'markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
             f'<path d="M 0 0 L 10 5 L 0 10 z" fill="{RED}"/></marker>'
@@ -161,22 +189,29 @@ def write(path: Path, journal: bool, agg, dec) -> None:
                    "Only the rule for combining per-slice scores differs, and",
                    40, 66, 13, fill=MUTED),
               text("between the first row and the second the gap between the two "
-                   "evaluation designs changes sign.", 40, 84.5, 13, fill=MUTED)]
+                   "evaluation designs changes sign, though not by more than "
+                   "its interval.", 40, 84.5, 13, fill=MUTED)]
         s += plot(agg)
-        s.append(f'<line x1="40" y1="492" x2="960" y2="492" stroke="{RULE}" '
+        s.append(f'<line x1="40" y1="494" x2="960" y2="494" stroke="{RULE}" '
                  f'stroke-width="1"/>')
         s.append(text(
             f"Pooling lifts the slice-level side by "
-            f"{dec['pooling_lifts_leaky_side_by']:+.4f} and the patient-level side "
-            f"by {dec['pooling_lifts_clean_side_by']:+.4f}. The asymmetry, "
-            f"{dec['asymmetry']:+.4f}, exceeds the {dec['reported_optimism']:+.4f}",
+            f"{signed(dec['pooling_lifts_leaky_side_by'])} and the patient-level side "
+            f"by {signed(dec['pooling_lifts_clean_side_by'])}. The difference, "
+            f"{signed(dec['asymmetry'])}, exceeds the "
+            f"{signed(dec['reported_optimism'])}",
             40, 518, 13, "600", fill=RED))
         s.append(text(
             "reported as optimism, so that figure cannot be attributed to patient "
-            "non-independence alone. What survives is narrower and firmer: on this "
-            "task the aggregation", 40, 540, 12.5))
-        s.append(text("rule is capable of exceeding, and of inverting, the effect "
-                      "a study reports.", 40, 557, 12.5))
+            "non-independence alone. The two sides differ in patient count, slice "
+            "count and", 40, 536, 12.5))
+        s.append(text(
+            "lesion burden as well as in aggregation rule, so this is a "
+            "sensitivity analysis and not the effect of the rule by itself. The "
+            "intervals resample ten", 40, 553, 12.5))
+        s.append(text(
+            "dependent folds: the two that contain zero are the robust readings, "
+            "and the one that excludes it is not confirmatory.", 40, 570, 12.5))
 
     s.append("</svg>")
     path.write_text("".join(s), encoding="utf-8")
