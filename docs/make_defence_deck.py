@@ -803,8 +803,9 @@ def leakage_numbers(prs):
     slide = page(prs, "Result 3 of 4",
                  "H4 \u2014 the only difference that resolved")
     tile(slide, LEFT, Inches(2.15), HALF, Inches(2.05), "+0.110 Dice",
-         "inflation from the evaluation design, 95% CI +0.039 to +0.188 \u2014 "
-         "the one interval on the accuracy axis that excludes zero",
+         "contrast from the evaluation design, 95% CI +0.039 to +0.188 \u2014 "
+         "descriptive over ten dependent folds, so the weight is on "
+         "the estimate and the nine-of-ten count",
          number=True, dark=True)
     tile(slide, LEFT + HALF + Inches(0.25), Inches(2.15), HALF, Inches(2.05),
          "Same weights, different scoring",
@@ -824,7 +825,7 @@ def leakage_numbers(prs):
          LEFT, Inches(5.5), BODY_W, Inches(1.1), size=16, colour=INK,
          line=1.28)
     notes(slide,
-          "[~90 seconds]\n\n"
+          "[~105 seconds]\n\n"
           "This is the result I would most like the committee to take "
           "away.\n\n"
           "I took the same ten sets of weights \u2014 the identical trained "
@@ -833,9 +834,13 @@ def leakage_numbers(prs):
           "literature and lets slices from the same eye appear in training "
           "and test.\n\n"
           "Nothing about the models changed. Only the scoring. Dice went "
-          "from 0.653 to 0.763 \u2014 an inflation of 0.110, with an interval "
-          "from 0.039 to 0.188. This is the only interval on the accuracy "
-          "axis that excludes zero.\n\n"
+          "from 0.653 to 0.763 \u2014 a contrast of 0.110, with an interval "
+          "from 0.039 to 0.188. That interval does exclude zero, and I "
+          "want to be careful about what that is worth: the ten folds "
+          "share nine of ten training patients each, so they are not ten "
+          "independent units and the interval is descriptive. The weight "
+          "falls on the size of the estimate and on its holding in nine "
+          "folds of ten.\n\n"
           "Put the two facts side by side: the architectures differ by about "
           "0.013, and the evaluation protocol moves the number by 0.110 \u2014 "
           "nearly nine times more than which architecture you chose.\n\n"
@@ -853,8 +858,8 @@ def fig_leakage(prs):
     slide = figure_page(
         prs, "Result 3 \u00b7 figure", "The same weights, scored two ways",
         FIGURES / "fig-leakage.png",
-        "+0.110 Dice from the splitting protocol alone \u2014 the one interval "
-        "that excludes zero.")
+        "+0.110 Dice between the two evaluation designs \u2014 positive in "
+        "nine folds of ten.")
     notes(slide,
           "[~65 seconds]\n\n"
           "This is the slide I would most like you to remember.\n\n"
@@ -1133,9 +1138,8 @@ def conclusion(prs):
          "+0.013 Dice, interval crossing zero \u2014 and the cheapest arm sits "
          "on the frontier."),
         ("Evaluation moved the number more than architecture did",
-         "+0.110 from the evaluation design \u2014 the one interval on the "
-         "accuracy axis that excluded zero, and it reverses under equal "
-         "slice weighting."),
+         "+0.110 from the evaluation design, positive in nine folds of ten \u2014 "
+         "and it reverses under equal slice weighting."),
         ("A calibrated rule is not automatically a usable one",
          "0.44 sensitivity, so the system loads it, verifies it, declines "
          "it \u2014 and says why on the report."),
