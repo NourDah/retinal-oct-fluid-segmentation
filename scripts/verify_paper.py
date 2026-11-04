@@ -197,7 +197,7 @@ eq("burden spread is twenty-fold", round(2.123 / 0.104), 20)
 print("\n-- Internal consistency of the manuscript --")
 in_md("abstract optimism matches results",
       "+0.1098 Dice (95% CI +0.0388 to +0.1883)")
-in_md("abstract asymmetry matches Sec. 3.3", "an asymmetry worth +0.1369")
+in_md("abstract difference matches Sec. 3.3", "a difference of +0.1369")
 in_md("abstract reversal matches Table 4", "reversed the contrast to −0.0271")
 in_md("abstract largest difference matches Table 2",
       "No architectural difference exceeded +0.0265 Dice")
@@ -351,6 +351,30 @@ print("\n-- Nothing claims one experiment any more --")
 for phrase in ("same experiment", "the same checkpoints",
                "score the same selected weights"):
     chk(f"absent: {phrase!r}", phrase not in MD)
+
+# The supervisor's review of 4 November 2026 found that the design cannot
+# attribute the +0.1369 to aggregation, because patient composition, patient
+# count, slice count and lesion burden differ between the two evaluation
+# sets as well. These fail if the causal phrasing comes back.
+print("\n-- No causal claim about aggregation, and no overclaimed terms --")
+for phrase in ("pooling lifts", "is what pooling does",
+               "favors the slice-level side", "the pooling asymmetry",
+               "aggregation rule alone", "Reporting the decomposition",
+               "reference standard", "nearly nine times",
+               "roughly nine times", "volumetric Dice", "near-duplicates",
+               "Both are often unstated", "Neither choice is commonly",
+               "the expected outcome", "both splitting protocols"):
+    chk(f"absent: {phrase!r}", phrase not in MD)
+
+# Table 3's ten fold differences share training data, so the interval over
+# them is descriptive. Sec. 2.6 has to keep saying so.
+print("\n-- Table 3's interval is disclosed as dependent --")
+for phrase in ("as if they were independent",
+               "They are not independent",
+               "descriptive cross-validation interval",
+               "its excluding zero is not confirmatory",
+               "share most of their training data"):
+    in_md(f"2.6 says {phrase[:38]!r}", phrase)
 
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
