@@ -11,7 +11,7 @@ that template governs and this draft should be discarded.
 
 **To:** Dr. Said Hussein, Director of the Faculty of Economics and Business Administration, Lebanese University.
 
-**From:** Nour Mostapha Daher, master's candidate; Dr. Ali Ahmad El Moussaoui,
+**From:** Nour Mostapha Daher, master's candidate; Dr. Ali El Moussaoui,
 supervisor.
 
 **Date of request:** 4 November 2026
@@ -212,6 +212,6 @@ Nour Mostapha Daher, master's candidate
 
 Signature: ______________________________    Date: ______________________
 
-Dr. Ali Ahmad El Moussaoui, supervisor
+Dr. Ali El Moussaoui, supervisor
 
 Signature: ______________________________    Date: ______________________

@@ -1,0 +1,39 @@
+# Citation metadata, read by GitHub and by Zenodo when the tagged release is
+# archived. The DOI field below is filled in AFTER the first Zenodo deposit,
+# from the concept DOI Zenodo mints -- the one that always resolves to the
+# latest version, not the version DOI of a single release.
+cff-version: 1.2.0
+message: If you use this software or its results, please cite both the software and the paper.
+title: >-
+  OCT segmentation and evaluation harness: patient independence and metric
+  aggregation in retinal fluid segmentation
+abstract: >-
+  Analysis code, frozen experimental design and per-fit result files for a
+  controlled measurement of how far two evaluation decisions -- whether a
+  cross-validation split keeps patients whole, and whether the Dice
+  coefficient is pooled over voxels or averaged over slices -- move reported
+  segmentation accuracy, against an architectural comparison on the same
+  cohort and pipeline. The retinal imaging data are not included and must be
+  obtained from their original publishers.
+type: software
+authors:
+  - given-names: Nour Mostapha
+    family-names: Daher
+    affiliation: >-
+      Lebanese University, Faculty of Economics and Business Administration,
+      Beirut, Lebanon
+  - given-names: Ali
+    family-names: El Moussaoui
+    email: ali.elmoussaoui@ul.edu.lb
+    affiliation: >-
+      Lebanese University, Faculty of Economics and Business Administration,
+      Beirut, Lebanon
+license: MIT
+repository-code: https://github.com/OWNER/REPO
+keywords:
+  - retinal optical coherence tomography
+  - intraretinal fluid segmentation
+  - evaluation methodology
+  - data leakage
+  - metric aggregation
+  - reproducible research

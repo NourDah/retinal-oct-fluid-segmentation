@@ -202,14 +202,25 @@ def run_one(dataset, volumes, unique, held_out: str, args, device) -> dict:
     # per-patient quantity. Stated here because it is a choice, not a
     # deduction. Until 15 October 2026 both sides used the mean of per-batch
     # macro Dice, which is neither declared statistic.
+    # One path per scored set, or None. Named by seed, held-out patient and
+    # which set, because a hierarchical bootstrap has to resample the clean
+    # sets by patient and must never mix a leaky slice into one.
+    def pred_path(which: str):
+        if args.save_predictions is None:
+            return None
+        return (Path(args.save_predictions)
+                / f"h4_s{args.seed}_{held_out}_{which}.npz")
+
     leaky_scored = score_state(
         result["best_state"], leaky_ds, compute_mode=args.mode,
         encoder_name=args.encoder, k_slices=protocol.K_SLICES,
-        num_classes=args.num_classes, device=device, batch_size=args.batch_size)
+        num_classes=args.num_classes, device=device, batch_size=args.batch_size,
+        save_predictions=pred_path("leaky"))
     clean_scored = score_state(
         result["best_state"], clean_ds, compute_mode=args.mode,
         encoder_name=args.encoder, k_slices=protocol.K_SLICES,
-        num_classes=args.num_classes, device=device, batch_size=args.batch_size)
+        num_classes=args.num_classes, device=device, batch_size=args.batch_size,
+        save_predictions=pred_path("clean"))
     leaky, clean = leaky_scored["pooled"], clean_scored["pooled"]
     leaky_per_class = leaky_scored["pooled_per_class"]
     clean_per_class = clean_scored["pooled_per_class"]
@@ -296,6 +307,22 @@ def main() -> None:
     parser.add_argument("--all-volumes", action="store_true",
                         help="Repeat with every volume held out in turn (recommended)")
     parser.add_argument("--out", type=Path, default=None)
+    # Added 4 November 2026 on the supervisor's instruction, to make the
+    # patient-then-slice bootstrap of this experiment computable. It changes
+    # no number: score_state writes these files AFTER every statistic it
+    # returns has been computed, so the endpoints are bit-for-bit what they
+    # would be without it. That is checked rather than asserted -- the
+    # reproduction gate in docs/h4_rerun.md re-runs one fold at seed 42 and
+    # compares against the recorded result before the full run is launched.
+    parser.add_argument("--save-predictions", type=Path, default=None,
+                        metavar="DIR",
+                        help="Write per-slice predictions, targets, volume "
+                             "ids and slice indices for both scored sets of "
+                             "every fold into DIR.")
+    parser.add_argument("--only", metavar="VOLUME", default=None,
+                        help="Hold out exactly this volume. For the "
+                             "reproduction gate; --all-volumes is the "
+                             "reportable run.")
     args = parser.parse_args()
 
     off_protocol = protocol.check_run_parameters(
@@ -325,10 +352,18 @@ def main() -> None:
     # it were the effect. Holding each out in turn gives ten paired
     # observations -- the same unit of analysis the main experiment uses -- so
     # the gap can be reported with a spread rather than asserted.
-    targets = unique if args.all_volumes else [
-        unique[torch.randint(len(unique), (1,),
-                             generator=torch.Generator().manual_seed(args.seed)).item()]
-    ]
+    if args.only:
+        if args.only not in unique:
+            raise SystemExit(f"--only {args.only}: not one of {unique}")
+        targets = [args.only]
+    elif args.all_volumes:
+        targets = unique
+    else:
+        targets = [
+            unique[torch.randint(len(unique), (1,),
+                                 generator=torch.Generator()
+                                 .manual_seed(args.seed)).item()]
+        ]
 
     print(f"Dataset   : {len(dataset)} items from {len(unique)} volumes, mode={args.mode}")
     print(f"Config    : <={args.epochs} epochs (patience {args.patience}, "

@@ -24,7 +24,7 @@ Master's thesis, Lebanese University, Faculty of Economics and Business Administ
 
 > **Supervised by**
 >
-> Dr. Ali Ahmad El Moussaoui
+> Dr. Ali El Moussaoui
 >
 > &#91; CO-SUPERVISOR, if any \]
 
@@ -66,7 +66,7 @@ Text only, centred. The model thesis carries no logo, so one is optional rather 
 
 > {16} **Committee Members**
 >
-> {16} **Supervisor: Dr. Ali Ahmad El Moussaoui**
+> {16} **Supervisor: Dr. Ali El Moussaoui**
 >
 > {16} **Reader: Dr. Said Abdalah**
 >
@@ -86,7 +86,7 @@ The faculty's own wording, as the model thesis reproduces it.
 
 ### Page iii — Acknowledgments
 
-This thesis owes its shape to my supervisor, Dr. Ali Ahmad El Moussaoui, whose insistence that the design be frozen before any experiment ran is the reason its results can be defended at all. The decisions that mattered most here were not mine. To raise the epoch budget rather than let an arbitrary cap decide an outcome. To rerun ninety fits, at considerable cost in time, once the primary endpoint proved to depend on the evaluation batch size. To select the clinical threshold by a rule that could not be accused of having been tuned toward either kind of error. To document a literature search rather than assert a gap, which cost this review one of its claims and left the rest stronger. Each of those corrections made the work harder and better, in that order.
+This thesis owes its shape to my supervisor, Dr. Ali El Moussaoui, whose insistence that the design be frozen before any experiment ran is the reason its results can be defended at all. The decisions that mattered most here were not mine. To raise the epoch budget rather than let an arbitrary cap decide an outcome. To rerun ninety fits, at considerable cost in time, once the primary endpoint proved to depend on the evaluation batch size. To select the clinical threshold by a rule that could not be accused of having been tuned toward either kind of error. To document a literature search rather than assert a gap, which cost this review one of its claims and left the rest stronger. Each of those corrections made the work harder and better, in that order.
 
 I thank Dr. Said Abdalah and Dr. Kassem Akil for serving as reader and reviewer, and for the time that reading a thesis of this length properly demands.
 

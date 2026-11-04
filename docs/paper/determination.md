@@ -10,7 +10,7 @@
 | Date | 4 November 2026 |
 | Issued by | Faculty of Economics and Business Administration, Lebanese University |
 | Acting through | Dr. Said Hussein, Director of the Faculty of Economics and Business Administration, Lebanese University |
-| Applicants | Nour Mostapha Daher, master's candidate; Dr. Ali Ahmad El Moussaoui, supervisor |
+| Applicants | Nour Mostapha Daher, master's candidate; Dr. Ali El Moussaoui, supervisor |
 
 This document is in two halves. In Part 3 the applicants declare the facts
 of their study and sign. In Part 4 the Faculty makes its determination on
@@ -118,7 +118,7 @@ Nour Mostapha Daher, master's candidate
 
 Signature: ______________________________    Date: ______________________
 
-Dr. Ali Ahmad El Moussaoui, supervisor
+Dr. Ali El Moussaoui, supervisor
 
 Signature: ______________________________    Date: ______________________
 

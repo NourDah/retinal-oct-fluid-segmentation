@@ -526,6 +526,31 @@ in_md("because the evaluation experiment is two-dimensional",
 chk("which the run record confirms",
     load("results/leakage_2D.json")["config"]["mode"] == "2D")
 
+print()
+print("-- the title and the biographies, as the supervisor set them --")
+# The title is his wording of 4 November 2026 and is not the author's to
+# reword. Pinned here so a later editing pass cannot drift it.
+TITLE = ("Patient Independence and Metric Aggregation Can Outweigh "
+         "Architecture Effects in Retinal OCT Fluid Segmentation")
+in_md("the title is the one he chose", "# " + TITLE)
+chk("and it is the first line, not a heading further down",
+    MD.lstrip().startswith("# " + TITLE))
+chk("the superseded declarative title is gone",
+    "move reported segmentation accuracy further than the tested" not in MD)
+# Both biographies present and inside the journal's 75-word limit.
+bios = MD.split("## Biographies", 1)[-1].split("---", 1)[0]
+paras = [b.strip() for b in bios.split("\n\n") if b.strip()]
+chk("both biographies are written", len(paras) == 2, f"{len(paras)} found")
+for who, para in zip(("first author", "corresponding author"), paras):
+    n = len(para.split())
+    chk(f"the {who} biography is within 75 words", n <= 75, f"{n} words")
+chk("no biography placeholder survives",
+    "professional biography," not in MD and "75 words maximum" not in MD)
+# One spelling of his name: the one on the institutional record.
+chk("his name carries no middle name anywhere", "Ali Ahmad" not in MD)
+chk("and the superseded spelling is gone", "Almoussawi" not in MD)
+in_md("the author line names him as he signs", "**Ali El Moussaoui**")
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)

@@ -14,6 +14,31 @@ Runs natively; no Docker required.
 
 ---
 
+## Authorship and citation
+
+**Nour Mostapha Daher** and **Ali El Moussaoui**
+Lebanese University, Faculty of Economics and Business Administration, Beirut, Lebanon
+
+This repository holds the analysis code, the frozen experimental design with
+its amendment log, and the per-fit result files behind a study of how far two
+evaluation decisions — whether a cross-validation split keeps patients whole,
+and whether the Dice coefficient is pooled over voxels or averaged over slices
+— move reported segmentation accuracy, measured against an architectural
+comparison on the same cohort and pipeline.
+
+If you use this software or its results, please cite both the software and the
+paper. `CITATION.cff` carries the machine-readable metadata.
+
+**The retinal imaging data are not in this repository** and cannot be
+redistributed from it. The Duke diabetic macular edema cohort and the Noor Eye
+Hospital cohort are obtained from their own publishers under their own terms;
+`data/README.md` records where, and the conversion scripts regenerate every
+derived file this repository does contain. See `LICENSE` for what the MIT
+licence here does and does not cover, and [docs/publication.md](docs/publication.md)
+for the full list of what is deliberately excluded and why.
+
+---
+
 ## Contents
 
 - [Quick start](#quick-start)

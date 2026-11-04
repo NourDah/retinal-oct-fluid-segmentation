@@ -132,9 +132,9 @@ Thank you for considering the paper.
 
 Yours sincerely,
 
-**Ali Ahmad El Moussaoui**, PhD
+**Ali El Moussaoui**, PhD
 Corresponding author
 Faculty of Economics and Business Administration, Lebanese University
 ali.elmoussaoui@ul.edu.lb · +961 3 088288
 
-on behalf of both authors: Nour Mostapha Daher and Ali Ahmad El Moussaoui.
+on behalf of both authors: Nour Mostapha Daher and Ali El Moussaoui.
