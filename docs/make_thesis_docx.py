@@ -66,6 +66,9 @@ PNG_DIR = Path("figures/.rendered")
 IMAGES: list = []            # (relationship id, png path)
 EQUATION_INDEX: list = []    # (number, the section it falls in)
 OUT = Path(r"C:/Users/Lenovo/Desktop/M2 thesis/OCT Thesis - full draft.docx")
+TITLE = ("OCT retina image recognition and machine learning for "
+         "increasing diagnosis accuracy")
+AUTHOR = "Nour Mostapha Daher"
 
 # A4 = 11906 x 16838 twentieths of a point; 2.54 cm = 1440.
 PAGE = ('<w:pgSz w:w="11906" w:h="16838"/>'
@@ -569,6 +572,25 @@ def footer_part() -> str:
             '<w:fldChar w:fldCharType="end"/></w:r></w:p></w:ftr>')
 
 
+def core_properties() -> str:
+    """docProps/core.xml carrying this document's own title and author."""
+    return (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<cp:coreProperties'
+        ' xmlns:cp="http://schemas.openxmlformats.org/package/2006/'
+        'metadata/core-properties"'
+        ' xmlns:dc="http://purl.org/dc/elements/1.1/"'
+        ' xmlns:dcterms="http://purl.org/dc/terms/"'
+        ' xmlns:dcmitype="http://purl.org/dc/dcmitype/"'
+        ' xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+        f"<dc:title>{escape(TITLE)}</dc:title>"
+        f"<dc:creator>{escape(AUTHOR)}</dc:creator>"
+        f"<cp:lastModifiedBy>{escape(AUTHOR)}</cp:lastModifiedBy>"
+        "<dc:subject>Master's thesis, Lebanese University, Faculty of "
+        "Economics and Business Administration</dc:subject>"
+        "</cp:coreProperties>")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__,
                                   formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -863,6 +885,12 @@ def finish(args, blocks, files, words) -> int:
         for name in names:
             if name == "word/document.xml":
                 out.writestr(name, document.encode("utf-8"))
+            elif name == "docProps/core.xml":
+                # The style shell is the protocol document, so its title
+                # travels into every build and is what a PDF reader shows
+                # in its window and its Properties pane -- not the file
+                # name. A jury copy must not be titled "Protocol".
+                out.writestr(name, core_properties().encode("utf-8"))
             elif name == "word/styles.xml":
                 out.writestr(name, parts.with_styles(
                     source.read(name).decode("utf-8")).encode("utf-8"))
