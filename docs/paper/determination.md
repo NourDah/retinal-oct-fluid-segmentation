@@ -41,7 +41,7 @@ The applicants ask the Faculty to determine whether the study described in
 Part 2 involves research with human participants, and declare the following
 in support of that request.
 
-### 3.1 Why a determination is sought, and why from this Faculty
+### 3.1 Why a determination is sought
 
 The manuscript is being submitted to the *Journal of Medical Imaging*,
 published by SPIE, whose requirement is quoted here in full rather than on
@@ -58,20 +58,6 @@ argues the work is exempt, with no body behind it, will not do. The study
 uses no new human-participant data; a determination is nonetheless needed
 on record, because the journal asks for the body and not for the
 applicants' reasoning.
-
-The study is registered in a faculty of economics and business
-administration and its subject matter is medical imaging, so a journal may
-reasonably ask why a determination on human-participant involvement comes
-from this Faculty rather than from a medical ethics committee. The
-applicants would rather answer that here than leave it to be asked later.
-Before preparing this document they asked, through the supervisor, whether
-Lebanese University has a research ethics committee, an institutional
-review board or an equivalent body with jurisdiction over human-participant
-research to which the question should be directed, and were advised that it
-should come to this office. They record that, and ask that the
-determination in Part 4 say plainly that it is made at faculty level. If
-the Faculty considers that the question belongs elsewhere, the applicants
-ask that it be redirected rather than refused.
 
 ### 3.2 The data used
 
