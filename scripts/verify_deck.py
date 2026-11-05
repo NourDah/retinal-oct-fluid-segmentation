@@ -122,6 +122,18 @@ chk("no inflated ratio for Subject 09",
     "three times the next largest" not in FLAT)
 chk("and the real multiple is stated", "2.4 times the next largest" in FLAT)
 
+# -- The deck must not assume the jury hold a superseded copy --
+# It did, between 5 Nov 14:02 and the resend. Once the current build is
+# sent, any answer phrased around "the copy you have" is false.
+for phrase in ("The copy you have", "in my copy", "that copy gives",
+               "after I sent the copy"):
+    chk(f"no answer assumes an older copy: {phrase!r}", phrase not in FLAT)
+chk("the resend is explained instead",
+    "Why did you send a second copy of the thesis?" in FLAT)
+chk("and the refusal to keep fitting is spoken, not only written",
+    "Could another analysis have recovered significance?" in FLAT
+    and "that is why I stopped" in FLAT)
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)

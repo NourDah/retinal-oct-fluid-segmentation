@@ -1,0 +1,41 @@
+Subject: Replacement copy - OCT thesis, please read from this one
+
+
+Dear Dr. Akil,
+
+A corrected copy is attached, and I would ask you to review from this one
+rather than the file I sent earlier today. My apologies for the second
+attachment.
+
+No number has changed. The two-level bootstrap, the three seeds, the
+fold-deletion check and every interval in Chapter IV are identical, and
+no experiment was re-run. What changed is how the verdict on H4 is stated
+in the places outside Section 4-6-6.
+
+In the copy I sent, Section 4-6-6 reported that the pre-specified
+interval does not survive resampling at two levels, while the summary of
+outcomes in Section 4-8-1 still recorded the null as rejected on the
+frozen endpoint and Section 5-2 still answered the third research
+question with the point estimate. That was inconsistent, and the
+inconsistency ran in the direction of the stronger claim. In this copy
+the verdict reads the same in all of them: directionally consistent but
+statistically inconclusive. The pre-specified estimate of +0.1098 is
+retained as declared and for transparency, and explicitly not as a
+measured rate of inflation.
+
+One paragraph has been added to Section 4-6-6. It states that where the
+pre-specified and two-level analyses disagree the second governs, and
+that no analysis of H4 beyond those reported was run, nor should be, with
+the aim of recovering significance. The limitation you will have noted -
+that the ten models share nine of their ten training patients, which no
+resampling of stored predictions reaches - is unchanged and still stated
+in Sections 4-6-6 and 5-5-3.
+
+I would rather you review the exact wording than the earlier one. It is
+140 pages.
+
+With thanks and respect,
+
+Nour Mostapha Daher
+Master's in Management Information Systems
+Faculty of Economics and Business Administration, Lebanese University
