@@ -309,9 +309,15 @@ ok("the only one in this study that excludes zero" not in THESIS,
 # a fixed-string quantifier check has broken that way.
 rq = [s for s in SENTENCES
       if "the only hypothesis" in s and "excludes zero" in s]
-ok(len(rq) == 1, "Chapter V makes the claim exactly once", f"{len(rq)} found")
+# Zero is now the expected count: the reclassification of 5 November
+# removed the uniqueness claim from RQ3 altogether, since a
+# pre-specified interval that is no longer the basis of a conclusion
+# is not worth being unique about. If it ever returns it must be
+# bounded, so the check guards the bound rather than the presence.
+ok(len(rq) <= 1, "Chapter V makes the claim at most once",
+   f"{len(rq)} found")
 ok(all("accuracy axis" in s for s in rq),
-   "and bounds it to the accuracy axis")
+   "and bounds it to the accuracy axis if it makes it")
 ok(all("does not survive" in s or "not confirmatory" in s for s in rq),
    "and does not leave the exclusion standing unqualified")
 
@@ -321,11 +327,47 @@ ok("ahead on two and behind on three" in THESIS,
 ok("Subject\\_01, Subject\\_03, Subject\\_07 and Subject\\_10 all favour it"
    not in THESIS, "the false high-burden claim is gone")
 
-# H4's rejection carries its bound in the same place it is made.
-m = re.search(r"H4-null is rejected[^\n]*", THESIS)
-ok(bool(m) and "−0.0271" in m.group(0)
-   and "contains zero" in m.group(0),
-   "the H4 rejection carries its bound, and that bound's caveat")
+# H4's verdict, as reclassified on 5 November 2026. This check used to
+# require the phrase "H4-null is rejected" to carry its bound in the same
+# sentence. There is no longer a rejection to bound: the pre-specified
+# result is retained as declared, and the conclusion drawn from it is
+# withdrawn, so what has to be guarded now is the classification itself
+# and the two claims that must not reappear.
+VERDICT = "directionally consistent but statistically inconclusive"
+ok(THESIS.count(VERDICT) >= 2,
+   "H4 is classified as directionally consistent but inconclusive",
+   f"{THESIS.count(VERDICT)} occurrence(s)")
+ok("Directionally consistent, statistically inconclusive" in THESIS,
+   "and the outcomes table says so in the same terms")
+ok(not re.search(r"H4[- ]null is rejected(?! is| of)", THESIS),
+   "no bare claim that H4-null is rejected")
+# "nor that H4 is supported" is the disclaimer itself, so the
+# negated forms are excluded rather than the phrase banned.
+FLAT = " ".join(THESIS.split())
+NEGATED = ("nor", "not", "never", "no")
+claims = []
+for _m in re.finditer(r"(H4 is supported|supports H4)", FLAT):
+    _lead = FLAT[max(0, _m.start() - 24):_m.start()]
+    if not any(w in _lead.lower().split() for w in NEGATED):
+        claims.append(FLAT[max(0, _m.start() - 24):_m.end()])
+ok(not claims, "and none that H4 is supported", " || ".join(claims))
+# The specific sentence the instruction of 5 November forbids: that
+# slice-level evaluation inflates Dice by the pre-specified figure.
+bad = [s for s in re.split(r"(?<=[.;]) +", THESIS.replace(chr(10), " "))
+       if "0.1098" in s and re.search(r"inflat\w*", s)]
+unqualified = [s for s in bad if not re.search(
+    r"pre-specified|declared|inconclusive|not a measured|does not claim",
+    s, re.I)]
+ok(not unqualified,
+   "no sentence presents 0.1098 as a measured rate of inflation",
+   " || ".join(s.strip()[:100] for s in unqualified))
+ok("does not claim that slice-level evaluation inflates Dice by 0.1098"
+   in THESIS, "and the thesis disclaims it explicitly")
+# The analysis-control statement the same instruction requires.
+ok("none should be run with the aim of recovering significance" in FLAT,
+   "the thesis closes the analysis against significance-hunting")
+ok("the better evidence" in THESIS or "are the better evidence" in THESIS,
+   "and says which evidence governs where the two disagree")
 
 print()
 print("-- Structure --")
@@ -352,6 +394,16 @@ num = lambda s: set(re.findall(r"\d+(?:[.,]\d+)?%?", s))
 only_ar = num(ar) - num(en)
 ok(not only_ar, "no figure appears in the Arabic but not the English",
    ", ".join(sorted(only_ar)))
+# The other direction was never checked, which meant a new result could be
+# added to the English abstract and leave the Arabic silently behind. The
+# four tolerated figures are ones the Arabic renders in words or omits as
+# notation ("2.5D", "three seeds", "10,000 resamples"); any FIFTH one is a
+# genuine divergence and fails.
+TOLERATED = {"10,000", "2", "2.5", "3"}
+only_en = num(en) - num(ar) - TOLERATED
+ok(not only_en,
+   "no new figure appears in the English abstract but not the Arabic",
+   ", ".join(sorted(only_en)))
 
 print()
 print("-- What the hierarchical analysis can and cannot reach --")
