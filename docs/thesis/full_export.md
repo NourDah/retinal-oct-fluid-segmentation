@@ -1720,7 +1720,7 @@ For a management information systems thesis, that is the point: the system exist
 
 The limitations below were declared in Chapter III before the results existed. Which of them materialised is reported in §4-8-4; what follows is what they mean for the claims.
 
-**Ten patients.** This is the binding constraint on everything. Four of five hypotheses return intervals that contain zero or are wide enough to be compatible with substantially different effects. No equivalence claim is available, and none is made.
+**Ten patients.** This is the binding constraint on everything. Four of five hypotheses return intervals that contain zero or are wide enough to be compatible with substantially different effects. No equivalence claim is available, and none is made. **Overlapping folds.** The ten models of each leave-one-patient-out sweep share nine of their ten training patients, so the ten fold-level values the intervals resample are not ten independent units. Every interval this thesis reports on the accuracy axis is therefore narrower than it should be, which is why none is read as confirmatory and why §4-6-6 retains the pre-specified rejection of the H4 null as the declared result and withdraws it as a conclusion. No resampling of stored predictions reaches this level, because the predictions were produced by models that had already shared their training data; removing it needs the fits repeated under a resampling scheme on a cohort larger than this one. §3-8 declared this before any result existed.
 
 **Sparse annotation.** Eleven of sixty-one B-scans per patient carry masks. The two-and-a-half-dimensional arm is therefore supervised on a centre slice whose neighbours are unlabelled, and no dense volumetric evaluation is possible on this cohort at all.
 

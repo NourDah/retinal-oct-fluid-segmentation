@@ -7,7 +7,9 @@ repository root.
 """
 from __future__ import annotations
 
+import atexit
 import json
+import os
 import pathlib
 import re
 import sys
@@ -30,6 +32,43 @@ def load(name: str):
 
 def ok(passed: bool, label: str, detail: str = "") -> None:
     checks.append((bool(passed), label, detail))
+
+
+# ---------------------------------------------------------------- report --
+#
+# Registered rather than written at the foot of the file. It used to be
+# written there, and twice a new block of checks was appended BELOW the
+# line that computed the failures: once on 4 Nov 2026, leaving 41 checks
+# that ran, were counted in the total and could not fail, and again on
+# 5 Nov when four more were added the same way. Both were found only by
+# sabotage-testing, not by reading the file. atexit runs after the module
+# body whatever is appended to it, so the ordering cannot be got wrong
+# again. A crash and an empty run both exit non-zero too, so a report of
+# "0 failed" now means the checks actually ran.
+
+_crashed = False
+
+
+def _note_crash(*exc):
+    global _crashed
+    _crashed = True
+    sys.__excepthook__(*exc)
+
+
+sys.excepthook = _note_crash
+
+
+@atexit.register
+def _report() -> None:
+    print()
+    fails = [c for c in checks if not c[0]]
+    for passed, label, detail in checks:
+        if not passed:
+            print(f"  FAIL {label:<58} {detail}")
+    print()
+    print(f"{len(checks)} checks, {len(fails)} failed")
+    sys.stdout.flush()
+    os._exit(1 if (fails or _crashed or not checks) else 0)
 
 
 def says(needle: str, label: str) -> None:
@@ -529,18 +568,14 @@ ok(not bare,
 ok("reverses to " + FIG not in body,
    "and none of them says it simply reverses")
 
-# ---------------------------------------------------------------- report --
-#
-# This has to be the LAST thing in the file. It used to sit two thirds of
-# the way down, which meant `fails` was computed before three later blocks
-# had appended anything: 41 checks ran, were counted in the total, and
-# could not fail. The bug was found by sabotaging three figures the newest
-# block asserts and watching the run still report 0 failed.
-print()
-fails = [c for c in checks if not c[0]]
-for passed, label, detail in checks:
-    if not passed:
-        print(f"  FAIL {label:<58} {detail}")
-print()
-print(f"{len(checks)} checks, {len(fails)} failed")
-sys.exit(1 if fails else 0)
+# -- 5-4 must list the fold overlap among the limitations --
+# It was stated only in 4-6-6 and 5-5-3 until 5 Nov 2026. The deck's
+# limitations slide shows it, so the two would otherwise disagree.
+LIM = THESIS.split("### 5-4-", 1)[1].split("### 5-5-", 1)[0]
+ok("**Overlapping folds.**" in LIM, "5-4 lists the overlapping folds")
+ok("share nine of their ten training patients" in LIM,
+   "and says the ten models share nine of their ten training patients")
+ok("narrower than it should be" in LIM,
+   "and that every accuracy interval is therefore too narrow")
+ok("before any result existed" in LIM,
+   "and that it was declared in advance")
