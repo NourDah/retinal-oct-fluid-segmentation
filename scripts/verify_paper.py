@@ -610,6 +610,38 @@ chk("his name carries no middle name anywhere", "Ali Ahmad" not in MD)
 chk("and the superseded spelling is gone", "Almoussawi" not in MD)
 in_md("the author line names him as he signs", "**Ali El Moussaoui**")
 
+# -- The H4 reclassification of 5 November: direction, not magnitude --
+FLATP = " ".join(MD.split())
+NEGATED = ("nor", "not", "never", "no", "neither")
+claims = []
+for _m in re.finditer(r"(H4 is supported|supports H4)", FLATP):
+    _lead = FLATP[max(0, _m.start() - 24):_m.start()]
+    if not any(w in _lead.lower().split() for w in NEGATED):
+        claims.append(FLATP[max(0, _m.start() - 24):_m.end()])
+chk("no claim that H4 is supported", not claims, " || ".join(claims))
+# No sentence may present the figure as a settled rate of inflation.
+bad = [s for s in re.split(r"(?<=[.;]) +", MD.replace(chr(10), " "))
+       if "0.1098" in s and re.search(r"inflat", s)]
+unqualified = [s for s in bad if not re.search(
+    r"pre-specified|declared in advance|inconclusive|neither a measurement|"
+    r"not an established|should not be read", s)]
+chk("and none that slice-level evaluation inflates Dice by 0.1098",
+    not unqualified, " || ".join(s[:90] for s in unqualified))
+# The section heading must not assert the magnitude either.
+chk("the 3.2 heading states the direction, not the magnitude",
+    "### 3.2 The same weights score higher under the slice-level" in MD
+    and "score 0.11 Dice apart" not in MD)
+# The two places that previously gave a bare magnitude now qualify it.
+for where, phrase in (
+        ("What survives", "upward at every seed tried"),
+        ("the Conclusion", "scored higher at every seed tried")):
+    chk(f"{where} qualifies the gap by seed", phrase in MD)
+chk("and says the two-level intervals contain zero",
+    "with no two-level interval excluding zero" in MD
+    and "every two-level interval containing zero" in MD)
+chk("4.1 rests the claim on direction and ordering, not a magnitude",
+    "not on any single magnitude" in MD)
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)

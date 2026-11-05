@@ -801,11 +801,11 @@ def fig_frontier(prs):
 
 def leakage_numbers(prs):
     slide = page(prs, "Result 3 of 4",
-                 "H4 \u2014 the only difference that resolved")
+                 "H4 \u2014 the direction holds, the size does not")
     tile(slide, LEFT, Inches(2.15), HALF, Inches(2.05), "+0.110 Dice",
-         "contrast from the evaluation design, 95% CI +0.039 to +0.188 \u2014 "
-         "descriptive over ten dependent folds, so the weight is on "
-         "the estimate and the nine-of-ten count",
+         "at the seed declared in advance. Resampling patients then "
+         "slices puts it on \u22120.004 to +0.182, which contains "
+         "zero; two further seeds give +0.058 and +0.049",
          number=True, dark=True)
     tile(slide, LEFT + HALF + Inches(0.25), Inches(2.15), HALF, Inches(2.05),
          "Same weights, different scoring",
@@ -814,7 +814,8 @@ def leakage_numbers(prs):
          "bound \u2014 selection still ran on a separate patient.")
     text(slide,
          "The architectures differ by about 0.013. The evaluation design "
-         "moves the number by 0.110 \u2014 nearly nine times more.",
+         "moves it by 0.110 at the declared seed, 0.072 over three \u2014 "
+         "nine times more, or nearer six. The ordering is the result.",
          LEFT, Inches(4.5), BODY_W, Inches(0.9), size=19, colour=NAVY,
          bold=True, font=HEAD, line=1.26)
     text(slide,
@@ -869,8 +870,9 @@ def fig_leakage(prs):
     slide = figure_page(
         prs, "Result 3 \u00b7 figure", "The same weights, scored two ways",
         FIGURES / "fig-leakage.png",
-        "+0.110 Dice between the two evaluation designs \u2014 positive in "
-        "nine folds of ten.")
+        "+0.110 Dice between the two evaluation designs at the declared "
+        "seed \u2014 positive in nine folds of ten, though the two-level "
+        "interval contains zero.")
     notes(slide,
           "[~65 seconds]\n\n"
           "This is the slide I would most like you to remember.\n\n"
@@ -882,9 +884,12 @@ def fig_leakage(prs):
           "0.6533 to 0.7632.\n\n"
           "Nothing about the models changed between those two columns. Not "
           "one weight. Only the way they were scored.\n\n"
-          "The caption carries the number that matters: that inflation is "
+          "The caption carries the comparison that matters: that gap is "
           "4.1 times the largest mean difference between any two "
-          "architectures in this study.\n\n"
+          "architectures in this study \u2014 at this seed. Averaged over "
+          "three it is nearer three times, and every interval that "
+          "resamples patients and slices contains zero. Take the "
+          "ordering, not the multiple.\n\n"
           "One patient runs the other way \u2014 the dashed line. The gap "
           "inflates the mean; it does not inflate every patient. That is "
           "worth saying honestly \u2014 as is the fact that the whole gap "
@@ -1192,8 +1197,9 @@ def conclusion(prs):
           "One: on this task, at this size, inter-slice context did not pay "
           "for itself \u2014 and the cheapest arm sits on the frontier.\n\n"
           "Two, and this is the one I would defend hardest: how you evaluate "
-          "moved the reported number about nine times more than which "
-          "architecture you picked, descriptively \u2014 and it reverses "
+          "moved the reported number several times more than which "
+          "architecture you picked \u2014 nine times at the seed I declared, "
+          "nearer six averaged over three, descriptively. It reverses "
           "under a different "
           "aggregation, which is why I state it as a result about "
           "evaluation design rather than about leakage.\n\n"

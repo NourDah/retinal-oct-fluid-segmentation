@@ -1,0 +1,110 @@
+"""Guards on how the defence deck frames H4.
+
+The thesis and the manuscript each have a verifier. The deck did not, and
+the deck is the artefact that is spoken aloud at the defence, so it is the
+one most likely to drift back to the framing of 4 November - that the
+evaluation-design gap resolved, and that its size is established. These
+checks hold it to the classification of 5 November: directionally
+consistent, statistically inconclusive.
+
+They read the generator's source rather than the .pptx, because the
+generator is where the wording is edited and where a regression would be
+introduced.
+
+Run: .venv/Scripts/python.exe scripts/verify_deck.py
+"""
+
+import ast
+import pathlib
+import re
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+SRC = (ROOT / "docs/make_defence_deck.py").read_text(encoding="utf-8")
+
+# Parse rather than read. A slide's wording is written as several adjacent
+# string literals, so the raw source has a quote and a newline in the middle
+# of every sentence; and non-ASCII is stored as an escape. The parser joins
+# the literals and decodes the escapes, which gives the text as the slide
+# will actually carry it.
+TEXT = "\n".join(
+    node.value for node in ast.walk(ast.parse(SRC))
+    if isinstance(node, ast.Constant) and isinstance(node.value, str))
+FLAT = " ".join(TEXT.split())
+
+checks = 0
+fails = []
+
+
+def chk(label, passed, note=""):
+    global checks
+    checks += 1
+    if passed:
+        print(f"  ok    {label}")
+    else:
+        fails.append(label)
+        print(f"  FAIL  {label:<62} {note}")
+
+
+print("\n-- The H4 framing of 5 November --")
+
+# The slide title must not say the comparison resolved.
+chk("no slide calls H4 the difference that resolved",
+    "the only difference that resolved" not in FLAT)
+chk("and the title states what actually holds",
+    "the direction holds, the size does not" in FLAT)
+
+# Nothing may assert that H4 is supported.
+NEGATED = ("nor", "not", "never", "no", "neither", "only")
+claims = []
+for m in re.finditer(r"(H4 is supported|supports H4)", FLAT):
+    lead = FLAT[max(0, m.start() - 24):m.start()]
+    if not any(w in lead.lower().split() for w in NEGATED):
+        claims.append(FLAT[max(0, m.start() - 24):m.end()])
+chk("nothing claims H4 is supported", not claims, " || ".join(claims))
+
+# The pre-specified figure may appear, but never as a settled rate.
+bad = [s for s in re.split(r"(?<=[.;]) +", FLAT)
+       if ("0.110" in s or "0.1098" in s) and re.search(r"inflat", s)]
+unqualified = [s for s in bad if not re.search(
+    r"declared|pre-specified|this seed|at the seed|inconclusive|over three", s)]
+chk("and none that the design inflates Dice by 0.110",
+    not unqualified, " || ".join(s[:80] for s in unqualified))
+
+# Wherever the headline estimate is spoken, the two-level result goes with
+# it. Both the numbers slide and the figure slide must carry it.
+chk("the numbers slide gives the two-level interval",
+    "0.004 to +0.182" in FLAT and "contains" in FLAT)
+chk("and names the two further seeds",
+    "+0.058 and +0.049" in FLAT)
+chk("the figure caption says the two-level interval contains zero",
+    "the two-level " in FLAT and "interval contains zero" in FLAT)
+
+# The ratio against the architectural effect is the declared seed's, and
+# must be given beside the three-seed figure, not alone.
+for ratio, over_three in (("nine times", "nearer six"),
+                          ("4.1 times", "nearer three times")):
+    chk(f"the {ratio} ratio is paired with its three-seed value",
+        ratio not in FLAT or over_three in FLAT,
+        f"{ratio!r} present, {over_three!r} missing")
+chk("no bare 'nearly nine times more' survives",
+    "nearly nine times more" not in FLAT)
+
+# The spoken notes must still say the significance claim is gone, since
+# that sentence is the one the committee will hear.
+chk("the notes concede the significance claim",
+    "the claim of statistical significance is gone" in FLAT)
+chk("and that the direction is what holds",
+    "what holds is the direction, not the size" in FLAT)
+
+# The ordering claim is what the study keeps; it must be labelled
+# descriptive wherever the two magnitudes are placed side by side.
+chk("the ordering is named as the result",
+    "The ordering is the result" in FLAT)
+chk("and the cross-experiment comparison stays descriptive",
+    FLAT.count("descriptively") >= 2, f"{FLAT.count('descriptively')} found")
+
+print(f"\n{checks} checks, {len(fails)} failed")
+for f in fails:
+    print("  FAILED:", f)
+sys.exit(1 if fails else 0)
