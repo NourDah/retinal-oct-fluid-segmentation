@@ -1,0 +1,55 @@
+{
+  "status": "POST HOC ROBUSTNESS ANALYSIS. Specified 4 November 2026, after the results were visible, on the supervisor's instruction. Reported beside the pre-specified interval of analysis_leakage.py and never instead of it.",
+  "addresses": "Sampling variation within a patient, which the flat bootstrap ignores by treating each fold's gap as one observation.",
+  "does_not_address": "The overlap between folds. Each of the ten models trains on nine of the same ten patients. No resampling of stored predictions can undo a dependence that existed before the predictions did, so this interval is wider than the flat one and still not confirmatory.",
+  "fitting_seed": 43,
+  "bootstrap_seed": 20261013,
+  "run_record": "results\\leakage_2D_s43.json",
+  "hierarchical": {
+    "point": 0.0581,
+    "ci_lower": -0.0457,
+    "ci_upper": 0.1546,
+    "share_of_resamples_below_zero": 0.1456,
+    "jackknife": {
+      "leave_one_out_mean": {
+        "Subject_01": 0.084,
+        "Subject_02": 0.0551,
+        "Subject_03": 0.0406,
+        "Subject_04": 0.0605,
+        "Subject_05": 0.0655,
+        "Subject_06": 0.064,
+        "Subject_07": 0.0767,
+        "Subject_08": 0.0484,
+        "Subject_09": 0.0334,
+        "Subject_10": 0.0533
+      },
+      "min": 0.0334,
+      "max": 0.084,
+      "sign_survives_every_single_deletion": true,
+      "largest_swing_patient": "Subject_01",
+      "largest_swing_mean": 0.084,
+      "share_of_the_magnitude_it_carries": -0.4446,
+      "assumes": "nothing about independence; it is a deletion diagnostic, not a resampling one"
+    },
+    "folds_with_a_positive_gap": 7,
+    "per_fold_gap": {
+      "Subject_01": -0.1746,
+      "Subject_02": 0.0856,
+      "Subject_03": 0.2159,
+      "Subject_04": 0.0367,
+      "Subject_05": -0.0082,
+      "Subject_06": 0.0057,
+      "Subject_07": -0.1086,
+      "Subject_08": 0.1459,
+      "Subject_09": 0.2812,
+      "Subject_10": 0.1019
+    },
+    "method": "hierarchical percentile. Outer: folds (one per held-out patient) with replacement. Inner, leaky side: its training patients with replacement, then slices within each. Inner, clean side: its slices with replacement.",
+    "resamples": 10000,
+    "n_folds": 10,
+    "resamples_used": 10000,
+    "draws_with_the_class_absent": 80,
+    "excludes_zero": false,
+    "width": 0.2003
+  }
+}

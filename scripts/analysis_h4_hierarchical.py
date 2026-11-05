@@ -204,10 +204,40 @@ def hierarchical(folds: dict, resamples: int, seed: int,
         stats[r] = st.mean(gaps) if gaps else np.nan
     good = stats[~np.isnan(stats)]
     lo, hi = np.percentile(good, [100 * alpha / 2, 100 * (1 - alpha / 2)])
+
+    # How marginal the bound is, not merely which side of it the interval
+    # fell. An interval excludes zero exactly when this share is below
+    # alpha/2, so a share of 2.9% against a 2.5% threshold is a different
+    # statement from a share of 24%, and reporting only "contains zero"
+    # would collapse the two.
+    below = float((good < 0).mean())
+
+    # Leave one fold out in turn. This assumes nothing about independence
+    # at all, which is the point: whatever the bootstrap's units are doing,
+    # a conclusion that survives every single deletion is not an artefact
+    # of one patient.
+    loo = {n: round(st.mean(full[:i] + full[i + 1:]), 4)
+           for i, n in enumerate(names)}
+    flips = [n for n, v in loo.items() if (v > 0) != (point > 0)]
+    swing = max(loo, key=lambda n: abs(loo[n] - point))
     return {
         "point": round(point, 4),
         "ci_lower": round(float(lo), 4),
         "ci_upper": round(float(hi), 4),
+        "share_of_resamples_below_zero": round(below, 4),
+        "jackknife": {
+            "leave_one_out_mean": loo,
+            "min": min(loo.values()),
+            "max": max(loo.values()),
+            "sign_survives_every_single_deletion": not flips,
+            "largest_swing_patient": swing,
+            "largest_swing_mean": loo[swing],
+            "share_of_the_magnitude_it_carries": round(
+                1 - loo[swing] / point, 4) if point else None,
+            "assumes": "nothing about independence; it is a deletion "
+                       "diagnostic, not a resampling one",
+        },
+        "folds_with_a_positive_gap": sum(1 for g in full if g > 0),
         "per_fold_gap": {n: round(g, 4) for n, g in zip(names, full)},
         "method": "hierarchical percentile. Outer: folds (one per held-out "
                   "patient) with replacement. Inner, leaky side: its training "
@@ -257,22 +287,34 @@ def main() -> int:
             f"discrepancy this large is not rounding.")
 
     # The pre-specified interval, for the width comparison. Read rather than
-    # restated, so the two can never drift apart in the write-up.
-    flat_path = Path("results/leakage_2D_analysis.json")
-    flat = json.loads(flat_path.read_text(encoding="utf-8"))["mean_optimism"]
-    fw = flat["ci_upper"] - flat["ci_lower"]
+    # restated, so the two cannot drift apart in the write-up.
+    #
+    # Only seed 42 has one. It is the declared fitting seed, and
+    # leakage_2D_analysis.json is the frozen bootstrap of its ten gaps. Seeds
+    # 43 and 44 were fitted on 4 November 2026 as a post-hoc extension and
+    # have no pre-specified interval to be compared with; an earlier version
+    # of this script compared every seed against seed 42's and stopped, which
+    # was right to stop -- the guard was sound and the comparison was not.
+    flat = None
     hw = h["ci_upper"] - h["ci_lower"]
-    h["flat_interval"] = {"point": round(flat["point"], 4),
-                          "ci_lower": round(flat["ci_lower"], 4),
-                          "ci_upper": round(flat["ci_upper"], 4),
-                          "width": round(fw, 4)}
     h["width"] = round(hw, 4)
-    h["width_ratio"] = round(hw / fw, 3)
-    if abs(h["point"] - round(flat["point"], 4)) > 1e-3:
-        raise SystemExit(
-            f"this analysis puts the point estimate at {h['point']:+.4f} and "
-            f"{flat_path} at {flat['point']:+.6f}. Both are the mean of the "
-            f"same ten gaps and must agree.")
+    if args.seed_run == 42:
+        flat_path = Path("results/leakage_2D_analysis.json")
+        flat = json.loads(
+            flat_path.read_text(encoding="utf-8"))["mean_optimism"]
+        fw = flat["ci_upper"] - flat["ci_lower"]
+        h["flat_interval"] = {"point": round(flat["point"], 4),
+                              "ci_lower": round(flat["ci_lower"], 4),
+                              "ci_upper": round(flat["ci_upper"], 4),
+                              "width": round(fw, 4)}
+        h["width_ratio"] = round(hw / fw, 3)
+        h["pre_specified_excluded_zero"] = bool(
+            flat["ci_lower"] > 0 or flat["ci_upper"] < 0)
+        if abs(h["point"] - round(flat["point"], 4)) > 1e-3:
+            raise SystemExit(
+                f"this analysis puts the point estimate at {h['point']:+.4f} "
+                f"and {flat_path} at {flat['point']:+.6f}. Both are the mean "
+                f"of the same ten gaps and must agree.")
     record = {
         "status": "POST HOC ROBUSTNESS ANALYSIS. Specified 4 November 2026, "
                   "after the results were visible, on the supervisor's "
@@ -296,13 +338,33 @@ def main() -> int:
     args.out.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
 
     print()
+    print(f"  fitting seed       {args.seed_run}"
+          f"{' (declared)' if args.seed_run == 42 else ' (post-hoc extension)'}")
     print(f"  point              {h['point']:+.4f}")
-    print(f"  pre-specified      [{flat['ci_lower']:+.4f}, "
-          f"{flat['ci_upper']:+.4f}]  width {fw:.4f}")
-    print(f"  hierarchical       [{h['ci_lower']:+.4f}, "
-          f"{h['ci_upper']:+.4f}]  width {hw:.4f}  "
-          f"{h['width_ratio']:.2f}x")
-    print(f"  excludes zero      {h['excludes_zero']}")
+    if flat is not None:
+        print(f"  pre-specified      [{flat['ci_lower']:+.4f}, "
+              f"{flat['ci_upper']:+.4f}]  width "
+              f"{h['flat_interval']['width']:.4f}  excludes zero "
+              f"{h['pre_specified_excluded_zero']}")
+        print(f"  hierarchical       [{h['ci_lower']:+.4f}, "
+              f"{h['ci_upper']:+.4f}]  width {hw:.4f}  "
+              f"{h['width_ratio']:.2f}x")
+    else:
+        print(f"  hierarchical       [{h['ci_lower']:+.4f}, "
+              f"{h['ci_upper']:+.4f}]  width {hw:.4f}")
+        print("  (no pre-specified interval: this seed was fitted post hoc)")
+    print(f"  excludes zero      {h['excludes_zero']}  "
+          f"({h['share_of_resamples_below_zero']:.1%} of resamples below "
+          f"zero, against the 2.5% an exclusion needs)")
+    j = h["jackknife"]
+    print(f"  jackknife          [{j['min']:+.4f}, {j['max']:+.4f}], sign "
+          f"survives every deletion: "
+          f"{j['sign_survives_every_single_deletion']}")
+    print(f"                     dropping {j['largest_swing_patient']} gives "
+          f"{j['largest_swing_mean']:+.4f}, "
+          f"{j['share_of_the_magnitude_it_carries']:.0%} of the magnitude")
+    print(f"  positive gap in    {h['folds_with_a_positive_gap']} of "
+          f"{h['n_folds']} folds")
     print(f"  wrote {args.out}")
     return 0
 
