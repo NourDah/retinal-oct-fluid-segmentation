@@ -59,6 +59,14 @@ def in_md(label, text):
         fails.append(label)
 
 
+def chk(label, ok, note=""):
+    global checks
+    checks += 1
+    print(f"  {'ok ' if ok else 'FAIL'}  {label:<62} {note}")
+    if not ok:
+        fails.append(label)
+
+
 print("\n-- Arms (results/analysis_arms.json) --")
 arms = load("results/analysis_arms.json")
 C = arms["comparisons"]
@@ -201,13 +209,51 @@ eq("71 = 88 - 17", 88 - 17, 71)
 eq("burden spread is twenty-fold", round(2.123 / 0.104), 20)
 
 print("\n-- Internal consistency of the manuscript --")
-in_md("abstract optimism matches results",
-      "+0.1098 Dice (95% CI +0.0388 to +0.1883)")
-in_md("abstract difference matches Sec. 3.3", "a difference of +0.1369")
-in_md("abstract qualifies its sign change",
-      "changed its sign, to a −0.0271 whose interval contains zero")
-in_md("abstract largest difference matches Table 2",
-      "No architectural difference exceeded +0.0265 Dice")
+# These are checked against the ABSTRACT, not the whole manuscript. Three
+# of them used to search all of MD and so could be satisfied by a figure
+# caption elsewhere -- "abstract optimism matches results" was passing on
+# Fig. 3's caption after the abstract had been rewritten.
+ABSTRACT = MD.split("## Abstract", 1)[1].split("**Keywords", 1)[0]
+MINUS = chr(0x2212)
+
+
+def in_abstract(label, text):
+    chk(label, text in ABSTRACT, "present" if text in ABSTRACT
+        else f"MISSING from the abstract: {text!r}")
+
+
+in_abstract("abstract optimism matches results",
+            "+0.1098 between the two evaluation sets (95% confidence "
+            "interval +0.0388 to +0.1883)")
+in_abstract("abstract gives the two-level interval",
+            MINUS + "0.0035 to +0.1820")
+chk("and says the exclusion of zero does not hold",
+    "the exclusion of zero do not" in ABSTRACT)
+chk("and that the direction does",
+    "the direction holds throughout" in ABSTRACT)
+chk("and that the size is seed-dependent",
+    "seed-dependent" in ABSTRACT and "halve the estimate" in ABSTRACT)
+# The decomposition was cut from the abstract for the word limit. What
+# must hold is that the abstract does not then attribute the gap to
+# non-independence, and that the figure still appears in the body.
+chk("the abstract does not attribute the gap to leakage",
+    "leakage" not in ABSTRACT.lower()
+    and "non-independence" not in ABSTRACT.lower()
+    or "not varied independently" in ABSTRACT)
+# The abstract had to drop this for the word limit, so it is the
+# body that must carry it. Both places are checked by their own
+# wording rather than by the phrase the abstract used to use.
+in_md("Sec. 3.3 gives the pooling decomposition",
+      "equal-slice-weight contrasts is +0.1369")
+in_md("and Sec. 4.1 states what it bounds",
+      "differ by +0.1369, which exceeds it")
+sign = [s for s in ABSTRACT.split(". ") if MINUS + "0.0271" in s]
+chk("the abstract mentions the sign change exactly once", len(sign) == 1,
+    f"{len(sign)} sentence(s)")
+chk("and qualifies it with its interval",
+    all("interval contains zero" in s for s in sign))
+in_abstract("abstract largest difference matches Table 2",
+            "No architectural difference exceeded +0.0265 Dice")
 in_md("Fig. 1 caption names all three panels", "(c) The role of each of the ten")
 in_md("Fig. 3 caption expands IRF", "intraretinal\nfluid Dice".replace("\n", " "))
 in_md("Table 3 caption explains its bold", "Bold marks the endpoint declared")
@@ -286,14 +332,6 @@ for f in re.findall(r"`(figures/[^`]+\.svg)`", MD):
         fails.append(f)
 
 
-def chk(label, ok, note=""):
-    global checks
-    checks += 1
-    print(f"  {'ok ' if ok else 'FAIL'}  {label:<62} {note}")
-    if not ok:
-        fails.append(label)
-
-
 print("-- The two experiments really are distinct --")
 cv = list(csv.DictReader(open("results/crossval.csv", encoding="utf-8")))
 lk = json.loads(Path("results/leakage_2D.json").read_text(encoding="utf-8"))
@@ -348,11 +386,23 @@ chk("every cell matches results/leakage_2D.json", ok, f"{len(rows)} rows")
 chk("the caption says whose folds these are",
     "outer folds of this experiment" in MD)
 
-print("\n-- The storage figure --")
+print("\n-- The storage figures --")
+# .npz only, and not recursively: results/predictions/ holds the 90
+# architectural fits and, since 4 November 2026, an h4/ subdirectory with
+# the 60 files of the re-run. Summing os.listdir() counted the directory
+# entry itself and broke the match.
 d = ROOT / "results/predictions"
-tot = sum(os.path.getsize(d / f) for f in os.listdir(d))
-chk("retained predictions match the reported byte count",
-    f"{tot:,} bytes" in MD, f"{tot:,} bytes on disk")
+sweep = sum(os.path.getsize(d / f) for f in os.listdir(d)
+            if f.endswith(".npz"))
+chk("the sweep's retained predictions match the reported byte count",
+    f"{sweep:,} bytes" in MD, f"{sweep:,} bytes on disk")
+h4d = d / "h4"
+h4 = sum(os.path.getsize(h4d / f) for f in os.listdir(h4d)
+         if f.endswith(".npz")) if h4d.is_dir() else 0
+chk("and the re-run's, which the same recommendation now cites",
+    f"{h4:,} bytes" in MD, f"{h4:,} bytes on disk")
+chk("the two sets are counted separately, not conflated",
+    f"{sweep + h4:,} bytes" not in MD)
 
 print("\n-- Nothing claims one experiment any more --")
 for phrase in ("same experiment", "the same checkpoints",
@@ -465,8 +515,17 @@ eq("the widest widening is 10%", round(max(ratios) * 100) - 100, 10)
 in_md("2.6 reports that range", "widens the three intervals by 6% to 10%")
 in_md("2.6 says which level it does not fix",
       "The overlap between folds remains")
-in_md("2.6 says Table 3 cannot have one",
-      "The ten evaluation fits retained no per-slice output")
+# 2.6 used to have to say Table 3 could NOT have a hierarchical interval,
+# which was true until the ten fits were re-run on 4 November 2026. It now
+# has to say the analysis was done and point at where it is reported.
+chk("2.6 no longer says Table 3 cannot have one",
+    "The ten evaluation fits retained no per-slice output" not in MD
+    and "The same analysis is not available for Table 3" not in MD)
+in_md("2.6 says the fits were run again for it",
+      "required those ten fits to be run again")
+in_md("and where the result is", "Sec. 3.4 reports the result")
+in_md("and that it disagrees with the architectural case",
+      "It does not agree with the architectural case")
 
 # The referee asked for the loss's clamp bounds, its Dice smoothing
 # constant, whether it sees logits or probabilities, and how empty slices

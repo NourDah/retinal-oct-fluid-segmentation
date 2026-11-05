@@ -12,13 +12,13 @@
 
 ## Abstract
 
-**Purpose.** Segmentation accuracy is reported as a property of a model, yet the same predictions yield different figures depending on how the data were split and per-slice scores combined. Neither is always reported. We measure how far they move a reported Dice, against an architectural comparison on the same cohort.
+**Purpose.** Segmentation accuracy is reported as a property of a model, yet the same predictions give different figures depending on how the data were split and per-slice scores combined, neither always stated. We measure how far the two move a reported Dice, against an architectural comparison on one cohort.
 
-**Approach.** Three configurations differing in one variable each — a ResNet-18 U-Net, the same network given seven contiguous B-scans, and a ResNet-50 — were fitted to the Duke diabetic macular edema cohort (10 patients, 110 annotated B-scans) under nested leave-one-patient-out cross-validation at three seeds: 90 fits. The baseline was refitted ten times with a fifth of its training slices withheld before any gradient step, then scored on those slices and on an unseen patient, and re-scored under three aggregations.
+**Approach.** Three configurations one variable apart — input dimensionality, encoder depth — were fitted to the Duke diabetic macular edema cohort (10 patients, 110 annotated B-scans) under nested leave-one-patient-out cross-validation at three seeds: 90 fits. The baseline was refitted at three seeds with a fifth of its training slices withheld before any gradient step, scored on those slices and on an unseen patient, and re-scored under three aggregations.
 
-**Results.** No architectural difference exceeded +0.0265 Dice, every interval containing zero. The same weights differed by +0.1098 Dice between the two evaluation sets (95% confidence interval +0.0388 to +0.1883), descriptively nine times the single-variable contrast. That is not non-independence alone: the sets differ in pooling breadth too, eight patients against one, a difference of +0.1369. The identical predictions, aggregated with equal weight per slice, changed its sign, to a −0.0271 whose interval contains zero.
+**Results.** No architectural difference exceeded +0.0265 Dice, every interval containing zero. The same weights differed by +0.1098 between the two evaluation sets (95% confidence interval +0.0388 to +0.1883), descriptively nine times that. Resampling patients then slices moves the interval onto −0.0035 to +0.1820, and two further seeds roughly halve the estimate: the direction holds throughout, the size and the exclusion of zero do not. Aggregated with equal weight per slice, the identical predictions reverse the sign, to a −0.0271 whose interval contains zero.
 
-**Conclusions.** Evaluation independence and aggregation moved reported performance further than the tested architectural differences, and one defensible aggregation changed its sign. The two were not varied independently, which is itself the finding: a segmentation result reported without its splitting protocol and aggregation rule is incompletely specified.
+**Conclusions.** Evaluation independence and aggregation moved reported performance further than the architectures under test, one aggregation reversed the sign, and the larger effect's size was seed-dependent. They were not varied independently, which is itself the finding: a segmentation result reported without its splitting protocol and aggregation rule is incompletely specified.
 
 **Keywords:** retinal optical coherence tomography; fluid segmentation; evaluation methodology; data leakage; aggregation; reproducibility.
 
@@ -92,7 +92,7 @@ Patients are the resampling unit and are paired across arms. Intervals are perce
 
 What is resampled differs between the two experiments, and the second case carries a limitation that we state rather than leave to be inferred. For the architectural comparison (Table 2) the unit is the patient: a patient's scores under the arms being compared are held together, the paired difference is formed first, and the ten differences are then resampled with replacement. For the evaluation-design comparison (Table 3) the unit is the outer fold: each fold contributes one difference between its two scorings, and those ten fold-level differences are resampled with replacement as if they were independent.
 
-They are not independent. Each of the ten fits trains on nine of the same ten patients, so the ten models share most of their training data, and the held-out slices that form the slice-level set are drawn from those same overlapping training patients. The ten differences are therefore not ten independent experimental units, and an interval computed over them understates the true uncertainty by an amount this design cannot quantify. The interval in Table 3 should be read as a descriptive cross-validation interval that summarizes the spread across folds, not as an inferential interval over a population of studies; in particular, its excluding zero is not confirmatory evidence. A hierarchical analysis addresses part of this, and we report one. For the architectural comparison, where the per-slice predictions were retained, resampling patients and then slices within each drawn patient widens the three intervals by 6% to 10% and changes no verdict (Table 2): the between-patient level dominates and the slice level adds little. It fixes that level only. The overlap between folds remains, because the stored predictions came from models which had already shared their training data, so the hierarchical intervals are wider and still not confirmatory. The same analysis is not available for Table 3. The ten evaluation fits retained no per-slice output, so computing it would require running them again, and we report that limitation rather than substitute the architectural figure for it.
+They are not independent. Each of the ten fits trains on nine of the same ten patients, so the ten models share most of their training data, and the held-out slices that form the slice-level set are drawn from those same overlapping training patients. The ten differences are therefore not ten independent experimental units, and an interval computed over them understates the true uncertainty by an amount this design cannot quantify. The interval in Table 3 should be read as a descriptive cross-validation interval that summarizes the spread across folds, not as an inferential interval over a population of studies; in particular, its excluding zero is not confirmatory evidence. A hierarchical analysis addresses part of this, and we report one. For the architectural comparison, where the per-slice predictions were retained, resampling patients and then slices within each drawn patient widens the three intervals by 6% to 10% and changes no verdict (Table 2): the between-patient level dominates and the slice level adds little. It fixes that level only. The overlap between folds remains, because the stored predictions came from models which had already shared their training data, so the hierarchical intervals are wider and still not confirmatory. The same analysis for Table 3 required those ten fits to be run again, because they retained no per-slice output; we did so, and Sec. 3.4 reports the result. It does not agree with the architectural case, which is why the figure above was not substituted for it.
 
 ### 2.7 Reproducibility controls
 
@@ -120,7 +120,7 @@ With ten patients the intervals are wide relative to the observed mean differenc
 
 ### 3.2 The same weights score 0.11 Dice apart under the two evaluation designs
 
-Scoring the identical selected checkpoints under the two evaluation designs gives a mean optimism of +0.1098 Dice (95% CI +0.0388 to +0.1883), with a median of +0.1256 and a positive gap in nine of the ten patients (Table 3, Fig. 3). The interval excludes zero, but for the reason given in Sec. 2.6 it is a descriptive interval over ten dependent folds, so that exclusion is not confirmatory and the gap rests on the nine-of-ten count and the size of the point estimate rather than on the interval.
+Scoring the identical selected checkpoints under the two evaluation designs gives a mean optimism of +0.1098 Dice (95% CI +0.0388 to +0.1883), with a median of +0.1256 and a positive gap in nine of the ten patients (Table 3, Fig. 3). The interval excludes zero, but for the reason given in Sec. 2.6 it is a descriptive interval over ten dependent folds, so that exclusion is not confirmatory and the gap rests on the nine-of-ten count and the size of the point estimate rather than on the interval. Sec. 3.4 bears that caution out: a bootstrap resampling patients and then slices within them puts the interval at −0.0035 to +0.1820, which contains zero.
 
 The magnitude is the point. The evaluation-design contrast is descriptively 8.8 times the +0.0125 that separates the two architectures the study was built to compare, and about four times the +0.0265 that is the largest difference between any two of its arms. The two estimates arise from different fitting experiments — ten fits at one seed against ninety at three — and carry different uncertainty, so the ratio compares two reported numbers rather than measuring a ratio of effects. A reader given only the final Dice could not distinguish an architecture that is better from one that was scored differently.
 
@@ -138,7 +138,46 @@ Because those intervals rest on an assumption that does not hold, we also remove
 
 Comparing the two: under pooling the slice-level side is +0.2666 higher than under equal slice weighting, and the patient-level side +0.1297 higher. The difference between the pooled and equal-slice-weight contrasts is +0.1369, which is larger than the +0.1098 reported as optimism. This is a descriptive sensitivity analysis: it shows that the reported evaluation contrast depends heavily on the aggregation rule, but it does not isolate a causal effect of aggregation, because patient composition, patient count, slice count and lesion burden differ between the two evaluation sets as well. The +0.1098 therefore cannot be attributed to patient non-independence alone: the difference between the two aggregations by itself exceeds it, and under equal slice weighting the contrast changes sign, to a difference not distinguishable from zero. What this experiment measures is the joint effect of evaluation independence and aggregation, and that joint effect is what exceeds the architectural differences under test.
 
-### 3.4 What survives
+### 3.4 The optimism interval does not survive a two-level bootstrap, and the gap halves across seeds
+
+This subsection was specified after the results above were visible, in
+response to a reviewer's objection, and is reported beside the pre-specified
+analysis rather than in place of it. Table 3 and the frozen run record stand.
+
+The ten evaluation fits were run again with their per-slice predictions,
+targets and identifiers retained, and reproduced the earlier record exactly:
+all ten folds identical on every recorded figure, the mean gap again +0.1098.
+What follows is therefore a second analysis of one experiment, not a second
+experiment. Because the declared H4 experiment used one seed where the
+architectural sweep used three, the re-run was extended to the other two.
+
+**Table 5** reports both changes. Resampling patients and then slices within
+them widens the interval at the declared seed by 24% and shifts it left, from
++0.0388 to +0.1883 onto −0.0035 to +0.1820: it now contains zero, narrowly,
+with 2.9% of resamples below zero against the 2.5% an exclusion requires. At
+the two further seeds it contains zero comfortably. The direction is what
+holds. The sign survives the deletion of every single fold at every seed, and
+the gap is positive in nine, seven and six of the ten folds. The magnitude
+does not hold: it roughly halves between seeds, the declared seed produced the
+largest of the three, and the three-seed mean is +0.0724. At seed 44 one
+patient carries 74% of what remains.
+
+Two consequences follow for how this paper's figures should be read. The
++0.1098 of Sec. 3.2 is the upper end of what three seeds give rather than a
+central estimate, and the nine-times ratio of Sec. 3.2 is correspondingly the
+upper end of a range. And the architectural widening of 6% to 10% must not be
+read as a general correction: here the same procedure widens by 24%, so a
+factor measured on one experiment does not transfer to another, which is the
+objection this paper already makes to its own ratio.
+
+What no resampling of these files can reach is the overlap between folds. The
+ten models share nine of their ten training patients, and the predictions were
+produced by models that had already shared their training data; removing that
+dependence needs the fits repeated under a resampling scheme on a larger
+cohort. The intervals in Table 5 are better than the pre-specified one and
+still not confirmatory.
+
+### 3.5 What survives
 
 Three of these results are negative or qualified, and the one that survives is the comparison between them. On this task, and on the same weights, changing how the evaluation set was constituted moved the reported accuracy by 0.11 Dice; changing how the per-slice scores were combined moved it by enough to invert the sign of that movement; and the architectural difference under test was 0.0125, with an interval containing zero. In this design the two evaluation choices cannot be separated from each other, and neither can be separated from the comparison that survives: together they outweigh the architecture.
 
@@ -175,7 +214,7 @@ Deep learning on retinal OCT is established clinically as well as methodological
 1. Split by patient; if a slice-level split is used, measure what it costs on that task rather than citing a general figure.
 2. State the aggregation. Pooled and per-slice means are different quantities, and in this study they differed by 0.2285 on a single fold.
 3. Report at least three seeds and publish the spread. A single seed cannot distinguish the effect from the noise when the seed moves a patient's score several times as far as the architecture does.
-4. Save the held-out predictions and their identifiers. Correcting one endpoint definition here cost a full re-run of 90 fits purely because nothing had been saved from which the correct statistic could be recomputed. Retaining them costs 478,557 bytes.
+4. Save the held-out predictions and their identifiers. Correcting one endpoint definition here cost a full re-run of 90 fits purely because nothing had been saved from which the correct statistic could be recomputed. Retaining them costs 478,557 bytes. The same omission then cost a second re-run: the ten evaluation fits of Section 2.5 saved no per-slice output either, so answering a reviewer's objection about their dependence structure meant fitting them again, at 30 fits and four hours, to produce 376,348 bytes that the first run could have written for nothing. The cost of saving is known in advance and trivial; the cost of not saving is discovered later and is a re-run.
 
 ## 5 Conclusion
 
@@ -271,7 +310,7 @@ Ali El Moussaoui received his PhD in computer science from the University of Per
 | A − B (inter-slice context) | +0.0125 | −0.0326 to +0.0661 | −0.0260 to +0.0812 | −0.0361 to +0.0720 | 0.0844 |
 | C − B | +0.0265 | −0.0123 to +0.0740 | −0.0074 to +0.0857 | −0.0155 to +0.0770 | 0.0743 |
 
-**Table 3** The same weights under two evaluation designs, primary endpoint. Bold marks the endpoint declared before any experiment ran.
+**Table 3** The same weights under two evaluation designs, primary endpoint. Bold marks the endpoint declared before any experiment ran. These intervals resample the ten fold-level values as whole units and inherit the dependence described in Sec. 2.6. Table 5 gives the mean optimism under a two-level scheme, where the interval contains zero.
 
 | Statistic | Estimate | 95% CI |
 | --- | --- | --- |
@@ -280,7 +319,7 @@ Ali El Moussaoui received his PhD in computer science from the University of Per
 | Mean slice-level Dice | 0.7632 | — |
 | Mean patient-level Dice | 0.6533 | 0.5807 to 0.7158 |
 
-**Table 4** The same ten pairs of runs under three aggregations. No model was refitted. Bold marks the two differences the text turns on: the one produced by the declared endpoint, and the one that changes its sign. The intervals resample the ten fold-level differences as whole units and inherit the dependence described in Sec. 2.6, so they are descriptive: the two that contain zero are the robust readings, and the one that excludes it is not confirmatory. Removing any single fold leaves all three signs unchanged (Sec. 3.3).
+**Table 4** The same ten pairs of runs under three aggregations. No model was refitted. Bold marks the two differences the text turns on: the one produced by the declared endpoint, and the one that changes its sign. The intervals resample the ten fold-level differences as whole units and inherit the dependence described in Sec. 2.6, so they are descriptive: the two that contain zero are the robust readings, and the one that excludes it is not confirmatory — Table 5 shows that it does not exclude zero under a two-level scheme. Removing any single fold leaves all three signs unchanged (Sec. 3.3).
 
 | Aggregation | Slice-level | Patient-level | Difference | 95% CI | Positive in |
 | --- | --- | --- | --- | --- | --- |
@@ -288,12 +327,30 @@ Ali El Moussaoui received his PhD in computer science from the University of Per
 | Equal weight per slice | 0.4966 | 0.5236 | **−0.0271** | −0.0884 to +0.0247 | 3 of 10 |
 | Batch mean | 0.6198 | 0.5607 | +0.0590 | −0.0094 to +0.1291 | 7 of 10 |
 
+**Table 5** The optimism gap under a bootstrap that resamples patients and
+then slices within them, at each of the three fitting seeds. Specified after
+the results were visible, in response to a reviewer's objection, and reported
+beside Table 3 rather than in place of it. *Below zero* is the share of the
+10,000 resamples falling below zero; an interval excludes zero exactly when
+that share is under 2.5%, so the column distinguishes 2.9% from 24.4% where
+"contains zero" would not. Seed 42 is the one the experiment declared; the
+other two were fitted for this analysis, so only seed 42 has a pre-specified
+interval to be compared with. The two-level scheme addresses the
+within-patient level only; the overlap between folds described in Sec. 2.6
+remains in all three rows.
+
+| Seed | Mean gap | Pre-specified 95% CI | Two-level 95% CI | Below zero | Positive in |
+| --- | --- | --- | --- | --- | --- |
+| 42 (declared) | **+0.1098** | +0.0388 to +0.1883 | −0.0035 to +0.1820 | 2.9% | 9 of 10 |
+| 43 | +0.0581 | — | −0.0457 to +0.1546 | 14.6% | 7 of 10 |
+| 44 | +0.0494 | — | −0.0570 to +0.1424 | 24.4% | 6 of 10 |
+
 ## Figures
 
 **Fig. 1** `figures/fig-nested-cv-journal.svg` — *Nested leave-one-patient-out, and the two evaluation sets drawn from one fold.* (a) The three roles a patient takes in one outer fold: eight patients supply the gradient steps, one drives early stopping and checkpoint selection, and one is scored once after the weights are fixed. (b) How that fold's 110 annotated slices divide between those roles: 71 are trained on, 11 belong to the inner validation patient, 17 are withheld from the eight training patients' slices before any gradient step and form the slice-level evaluation set, and the held-out patient's 11 form the patient-level set. The 17 is twenty percent of the 88 slices the eight training patients contribute, about two annotated B-scans from each of them. The two evaluation sets differ in both dimensions, not only in patient independence: seventeen slices drawn from eight patients against eleven drawn from one, so patient count and slice count vary alongside the variable of interest, which is what Sec. 3.3 quantifies and why Sec. 3.2's figure cannot be read as leakage alone. No input window crosses the boundary between a training patient's trained and withheld slices: this experiment is two-dimensional and every input is a single B-scan, so the question does not arise, and a 2.5D run would have to clamp the window at that boundary as it already does at a volume edge. (c) The role of each of the ten patients, P01 to P10, in each of the ten outer folds of this experiment; every patient is held out exactly once, and the inner validation patient is drawn afresh in each fold.
 
 **Fig. 2** `figures/fig-paired-h1-journal.svg` — *Per-patient architectural differences with their paired intervals.* Upper panel: for each of the ten patients, the Dice difference between the two-dimensional ResNet-18 arm and the 2.5-dimensional ResNet-18 arm on that patient, drawn from the vertical zero line, positive to the right where the two-dimensional arm scores higher. Lower panel: the three paired contrasts, written as r18 for ResNet-18 and r50 for ResNet-50, each with its mean difference and 95% confidence interval. The ten patients split five to five on inter-slice context, and every interval contains zero.
 
-**Fig. 3** `figures/fig-leakage-journal.svg` — *The same selected checkpoints, evaluated on an unseen patient and on held-out slices from their training patients.* Each line joins one fold's intraretinal fluid Dice on the held-out patient to the same fold's Dice on slices held out from its own training patients; the one fold that falls rather than rises is drawn dashed. The two heavy horizontal marks are the means of the two columns. Only the scoring differs; no model was refitted. Mean optimism +0.1098 Dice (95% CI +0.0388 to +0.1883), positive in nine of ten.
+**Fig. 3** `figures/fig-leakage-journal.svg` — *The same selected checkpoints, evaluated on an unseen patient and on held-out slices from their training patients.* Each line joins one fold's intraretinal fluid Dice on the held-out patient to the same fold's Dice on slices held out from its own training patients; the one fold that falls rather than rises is drawn dashed. The two heavy horizontal marks are the means of the two columns. Only the scoring differs; no model was refitted. Mean optimism +0.1098 Dice (95% CI +0.0388 to +0.1883), positive in nine of ten; the two-level interval of Table 5 contains zero, and the two further seeds give +0.0581 and +0.0494.
 
-**Fig. 4** `figures/fig-aggregation-journal.svg` — *The same predictions, aggregated three ways.* Each row shows the move from the patient-level mean to the slice-level mean for one aggregation of the identical ten pairs of runs, with no model refitted; the arrowhead points to the slice-level mean and the figure beside each row is the gap, with its 95% interval and the count of folds in which it is positive. The gap is +0.1098 under the pooled endpoint declared in advance, −0.0271 under an equal-weight slice mean, and +0.0590 under a mean of per-batch scores; the second points the other way. The intervals resample ten dependent folds and are descriptive rather than tests, so the two that contain zero are the robust readings and the one that excludes it is not confirmatory. Sec. 3.3 gives these gaps under deletion of each fold in turn.
+**Fig. 4** `figures/fig-aggregation-journal.svg` — *The same predictions, aggregated three ways.* Each row shows the move from the patient-level mean to the slice-level mean for one aggregation of the identical ten pairs of runs, with no model refitted; the arrowhead points to the slice-level mean and the figure beside each row is the gap, with its 95% interval and the count of folds in which it is positive. The gap is +0.1098 under the pooled endpoint declared in advance, −0.0271 under an equal-weight slice mean, and +0.0590 under a mean of per-batch scores; the second points the other way. The intervals resample ten dependent folds and are descriptive rather than tests, so the two that contain zero are the robust readings and the one that excludes it is not confirmatory, and Table 5 shows that it ceases to exclude zero once those folds are resampled at two levels. Sec. 3.3 gives these gaps under deletion of each fold in turn.
