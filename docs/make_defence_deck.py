@@ -863,8 +863,28 @@ def leakage_numbers(prs):
           "minus 0.027. So this is a result about evaluation design. It is "
           "not a measurement of leakage on its own.\n\n"
           "And this is a lower bound, because selection here still ran on a "
-          "separate patient.")
-
+          "separate patient.\n\n"
+          "LIKELY QUESTIONS \u2014 Your outcomes table says the H4 null "
+          "was rejected on the frozen endpoint, and you have just "
+          "called it inconclusive. Which is it? \u2014 The same "
+          "evidence, stated more exactly. The copy you have reports "
+          "the pre-specified test rejecting and says in the next "
+          "clause that the rejection is not robust; \u00a74-6-6 in "
+          "that copy gives the two-level interval, which contains "
+          "zero at all three seeds. Directionally consistent but "
+          "statistically inconclusive is what those add up to, and "
+          "it is how I state it now. The +0.110 is retained as the "
+          "figure I declared in advance, not as a measured rate of "
+          "inflation. \u2014 Then why does RQ3 in my copy answer the "
+          "question with a number? Because the first half of that "
+          "question cannot be answered to a number from ten "
+          "patients, and \u00a74-6-6 is the reason. What survives is "
+          "the ordering, not the size. \u2014 Did anything else change "
+          "after I sent the copy? Only the wording of this verdict, "
+          "in nine places, all of them about H4, and one "
+          "paragraph added to \u00a74-6-6 saying which of the two "
+          "analyses governs. No figure moved, and no experiment "
+          "was re-run to produce them.")
 
 def fig_leakage(prs):
     slide = figure_page(
@@ -1154,8 +1174,9 @@ def conclusion(prs):
          "+0.013 Dice, interval crossing zero \u2014 and the cheapest arm sits "
          "on the frontier."),
         ("Evaluation moved the number more than architecture did",
-         "+0.110 from the evaluation design, positive in nine folds of ten \u2014 "
-         "and it reverses under equal slice weighting."),
+         "+0.110 at the declared seed, positive in nine folds of ten \u2014 "
+         "it reverses under equal slice weighting, and the two-level "
+         "interval contains zero."),
         ("A calibrated rule is not automatically a usable one",
          "0.44 sensitivity, so the system loads it, verifies it, declines "
          "it \u2014 and says why on the report."),

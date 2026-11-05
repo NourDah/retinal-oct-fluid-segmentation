@@ -7,7 +7,7 @@ Thank you for agreeing to read this thesis. The copy I will be defending
 from is attached, and it is the one I would ask you to work from. My
 supervisor, Dr. El Moussaoui, is copied.
 
-It is 135 pages. If your time is short, the three places where the work
+It is 140 pages. If your time is short, the three places where the work
 actually turns are these, and the rest supports them:
 
    Section 4-3 compares the three architectural configurations. None of
