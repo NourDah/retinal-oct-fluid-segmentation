@@ -31,10 +31,16 @@ the parts that carry the risk, including the ones I expect you to press on.
    nine of ten training patients each, so those intervals are too narrow.
    The error runs one way only: an interval that still contains zero would
    contain zero if it were drawn correctly, so "contains zero" is the safe
-   reading and "excludes zero" is not confirmatory. I have added a
-   two-level bootstrap for the architectural comparison, reported beside
-   the pre-specified interval rather than in place of it, and Section
-   5-5-3 records plainly what it still does not fix.
+   reading and "excludes zero" is not confirmatory. That asymmetry turned
+   out to be the operative one. A bootstrap that resamples patients and
+   then slices within them is reported beside the pre-specified intervals
+   and never in place of them, in Section 4-3-2 for the architectural
+   comparison and in Section 4-6-6 for the one result whose interval had
+   excluded zero. It no longer does: the exclusion does not survive at any
+   of the three fitting seeds, the direction of the effect does, and the
+   size halves between seeds. Section 4-6-6 reports that in full and
+   Section 5-5-3 states the one level of dependence that no resampling of
+   stored predictions can reach.
 
    The negative results are reported in place rather than gathered into a
    limitations paragraph. Section 4-5 reports that the three-dimensional

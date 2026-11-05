@@ -1,0 +1,68 @@
+Subject: The re-run is done, and it goes against the H4 endpoint
+
+
+Dear Dr. El Moussaoui,
+
+The thirty fits finished overnight. The result is not the one I expected, so
+I am sending it before doing anything further with it.
+
+First, the re-run is the same experiment. Seed 42 reproduced the frozen
+record exactly - all ten folds identical on every recorded figure, the mean
+gap again +0.1098 - so saving the predictions perturbed nothing, and
+results/leakage_2D.json is untouched.
+
+The two-level bootstrap, resampling patients and then slices within them:
+
+  Seed 42 (declared)  +0.1098   pre-specified  [+0.0388, +0.1883]
+                                two-level      [-0.0035, +0.1820]
+  Seed 43             +0.0581   two-level      [-0.0457, +0.1546]
+  Seed 44             +0.0494   two-level      [-0.0570, +0.1424]
+
+The exclusion of zero does not survive. At the declared seed the interval
+widens by 24%, shifts left, and contains zero narrowly - 2.9% of resamples
+fall below zero, where an exclusion needs under 2.5%. At the other two seeds
+it contains zero comfortably.
+
+What survives is the direction. The sign holds under the deletion of every
+single fold at every seed, and the gap is positive in nine, seven and six of
+the ten folds.
+
+What does not survive is the magnitude. It roughly halves between seeds, the
+three-seed mean is +0.0724, and the seed the experiment declared gave the
+largest of the three. At seed 44 one patient carries 74% of what remains.
+This is the reviewer concern you anticipated, and the answer is uncomfortable
+rather than reassuring.
+
+One further point, because it bears on how the paper reads. The same
+procedure widens the architectural intervals by 6% to 10% and widens this one
+by 24%, so the architectural factor could not have been borrowed for H4. Had
+I borrowed it I would have reported the interval as clearing zero.
+
+Now the thing I need to raise with you directly.
+
+You have since told me not to change the thesis after the re-run unless
+something is wrong. I have not been able to reconcile that with your written
+instruction to report the result regardless and to preserve the preregistered
+analysis in the thesis, and the decision taken was to carry the analysis in
+the thesis as well as the paper. It is now Section 4-6-6: about nine hundred
+words, labelled as specified after the results were visible, reported beside
+Table 4-9 and never in place of it, with the frozen result and the frozen run
+record both standing. Five other places that asserted the exclusion of zero
+now carry its fate: Section 4-6-1 where the rejection is made, Figure 4-3's
+caption, Section 4-6-2, the H4 row of the hypothesis summary, and the answer
+to RQ3 in Chapter V.
+
+I would rather tell you that plainly than have you find a new section in a
+document you asked me to leave alone. If you want it out, say so and I will
+reduce it to a single sentence at Section 4-6-1 and a correction to Section
+5-5-3, which is the one passage that became factually false - it currently
+says the analysis cannot be done because nothing was saved. The thesis has
+not gone back to the jury yet, so either version can be the one they read.
+
+In the manuscript the analysis is Section 3.4 with Table 5. The abstract
+carries it too, which cost the +0.1369 pooling decomposition to stay inside
+250 words; that figure remains in Sections 2.4, 3.3, 4.1 and Table 4.
+
+Thank you,
+
+Nour Mostapha Daher

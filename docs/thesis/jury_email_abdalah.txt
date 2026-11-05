@@ -19,7 +19,11 @@ actually turns are these, and the rest supports them:
    the evaluation split keeps patients whole, and whether the Dice
    coefficient is pooled over voxels or averaged over slices - move the
    measured accuracy further than the architecture does. One of them
-   changes the sign of the comparison.
+   changes the sign of the comparison. Section 4-6-6 then tests that
+   finding against a stricter statistical treatment and reports what
+   happened: the direction of the effect holds, its size and its
+   statistical significance do not. I would rather that section were read
+   than skipped, since it is the one that argues against my own result.
 
    Section 5-4 is where I set out what the study cannot support: ten
    patients, one centre, one reference annotator, and intervals that are
