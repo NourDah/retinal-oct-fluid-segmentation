@@ -288,18 +288,32 @@ ok(all(v > grader for v in mins.values()),
 print()
 print("-- Quantifiers, the class of error numbers checks miss --")
 # H5's Youden J interval excludes zero too, so only the narrower claim holds.
-claims = [s for s in re.split(r"(?<=[.;]) +", THESIS.replace(chr(10), " "))
-          if "only" in s and "excludes zero" in s]
+# Only UNIQUENESS claims are audited here: "the only X whose interval
+# excludes zero". Matching a bare "only" also caught the adverb -- "only
+# which side of it the interval fell", "only because it is too narrow" --
+# which are not exclusivity claims and have nothing to be bounded to.
+SENTENCES = re.split(r"(?<=[.;]) +", THESIS.replace(chr(10), " "))
+claims = [s for s in SENTENCES if "the only" in s and "excludes zero" in s]
 ok(bool(claims), f"{len(claims)} exclusivity claim(s) found to audit")
 SCOPES = ("accuracy axis", "of the two intervals", "of the three")
 unbounded = [s for s in claims if not any(k in s.lower() for k in SCOPES)]
 ok(not unbounded,
-   "every 'only ... excludes zero' claim names the set it is only within",
+   "every 'the only ... excludes zero' claim names the set it holds within",
    "; ".join(s[:90] for s in unbounded))
 ok("the only one in this study that excludes zero" not in THESIS,
    "no unbounded claim that H4's is the only one")
-ok("only hypothesis whose interval excludes zero on the accuracy axis"
-   in THESIS, "Chapter V states it the same way")
+# Chapter V's version of the same claim, matched on its two load-bearing
+# parts rather than on one fixed string. The fixed string this replaces
+# failed the moment the claim was made MORE precise -- "only hypothesis
+# whose PRE-SPECIFIED interval excludes zero" -- which is the second time
+# a fixed-string quantifier check has broken that way.
+rq = [s for s in SENTENCES
+      if "the only hypothesis" in s and "excludes zero" in s]
+ok(len(rq) == 1, "Chapter V makes the claim exactly once", f"{len(rq)} found")
+ok(all("accuracy axis" in s for s in rq),
+   "and bounds it to the accuracy axis")
+ok(all("does not survive" in s or "not confirmatory" in s for s in rq),
+   "and does not leave the exclusion standing unqualified")
 
 # The Chapter IV claim that was false and is now bounded to one patient.
 ok("ahead on two and behind on three" in THESIS,
@@ -339,26 +353,106 @@ only_ar = num(ar) - num(en)
 ok(not only_ar, "no figure appears in the Arabic but not the English",
    ", ".join(sorted(only_ar)))
 
-# ---------------------------------------------------------------- report --
-print()
-fails = [c for c in checks if not c[0]]
-for passed, label, detail in checks:
-    if not passed:
-        print(f"  FAIL {label:<58} {detail}")
 print()
 print("-- What the hierarchical analysis can and cannot reach --")
-# 5-5-3 claimed the retained predictions were enough for H4's hierarchical
-# interval. They are not: leakage_experiment.py saves no per-slice output.
-# The claim is withdrawn and must not come back.
+# History of this block, because it has been wrong in both directions.
+# It first guarded a false claim that H4's hierarchical interval needed no
+# refitting. It then required 5-5-3 to say the per-slice output had not been
+# saved -- true until 4 November 2026, when the fits were re-run and it was.
+# So what it asserts now is that 5-5-3 reports the analysis as DONE, and
+# still states the one level no re-run can reach.
 ok("The retained per-slice predictions are sufficient for it" not in THESIS,
-   "5-5-3 no longer claims H4 needs no refitting")
-ok("saved no per-slice output" in THESIS,
-   "5-5-3 says why H4 cannot have one yet")
+   "5-5-3 does not claim H4 needed no refitting")
+ok("saved no per-slice output" not in THESIS,
+   "nor that the output was never saved, which has stopped being true")
+ok("done, and it changed the answer" in THESIS,
+   "5-5-3 reports the two-level analysis as done")
 ok("widens the three intervals by 6% to 10%" in THESIS
    or "widens those intervals by 6% to 10%" in THESIS,
-   "the thesis reports how much the slice level widens them")
-ok("no resampling of stored predictions can undo that" in THESIS,
+   "the thesis reports how much the slice level widens the arm intervals")
+ok("no resampling of stored predictions can undo that" in THESIS
+   or "no resampling of stored predictions can reach" in THESIS
+   or "that no resampling of stored predictions can reach" in THESIS,
    "and that the overlap between folds is untouched by it")
+# The limitation the supervisor's instruction requires to stay stated.
+ok("share nine of their ten training patients" in THESIS
+   or "share nine of ten training patients" in THESIS,
+   "the fold overlap is still named in the thesis")
+ok("not be read as confirmatory" in THESIS
+   or "still not confirmatory" in THESIS,
+   "and no interval is left readable as confirmatory")
+
+print()
+print("-- the post-hoc two-level bootstrap, against its own records --")
+# Every figure 4-6-6 quotes is read back from the JSON the analysis wrote,
+# so prose and record cannot drift. The seed-42 file carries the
+# pre-specified interval too, read from leakage_2D_analysis.json by the
+# analysis rather than retyped here.
+MINUS = chr(0x2212)
+
+
+def signed(x: float) -> str:
+    return f"{MINUS}{abs(x):.4f}" if x < 0 else f"+{x:.4f}"
+
+
+H4H = {s: json.loads((ROOT / ("results/analysis_h4_hierarchical"
+                              + ("" if s == 42 else f"_s{s}")
+                              + ".json")).read_text(encoding="utf-8"))
+       for s in (42, 43, 44)}
+for seed, rec in H4H.items():
+    h = rec["hierarchical"]
+    ok(rec["fitting_seed"] == seed, f"seed {seed}: the record is its own")
+    ok(not h["excludes_zero"],
+       f"seed {seed}: the two-level interval contains zero")
+    ok(f"{signed(h['ci_lower'])}, {signed(h['ci_upper'])}" in THESIS,
+       f"seed {seed}: the thesis quotes that interval",
+       f"[{signed(h['ci_lower'])}, {signed(h['ci_upper'])}]")
+    ok(f"{h['share_of_resamples_below_zero'] * 100:.1f}%" in THESIS,
+       f"seed {seed}: and the share of resamples below zero")
+    ok(h["jackknife"]["sign_survives_every_single_deletion"],
+       f"seed {seed}: the sign survives every single fold deletion")
+    ok(f"{signed(h['jackknife']['min'])}, "
+       f"{signed(h['jackknife']['max'])}" in THESIS,
+       f"seed {seed}: and the thesis quotes the deletion range")
+    ok(f"{h['folds_with_a_positive_gap']}" in THESIS,
+       f"seed {seed}: and the count of folds with a positive gap")
+
+s42 = H4H[42]["hierarchical"]
+ok(s42["pre_specified_excluded_zero"],
+   "the pre-specified interval did exclude zero, so the reversal is real")
+ok(round(s42["width_ratio"], 2) == 1.24,
+   "the widening is 1.24x", s42["width_ratio"])
+ok("widening of 24%" in THESIS, "which the thesis states as 24%")
+# The transfer the result forbids: 1.24x here against the architectural
+# 1.06x-1.10x. Read from that analysis's own file.
+ARCH = json.loads((ROOT / "results/analysis_hierarchical.json")
+                  .read_text(encoding="utf-8"))["comparisons"]
+ratios = [c["width_ratio"] for c in ARCH.values()]
+ok(max(ratios) < s42["width_ratio"],
+   "and it is larger than every architectural widening",
+   f"arch max {max(ratios):.3f} < H4 {s42['width_ratio']:.3f}")
+ok("6% to 10%" in THESIS, "the thesis states the architectural range")
+# The three-seed mean, which the thesis names rather than leaving implied.
+mean3 = sum(H4H[s]["hierarchical"]["point"] for s in (42, 43, 44)) / 3
+ok(f"+{mean3:.4f}" in THESIS, "the three-seed mean is stated",
+   f"+{mean3:.4f}")
+ok(H4H[42]["hierarchical"]["point"] == max(
+    H4H[s]["hierarchical"]["point"] for s in (42, 43, 44)),
+   "and the declared seed really did give the largest of the three")
+ok("largest of the three" in THESIS, "which the thesis says in words")
+# The re-run must not be presented as having changed the frozen record.
+frozen = json.loads((ROOT / "results/leakage_2D.json")
+                    .read_text(encoding="utf-8"))["runs"]
+rerun = json.loads((ROOT / "results/leakage_2D_rerun_s42.json")
+                   .read_text(encoding="utf-8"))["runs"]
+same = all(a["optimism_absolute"] == b["optimism_absolute"]
+           for a, b in zip(sorted(frozen, key=lambda r: r["held_out_volume"]),
+                           sorted(rerun, key=lambda r: r["held_out_volume"])))
+ok(same, "the re-run reproduced the frozen record fold for fold")
+ok("reproduced the frozen record exactly" in THESIS,
+   "and the thesis says so where it reports the re-run")
+ok("instead of it" in THESIS or "not instead of it" in THESIS,
+   "the post-hoc analysis is reported beside the declared one")
 
 print()
 print("-- Chapter V must not out-claim Chapter IV --")
@@ -383,5 +477,18 @@ ok(not bare,
 ok("reverses to " + FIG not in body,
    "and none of them says it simply reverses")
 
+# ---------------------------------------------------------------- report --
+#
+# This has to be the LAST thing in the file. It used to sit two thirds of
+# the way down, which meant `fails` was computed before three later blocks
+# had appended anything: 41 checks ran, were counted in the total, and
+# could not fail. The bug was found by sabotaging three figures the newest
+# block asserts and watching the run still report 0 failed.
+print()
+fails = [c for c in checks if not c[0]]
+for passed, label, detail in checks:
+    if not passed:
+        print(f"  FAIL {label:<58} {detail}")
+print()
 print(f"{len(checks)} checks, {len(fails)} failed")
 sys.exit(1 if fails else 0)

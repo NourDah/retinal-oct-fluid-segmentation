@@ -154,15 +154,15 @@ Table 4-9. Leakage: the same weights scored under both splitting protocols.
 
 Table 4-10. The H4 optimism under three aggregations of the same ten runs. No model was refitted.
 
-Table 4-11. Peak single-B-scan fluid area by class, calibration half.
+Table 4-12. Peak single-B-scan fluid area by class, calibration half.
 
-Table 4-12. The held-out result, read once.
+Table 4-13. The held-out result, read once.
 
-Table 4-13. Measured disease severity in the two validation halves.
+Table 4-14. Measured disease severity in the two validation halves.
 
-Table 4-14. Exploratory calibration-set sensitivity analysis.
+Table 4-15. Exploratory calibration-set sensitivity analysis.
 
-Table 4-15. Summary of hypothesis outcomes.
+Table 4-16. Summary of hypothesis outcomes.
 
 Table A-1. The frozen parameters.
 
@@ -1347,13 +1347,13 @@ Ten held-out patients, each with a leaky evaluation set drawn from the eight tra
 | Mean leaky Dice | 0.7632 |  |
 | Mean clean Dice | 0.6533 | \[0.5807, 0.7158\] |
 
-The gap is positive in **nine of ten patients**, and the interval excludes zero — though for the reason given in §3-8 that interval is descriptive and its excluding zero is not confirmatory, so the weight falls on the point estimate and on the nine-of-ten count. H4-null is rejected on the frozen endpoint: scored by pooled volumetric Dice, patient-non-independent slice-level evaluation produced estimates about 0.11 higher than evaluation on an unseen patient. That rejection is bounded in the same breath, and the bound belongs here rather than in a later section: re-scoring the identical ten pairs of runs with every slice weighted equally changes the sign of the gap, to a −0.0271 whose own interval contains zero (§4-6-5), so the result cannot be attributed to patient non-independence alone. How much of that difference is patient non-independence is a narrower question, and §4-6-5 shows the design does not answer it: the two evaluation sets differ in how many patients they pool over as well as in whether the model had seen them, and on a lesion-weighted endpoint that second difference works in the same direction. The two designs are not claimed to be equivalent. What was held out here was a random fifth of the training patients' slices, never passed through gradient descent but drawn from volumes the model did fit; §3-6-5 records the partitions in full, and a published split that divides slices differently would not necessarily show the same gap. Figure 4-3 shows the ten pairs of scores.
+The gap is positive in **nine of ten patients**, and the interval excludes zero — though for the reason given in §3-8 that interval is descriptive and its excluding zero is not confirmatory, so the weight falls on the point estimate and on the nine-of-ten count. That caution proved to be the operative one: a bootstrap resampling patients and then slices within them, run after these results were visible and reported in §4-6-6, gives an interval that contains zero at this seed and at the two others, so the exclusion above does not survive a scheme that accounts for the dependence. H4-null is rejected on the frozen endpoint: scored by pooled volumetric Dice, patient-non-independent slice-level evaluation produced estimates about 0.11 higher than evaluation on an unseen patient. That rejection is bounded in the same breath, and the bound belongs here rather than in a later section: re-scoring the identical ten pairs of runs with every slice weighted equally changes the sign of the gap, to a −0.0271 whose own interval contains zero (§4-6-5), so the result cannot be attributed to patient non-independence alone. How much of that difference is patient non-independence is a narrower question, and §4-6-5 shows the design does not answer it: the two evaluation sets differ in how many patients they pool over as well as in whether the model had seen them, and on a lesion-weighted endpoint that second difference works in the same direction. The two designs are not claimed to be equivalent. What was held out here was a random fifth of the training patients' slices, never passed through gradient descent but drawn from volumes the model did fit; §3-6-5 records the partitions in full, and a published split that divides slices differently would not necessarily show the same gap. Figure 4-3 shows the ten pairs of scores.
 
-Figure 4-3. The same ten selected checkpoints, evaluated on an unseen patient and on held-out slices from their training patients. Only the scoring differs. On the frozen endpoint this is the only difference on the accuracy axis whose interval excludes zero, though it is a descriptive interval over dependent folds (§3-8), and §4-6-5 shows the gap does not keep its sign under a different aggregation of the same predictions. — insert figures/fig-leakage.svg
+Figure 4-3. The same ten selected checkpoints, evaluated on an unseen patient and on held-out slices from their training patients. Only the scoring differs. On the frozen endpoint this is the only difference on the accuracy axis whose interval excludes zero, though it is a descriptive interval over dependent folds (§3-8) which contains zero once those folds are resampled at two levels (§4-6-6), and §4-6-5 shows the gap does not keep its sign under a different aggregation of the same predictions. — insert figures/fig-leakage.svg
 
 #### 4-6-2- The evaluation design moves the number further than the architecture does
 
-Put beside §4-3, the comparison is stark. The difference between the two architectures is 0.0125 Dice on an interval containing zero. The difference between the two evaluation designs is 0.1098 on an interval excluding it — roughly nine times larger. That ratio is descriptive and not an effect size: the architectural figure comes from ninety fits at three seeds, the evaluation figure from ten fits at one seed on a smaller training set, so the two are not estimates of the same kind of quantity and their ratio has no standard error. Of the two intervals only the second excludes zero, and §3-8 explains why even that exclusion is not confirmatory.
+Put beside §4-3, the comparison is stark. The difference between the two architectures is 0.0125 Dice on an interval containing zero. The difference between the two evaluation designs is 0.1098 on an interval excluding it — roughly nine times larger. That ratio is descriptive and not an effect size: the architectural figure comes from ninety fits at three seeds, the evaluation figure from ten fits at one seed on a smaller training set, so the two are not estimates of the same kind of quantity and their ratio has no standard error. Of the two intervals only the second excludes zero, and §3-8 explains why even that exclusion is not confirmatory — §4-6-6 then shows that it does not hold at all under a two-level bootstrap, and that the 0.1098 is the largest of the three figures the three seeds give. Neither of those changes the comparison this subsection draws, because it is a comparison of magnitudes and never rested on either interval; but the magnitude being compared is the upper end of a range and is named as such.
 
 The practical content of H4 is therefore that a decision about evaluation moved the reported number much further than the architectural choice the study set out to test. That is the robust part, and it is robust because it does not depend on which of the two differences between the evaluation sets is doing the work: whether the 0.11 comes from patient non-independence, from pooling breadth, or from both, it is an artefact of how performance was measured rather than of the model measured. A study that reports such a number without stating its splitting protocol and its aggregation has not given its reader enough to know what was measured. What this experiment does not establish is how the 0.11 divides between those two causes, and §4-6-5 sets out why.
 
@@ -1393,6 +1393,94 @@ The sign of the result is not robust to the aggregation. That is a limit on H4 a
 
 And the finding that survives is a sharper version of this thesis's own argument rather than a casualty of it. §2-6-1 argues from the literature that aggregation is a methodological decision routinely left unstated; §4-8-2 records that this study's own aggregations differed by 0.2285 on a single fold; §4-6-4 shows one aggregation change moving H4 from inconclusive to conclusive. This adds a third aggregation under which the sign changes and the gap ceases to be distinguishable from zero. Four exhibits, one conclusion: on this task the figure a study reports moves with the aggregation by more than the effect under test, and changes sign, which means a paper that does not state its aggregation has not reported its result. That holds whatever the true size of slice-level leakage turns out to be.
 
+#### 4-6-6- A two-level bootstrap, and three seeds, both run after the fact
+
+Everything in this subsection was specified on 4 November 2026, after the
+results above were visible, at the supervisor's instruction and in response
+to a referee objection. It is reported beside the pre-specified analysis and
+not instead of it: Table 4-9 and §4-6-1 remain the declared result and the
+frozen run record stands unaltered. It goes the other way from that result,
+which is why it is here in full rather than summarised.
+
+The objection is the one §3-8 already concedes. The interval in Table 4-9
+resamples ten fold-level gaps as though they were independent, when the ten
+models share nine of their ten training patients and each gap is itself a
+ratio estimated from a handful of B-scans. Answering it needed per-slice
+output that the original ten fits did not save (§5-4), so those fits were run
+again with their predictions, targets, patient identifiers and slice indices
+retained. The re-run reproduced the frozen record exactly — every one of the
+ten folds identical on all nine recorded fields, the mean gap again +0.1098 —
+so what follows is a second analysis of the same experiment and not a second
+experiment. The same instruction extended the re-run to the two further seeds
+the architectural sweep uses, because the declared H4 experiment had been
+fitted at one seed only.
+
+**Table 4-11. The leakage gap under a bootstrap that resamples patients and
+then slices within them, at each of the three fitting seeds.**
+
+| Seed | Mean gap | Two-level 95% CI | Contains zero | Below zero | Positive folds |
+| --- | --- | --- | --- | --- | --- |
+| 42, declared | **+0.1098** | \[−0.0035, +0.1820\] | yes | 2.9% | 9 of 10 |
+| 43 | +0.0581 | \[−0.0457, +0.1546\] | yes | 14.6% | 7 of 10 |
+| 44 | +0.0494 | \[−0.0570, +0.1424\] | yes | 24.4% | 6 of 10 |
+
+*Below zero* is the share of the ten thousand resamples falling below zero. An
+interval excludes zero exactly when that share is under 2.5%, so the column
+says how near each bound is to the boundary rather than only which side of it
+the interval fell; 2.9% and 24.4% are different statements and "contains zero"
+would collapse them.
+
+**The exclusion of zero does not survive.** At the declared seed the
+pre-specified interval of \[+0.0388, +0.1883\] becomes
+\[−0.0035, +0.1820\] — a widening of 24% and a shift to the left — and it
+contains zero, narrowly. At the other two seeds it contains zero comfortably.
+§3-8 anticipated this asymmetry and the anticipation is now spent: an interval
+too narrow that excludes zero may do so only because it is too narrow, which
+is why that exclusion was never reported as confirmatory. H4-null is rejected
+on the frozen endpoint and that rejection is not robust to the dependence the
+design has always been known to carry.
+
+**The direction survives, and it is the part that was always load-bearing.**
+Removing each fold in turn assumes nothing about independence at all, and at
+every seed the sign holds under every single deletion: the mean gap stays
+within \[+0.0792, +0.1331\] at seed 42, \[+0.0334, +0.0840\] at seed 43 and
+\[+0.0129, +0.0653\] at seed 44. The gap is positive in nine, seven and six
+of the ten folds. On this cohort, evaluating on slices from training patients
+gave a higher figure than evaluating on an unseen patient, at every seed and
+under every deletion.
+
+**The magnitude does not survive.** It roughly halves between seeds, and the
+declared seed produced the largest of the three. The 0.11 that §4-6-1 reports
+and §4-6-2 compares with the architectural difference is therefore the upper
+end of what three seeds give, not a central estimate; the three-seed mean is
++0.0724. At seed 44 the figure also becomes fragile within the seed, where
+dropping Subject_09 alone takes it from +0.0494 to +0.0129 — one patient
+carrying 74% of the magnitude. Seed variability dwarfing the effect is the
+same pattern §4-3-3 found on the architectural axis, and this hypothesis was
+measured at one seed where that one found it at three.
+
+**What this still does not fix, and no resampling can.** Only the within-patient
+level is addressed. The overlap between folds survives any resampling of stored
+predictions, because the predictions were produced by models that had already
+shared their training data; undoing it needs the fits repeated under a
+resampling scheme, a larger experiment than this one. So the intervals in
+Table 4-11 are better than the pre-specified one and still not confirmatory,
+and they remain a limitation of this study rather than a resolved question.
+
+One transfer this result forbids. The same two-level bootstrap widens the
+architectural intervals by 6% to 10% (§4-3-2) and widens this one by 24%.
+§4-3-2 declines to carry its factor across to H4 on the grounds that a factor
+measured on one experiment does not transfer to another, which is the referee's
+own objection to the nine-times ratio of §4-6-2. That caution was warranted:
+had the architectural factor been borrowed, the interval would have been
+reported as clearing zero, and it does not.
+
+Where this leaves the hypothesis is set out in §4-6-5 and unchanged by it. The
+claim that survives is not about the size of the leakage effect, nor about its
+statistical significance, but about what a reported segmentation figure
+depends on: it moved with the evaluation design, and with the aggregation, and
+with the seed, by more than it moved with the architecture under test.
+
 ### 4-7- H5 — the derived clinical finding
 
 #### 4-7-1- The model and the rule, both chosen before the data was touched
@@ -1411,11 +1499,11 @@ J(t) = \mathrm{Sens}(t) + \mathrm{Spec}(t) - 1 , \qquad t^* = \arg\max_t J(t) = 
 
 #### 4-7-2- Measurement
 
-All 2,689 B-scans of the 100 in-scope volumes were measured in a single blind pass: the measurement script reads each volume's anonymous identifier, partition and slice count, and not its diagnosis. The statistic is the peak single-B-scan intraretinal fluid area in pixels, computed on each B-scan's native grid after nearest-neighbour upsampling of the predicted label map. Table 4-11 reports that statistic by class on the calibration half.
+All 2,689 B-scans of the 100 in-scope volumes were measured in a single blind pass: the measurement script reads each volume's anonymous identifier, partition and slice count, and not its diagnosis. The statistic is the peak single-B-scan intraretinal fluid area in pixels, computed on each B-scan's native grid after nearest-neighbour upsampling of the predicted label map. Table 4-12 reports that statistic by class on the calibration half.
 
 #### 4-7-3- Calibration, on the calibration half alone
 
-**Table 4-11. Peak single-B-scan fluid area by class, calibration half.**
+**Table 4-12. Peak single-B-scan fluid area by class, calibration half.**
 
 |  | Median peak area | Range |
 | --- | --- | --- |
@@ -1428,13 +1516,13 @@ The threshold, the rule, the calibration set's identifiers, the model checkpoint
 
 **How the order is fixed, and how a reader can check it.** That the cut was chosen before the held-out half was read rests on records rather than on assurance, and every one of them can be re-checked from the files accompanying this thesis. The split was frozen under a recorded seed — nine days before any threshold existed — with a hash taken over the assignment itself, so that an edit to it is detectable independently of formatting. The measurement pass then loaded no label at all: all 2,689 B-scans were measured from the images, and the file it wrote records that no label was read. The cut was computed on the calibration half alone and written at 07:50:36 UTC to a locked record carrying the rule, the cut, the calibration identifiers, the model checkpoint's hash, the split manifest's hash, the measurement file's hash, and a hash over its own body. The held-out half was scored 81 seconds later by a separate script, which recomputes all four of those hashes before it scores anything and refuses to run if one of them has moved.
 
-What that chain rules out is narrow and exact. The cut cannot have been edited after the held-out half was read; the held-out half cannot have been exchanged for another; and the measurements cannot have been recomputed under a different model or a different checkpoint — because each of those would break a hash the evaluation tests before it scores. The four checks were re-run while this chapter was prepared, and all four still hold: the reported result cites the same locked record, unchanged. Figure 4-4 shows how the cut was chosen, and Table 4-12 what it produced when the held-out half was read.
+What that chain rules out is narrow and exact. The cut cannot have been edited after the held-out half was read; the held-out half cannot have been exchanged for another; and the measurements cannot have been recomputed under a different model or a different checkpoint — because each of those would break a hash the evaluation tests before it scores. The four checks were re-run while this chapter was prepared, and all four still hold: the reported result cites the same locked record, unchanged. Figure 4-4 shows how the cut was chosen, and Table 4-13 what it produced when the held-out half was read.
 
 Figure 4-4. The calibration-half trade-off between sensitivity and specificity. The Youden cut falls exactly at the top of the control range, which buys perfect specificity and leaves no margin once the held-out cases prove milder. — insert figures/fig-h5-calibration.svg
 
 #### 4-7-4- The held-out result, read once
 
-**Table 4-12. The held-out result, read once.**
+**Table 4-13. The held-out result, read once.**
 
 |  | Estimate | 95% CI |
 | --- | --- | --- |
@@ -1466,9 +1554,9 @@ Had the threshold been calibrated and reported on the same volumes — the error
 
 #### 4-7-6- Part of the drop is a covariate difference, not optimism
 
-The two halves are not equally diseased as measured, and this must be reported rather than absorbed into the optimism figure. Table 4-13 reports the measured severity of each half.
+The two halves are not equally diseased as measured, and this must be reported rather than absorbed into the optimism figure. Table 4-14 reports the measured severity of each half.
 
-**Table 4-13. Measured disease severity in the two validation halves.**
+**Table 4-14. Measured disease severity in the two validation halves.**
 
 |  | Calibration | Held out |
 | --- | --- | --- |
@@ -1485,9 +1573,9 @@ The frozen split was stratified by class alone, so it could not balance severity
 
 The locked Youden threshold is the only confirmatory rule in H5. No alternative threshold has been evaluated on the held-out cohort, and none will be: that cohort has had the single reading the design allows, and selecting an operating point against the data meant to judge it is the error the split exists to prevent.
 
-What can be asked without spending data is narrower. On the calibration half alone, where fitting was always permitted, what does the trade-off look like at operating points other than Youden's? Table 4-14 answers that and nothing else. It is an exploratory calibration-set sensitivity analysis, declared before it was computed, and it is not a result.
+What can be asked without spending data is narrower. On the calibration half alone, where fitting was always permitted, what does the trade-off look like at operating points other than Youden's? Table 4-15 answers that and nothing else. It is an exploratory calibration-set sensitivity analysis, declared before it was computed, and it is not a result.
 
-**Table 4-14. Exploratory calibration-set sensitivity analysis.** Calibration performance only; not an H5 result.
+**Table 4-15. Exploratory calibration-set sensitivity analysis.** Calibration performance only; not an H5 result.
 
 | Operating point | Cut (px²) | Sensitivity | Specificity | Precision | Youden's J |
 | --- | --- | --- | --- | --- | --- |
@@ -1508,20 +1596,20 @@ Stated in advance and repeated here because it is the part most easily lost in s
 
 The measurement is in pixel units because the cohort's physical voxel spacing could not be recovered — the files carry no spacing metadata and the dataset's published protocol does not match the files as distributed. Volumes are therefore comparable only between scans of equal dimensions, and this cohort is not uniform in field of view. The estimates above are attenuated by measurement noise of unknown size, exactly as the design declared in advance would be the case if spacing proved unrecoverable.
 
-What H5 does evaluate is the complete pipeline end to end: a volume enters, the segmentation runs, the fluid is measured on each B-scan's native grid, the frozen threshold is applied, and a finding comes out that is either right or wrong about the eye. Every stage contributes to the result, which is the point of evaluating it this way and also the limit of what it can diagnose: a poor figure cannot be attributed to the segmentation, the measurement or the threshold, because the design measures their composition and not their parts. Table 4-15 collects the verdicts this chapter reached.
+What H5 does evaluate is the complete pipeline end to end: a volume enters, the segmentation runs, the fluid is measured on each B-scan's native grid, the frozen threshold is applied, and a finding comes out that is either right or wrong about the eye. Every stage contributes to the result, which is the point of evaluating it this way and also the limit of what it can diagnose: a poor figure cannot be attributed to the segmentation, the measurement or the threshold, because the design measures their composition and not their parts. Table 4-16 collects the verdicts this chapter reached.
 
 ### 4-8- Discussion
 
 #### 4-8-1- Summary of outcomes
 
-**Table 4-15. Summary of outcomes for the three hypotheses and two objectives.**
+**Table 4-16. Summary of outcomes for the three hypotheses and two objectives.**
 
 |  | Hypothesis or objective | Outcome | Evidence |
 | --- | --- | --- | --- |
 | H1 | Compute mode changes per-patient Dice | **Inconclusive**; point estimate does not favour 2.5D | 2D ahead by 0.0125, CI from 0.0326 behind to 0.0661 ahead |
 | H2 | Accuracy and resource define a trade-off *(evaluation objective)* | **Criterion met for A against B**: no demonstrated accuracy advantage for B's extra compute, so A is the preferable of the two; A against C is a genuine trade-off and no preference is declared | +24.4% compute for −0.0125 Dice; memory indistinguishable |
 | H3 | A budget exists at which the optimum changes *(system-design objective)* | **Met, locally only** | Crossover at \~1.7 GB, one host, three configurations |
-| H4 | Slice-level splitting inflates reported Dice | **Rejected null on the frozen endpoint**; the gap is not separable from the breadth the two evaluation sets pool over, and changes sign under equal slice weighting (§4-6-5) | +0.1098, CI \[+0.0388, +0.1883\], 9 of 10 patients; −0.0271, CI \[−0.0884, +0.0247\] under equal slice weighting |
+| H4 | Slice-level splitting inflates reported Dice | **Rejected null on the frozen endpoint, not robustly**; the gap is not separable from the breadth the two evaluation sets pool over, changes sign under equal slice weighting (§4-6-5), and its interval contains zero once the folds are resampled at two levels (§4-6-6). Direction survives every seed and every deletion; size and significance do not | +0.1098, CI \[+0.0388, +0.1883\], 9 of 10 patients; two-level CI \[−0.0035, +0.1820\]; +0.0581 and +0.0494 at seeds 43 and 44; −0.0271, CI \[−0.0884, +0.0247\] under equal slice weighting |
 | H5 | A thresholded finding separates disease from health | **Rejected null, not clinically useful** | J = 0.40, CI \[0.20, 0.60\]; sensitivity 0.44 |
 
 #### 4-8-2- Against the literature
@@ -1578,7 +1666,7 @@ A more specific observation deserves to survive into any follow-up. The median w
 
 The memory finding was predicted in advance by the design's own methods note and contradicted by its budget table, which had estimated +113 MB. The measurement vindicated the note: only the stem convolution widens from one input channel to seven, every activation after it is identical, and the additional cost is one input tensor of about six megabytes. The table was corrected by a factual correction with the original wording preserved.
 
-**RQ3 (H4) — How much does the splitting protocol inflate reported performance, and does that inflation exceed the difference between architectures?** By about 0.11 Dice on this task and cohort: mean optimism +0.1098 with an interval of \[+0.0388, +0.1883\], positive in nine of ten patients. It does exceed the architectural differences, descriptively by nine times the +0.0125 between the two arms this study set out to compare — descriptively because the two figures come from different experiments, as §4-6-2 sets out. It is the only hypothesis whose interval excludes zero on the accuracy axis, though that interval is descriptive over dependent folds and the exclusion is not confirmatory (§3-8). It is not, however, a clean measurement of leakage: the leaky and clean evaluation sets differ both in whether the model had seen the patient and in how many patients the score pools over, and §4-6-5 shows the second difference is large enough on a lesion-weighted endpoint to account for the whole of the 0.11 — the same gap changes sign, to a −0.0271 whose own interval contains zero, when every slice is weighted equally.
+**RQ3 (H4) — How much does the splitting protocol inflate reported performance, and does that inflation exceed the difference between architectures?** By about 0.11 Dice on this task and cohort: mean optimism +0.1098 with an interval of \[+0.0388, +0.1883\], positive in nine of ten patients. It does exceed the architectural differences, descriptively by nine times the +0.0125 between the two arms this study set out to compare — descriptively because the two figures come from different experiments, as §4-6-2 sets out. It is the only hypothesis whose pre-specified interval excludes zero on the accuracy axis, and that exclusion does not survive: the interval is descriptive over dependent folds (§3-8), and a bootstrap that resamples patients and then slices within them contains zero at all three fitting seeds (§4-6-6). The direction is what holds — positive at every seed and under every single fold deletion — while the size halves between seeds, the 0.11 being the largest of the three rather than a central estimate. It is not, however, a clean measurement of leakage: the leaky and clean evaluation sets differ both in whether the model had seen the patient and in how many patients the score pools over, and §4-6-5 shows the second difference is large enough on a lesion-weighted endpoint to account for the whole of the 0.11 — the same gap changes sign, to a −0.0271 whose own interval contains zero, when every slice is weighted equally.
 
 Its importance is comparative, and it survives the ambiguity about its cause. Whichever of the two differences between the evaluation sets is doing the work, the number moved by roughly nine times the difference between the two architectures the study set out to compare, and it moved through a decision about measurement rather than about the model. A study of this task that reports a Dice without stating both its splitting protocol and its aggregation has left its reader unable to tell how much of the figure belongs to either. The estimate may also be conservative relative to a workflow that uses the non-independent slice-level set for checkpoint selection as well; that additional effect was not measured here.
 
@@ -1661,7 +1749,7 @@ In the order the author would pursue them.
 
 **Cross-vendor evaluation.** Both cohorts here are from one manufacturer. RETOUCH, or any multi-device cohort, would test whether the frontier measured on this hardware and these images holds elsewhere.
 
-**Resample hierarchically.** The H4 interval is computed over ten outer folds whose fits share nine of ten training patients each, so its units are dependent and the interval understates the uncertainty (§3-8). For the architectural comparison this has now been done, and §4-3-2 reports it: resampling patients and then slices within each drawn patient widens those intervals by 6% to 10% and changes no verdict. H4 cannot be treated the same way yet, for a reason worth recording. Its ten fits saved no per-slice output — the same omission that §5-4 records costing a re-run of ninety fits when the endpoint was corrected — so the analysis needs those ten fits run again, about ninety-five minutes at the mean rate the record shows. Even then it would address the slice level only. The overlap between folds survives any resampling of stored predictions, and removing it would need the fits repeated under a resampling scheme, which is a larger experiment than this one.
+**Resample hierarchically — done, and it changed the answer.** This recommendation stood as future work until 4 November 2026, when the ten evaluation fits were run again with their per-slice output retained and the two-level bootstrap was computed at all three seeds. §4-6-6 reports it: the interval contains zero at every seed, so H4's rejection of its null is not robust to the dependence between its folds, while the direction of the effect survives every seed and every single fold deletion. What remains genuinely open is the level that no resampling of stored predictions can reach. The ten models share nine of their ten training patients, and removing that dependence needs the fits repeated under a resampling scheme — ten or more independent draws of a training set from a cohort larger than this one — which is a different and much larger experiment. Until that is done, no interval this study reports on the accuracy axis should be read as confirmatory, and §3-8 says so in advance rather than in retrospect.
 
 **Repeat the resource measurements on a GPU host.** Every resource finding is CPU-bound and single-host. Whether the dimensionality-is-nearly-free-in-memory result survives on accelerator hardware, where memory pressure behaves differently, is an open and practically important question.
 
