@@ -104,6 +104,24 @@ chk("the ordering is named as the result",
 chk("and the cross-experiment comparison stays descriptive",
     FLAT.count("descriptively") >= 2, f"{FLAT.count('descriptively')} found")
 
+# -- The limitations slide must name the fold overlap --
+# The supervisor asked for this limitation to be preserved, and the H4
+# reclassification rests on it: without it the slide understates why the
+# pre-specified interval was withdrawn as a conclusion.
+chk("limitations name the overlapping folds", "Overlapping folds" in FLAT)
+chk("and say the ten models share nine of their ten training patients",
+    "share nine of their ten training patients" in FLAT)
+chk("and that no accuracy interval is confirmatory",
+    "no interval on the accuracy axis is confirmatory" in FLAT)
+chk("the spoken note counts five, not four",
+    "All five were written into the frozen design" in FLAT
+    and "All four were written" not in FLAT)
+
+# -- Subject 09 is 2.40x the next largest difference, not three times --
+chk("no inflated ratio for Subject 09",
+    "three times the next largest" not in FLAT)
+chk("and the real multiple is stated", "2.4 times the next largest" in FLAT)
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)

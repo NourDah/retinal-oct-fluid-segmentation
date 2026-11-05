@@ -724,7 +724,7 @@ def fig_paired(prs):
           "Five fall each way. That alone tells you there is no consistent "
           "effect.\n\n"
           "Now look at the bottom row of the top panel: Patient 09, at plus "
-          "0.210. That one patient is three times the next largest "
+          "0.210. That one patient is 2.4 times the next largest "
           "difference, and dropping it turns a mean of plus 0.0125 into "
           "MINUS 0.0095 \u2014 it reverses the sign.\n\n"
           "I kept that patient in, and the thesis explains why: nothing is "
@@ -805,7 +805,7 @@ def leakage_numbers(prs):
     tile(slide, LEFT, Inches(2.15), HALF, Inches(2.05), "+0.110 Dice",
          "at the seed declared in advance. Resampling patients then "
          "slices puts it on \u22120.004 to +0.182, which contains "
-         "zero; two further seeds give +0.058 and +0.049",
+         "zero; two further seeds give +0.058 and +0.049.",
          number=True, dark=True)
     tile(slide, LEFT + HALF + Inches(0.25), Inches(2.15), HALF, Inches(2.05),
          "Same weights, different scoring",
@@ -1074,14 +1074,13 @@ def limits(prs):
     ]
     for index, (head, detail) in enumerate(pairs):
         x = LEFT if index % 2 == 0 else LEFT + HALF + Inches(0.25)
-        y = Inches(2.08) if index < 2 else Inches(3.92)
-        tile(slide, x, y, HALF, Inches(1.72), head, detail)
-    text(slide,
-         "Each of these was declared in the frozen design before the results "
-         "existed \u2014 they are stated limitations, not excuses found "
-         "afterwards.",
-         LEFT, Inches(5.86), BODY_W, Inches(0.9), size=17, colour=NAVY,
-         font=HEAD, line=1.26)
+        y = Inches(2.05) if index < 2 else Inches(3.75)
+        tile(slide, x, y, HALF, Inches(1.62), head, detail)
+    # The fifth runs full width because it is the one that bears on H4.
+    tile(slide, LEFT, Inches(5.45), BODY_W, Inches(1.30), "Overlapping folds",
+         "The ten models share nine of their ten training patients, so no "
+         "interval on the accuracy axis is confirmatory \u2014 and \u00a73-8 "
+         "said so in advance.")
     notes(slide,
           "[~45 seconds]\n\n"
           "I want to state the limits myself rather than wait to be asked.\n\n"
@@ -1094,8 +1093,16 @@ def limits(prs):
           "And pixel units rather than millimetres, because the validation "
           "cohort's files do not carry physical spacing \u2014 which is why H5 "
           "is labelled exploratory.\n\n"
-          "All four were written into the frozen design before any result "
-          "existed.")
+          "The fifth is the one that bears on the result I care most about. "
+          "The ten models each share nine of their ten training patients, so "
+          "the ten folds are not ten independent units. No resampling of "
+          "stored predictions reaches that level \u2014 undoing it needs the "
+          "fits repeated on a larger cohort. It is why the two-level "
+          "intervals in \u00a74-6-6 are better than the pre-specified one and "
+          "still not confirmatory.\n\n"
+          "All five were written into the frozen design before any result "
+          "existed. They are stated limitations, not excuses found "
+          "afterwards.")
 
 
 def future_work(prs):
