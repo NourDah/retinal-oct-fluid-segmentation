@@ -8,8 +8,12 @@ WHY A SCRIPT
 The same reason the figures and the thesis itself are built rather than
 assembled: the deck quotes numbers that live in `results/`, and a deck whose
 numbers are typed by hand is one that will eventually disagree with the
-thesis it defends. Every figure here is the figure the thesis prints, and
-every number is the number Chapter IV reports.
+thesis it defends. Every result figure is the figure the thesis prints.
+Three numbers here are not from Chapter IV and are deliberate: the
+literature figures on slide 4 come from Chapter II, the demonstration
+panel shows what the application itself printed, and the 2.4 ratio on
+the H1 notes is computed from results/analysis_arms.json, because the
+thesis states that deficit without a ratio.
 
 THE DESIGN
 ----------
@@ -396,8 +400,8 @@ def literature(prs):
                  colour=NAVY if bold else INK, line=1.14)
         y = y + Inches(0.62)
     text(slide,
-         "All report accuracy. None reports what it cost, or how far "
-         "the evaluation design moves it.",
+         "All of them report accuracy. None reports what it cost, or "
+         "how far the evaluation design moves it.",
          LEFT, y + Inches(0.22), BODY_W, Inches(0.46), size=17, colour=NAVY,
          bold=True, font=HEAD, line=1.26)
     notes(slide,
@@ -442,21 +446,17 @@ def gap_in_automation(prs):
     slide = page(prs, "The gap", "Four gaps, and what this study adds")
     gaps = [
         ("Dimensionality \u2014 RQ1",
-         "2.5D is adopted for inter-slice context and justified by accuracy "
-         "alone. What the context costs, and whether the gain exceeds "
-         "measurement noise, is not measured."),
+         "2.5D is adopted for inter-slice context and justified by "
+         "accuracy alone. What it costs goes unreported."),
         ("Resource cost \u2014 RQ2",
-         "Accuracy is reported; memory is mentioned incidentally, usually "
-         "without the batch size it was measured at. No frontier of "
-         "accuracy against resource on stated hardware."),
+         "Accuracy is reported, memory only in passing and rarely with "
+         "the batch size. No frontier on stated hardware."),
         ("Evaluation integrity \u2014 RQ3",
-         "Splitting protocols vary, and leakage is documented across "
-         "seventeen fields. Nobody measures the inflation on one task "
-         "against the architectural effect on the same cohort."),
+         "Leakage is documented across seventeen fields, but not "
+         "weighed against the architectural effect on one cohort."),
         ("Quantification \u2014 RQ4",
-         "Classification has saturated above 99%; segmentation reports "
-         "Dice. A calibration confirmed on data held apart from the data "
-         "that chose it is missing."),
+         "Segmentation reports Dice, but no calibration is confirmed "
+         "on data held apart from the data that chose it."),
     ]
     for index, (head, detail) in enumerate(gaps):
         x = LEFT if index % 2 == 0 else LEFT + HALF + Inches(0.25)
@@ -468,7 +468,7 @@ def gap_in_automation(prs):
          "under one frozen protocol \u2014 what the architecture moves, and "
          "what the evaluation design moves \u2014 which is what makes them "
          "comparable at all.",
-         LEFT, Inches(5.62), BODY_W, Inches(0.92), size=18, colour=NAVY,
+         LEFT, Inches(5.58), BODY_W, Inches(1.14), size=18, colour=NAVY,
          bold=True, font=HEAD, line=1.24)
     notes(slide,
           "[~60 seconds]\n\n"
@@ -476,7 +476,7 @@ def gap_in_automation(prs):
           "research question. They are Table 2-5 of the thesis.\n\n"
           "Dimensionality. Inter-slice context is widely adopted, "
           "including on this study's own cohort, and justified by "
-          "accuracy alone. Nobody reports what it costs.\n\n"
+          "accuracy alone. What it costs goes unreported.\n\n"
           "Resource cost. Accuracy is reported and memory is mentioned in "
           "passing, usually without even the batch size it was measured "
           "at, so there is no frontier to read off.\n\n"
@@ -490,6 +490,13 @@ def gap_in_automation(prs):
           "Quantification. Classification is saturated, segmentation "
           "reports Dice, and what is missing is a calibration confirmed "
           "on data held apart from the data that chose it.\n\n"
+          "One bound on all four, and I would rather say it than be "
+          "asked. These are gaps in the literature this review indexed "
+          "\u2014 two databases, plus what citation from them reached " 
+          "\u2014 and not in the field as a whole. A study answering any of "
+          "the four may exist in a venue the search did not cover. \u00a72-7 "
+          "says that in those words. What I can defend is the boundary "
+          "of what was established, not the boundary of what exists.\n\n"
           "So the problem this thesis solves is a measurement problem, "
           "not an architectural one. The contribution is the two "
           "magnitudes obtained on one cohort, one pipeline and one frozen "
@@ -1004,9 +1011,8 @@ def fig_leakage(prs):
     slide = figure_page(
         prs, "Result 3 \u00b7 figure", "The same weights, scored two ways",
         FIGURES / "fig-leakage.png",
-        "+0.110 Dice between the two evaluation designs at the declared "
-        "seed \u2014 positive in nine folds of ten, though the two-level "
-        "interval contains zero.")
+        "+0.110 Dice at the declared seed, positive in nine folds of "
+        "ten \u2014 and the two-level interval contains zero.")
     notes(slide,
           "[~65 seconds]\n\n"
           "This is the slide I would most like you to remember.\n\n"
@@ -1047,8 +1053,8 @@ def threshold_numbers(prs):
              number=True, dark=(index == 1))
         x += THIRD + Inches(0.25)
     text(slide,
-         "The application loads that rule, verifies it, and declines to "
-         "apply it \u2014 printing the reason on the report.",
+         "The application loads that rule, verifies it, and declines "
+         "it \u2014 printing the reason on the report.",
          LEFT, Inches(4.45), BODY_W, Inches(0.6), size=19, colour=NAVY,
          bold=True, font=HEAD)
     text(slide,
@@ -1087,7 +1093,8 @@ def fig_calibration(prs):
         prs, "Result 4 \u00b7 figure",
         "The Youden cut sits at the top of the control range",
         FIGURES / "fig-h5-calibration.png",
-        "Perfect specificity, bought by leaving no margin at all.")
+        "Perfect specificity on the calibration half, bought by leaving "
+        "no margin once the held-out half is read.")
     notes(slide,
           "[~50 seconds]\n\n"
           "Sensitivity and specificity across every candidate threshold on "

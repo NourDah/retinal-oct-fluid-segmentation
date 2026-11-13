@@ -157,6 +157,30 @@ chk("the agenda announces the literature and the gaps",
 chk("the saturation figure is not stated twice",
     FLAT.count("Above 99%") <= 1)
 
+# -- Universal claims about the literature, bounded as the thesis bounds
+# them. 2-7 is explicit that the four gaps are the boundary of what was
+# established, not of what exists, and the deck said otherwise.
+for overclaim in ("is never measured", "Nobody weighs it",
+                  "Nobody reports what it costs"):
+    chk(f"no bare universal: {overclaim!r}", overclaim not in FLAT)
+chk("the six studies are what 'none' refers to",
+    "All of them report accuracy. None reports what it cost" in FLAT)
+chk("and the scope of the gaps is spoken",
+    "not in the field as a whole" in FLAT
+    and "the search did not cover" in FLAT)
+
+# -- Specificity is 1.00 on the calibration half and 0.96 held out. Two
+# consecutive slides show both, so each has to say which half it is.
+chk("the calibration-half figure names its half",
+    "Perfect specificity on the calibration half" in FLAT)
+chk("and the held-out figure names its half",
+    "read exactly once on the held-out half" in FLAT)
+
+# -- The module docstring claimed every number came from Chapter IV,
+# which stopped being true when the literature slide was added.
+chk("the docstring does not overclaim the source of every number",
+    "every number is the number Chapter IV reports" not in FLAT)
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)
