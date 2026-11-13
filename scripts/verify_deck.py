@@ -134,6 +134,29 @@ chk("and the refusal to keep fitting is spoken, not only written",
     "Could another analysis have recovered significance?" in FLAT
     and "that is why I stopped" in FLAT)
 
+# -- The arc the supervisor asked for on 13 Nov 2026 --
+# what the literature built -> where it stops -> the gaps -> the problem
+# -> the contribution. Each link has to be on a slide, not only in a note.
+chk("the deck shows what the literature built",
+    "What has been built, and where each stops" in FLAT)
+for who in ("Kermany", "Chiu", "Venhuizen", "Bogunovi", "Isensee", "De Fauw"):
+    chk(f"  and cites {who}", who in FLAT)
+chk("it says what they collectively leave open",
+    "None reports what it cost, or how far the evaluation design moves it"
+    in FLAT)
+chk("the four gaps are named with their questions",
+    all(g in FLAT for g in ("Dimensionality — RQ1", "Resource cost — RQ2",
+                            "Evaluation integrity — RQ3",
+                            "Quantification — RQ4")))
+chk("and the contribution is stated on a slide, not only spoken",
+    "The contribution is the two magnitudes measured on one cohort" in FLAT)
+chk("the agenda announces the literature and the gaps",
+    "What the literature built and where it stops" in FLAT)
+# The saturation figure belongs to the literature slide now; it used to be
+# on the gap slide too, which said the same thing twice.
+chk("the saturation figure is not stated twice",
+    FLAT.count("Above 99%") <= 1)
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)

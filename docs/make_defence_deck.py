@@ -265,8 +265,9 @@ def title_slide(prs):
 def agenda(prs):
     slide = page(prs, "Overview", "What I will cover")
     items = [
-        ("The problem", "Why a fluid measurement, and not retinal "
-                        "thickness, is what a treatment decision needs"),
+        ("The problem", "What the literature built and where it stops, "
+                        "the four gaps that leaves, and why a fluid "
+                        "measurement is what a treatment decision needs"),
         ("The design", "Two cohorts, three arms differing in one variable "
                        "each, frozen before any experiment ran"),
         ("Four results", "What context costs, what accuracy costs, what "
@@ -345,45 +346,157 @@ def problem(prs):
           "So: measure the fluid itself.")
 
 
-def gap_in_automation(prs):
-    slide = page(prs, "The gap", "Automation solved the easier half")
-    tile(slide, LEFT, Inches(2.1), HALF, Inches(1.95), "Above 99%",
-         "Classification accuracy on the public benchmark, reproduced often "
-         "enough that another percentage point is no longer informative "
-         "(Kermany et al., 2018)")
-    tile(slide, LEFT + HALF + Inches(0.25), Inches(2.1), HALF, Inches(1.95),
-         "Not actionable",
-         "A four-class label says the eye has oedema. It does not say how "
-         "much fluid, in which compartment, or whether it is receding",
-         dark=True)
+def literature(prs):
+    """What the reviewed work built, and where each stops.
+
+    Added 13 November 2026 on the supervisor's instruction that the deck
+    show what the literature made, what it misses, the problem that
+    follows and the contribution. The rows are Table 2-3 and Table 2-4 of
+    the thesis, one line each; the gaps they imply are the next slide.
+    """
+    slide = page(prs, "The literature", "What has been built, and where "
+                                        "each stops")
+    cols = (Inches(2.55), Inches(4.75), BODY_W - Inches(7.30))
+    rows = [
+        ("Kermany et al. (2018)",
+         "Four-class classification on a public OCT benchmark",
+         "Above 99% — a label, not a quantity"),
+        ("Chiu et al. (2015)",
+         "Kernel regression; the masks this study trains on",
+         "Degrades on low contrast; no learned model"),
+        ("Venhuizen et al. (2018)",
+         "Cascaded networks for intraretinal fluid, Dice 0.754",
+         "Quantifies fluid, stops short of a decision"),
+        ("Bogunović et al. (2019)",
+         "RETOUCH: a shared benchmark across three vendors",
+         "Says nothing about resource cost"),
+        ("Isensee et al. (2021)",
+         "nnU-Net, self-configuring, challenge-leading",
+         "Takes a memory budget as input, not as a result"),
+        ("De Fauw et al. (2018)",
+         "3D segmentation and referral, matching specialists",
+         "Hardware a small clinic does not have"),
+    ]
+    head_y = Inches(2.02)
+    for x, label in zip(
+            (LEFT, LEFT + cols[0], LEFT + cols[0] + cols[1]),
+            ("Study", "What it built", "What it does not settle")):
+        text(slide, label.upper(), x, head_y, cols[0], Inches(0.26),
+             size=11, colour=GOLD, bold=True, font=BODY, spacing=1.1)
+    y = Inches(2.40)
+    for index, row in enumerate(rows):
+        if index % 2 == 0:
+            box(slide, RGBColor(0xEF, 0xF1, 0xF6), LEFT - Inches(0.14), y,
+                BODY_W + Inches(0.28), Inches(0.62))
+        for x, w, cell, bold in zip(
+                (LEFT, LEFT + cols[0], LEFT + cols[0] + cols[1]), cols,
+                row, (True, False, False)):
+            text(slide, cell, x, y + Inches(0.10), w - Inches(0.22),
+                 Inches(0.46), size=13, bold=bold,
+                 colour=NAVY if bold else INK, line=1.14)
+        y = y + Inches(0.62)
     text(slide,
-         "Segmentation is the harder half, and it is the half a treatment "
-         "decision needs.",
-         LEFT, Inches(4.32), BODY_W, Inches(0.5), size=20, colour=NAVY,
-         bold=True, font=HEAD)
-    text(slide,
-         ["Pixel-level annotation is scarce \u2014 one public source supplies "
-          "it for this condition.",
-          "Published results use evaluation protocols that differ, so the "
-          "numbers are not comparable.",
-          "Almost every published architecture assumes hardware a small "
-          "clinic, or a student, does not have."],
-         LEFT, Inches(5.05), BODY_W, Inches(1.7), size=16, colour=INK,
-         line=1.24, space_after=12)
+         "All report accuracy. None reports what it cost, or how far "
+         "the evaluation design moves it.",
+         LEFT, y + Inches(0.22), BODY_W, Inches(0.46), size=17, colour=NAVY,
+         bold=True, font=HEAD, line=1.26)
     notes(slide,
-          "[~55 seconds]\n\n"
-          "Automated OCT analysis has largely solved classification. Models "
-          "report above ninety-nine per cent on the public benchmark, and "
-          "that has been reproduced so often that another percentage point "
-          "tells us nothing.\n\n"
-          "The problem is that a label does not support treatment. Knowing "
-          "an eye has oedema does not tell the clinician how much fluid "
-          "there is or whether it is going down.\n\n"
-          "Segmentation answers that, and it is harder: annotation is "
-          "scarce, published results use protocols that differ so they "
-          "cannot be compared, and most published architectures assume "
-          "hardware that a small clinic \u2014 or a student \u2014 does not have.\n\n"
-          "That last point is where this thesis sits.")
+          "[~65 seconds]\n\n"
+          "This is the literature the thesis is answering, one line "
+          "each.\n\n"
+          "Classification is solved and saturated — Kermany and the work "
+          "after it sit above ninety-nine per cent, and another percentage "
+          "point tells us nothing. But a four-class label does not say how "
+          "much fluid there is, or whether it is receding, so it does not "
+          "support a treatment decision.\n\n"
+          "Chiu is where my masks come from: kernel regression and graph "
+          "theory, not a learned model, and it degrades where contrast "
+          "is poor. Venhuizen is the closest prior work on the quantity "
+          "I measure — cascaded networks, Dice 0.754 for intraretinal "
+          "fluid — but it stops at the measurement. Bogunović gave the "
+          "field a shared benchmark across three vendors, which is what "
+          "makes Dice comparable at all, and says nothing about what any "
+          "of it cost to run.\n\n"
+          "Then the two that bound the practical end. nnU-Net is "
+          "self-configuring and challenge-leading, and it takes a memory "
+          "budget as an input rather than reporting what accuracy that "
+          "budget buys. De Fauw is the strongest clinical result in the "
+          "area — three-dimensional segmentation feeding a referral "
+          "decision that matched retinal specialists — on hardware a "
+          "small clinic does not have.\n\n"
+          "So the shape of the gap is this. Everyone reports accuracy. "
+          "Nobody reports what it cost on a stated machine, and nobody "
+          "measures how far the evaluation design itself moves the number "
+          "before you change the architecture at all. The next slide turns "
+          "that into four gaps and the questions that follow from them.")
+
+
+def gap_in_automation(prs):
+    """The four gaps of Table 2-5, and the contribution that answers them.
+
+    Rewritten 13 November 2026. It used to repeat the saturation figure
+    that now opens the literature slide, and it never named the
+    contribution; the supervisor asked for the arc to run from what the
+    literature misses, through the problem, to what this study adds.
+    """
+    slide = page(prs, "The gap", "Four gaps, and what this study adds")
+    gaps = [
+        ("Dimensionality \u2014 RQ1",
+         "2.5D is adopted for inter-slice context and justified by accuracy "
+         "alone. What the context costs, and whether the gain exceeds "
+         "measurement noise, is not measured."),
+        ("Resource cost \u2014 RQ2",
+         "Accuracy is reported; memory is mentioned incidentally, usually "
+         "without the batch size it was measured at. No frontier of "
+         "accuracy against resource on stated hardware."),
+        ("Evaluation integrity \u2014 RQ3",
+         "Splitting protocols vary, and leakage is documented across "
+         "seventeen fields. Nobody measures the inflation on one task "
+         "against the architectural effect on the same cohort."),
+        ("Quantification \u2014 RQ4",
+         "Classification has saturated above 99%; segmentation reports "
+         "Dice. A calibration confirmed on data held apart from the data "
+         "that chose it is missing."),
+    ]
+    for index, (head, detail) in enumerate(gaps):
+        x = LEFT if index % 2 == 0 else LEFT + HALF + Inches(0.25)
+        y = Inches(2.05) if index < 2 else Inches(3.78)
+        tile(slide, x, y, HALF, Inches(1.65), head, detail,
+             dark=(index == 2))
+    text(slide,
+         "The contribution is the two magnitudes measured on one cohort "
+         "under one frozen protocol \u2014 what the architecture moves, and "
+         "what the evaluation design moves \u2014 which is what makes them "
+         "comparable at all.",
+         LEFT, Inches(5.62), BODY_W, Inches(0.92), size=18, colour=NAVY,
+         bold=True, font=HEAD, line=1.24)
+    notes(slide,
+          "[~60 seconds]\n\n"
+          "Four gaps come out of that review, and each one became a "
+          "research question. They are Table 2-5 of the thesis.\n\n"
+          "Dimensionality. Inter-slice context is widely adopted, "
+          "including on this study's own cohort, and justified by "
+          "accuracy alone. Nobody reports what it costs.\n\n"
+          "Resource cost. Accuracy is reported and memory is mentioned in "
+          "passing, usually without even the batch size it was measured "
+          "at, so there is no frontier to read off.\n\n"
+          "Evaluation integrity, and this is the one that became the "
+          "thesis's main result. Splitting protocols vary, and leakage is "
+          "documented across seventeen separate fields \u2014 so the problem "
+          "is known. What nobody does is measure how big it is on one "
+          "task and set that beside the architectural difference measured "
+          "on the same cohort. Without that comparison a reader cannot "
+          "tell whether a reported gain is the network or the scoring.\n\n"
+          "Quantification. Classification is saturated, segmentation "
+          "reports Dice, and what is missing is a calibration confirmed "
+          "on data held apart from the data that chose it.\n\n"
+          "So the problem this thesis solves is a measurement problem, "
+          "not an architectural one. The contribution is the two "
+          "magnitudes obtained on one cohort, one pipeline and one frozen "
+          "protocol: what changing the architecture moves, and what "
+          "changing the evaluation design moves. Measuring them under the "
+          "same conditions is what makes them comparable, and that "
+          "comparison is the thing the literature does not supply.")
 
 
 def question(prs):
@@ -1255,7 +1368,8 @@ def conclusion(prs):
 
 
 SLIDES = [
-    title_slide, agenda, problem, gap_in_automation, question, constraint,
+    title_slide, agenda, problem, literature, gap_in_automation,
+    question, constraint,
     cohorts, fig_lineage, arms, fig_window, evaluation, fig_nested,
     h1, fig_paired, frontier_numbers, fig_frontier,
     leakage_numbers, fig_leakage, threshold_numbers, fig_calibration,
