@@ -19,6 +19,7 @@ import csv
 import json
 import os
 import re
+import zipfile
 import statistics
 import sys
 from pathlib import Path
@@ -222,17 +223,28 @@ def in_abstract(label, text):
         else f"MISSING from the abstract: {text!r}")
 
 
-in_abstract("abstract optimism matches results",
-            "+0.1098 between the two evaluation sets (95% confidence "
-            "interval +0.0388 to +0.1883)")
-in_abstract("abstract gives the two-level interval",
-            MINUS + "0.0035 to +0.1820")
-chk("and says the exclusion of zero does not hold",
-    "the exclusion of zero do not" in ABSTRACT)
-chk("and that the direction does",
-    "the direction holds throughout" in ABSTRACT)
+# Item 3 of the review of 15 November 2026: the abstract leads with the
+# three-seed mean and identifies +0.1098 as the pre-specified seed-42
+# result and as the largest of the three. It may not lead with +0.1098.
+in_abstract("abstract gives the three-seed range",
+            "ranged +0.0494 to +0.1098 Dice, averaging +0.0724")
+in_abstract("and says every two-level interval contains zero",
+            "every two-level interval including zero")
+in_abstract("and names the seed-42 figure as pre-specified",
+            "the prespecified seed-42 estimate was the largest")
+chk("the abstract does not lead on the largest seed",
+    0 <= ABSTRACT.find("+0.0724") < ABSTRACT.find("was the largest"),
+    "the three-seed mean must precede the seed-42 claim; "
+    f"found at {ABSTRACT.find('+0.0724')} and "
+    f"{ABSTRACT.find('was the largest')}")
+# "The direction holds throughout" reads as positive in every fold, which
+# is false: the fold counts are 9, 7 and 6 of 10.
+chk("and does not claim the direction holds throughout",
+    "direction holds throughout" not in ABSTRACT)
+chk("and says what did hold instead",
+    "positive at each seed" in ABSTRACT)
 chk("and that the size is seed-dependent",
-    "seed-dependent" in ABSTRACT and "halve the estimate" in ABSTRACT)
+    "seed-dependent" in ABSTRACT)
 # The decomposition was cut from the abstract for the word limit. What
 # must hold is that the abstract does not then attribute the gap to
 # non-independence, and that the figure still appears in the body.
@@ -253,7 +265,10 @@ chk("the abstract mentions the sign change exactly once", len(sign) == 1,
 chk("and qualifies it with its interval",
     all("interval contains zero" in s for s in sign))
 in_abstract("abstract largest difference matches Table 2",
-            "No architectural difference exceeded +0.0265 Dice")
+            "largest observed mean difference between architectures was "
+            "0.0265 Dice")
+in_abstract("and says every architectural interval contains zero",
+            "every architectural interval included zero")
 in_md("Fig. 1 caption names all three panels", "(c) The role of each of the ten")
 in_md("Fig. 3 caption expands IRF", "intraretinal\nfluid Dice".replace("\n", " "))
 in_md("Table 3 caption explains its bold", "Bold marks the endpoint declared")
@@ -360,8 +375,24 @@ chk("the paper says the evaluation fits are their own experiment",
     "it is its own experiment" in MD)
 chk("the paper gives the 71-against-88 difference",
     "they train on 71 annotated slices where those train on 88" in MD)
-chk("the paper names the seed of the evaluation experiment",
-    "refitted ten times at seed 42" in MD)
+# Item 1, mandatory: Methods described ten fits while Results reported
+# thirty. These four guards hold the corrected description in place.
+in_md("2.4 names the pre-specified seed and the ten outer folds",
+      "refitted across ten outer folds at the prespecified seed 42")
+in_md("and the post-hoc extension to two further seeds",
+      "repeated at seeds 43 and 44 as a post-hoc robustness analysis")
+in_md("and the total of 30 evaluation-design fits",
+      "30 evaluation-design fits in total")
+chk("and the superseded ten-fit description is gone",
+    "refitted ten times at seed 42" not in MD
+    and "The ten evaluation fits instead compute" not in MD)
+in_md("2.4 distinguishes the four analyses",
+      "Four analyses must be distinguished")
+for which in ("The prespecified seed-42 analysis",
+              "The post-hoc extension to seeds 43 and 44",
+              "The original seed-42 run",
+              "The verification run"):
+    in_md(f"  and names it: {which}", which)
 
 print("\n-- Fig. 1 panel (c) draws the experiment it is cited for --")
 svg = (ROOT / "figures/fig-nested-cv-journal.svg").read_text(encoding="utf-8")
@@ -384,7 +415,7 @@ for i, (_, cs) in enumerate(sorted(rows.items())):
     ok &= [c[1] for c in sorted(cs)] == want
 chk("every cell matches results/leakage_2D.json", ok, f"{len(rows)} rows")
 chk("the caption says whose folds these are",
-    "outer folds of this experiment" in MD)
+    "in each of the ten outer folds" in MD)
 
 print("\n-- The storage figures --")
 # .npz only, and not recursively: results/predictions/ holds the 90
@@ -394,15 +425,26 @@ print("\n-- The storage figures --")
 d = ROOT / "results/predictions"
 sweep = sum(os.path.getsize(d / f) for f in os.listdir(d)
             if f.endswith(".npz"))
-chk("the sweep's retained predictions match the reported byte count",
-    f"{sweep:,} bytes" in MD, f"{sweep:,} bytes on disk")
+# Item 18: the exact volumes and run times belong in the supplementary
+# material, not in Recommendation 4. They must still be correct there,
+# and the main paper must no longer carry them.
+SUPP = (ROOT / "docs/paper/supplementary.md").read_text(encoding="utf-8")
 h4d = d / "h4"
 h4 = sum(os.path.getsize(h4d / f) for f in os.listdir(h4d)
          if f.endswith(".npz")) if h4d.is_dir() else 0
-chk("and the re-run's, which the same recommendation now cites",
-    f"{h4:,} bytes" in MD, f"{h4:,} bytes on disk")
+chk("the supplement's sweep byte count matches disk",
+    f"{sweep:,} bytes" in SUPP, f"{sweep:,} bytes on disk")
+chk("and the re-run's",
+    f"{h4:,} bytes" in SUPP, f"{h4:,} bytes on disk")
 chk("the two sets are counted separately, not conflated",
-    f"{sweep + h4:,} bytes" not in MD)
+    f"{sweep + h4:,} bytes" not in SUPP)
+chk("the main paper no longer carries the byte counts",
+    f"{sweep:,} bytes" not in MD and f"{h4:,} bytes" not in MD)
+in_md("and points at where they went",
+      "Exact volumes and run times are in the supplementary material")
+chk("the supplement names the paper it belongs to",
+    "Patient Independence, Metric Aggregation, and Architecture Effects"
+    in SUPP)
 
 print("\n-- Nothing claims one experiment any more --")
 for phrase in ("same experiment", "the same checkpoints",
@@ -418,7 +460,7 @@ for phrase in ("pooling lifts", "is what pooling does",
                "favors the slice-level side", "the pooling asymmetry",
                "aggregation rule alone", "Reporting the decomposition",
                "reference standard", "nearly nine times",
-               "roughly nine times", "volumetric Dice", "near-duplicates",
+               "roughly nine times", "near-duplicates",
                "Both are often unstated", "Neither choice is commonly",
                "the expected outcome", "both splitting protocols",
                "reversed the contrast", "reverses the contrast",
@@ -470,10 +512,30 @@ eq("the pooled interval is H4's own, upper", pc["ci_upper"],
 chk("only the declared endpoint's interval excludes zero",
     [A[k]["mean_optimism_ci"]["excludes_zero"] for k, _ in AGGS]
     == [True, False, False])
-in_md("3.3 reads the two containing zero as the safe ones",
-      "the two containing zero are the safe readings")
+# Item 10: "an interval that is too narrow and still contains zero would
+# contain zero if it were drawn correctly" is false - a corrected
+# interval can shift as well as widen - and "that cuts one way only" is
+# indefensible. Both must stay out, and the replacement must stay in.
+chk("3.3 does not argue that a narrow interval cuts one way",
+    "That cuts one way only" not in MD
+    and "would contain zero if it were drawn correctly" not in MD
+    and "the safe readings" not in MD)
+in_md("3.3 says neither interval is evidence of a nonzero contrast",
+      "neither provides evidence of a nonzero contrast")
+in_md("and that a correct procedure can shift as well as widen",
+      "can shift an interval as well as widen it")
 in_md("3.3 says the exclusion is not confirmatory",
-      "exclusion of zero is not confirmatory")
+      "exclusion of zero is therefore not confirmatory")
+# Item 11: leave-one-fold-out does not "assume nothing".
+chk("the fold-deletion check is not said to assume nothing",
+    "which assumes nothing" not in MD)
+in_md("it is named as an influence analysis",
+      "leave-one-fold-out influence analysis")
+in_md("and says what it does not correct",
+      "does not correct the dependence between folds")
+# The 93% figure demonstrates instability and he asked that it be kept.
+in_md("the single-patient influence figure is retained",
+      "one patient carries 93% of its magnitude")
 
 # Dropping a fold assumes no independence, so it is the check the dependent
 # intervals cannot be.
@@ -522,8 +584,12 @@ chk("2.6 no longer says Table 3 cannot have one",
     "The ten evaluation fits retained no per-slice output" not in MD
     and "The same analysis is not available for Table 3" not in MD)
 in_md("2.6 says the fits were run again for it",
-      "required those ten fits to be run again")
-in_md("and where the result is", "Sec. 3.4 reports the result")
+      "required those fits to be run again")
+in_md("and that the re-run was 30 fits",
+      "extended the experiment to seeds 43 and 44 in the same run, for "
+      "30 fits")
+in_md("and where the procedure is defined",
+      "Sec. 2.6.1 defines the procedure and Sec. 3.4 reports the result")
 in_md("and that it disagrees with the architectural case",
       "It does not agree with the architectural case")
 
@@ -574,14 +640,19 @@ in_md("17 slices come from the eight training patients",
 in_md("about two annotated B-scans per training patient",
       "about two annotated B-scans from each of them")
 chk("and 17 over 8 patients really is about two", round(17 / 8) == 2, "2.125")
-in_md("the two evaluation sets differ in both dimensions",
-      "differ in both dimensions, not only in patient independence")
-in_md("and the caption names both counts",
-      "seventeen slices drawn from eight patients against eleven drawn from one")
-in_md("no input window crosses the boundary",
-      "No input window crosses the boundary")
-in_md("because the evaluation experiment is two-dimensional",
-      "this experiment is two-dimensional and every input is a single B-scan")
+# Item 13: the caption was almost a Methods subsection. It keeps the
+# counts; the confound and the window-boundary argument are in Sec. 2.4,
+# which is where these two guards now look.
+in_md("the caption says the two sets differ in more than independence",
+      "differ in patient count and slice count as well as in patient "
+      "independence")
+in_md("and points at where that is treated",
+      "Secs. 2.4 and 3.3 treat that confound")
+chk("the caption no longer argues the Methods case",
+    "a 2.5D run would have to clamp" not in MD
+    and "why Sec. 3.2's figure cannot be read as leakage alone" not in MD)
+in_md("2.4 still says no input window crosses the boundary",
+      "No input window crosses the training–evaluation boundary")
 chk("which the run record confirms",
     load("results/leakage_2D.json")["config"]["mode"] == "2D")
 
@@ -589,13 +660,19 @@ print()
 print("-- the title and the biographies, as the supervisor set them --")
 # The title is his wording of 4 November 2026 and is not the author's to
 # reword. Pinned here so a later editing pass cannot drift it.
-TITLE = ("Patient Independence and Metric Aggregation Can Outweigh "
-         "Architecture Effects in Retinal OCT Fluid Segmentation")
+# His review of 4 November 2026 chose a title with "Can Outweigh" in it.
+# His review of 15 November withdrew it: the paper never tested whether
+# one effect outweighs another, so the claim rests on a comparison of
+# point estimates. This is the safer title he recommended in its place.
+TITLE = ("Patient Independence, Metric Aggregation, and Architecture "
+         "Effects in Retinal OCT Fluid Segmentation")
 in_md("the title is the one he chose", "# " + TITLE)
 chk("and it is the first line, not a heading further down",
     MD.lstrip().startswith("# " + TITLE))
 chk("the superseded declarative title is gone",
     "move reported segmentation accuracy further than the tested" not in MD)
+chk('and the withdrawn Can-Outweigh title with it',
+    "Can Outweigh" not in MD)
 # Both biographies present and inside the journal's 75-word limit.
 bios = MD.split("## Biographies", 1)[-1].split("---", 1)[0]
 paras = [b.strip() for b in bios.split("\n\n") if b.strip()]
@@ -629,18 +706,62 @@ chk("and none that slice-level evaluation inflates Dice by 0.1098",
     not unqualified, " || ".join(s[:90] for s in unqualified))
 # The section heading must not assert the magnitude either.
 chk("the 3.2 heading states the direction, not the magnitude",
-    "### 3.2 The same weights score higher under the slice-level" in MD
+    "### 3.2 The same weights score higher on held-out slices from "
+    "training patients than on an unseen patient" in MD
     and "score 0.11 Dice apart" not in MD)
 # The two places that previously gave a bare magnitude now qualify it.
 for where, phrase in (
         ("What survives", "upward at every seed tried"),
-        ("the Conclusion", "scored higher at every seed tried")):
+        ("the Conclusion", "scored higher at every seed "
+                           "tried")):
     chk(f"{where} qualifies the gap by seed", phrase in MD)
+# Item 9: no section may say one effect outweighs the other.
+for phrase in ("outweigh the architecture", "they outweigh",
+               "moved reported performance further than the "
+               "architectures under test",
+               "move a reported Dice further than the architectures",
+               "what exceeds the architectural differences"):
+    chk(f"no claim that one effect outweighs the other: {phrase!r}",
+        phrase not in MD)
+in_md("the ordering is stated as point estimates",
+      "observed evaluation-design point estimates were larger than the "
+      "observed architecture point estimates")
+in_md("and the absence of a direct test is stated",
+      "no inferential comparison between the two effects was performed")
 chk("and says the two-level intervals contain zero",
     "with no two-level interval excluding zero" in MD
     and "every two-level interval containing zero" in MD)
 chk("4.1 rests the claim on direction and ordering, not a magnitude",
     "not on any single magnitude" in MD)
+
+# -- The built .docx must not announce the style shell's identity --
+# Item 19 of the review of 15 November 2026 listed "OCT Segmentation Thesis
+# Protocol above the title" as a submission blocker. It was never in the body:
+# it is dc:title in docProps, inherited from the thesis-protocol document the
+# build uses as a style shell, and Word shows it in its window bar and its
+# Properties pane while most PDF readers show it in theirs. The build now
+# rewrites both docProps parts from the manuscript's own H1.
+print()
+print("-- the built manuscript's document properties --")
+docx = sorted(ROOT.glob("docs/paper/JMI manuscript - draft *.docx"))
+chk("a built manuscript exists to check", bool(docx), f"{len(docx)} found")
+if docx:
+    z = zipfile.ZipFile(docx[-1])
+    core = z.read("docProps/core.xml").decode("utf-8")
+    app = z.read("docProps/app.xml").decode("utf-8")
+    chk("the shell's title does not travel with the build",
+        "OCT Segmentation Thesis Protocol" not in core
+        and "OCT Segmentation Thesis Protocol" not in app, docx[-1].name)
+    chk("docProps carries the manuscript's own title",
+        f"<dc:title>{TITLE}</dc:title>" in core)
+    chk("and so does TitlesOfParts", f"<vt:lpstr>{TITLE}</vt:lpstr>" in app)
+    chk("the shell's stale counts and dates are gone",
+        "2026-09-22" not in core and "<Pages>" not in app
+        and "Claude Docs node" not in core)
+    chk("the build is named for the draft it is",
+        "draft 3" in docx[-1].name, docx[-1].name)
+    chk("and no superseded draft is left beside it",
+        len(docx) == 1, "; ".join(d.name for d in docx))
 
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:

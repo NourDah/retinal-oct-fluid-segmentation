@@ -155,8 +155,8 @@ def nested_cv() -> str:
           box(x0, y1 + 20, pw, 196, "#FCFCFD", RULE, r=6, sw=1)]
     bars = [(train, "training", TRAIN_FILL, TRAIN_EDGE, INK),
             (inner, "inner validation", INNER_FILL, INNER_EDGE, INK),
-            (slice_eval, "slice-level evaluation", LEAK_FILL, LEAK_EDGE, INK),
-            (patient_eval, "patient-level evaluation", TEST_FILL, TEST_EDGE,
+            (slice_eval, "held-out slices, training patients", LEAK_FILL, LEAK_EDGE, INK),
+            (patient_eval, "unseen patient", TEST_FILL, TEST_EDGE,
              "#FFFFFF")]
     bar_x, bar_w = x0 + 26, 330
     for i, (n, lab, fill, edge, fg) in enumerate(bars):
@@ -231,9 +231,9 @@ def paired_h1() -> str:
                      f'stroke-dasharray="3 4"/>')
         b.append(text(x, y0 + h + 22, f"{v:+.2f}", 11, "normal", MUTED,
                       anchor="middle"))
-    b.append(text(zero - 112, y0 - 16, "← 2.5D better", 11.5, "normal",
+    b.append(text(zero - 130, y0 - 16, "← tested 2.5D higher", 11.5, "normal",
                   MUTED, anchor="middle", style="italic"))
-    b.append(text(zero + 112, y0 - 16, "2D better →", 11.5, "normal",
+    b.append(text(zero + 130, y0 - 16, "tested 2D higher →", 11.5, "normal",
                   MUTED, anchor="middle", style="italic"))
 
     step = h / (len(rows) + 0.5)
@@ -307,19 +307,24 @@ def leakage() -> str:
     b.append(f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y0 + h}" '
              f'stroke="{RULE}" stroke-width="1.2"/>')
     # _ylabel reaches past the scaling wrapper, so the label is drawn here
-    b.append(text(x0 - 110, y0 - 14, "Per-patient IRF Dice", 11.5,
+    b.append(text(x0 - 110, y0 - 14, "Pooled IRF Dice across each evaluation set", 11.5,
                   "normal", MUTED))
 
-    # Neutral descriptions of the two designs. No verdict in the artwork.
-    b.append(text(left_x, y0 + h + 26, "Patient-level evaluation", 13, "600",
-                  INK, anchor="middle"))
-    b.append(text(left_x, y0 + h + 44, "an unseen patient", 11.5, "normal",
-                  MUTED, anchor="middle"))
-    b.append(text(right_x, y0 + h + 26, "Slice-level evaluation", 13, "600",
-                  INK, anchor="middle"))
-    b.append(text(right_x, y0 + h + 44,
-                  "held-out slices from training patients", 11.5, "normal",
-                  MUTED, anchor="middle"))
+    # Neutral descriptions of the two populations. No verdict in the artwork.
+    # Two lines each: the journal variant scales type up by 1.62, so one line
+    # of "Held-out slices from training patients" runs into the label beside
+    # it. The counts sit on a third line because the review of 15 November
+    # 2026 asked that the right-hand value be visibly not a per-patient one.
+    for cx, lines in ((left_x, ("Unseen-patient", "evaluation",
+                                "11 slices, 1 patient")),
+                      (right_x, ("Held-out slices", "from training patients",
+                                 "17 slices, 8 patients"))):
+        for i, line in enumerate(lines):
+            last = i == len(lines) - 1
+            b.append(text(cx, y0 + h + 26 + i * 18, line,
+                          11.5 if last else 13,
+                          "normal" if last else "600",
+                          MUTED if last else INK, anchor="middle"))
 
     for r in rows:
         y1, y2 = ymap(r["clean_dice"]), ymap(r["leaky_dice"])

@@ -38,6 +38,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import datetime
 import re
 import sys
 import zipfile
@@ -49,7 +50,7 @@ import docx_parts as parts                                  # noqa: E402
 import figures_png                                          # noqa: E402
 
 SOURCE = Path("docs/paper/jmi_evaluation_design.md")
-OUT = Path("docs/paper/JMI manuscript - draft 2.docx")
+OUT = Path("docs/paper/JMI manuscript - draft 3.docx")
 SHELL = Path(r"C:/Users/Lenovo/Desktop/M2 thesis/"
              r"OCT Segmentation Thesis Protocol.docx")
 PNG_DIR = Path("figures/png")
@@ -90,6 +91,53 @@ WORKING_NOTE = re.compile(
     r"^\*Target:.*removed before submission\.\*\s*", re.MULTILINE)
 
 IMAGES: list = []            # (relationship id, png path)
+
+
+def doc_properties(part: str, title: str, authors: str =
+                   "Nour Mostapha Daher; Ali El Moussaoui") -> bytes:
+    """A fresh docProps part, so the shell's identity does not travel.
+
+    `title` is read from the manuscript's own H1 rather than restated, so
+    the two cannot drift apart. app.xml is written minimal: Word recomputes
+    the page and word counts on open, and a stale count is worse than none.
+    """
+    t, a = escape(title), escape(authors)
+    if part == "docProps/core.xml":
+        now = datetime.date.today().isoformat() + "T00:00:00Z"
+        return (
+            '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+            '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/'
+            'package/2006/metadata/core-properties" '
+            'xmlns:dc="http://purl.org/dc/elements/1.1/" '
+            'xmlns:dcterms="http://purl.org/dc/terms/" '
+            'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
+            f"<dc:title>{t}</dc:title>"
+            f"<dc:creator>{a}</dc:creator>"
+            f"<cp:lastModifiedBy>{a}</cp:lastModifiedBy>"
+            "<cp:revision>1</cp:revision>"
+            f'<dcterms:created xsi:type="dcterms:W3CDTF">{now}'
+            "</dcterms:created>"
+            f'<dcterms:modified xsi:type="dcterms:W3CDTF">{now}'
+            "</dcterms:modified>"
+            "</cp:coreProperties>").encode("utf-8")
+    return (
+        '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
+        '<Properties xmlns="http://schemas.openxmlformats.org/'
+        'officeDocument/2006/extended-properties" '
+        'xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/'
+        'docPropsVTypes">'
+        "<Template>Normal</Template>"
+        "<Application>Microsoft Office Word</Application>"
+        "<DocSecurity>0</DocSecurity>"
+        "<ScaleCrop>false</ScaleCrop>"
+        '<TitlesOfParts><vt:vector size="1" baseType="lpstr">'
+        f"<vt:lpstr>{t}</vt:lpstr></vt:vector></TitlesOfParts>"
+        "<Company></Company>"
+        "<LinksUpToDate>false</LinksUpToDate>"
+        "<SharedDoc>false</SharedDoc>"
+        "<HyperlinksChanged>false</HyperlinksChanged>"
+        "<AppVersion>16.0000</AppVersion>"
+        "</Properties>").encode("utf-8")
 
 
 # ---------------------------------------------------------------------------
@@ -441,6 +489,10 @@ def main() -> int:
                                            restart=True)
                 + "</w:body></w:document>")
 
+    # The manuscript's own H1, so docProps cannot drift from the title.
+    TITLE_TEXT = next(ln[2:].strip() for ln in manuscript.splitlines()
+                      if ln.startswith("# "))
+
     source = zipfile.ZipFile(args.shell)
     media = [(f"word/media/paper-{png.name}", rel, png) for rel, png in IMAGES]
 
@@ -449,6 +501,16 @@ def main() -> int:
         for name in source.namelist():
             if name == "word/document.xml":
                 out.writestr(name, document.encode("utf-8"))
+            elif name in ("docProps/core.xml", "docProps/app.xml"):
+                # The style shell is a thesis-protocol document, and its
+                # document properties travel with it: Word and most PDF
+                # readers show dc:title in the window bar and in the file's
+                # Properties pane, so an uncorrected build announces itself
+                # as "OCT Segmentation Thesis Protocol" above the real title.
+                # The review of 15 November 2026 listed that as a submission
+                # blocker. Its stale page, word and revision counts and its
+                # 22 September creation date ride along in app.xml.
+                out.writestr(name, doc_properties(name, TITLE_TEXT))
             elif name == "word/styles.xml":
                 out.writestr(name, parts.with_styles(
                     source.read(name).decode("utf-8")).encode("utf-8"))

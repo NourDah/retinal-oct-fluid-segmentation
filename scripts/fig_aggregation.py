@@ -59,7 +59,7 @@ DELTA_ANCHOR = "start"     # the journal variant right-anchors it: its type
                            # would run off a 1000-unit canvas
 
 ROWS = [
-    ("pooled_volumetric", "Pooled volumetric Dice",
+    ("pooled_volumetric", "Pooled Dice, annotated B-scans",
      "the endpoint declared in advance"),
     ("slice_mean", "Equal weight per slice", "every slice counts the same"),
     ("batch_mean", "Mean of per-batch scores",
@@ -195,8 +195,8 @@ def write(path: Path, journal: bool, agg, dec) -> None:
         s.append(f'<line x1="40" y1="494" x2="960" y2="494" stroke="{RULE}" '
                  f'stroke-width="1"/>')
         s.append(text(
-            f"Pooling lifts the slice-level side by "
-            f"{signed(dec['pooling_lifts_leaky_side_by'])} and the patient-level side "
+            f"Pooling lifts the held-out-slice side by "
+            f"{signed(dec['pooling_lifts_leaky_side_by'])} and the unseen-patient side "
             f"by {signed(dec['pooling_lifts_clean_side_by'])}. The difference, "
             f"{signed(dec['asymmetry'])}, exceeds the "
             f"{signed(dec['reported_optimism'])}",
