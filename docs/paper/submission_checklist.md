@@ -83,7 +83,7 @@ sits:
 | Ethics determination | `docs/paper/determination.md` → *Determination - for signature.docx*. One combined form: the applicants declare and sign in Part 3, the Faculty determines and signs in Part 4. The earlier separate request, `docs/paper/ethics_determination.md`, is superseded by it and kept only as the record of what was first sent to the supervisor. |
 | Data and code availability | In the manuscript, after Disclosures |
 | Funding, disclosures, CRediT | In the manuscript, after the Conclusion |
-| Supplementary material | None yet. `docs/frozen_design.md` and the per-fit result files are cited as available in the repository; if he wants them submitted rather than linked, they would be the supplement. |
+| Supplementary material | `docs/paper/supplementary.md` → *JMI supplementary - draft 3.docx*, two pages. Three sections: S1 the storage and run-time figures behind Recommendation 4, S2 the four categories of generative-AI prompt, S3 a pointer to the protocol-deviation audit trail in the repository. Built with the same script as the manuscript (`--src docs/paper/supplementary.md`). `docs/frozen_design.md` and the per-fit result files stay linked in the repository rather than submitted. |
 
 ## Deep re-check before the supervisor and the journal — resolved
 
