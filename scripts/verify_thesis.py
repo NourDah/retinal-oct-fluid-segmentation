@@ -579,3 +579,51 @@ ok("narrower than it should be" in LIM,
    "and that every accuracy interval is therefore too narrow")
 ok("before any result existed" in LIM,
    "and that it was declared in advance")
+
+
+# -- Two references corrected on 16 November 2026 --
+# The reference audit of the manuscript resolved all 27 of its DOIs against
+# Crossref and DataCite and found two errors that the thesis shared.
+#
+# Cao et al.: the ECCV 2022 workshop volume was published in 2023 (Crossref
+# gives published-print 2023 and published-online 2023-02-18), so APA's year
+# is 2023. The conference year stays inside the proceedings title, which is
+# why the entry still reads "ECCV 2022 Workshops" with the year 2023 beside
+# the authors. Three in-text citations had to move with it.
+#
+# Paszke et al.: 10.48550/arXiv.1912.01703 is the preprint's DOI -- it
+# resolves to arxiv.org/abs/1912.01703, not to the proceedings -- so an entry
+# naming Advances in Neural Information Processing Systems must not carry it.
+# The NeurIPS volume registers no DOI at all, so the entry gives the
+# proceedings URL instead; it was fetched and returned 200.
+REFS = (ROOT / "docs/thesis/references.md").read_text(encoding="utf8")
+
+ok("Wang, M. (2023). Swin-Unet:" in REFS,
+   "Cao et al. carries the ECCV workshop volume's publication year",
+   "the volume was published in 2023, not 2022")
+ok("Wang, M. (2022)." not in REFS,
+   "and not the conference year")
+ok("ECCV 2022 Workshops" in REFS,
+   "while the proceedings title keeps the conference year")
+ok("Cao et al. (2022)" not in THESIS,
+   "no in-text citation still dates Cao et al. to 2022")
+ok(THESIS.count("Cao et al. (2023)") == 3,
+   "and all three in-text citations moved with it",
+   f"{THESIS.count('Cao et al. (2023)')} found, expected 3")
+
+ok("1912.01703" not in REFS,
+   "the PyTorch entry does not carry the preprint's DOI",
+   "the arXiv DOI resolves to arxiv.org, not to the NeurIPS volume")
+ok("https://proceedings.neurips.cc/paper/2019/hash/"
+   "bdbca288fee7f92f2bfa9f7012727740-Abstract.html" in REFS,
+   "and gives the proceedings URL that was checked to resolve")
+
+# Kermany's accuracy, which the deck had wrong and the thesis had right.
+# 96.6% accuracy, sensitivity 97.8, specificity 97.4, AUC 99.9.
+ok("96.6%, sensitivity 97.8%, specificity 97.4%, AUC 99.9%" in THESIS,
+   "the comparison table gives Kermany's four reported figures")
+ok("Inception-v3 at 96.6%" in THESIS,
+   "and the provenance table gives the accuracy, not the AUC")
+ok("accuracies above 99% on the public benchmark introduced by Kermany"
+   in THESIS,
+   "and above-99% is attributed to the benchmark, not to Kermany")

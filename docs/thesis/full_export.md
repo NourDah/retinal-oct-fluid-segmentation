@@ -462,7 +462,7 @@ Table 2-2 summarises the principal sources marked Keep after screening. Complete
 | P014 | He et al. (2016) | Architecture | ResNet; the encoders compared | 2-4-2, 3-5 |
 | P015 | Venhuizen et al. (2018) | Segmentation | Closest antecedent: fluid quantified, no decision derived | 2-4-2, 2-5 |
 | P016 | Bogunović et al. (2019) | Benchmark | RETOUCH multi-vendor protocol; makes no VRAM claim | 2-4-3 |
-| P017 | Cao et al. (2022) | Architecture | Swin-Unet; CT and MRI, not OCT | 2-4-3 |
+| P017 | Cao et al. (2023) | Architecture | Swin-Unet; CT and MRI, not OCT | 2-4-3 |
 | P018 | Rasti et al. (2023) | Segmentation | Fluid-specific architecture on public benchmarks | 2-4-3 |
 | P019 | Isensee et al. (2021) | Pipeline | Takes a memory budget as input, not as an outcome | 2-4-4 |
 | P020 | Cardoso et al. (2022) | Tooling | Reproducible pipelines; preprint | 2-4-4 |
@@ -603,7 +603,7 @@ One further result from this strand bears on the data rather than the architectu
 
 #### 2-4-3- Transformers, hybrids, and a shared benchmark
 
-More recent segmentation work introduced attention into the encoder–decoder frame. Cao et al. (2022) replaced the convolutional blocks entirely with Swin Transformer blocks in a U-shaped architecture, and what that paper is needs stating precisely: a general medical-image segmentation study evaluated on computed tomography and magnetic resonance data, cited here as architectural background and not as an OCT result.
+More recent segmentation work introduced attention into the encoder–decoder frame. Cao et al. (2023) replaced the convolutional blocks entirely with Swin Transformer blocks in a U-shaped architecture, and what that paper is needs stating precisely: a general medical-image segmentation study evaluated on computed tomography and magnetic resonance data, cited here as architectural background and not as an OCT result.
 
 The field's most valuable collective contribution was a shared benchmark. The RETOUCH challenge supplied common data and a common evaluation protocol for the detection and segmentation of all three fluid compartments across three device manufacturers (Bogunović et al., 2019). Its findings are worth reporting carefully, because this study's own earlier draft misreported them. Detection performance approached inter-observer agreement; pigment epithelial detachment was segmented more consistently than subretinal or intraretinal fluid; and one participating method that applied no denoising proved robust to speckle. The paper makes **no** statement about graphics memory or VRAM. An earlier version of this review cited it in support of a memory claim it does not contain, and the correction is recorded in this study's reference ledger.
 
@@ -636,7 +636,7 @@ Tables 2-3 and 2-4 set out the two bodies of work this chapter rests on: the seg
 | He et al. (2016) | Residual learning (ResNet) | Architectural reference | — | General architecture; encoder depth only |
 | Venhuizen et al. (2018) | Cascade of networks incorporating retinal anatomy priors | EUGENDA on Spectralis HRA+OCT, plus OPTIMA, 30 volumes across four devices | Dice 0.754 ± 0.136 for intraretinal cystoid fluid; ICC 0.936 for quantification | Quantifies fluid but stops short of a decision rule; no resource reporting |
 | Bogunović et al. (2019) | RETOUCH challenge benchmark, eight participating teams | 112 volumes, three vendors: Cirrus, Spectralis, Topcon | Per-fluid Dice, absolute volume difference, detection AUC | Vendor dependence; makes no statement about memory or VRAM |
-| Cao et al. (2022) | Pure Swin Transformer U-shaped encoder–decoder | Synapse multi-organ CT; ACDC cardiac MRI — no OCT | Dice and Hausdorff distance | Not an OCT study; cited as architectural background only |
+| Cao et al. (2023) | Pure Swin Transformer U-shaped encoder–decoder | Synapse multi-organ CT; ACDC cardiac MRI — no OCT | Dice and Hausdorff distance | Not an OCT study; cited as architectural background only |
 | Isensee et al. (2021) | Self-configuring 2D / 3D / cascade U-Net, chosen by heuristic | 23 public datasets across 11 challenges | Challenge-leading Dice across 23 datasets | Takes a memory budget as input; does not measure cost as an outcome |
 | Rasti et al. (2023) | Self-adaptive, multi-attention convolutional network | Public fluid benchmarks including RETOUCH | Dice and related segmentation measures | Resource cost not reported |
 | De Fauw et al. (2018) | Two stage: 3D segmentation network then 3D classification network | Moorfields cohort, Topcon 3D OCT, with a Spectralis transfer set | Referral accuracy matching retina specialists | Three-dimensional cost; the decision is learned, not a stated rule |

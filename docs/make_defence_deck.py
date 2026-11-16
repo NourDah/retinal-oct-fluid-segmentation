@@ -363,8 +363,8 @@ def literature(prs):
     cols = (Inches(2.55), Inches(4.75), BODY_W - Inches(7.30))
     rows = [
         ("Kermany et al. (2018)",
-         "Four-class classification on a public OCT benchmark",
-         "Above 99% — a label, not a quantity"),
+         "Four-class classification at 96.6%; the field's benchmark",
+         "A label, not a quantity; the benchmark is now saturated"),
         ("Chiu et al. (2015)",
          "Kernel regression; the masks this study trains on",
          "Degrades on low contrast; no learned model"),
@@ -408,8 +408,9 @@ def literature(prs):
           "[~65 seconds]\n\n"
           "This is the literature the thesis is answering, one line "
           "each.\n\n"
-          "Classification is solved and saturated — Kermany and the work "
-          "after it sit above ninety-nine per cent, and another percentage "
+          "Classification is solved and saturated. Kermany's own four-class "
+          "figure is ninety-six point six per cent; the work after it sits "
+          "above ninety-nine on the same benchmark, and another percentage "
           "point tells us nothing. But a four-class label does not say how "
           "much fluid there is, or whether it is receding, so it does not "
           "support a treatment decision.\n\n"

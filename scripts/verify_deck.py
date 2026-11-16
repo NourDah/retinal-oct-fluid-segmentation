@@ -152,10 +152,29 @@ chk("and the contribution is stated on a slide, not only spoken",
     "The contribution is the two magnitudes measured on one cohort" in FLAT)
 chk("the agenda announces the literature and the gaps",
     "What the literature built and where it stops" in FLAT)
-# The saturation figure belongs to the literature slide now; it used to be
-# on the gap slide too, which said the same thing twice.
-chk("the saturation figure is not stated twice",
-    FLAT.count("Above 99%") <= 1)
+# -- Kermany's own figure, and whose the saturation figure is --
+# The slide read "Above 99% - a label, not a quantity" against Kermany's
+# four-class row, and the note said Kermany "and the work after it" sit above
+# ninety-nine. Kermany et al. report 96.6% accuracy, with sensitivity 97.8,
+# specificity 97.4 and AUC 99.9; the thesis has it right in both places
+# (full_export.md lines 289 and 648) and attributes above-99% to later work on
+# the benchmark, not to Kermany. The reference audit of 16 November 2026 found
+# the deck had collapsed the two. These guards keep them apart.
+chk("Kermany's own accuracy is the figure the slide gives",
+    "Four-class classification at 96.6%" in FLAT,
+    "Kermany et al. report 96.6%, not above 99%")
+chk("and above-99% is not attributed to Kermany anywhere",
+    "Above 99%" not in FLAT and "above 99%" not in FLAT,
+    "the saturation figure belongs to the work after Kermany")
+chk("the saturation claim is about the benchmark, not the paper",
+    "the benchmark is now saturated" in FLAT)
+chk("and the spoken figure matches the slide",
+    "ninety-six point six per cent" in FLAT
+    and "above ninety-nine on the same benchmark" in FLAT)
+# Verified against the published abstract: "an overall Dice coefficient of
+# 0.754 +/- 0.136" for intraretinal cystoid fluid segmentation.
+chk("Venhuizen's Dice is the figure the paper reports",
+    "Dice 0.754" in FLAT)
 
 # -- Universal claims about the literature, bounded as the thesis bounds
 # them. 2-7 is explicit that the four gaps are the boundary of what was
