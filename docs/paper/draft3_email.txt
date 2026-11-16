@@ -96,13 +96,25 @@ I will not be obtaining the Faculty's signature or the Director's. Only yours.
 
 That closes the route we settled on 2 November, where the determination went to
 Dr. Said Hussein and the Faculty of Economics and Business Administration was
-the body of record. JMI's requirement is a named institutional oversight or
-licensing body, and a supervisor's signature is not one, so I cannot simply put
-your name into the sentence that was drafted for the Faculty - an editor would
-read it as an individual's opinion, which is the thing the requirement exists
-to exclude.
+the body of record.
 
-What is left, as I see it:
+My difficulty is with the wording rather than with the signature. SPIE asks for
+"the institutional oversight or licensing body that approved the studies", and
+"licensing" there attaches to the body - an ethics committee, review board or
+equivalent - rather than to a person holding a licence. So I do not think I can
+put your name into the sentence drafted for the Faculty and have it read as
+intended: an editor sees one of the two authors certifying his own paper, which
+is the structure the requirement exists to exclude. If you read the phrase
+differently, say so, because you have met this requirement far more often than
+I have and I would rather be corrected now than at the desk.
+
+Which is the real question I should be asking you. You have published a great
+deal, and some of it must have been secondary analysis of public or
+already-published data. What have you stated in those papers, and did SPIE or
+anyone else query it? If you already know what they accept, that settles this
+in one line and the rest of what follows is unnecessary.
+
+Failing that, what is left as I see it:
 
   1. State that no oversight approval was required, and say why. The paper
      already carries the argument: this is a secondary analysis of a published,
@@ -116,9 +128,10 @@ What is left, as I see it:
      and keep their answer with the submission. If they say no, we know before
      a desk rejection rather than after one.
 
-My preference is to do both, in that order - write to the editorial office
-now, and submit with option 1 if they confirm it. I would rather have the
-question answered in writing than argue it in a response to a reviewer.
+If you do not already know the answer from your own submissions, my preference
+is to do both, in that order - write to the editorial office now, and submit
+with option 1 if they confirm it. I would rather have the question answered in
+writing than argue it in a response to a reviewer.
 
 If you would still rather the determination be sought from the Faculty, tell me
 and I will keep the bracket in and wait. I am raising it this way because the
