@@ -195,6 +195,38 @@ chk("the calibration-half figure names its half",
 chk("and the held-out figure names its half",
     "read exactly once on the held-out half" in FLAT)
 
+# -- The clinical picture slide, added 16 November 2026 --
+# The deck defined the condition in words and never showed it. The slide is
+# built from scripts/fig_dme.py, which crops Subject 05's slice 28 and draws
+# the grader's outline over a copy of it. Two numbers are spoken: fifteen
+# pockets, which that script recomputes from the mask on every build and
+# refuses to write the figure if it disagrees, and eleven annotated B-scans
+# of sixty-one, which is the cohort's own geometry.
+chk("the deck shows the disease, not only defines it",
+    "What the fluid looks like" in FLAT)
+# The panel labels are drawn into the PNG by the figure script, so they are
+# not in this module's text. Read that script rather than skip them: a label
+# that goes missing there is as wrong as one missing here.
+FIG = (ROOT / "scripts/fig_dme.py").read_text(encoding="utf-8")
+chk("both panels are labelled",
+    '"As the device produces it"' in FIG
+    and '"With the fluid the grader outlined"' in FIG)
+chk("the figure's own labels clear the deck's 8 pt floor",
+    "LABEL_PT = 17" in FIG,
+    "17 pt at final size; the first version set 27 px, which was 4.7 pt")
+chk("the pocket count on the slide is the one the figure script checks",
+    "fifteen of them on this one B-scan" in FLAT and "POCKETS = 15" in FIG,
+    "scripts/fig_dme.py recounts it from the mask and aborts on a mismatch")
+chk("the figure is built from patient data that is not committed",
+    "figures/screens/dme-bscan.png" in FIG
+    and "figures/screens/" in (ROOT / ".gitignore").read_text(encoding="utf-8"))
+chk("and the annotated fraction is stated, not implied",
+    "eleven of the sixty-one B-scans in each volume" in FLAT)
+chk("the slide says whose judgement the target is",
+    "trained to reproduce" in FLAT and "set here, not by the" in FLAT)
+chk("the spoken note does not call the outlines ground truth",
+    "not ground truth" in FLAT)
+
 # -- The module docstring claimed every number came from Chapter IV,
 # which stopped being true when the literature slide was added.
 chk("the docstring does not overclaim the source of every number",

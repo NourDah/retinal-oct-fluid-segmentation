@@ -350,6 +350,61 @@ def problem(prs):
           "So: measure the fluid itself.")
 
 
+def disease(prs):
+    """What diabetic macular oedema looks like, before anything is measured.
+
+    Added 16 November 2026. The deck defined the condition in words on the
+    previous slide and never showed it, which leaves a jury member who does
+    not read OCT with nothing to attach the rest of the talk to. The pair of
+    panels is built by scripts/fig_dme.py from Subject 05's slice 28 -- the
+    largest annotated fluid area in the cohort, over fifteen separate
+    pockets, which is what makes it read as cystoid spaces rather than as one
+    dark blob.
+    """
+    slide = page(prs, "Why it matters", "What the fluid looks like")
+    path = SCREENS / "dme-bscan.png"
+    with Image.open(path) as image:
+        iw, ih = image.size
+    inset = Inches(0.1)
+    scale = (BODY_W - 2 * inset) / iw
+    pw, ph = int(iw * scale), int(ih * scale)
+    top = Inches(1.95)
+    box(slide, WHITE, LEFT, top, pw + 2 * inset, ph + 2 * inset,
+        rounded=True, radius=0.02)
+    slide.shapes.add_picture(str(path), LEFT + inset, top + inset, pw, ph)
+
+    y = top + ph + Inches(0.40)
+    text(slide,
+         "Fluid collects in pockets inside the retinal layers — fifteen "
+         "of them on this one B-scan.",
+         LEFT, y, BODY_W, Inches(0.44), size=19, colour=NAVY, bold=True,
+         font=HEAD, line=1.2)
+    text(slide,
+         "A grader outlined every pocket by hand, on eleven of the sixty-one "
+         "B-scans in each volume. Those outlines are what the network is "
+         "trained to reproduce, and what every Dice figure in this talk is "
+         "measured against — so the ceiling on the task is set here, not "
+         "by the architecture.",
+         LEFT, y + Inches(0.58), BODY_W, Inches(1.0), size=15, colour=INK,
+         line=1.3)
+    notes(slide,
+          "[~35 seconds]\n\n"
+          "This is the condition, before any of the machinery.\n\n"
+          "On the left, one B-scan as the device produces it — a "
+          "cross-section through the macula. The bright banded layer is the "
+          "retina; you can see it domed up in the middle, and the dark oval "
+          "inside the dome is fluid.\n\n"
+          "On the right, the same scan with every pocket the grader "
+          "outlined. Fifteen of them. That is diabetic macular oedema: not "
+          "one lesion, but fluid collecting in spaces inside the retinal "
+          "layers.\n\n"
+          "Two things to carry forward. Those hand-drawn outlines are the "
+          "target — the network is trained to reproduce a human's "
+          "judgement, not ground truth. And only eleven of the sixty-one "
+          "B-scans in a volume carry them, which is why this thesis reports "
+          "a pooled Dice over annotated slices and says so every time.")
+
+
 def literature(prs):
     """What the reviewed work built, and where each stops.
 
@@ -1376,7 +1431,7 @@ def conclusion(prs):
 
 
 SLIDES = [
-    title_slide, agenda, problem, literature, gap_in_automation,
+    title_slide, agenda, problem, disease, literature, gap_in_automation,
     question, constraint,
     cohorts, fig_lineage, arms, fig_window, evaluation, fig_nested,
     h1, fig_paired, frontier_numbers, fig_frontier,
