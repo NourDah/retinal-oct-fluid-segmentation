@@ -763,6 +763,118 @@ if docx:
     chk("and no superseded draft is left beside it",
         len(docx) == 1, "; ".join(d.name for d in docx))
 
+# -- The reference list, audited against Crossref and PubMed on 16 Nov 2026 --
+# Item 23 of the review of 15 November 2026 asked for the DOIs to be resolved,
+# Kim et al. 2026 to be completed, ref 21's proceedings DOI to be checked, and
+# refs 8, 9, 24 and 25 to be confirmed against the claims attached to them.
+# What that audit established is frozen here, so a later edit to an entry or to
+# a claim fails until the source is checked again. Every DOI below returned a
+# record (26 from api.crossref.org, ref 21 from api.datacite.org); every page
+# range below was confirmed against the PubMed record, not against Crossref,
+# because Optica registers only an article's first page.
+print()
+print("-- the reference list --")
+REFS = MD.partition("## References")[2].partition("## Biographies")[0]
+entries = {int(m.group(1)): m.group(2)
+           for m in re.finditer(r"^(\d+)\. (.+)$", REFS, re.M)}
+nums = sorted(entries)
+chk("the reference list is numbered 1..n with no gap or repeat",
+    nums == list(range(1, len(nums) + 1)), f"{len(nums)} entries: {nums}")
+
+first: list[int] = []
+for m in re.finditer(r"\^([\d,]+)\^", MD.partition("## References")[0]):
+    for part in m.group(1).split(","):
+        if int(part) not in first:
+            first.append(int(part))
+chk("every reference is cited in the body",
+    not (set(nums) - set(first)), f"uncited: {sorted(set(nums) - set(first))}")
+chk("and nothing is cited that has no entry",
+    not (set(first) - set(nums)), f"no entry: {sorted(set(first) - set(nums))}")
+chk("references are numbered in order of first citation",
+    first == list(range(1, len(first) + 1)),
+    f"first-appearance order: {first}")
+
+RESOLVED = {
+    "10.2307/1932409", "10.1126/science.1957169", "10.1088/0034-4885/66/2/204",
+    "10.1364/BOE.9.001545", "10.1109/TMI.2022.3228285",
+    "10.1109/TMI.2019.2901398", "10.1364/BOE.6.001172",
+    "10.1109/TIP.2022.3148814", "10.1016/j.compbiomed.2023.107214",
+    "10.1016/j.patter.2023.100804", "10.1186/s12880-015-0068-x",
+    "10.1609/aaai.v32i1.11503", "10.1016/j.ophtha.2015.03.024",
+    "10.1016/j.ophtha.2021.04.027", "10.1177/24741264231164846",
+    "10.1117/1.429925", "10.1007/978-3-319-24574-4_28", "10.1109/CVPR.2016.90",
+    "10.1038/s41592-020-01008-z", "10.1007/978-3-031-25066-8_9",
+    "10.48550/arXiv.1912.01703", "10.1038/s41586-020-2649-2",
+    "10.1038/s41592-019-0686-2", "10.1364/BOE.599609", "10.1002/mp.15618",
+    "10.1016/j.cell.2018.02.010", "10.1038/s41591-018-0107-6",
+}
+listed = set(re.findall(r"doi: ([^\]]+)", REFS))
+chk("every DOI in the list is one the audit resolved",
+    listed == RESOLVED,
+    f"unresolved: {sorted(listed - RESOLVED)}; dropped: {sorted(RESOLVED - listed)}")
+
+# Bibliographic details the audit had to look up, rather than take on trust.
+chk("Kim et al. 2026 carries its completed details",            # his item 23
+    "**17**(7), 3576\u20133591 (2026)" in entries[24], entries[24][-80:])
+chk("ref 21's DOI is labelled as the preprint's",               # his item 23
+    "[preprint doi: 10.48550/arXiv.1912.01703]" in entries[21]
+    and "[doi: 10.48550/arXiv" not in entries[21], entries[21][-70:])
+chk("the ECCV workshop volume carries its publication year",
+    "205\u2013218 (2023)" in entries[20], entries[20][-60:])
+for n, pages in ((4, "1545\u20131569"), (7, "1172\u20131194"),
+                 (8, "1870\u20131881"), (9, "**163**, 107214 (2023)"),
+                 (25, "3705\u20133716"), (11, "29 (2015)"),
+                 (17, "234\u2013241"), (18, "770\u2013778")):
+    chk(f"ref {n} keeps the pages the PubMed record gives",
+        pages in entries[n], entries[n][-70:])
+chk("the Duke dataset URL is the one that resolves",
+    "Chiu_BOE_2014_dataset.htm" in entries[28], entries[28])
+
+# Claims the audit checked against the cited abstract or full text.
+chk("the slice-similarity claim is still ref 8's",              # his item 23
+    "learns representations from the similarity of adjacent slices within a "
+    "volume,^8^" in MD)
+chk("the slice-synthesis claim is still ref 9's",               # his item 23
+    "synthesizes intermediate slices from it.^9^" in MD)
+chk("the 2.5D motivation is attributed to ref 24 alone",        # his item 23
+    "computationally expensive.^24^" in MD
+    and "computationally expensive.^24,25^" not in MD,
+    "Jiang et al. argue from unused neighborhood information, not from "
+    "slice-to-slice inconsistency or 3D cost, and reconstruct angiograms "
+    "rather than segment")
+chk("and ref 25 is cited for what it actually did",
+    "angiography reconstruction" in MD and "neighborhood information" in MD)
+chk("ref 24's Duke claim keeps the word that makes it true",
+    "validated its cross-slice module partly on the same public Duke cohort"
+    in MD, "Kim et al. used a clinical set and the Duke DME set")
+chk("and the metric it reported is named correctly",
+    "reported boundary distance" in MD)
+chk("the leakage count is the published figure, not the preprint's",
+    "affecting 294 papers" in MD and "329" not in MD,
+    "Patterns says 294; arXiv 2207.07048 says 329")
+chk("the documentation figure keeps its per-factor qualifier",
+    "in each of the three groups into which the authors sorted them" in MD,
+    "Gundersen and Kjensmo report 20-30% for each of three factors")
+chk("the doubled 'therefore' is gone from Sec. 1",
+    "therefore may therefore" not in MD)
+
+# -- Every unfilled release field must be one the builder's gate can see --
+# make_paper_docx.py refuses to build the submission layout while a bracketed
+# field is still open, and counts them with OPEN_FIELD below. Its minimum of
+# five characters inside the brackets let "[TAG]" through: an unfilled field
+# the gate could not see. The placeholder is now "[VERSION TAG]". This check
+# asserts that each of the four release fields is long enough to be counted,
+# so a future short placeholder fails here rather than slipping into a
+# submitted PDF.
+OPEN_FIELD = re.compile(r"\*?\[(?!(?:preprint )?doi: )[A-Za-z][^\]]{4,}\]\*?")
+counted = set(OPEN_FIELD.findall(MD))
+for field in ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
+              "[ZENODO DOI]"):
+    chk(f"the {field} placeholder is present and the build gate counts it",
+        field in MD and field in counted,
+        "present" if field in MD else "missing from the manuscript")
+
+
 print(f"\n{checks} checks, {len(fails)} failed")
 for f in fails:
     print("  FAILED:", f)
