@@ -191,6 +191,15 @@ No — it reports a measurement of segmented fluid against a stated threshold an
 **"How good is the threshold rule?"**
 Sensitivity 0.44 and specificity 0.96 on the held-out half, with Youden's J 0.40 — which misses fourteen of twenty-five affected eyes.
 
+**"Why does it miss them? What goes wrong in those fourteen eyes?"**
+The cut of 1908 px² was calibrated on a half whose oedema eyes carry a median peak area of 2732 px² and applied to a half whose median is 1858 — fifty pixels below the cut — so by definition more than half of them fall underneath it.
+
+> **If they push further.** Specificity survived because controls sit at 410 and 296 px² in the two halves, nowhere near the cut, so all the damage lands on sensitivity (§4-7-5). But §4-7-6 calls the severity shift and the threshold placement *likely contributors*, not established causes, and three things cannot be ruled out: segmentation error on those volumes, which is uncheckable because Noor carries no pixel masks; unmeasured differences between the halves in acquisition, field of view or image quality; and disease features that a peak single-slice area does not capture, since an eye with diffuse low-grade fluid across many slices can be genuinely oedematous and never produce one large cross-section.
+>
+> **Why the split did not balance for it.** It was stratified by class alone, and severity could not have been balanced in advance because severity is measured *by the model*, which did not exist when the split was frozen; §4-7-6 reports the imbalance rather than correcting it, on the ground that re-rolling a frozen split until its covariates oblige is the habit freezing exists to prevent.
+>
+> **The line to close on, from §4-7-8.** The design evaluates the pipeline end to end, so a poor figure cannot be attributed to the segmentation, the measurement or the threshold — what was measured is their composition and not their parts. What I can show is that the two halves differ in measured severity, that the cut falls fifty pixels above the held-out median, and that both facts point in the direction the result took. Then stop: declining to name a single cause is the stronger answer.
+
 **"Then what use is it?"**
 As a worked example of calibrating and refusing a rule: the system loads the threshold, verifies its provenance, declines to apply it, and prints why on the report.
 
