@@ -1,0 +1,143 @@
+Subject: Draft 3 is revised to all 24 items, and the ethics statement needs a
+decision from you
+
+
+Dear Dr. El Moussaoui,
+
+Draft 3 is attached, revised to the twenty-four items in your review of
+15 November, together with the new supplementary file it refers to. Thirty-five
+pages, about 10,650 words, abstract at exactly 250.
+
+The four you marked mandatory:
+
+Methods described ten fits while Results reported thirty. Sections 2.4 and 2.5
+and the availability statement now describe the thirty-fit experiment, and 2.4
+names the four analyses it has to keep apart: the prespecified seed-42 one, the
+post-hoc extension to seeds 43 and 44, the original run that saved no
+predictions, and the verification run that did.
+
+The title loses "Can Outweigh", as you asked. It is now "Patient Independence,
+Metric Aggregation, and Architecture Effects in Retinal OCT Fluid
+Segmentation", and the word "outweigh" is gone from 3.5, 4.1 and the
+Conclusion with it.
+
++0.1098 is no longer the headline. The abstract, 3.2 and the Conclusion lead
+with the three-seed mean of +0.0724 and name +0.1098 as the prespecified
+seed-42 result and the largest of the three.
+
+The three arguments you called statistically indefensible are out: that a
+too-narrow interval containing zero would still contain zero drawn correctly,
+"that cuts one way only", and that leave-one-fold-out "assumes nothing" - it is
+now named an influence analysis. The 93% figure for Patient 07 stays, as you
+said it should.
+
+Two things I found in the code while doing this, and now report rather than
+leave implied. The seven-channel stem tiles the averaged ImageNet kernel seven
+times without dividing by seven, so Arm B begins training at roughly seven
+times Arm A's pre-activation scale - a second difference between the arms, and
+the confound you anticipated in item 17. And the 0.5 absent-class threshold was
+an implementation default rather than a frozen parameter, eligible on 32 of the
+110 annotated B-scans. Both are stated as limitations in 2.2 and 2.3.
+
+Your item 19 said "OCT Segmentation Thesis Protocol" sits above the title. It
+was never in the body. It is the dc:title field in the file's document
+properties, inherited from the style template the build borrows, and Word shows
+it in the window bar. The build now writes that field from the manuscript's own
+title, so it cannot come back.
+
+
+THE REFERENCE AUDIT, ITEM 23
+
+All twenty-seven DOIs resolve - twenty-six at Crossref, and ref 21 at DataCite,
+which is itself the finding below. Every page range is now checked against the
+PubMed record rather than Crossref, because Optica registers only an article's
+first page, so Crossref would have confirmed nothing for refs 4, 7 and 24.
+
+Three errors, which I have corrected:
+
+  Ref 25 was cited for an argument it does not make. The sentence had Kim and
+  Jiang jointly adopting 2.5D "on the argument that two-dimensional methods
+  suffer slice-to-slice inconsistency while three-dimensional methods are
+  computationally expensive". That is Kim's argument, almost verbatim from
+  their abstract. Jiang et al. argue from unused neighbourhood information and
+  missing temporal modelling, and they reconstruct angiograms rather than
+  segment anything. The motivation is now Kim's alone and Jiang is cited for
+  what the paper actually did.
+
+  Ref 21's DOI was the preprint's. 10.48550/arXiv.1912.01703 resolves to
+  arxiv.org, not to the proceedings, and the NeurIPS volume 32 registers no DOI
+  at all - so there was nothing to swap it for. It is now labelled "preprint
+  doi". I did not add a page range: the two in circulation disagree and neither
+  is verifiable from a primary record.
+
+  The ECCV 2022 workshop volume was published in 2023. Ref 20's year is
+  corrected; the conference year stays inside the proceedings title.
+
+And one quantifier: Gundersen and Kjensmo report 20-30% of the variables in
+each of three documentation factors, not of the variables overall. The
+qualifier is restored.
+
+Two things the audit confirmed rather than changed, since you asked about them
+by name. Kim et al. 2026 is complete and correct - 17(7), 3576-3591, print
+1 July 2026 - and their full text shows the "DUKE DME dataset" they used is
+this cohort: 610 B-scans from ten patients with eleven annotated each. So
+"partly on the same public Duke cohort" is exactly true. Refs 8 and 9 support
+their claims almost verbatim. And the 294-paper leakage count is the published
+Patterns figure; the arXiv preprint says 329, so the number matches the version
+cited.
+
+All twenty-eight references are cited, none is orphaned, and the numbering runs
+in order of first citation.
+
+
+NOW THE DECISION I NEED FROM YOU
+
+I will not be obtaining the Faculty's signature or the Director's. Only yours.
+
+That closes the route we settled on 2 November, where the determination went to
+Dr. Said Hussein and the Faculty of Economics and Business Administration was
+the body of record. JMI's requirement is a named institutional oversight or
+licensing body, and a supervisor's signature is not one, so I cannot simply put
+your name into the sentence that was drafted for the Faculty - an editor would
+read it as an individual's opinion, which is the thing the requirement exists
+to exclude.
+
+What is left, as I see it:
+
+  1. State that no oversight approval was required, and say why. The paper
+     already carries the argument: this is a secondary analysis of a published,
+     fully de-identified dataset, no participants were recruited or contacted,
+     no intervention was performed, no identifiable record was accessed, and
+     the originating laboratory's own terms are quoted. The bracketed sentence
+     simply comes out and the section stands on that paragraph.
+
+  2. Ask the JMI editorial office, before submitting, whether option 1
+     satisfies them for a secondary analysis of a public de-identified dataset,
+     and keep their answer with the submission. If they say no, we know before
+     a desk rejection rather than after one.
+
+My preference is to do both, in that order - write to the editorial office
+now, and submit with option 1 if they confirm it. I would rather have the
+question answered in writing than argue it in a response to a reviewer.
+
+If you would still rather the determination be sought from the Faculty, tell me
+and I will keep the bracket in and wait. I am raising it this way because the
+decision changes what the paper says in print, and it was your call that set
+the route in the first place.
+
+
+STILL OPEN
+
+From you: your ORCID, for the submission form. Mine as well - I will register.
+
+From me: the repository URL, the version tag, the commit hash and the Zenodo
+DOI, which I will fill once the repository is public. Eight bracketed fields
+remain in the text and the build reports the count on every run, so none can be
+missed.
+
+Before submission: the JMI formatting precheck, and an iThenticate or Turnitin
+similarity check, which I will run.
+
+Thank you,
+
+Nour Mostapha Daher

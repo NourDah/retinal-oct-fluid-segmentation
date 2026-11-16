@@ -33,7 +33,7 @@ manuscript can be submitted at all.
 
 | # | Item | What is required | State |
 | --- | --- | --- | --- |
-| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER.** One document goes to the Faculty: `determination.md`, built as *Determination - for signature.docx*. Part 3 is the applicants' declaration, signed by Daher and El Moussaoui; Part 4 is the Faculty's determination, signed by Dr. Said Hussein as Director. It determines that the study is not research with human participants, so approval and consent do not apply; SPIE's consent limb is conditional on human participants and therefore does not bite. When signed, Part 4's operative sentence replaces the bracketed note in *Use of Human Participants*. |
+| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER, and the route below is closed as of 16 November 2026** — see *The determination will not be sought* at the foot of this file. The signed-determination plan is kept for the record, not as the plan: one document went to the Faculty as `determination.md`, built as *Determination - for signature.docx*, Part 3 the applicants' declaration signed by Daher and El Moussaoui, Part 4 the Faculty's determination signed by Dr. Said Hussein as Director, determining that the study is not research with human participants so that approval and consent do not apply. SPIE's consent limb is conditional on human participants and therefore does not bite either way. |
 | 2 | Authorship agreed in writing | Authorship and order discussed and agreed, preferably in writing, before submission. | **Settled.** Supervisor's note 2: Daher first author, El Moussaoui corresponding and senior author, on the documented contributions. Applied to the manuscript. Keep his written note as the record. |
 | 3 | Coauthor review | Every coauthor must have the opportunity to review the manuscript before submission. | **In progress.** Supervisor's note 3 requires his written approval of the final version before submission. The bundle below is what he asked for. |
 | 4 | AI disclosure confirmed by the authors | Which AI tool was used and how, in Materials and Methods. SPIE's ethics page additionally asks that the prompts be described. | **Drafted to his note 7** in Sec. 2.8: what the tool did, the four kinds of prompt, what it did *not* do, and the authors' verification of every reference, value, analysis and interpretation, with full responsibility accepted. Both authors must read it and confirm it describes what actually happened. |
@@ -602,3 +602,34 @@ fields a letter must not go out carrying. It now requires five, which catches
 them and raises no false positive across the manuscript, the letter or the
 determination. The reported counts rose accordingly: nine open fields in the
 manuscript, four in the letter, eight in the determination.
+
+## The determination will not be sought — 16 November 2026
+
+The author's decision, and it supersedes *The signatory is settled* above:
+**no Faculty signature and no Director's signature will be obtained, only the
+supervisor's.** The 2 November route — `determination.md` to Dr. Said Hussein,
+with the Faculty of Economics and Business Administration as the body of
+record — is therefore closed, and that section is now history rather than plan.
+
+The supervisor's signature cannot be substituted into it. JMI asks for a named
+*institutional* oversight or licensing body, and an individual supervisor is
+not one; dropping his name into a sentence drafted for the Faculty reads to an
+editor as an individual's opinion, which is precisely what the requirement
+exists to exclude.
+
+What replaces it, put to the supervisor in `draft3_email.txt`:
+
+1. **Delete the bracketed sentence** from *Use of Human Participants* and let
+   the section stand on the paragraph already there: a secondary analysis of a
+   published, fully de-identified dataset, no participants recruited or
+   contacted, no intervention, no identifiable record accessed, and the
+   originating laboratory's own release terms quoted. That paragraph is already
+   written and already cited to refs 7 and 28.
+2. **Ask the JMI editorial office in writing, before submitting**, whether 1
+   satisfies them for a secondary analysis of a public de-identified dataset,
+   and keep the answer with the submission. A no then costs an e-mail rather
+   than a desk rejection.
+
+Do both, in that order. Do not re-draft the Faculty request or re-approach
+Dr. Hussein unless the supervisor overrules the decision — and if he does, the
+bracket stays in and the submission waits, which is the only other option.
