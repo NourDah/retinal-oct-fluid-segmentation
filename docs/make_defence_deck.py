@@ -848,88 +848,6 @@ def fig_nested(prs):
           "way to correct them after the fact.")
 
 
-def gates(prs):
-    """How the work ran: Table 3-1 of the thesis, as a slide.
-
-    The deck had the method as three commitments and the process nowhere,
-    so a jury could see what was established and not how it was arrived
-    at. The six rows are the thesis's own gate table, verbatim.
-    """
-    slide = page(prs, "How the work ran",
-                 "Five gates, and the experiments they protect")
-    pad = Inches(0.22)
-    stage_w, gate_w = Inches(1.5), Inches(5.0)
-    blocks_w = BODY_W - stage_w - gate_w - 2 * pad
-    for label, x, w in (("STAGE", LEFT + pad, stage_w),
-                        ("GATE", LEFT + pad + stage_w, gate_w),
-                        ("WHAT IT BLOCKED", LEFT + pad + stage_w + gate_w,
-                         blocks_w)):
-        text(slide, label, x, Inches(1.99), w, Inches(0.24), size=10.5,
-             colour=GOLD, bold=True, spacing=1.6)
-
-    rows = [
-        ("Stage 0", "References verified at source",
-         "A review repeating claims never checked"),
-        ("Stage 1", "Data audit: checksums, coverage, inter-grader agreement",
-         "Training on data nobody inspected"),
-        ("Stage 2", "Pipeline: exact-equality checks, metric unit tests",
-         "A metric that scores empty slices as perfect"),
-        ("Freeze", "Design: hypotheses, endpoints, split, selection rule",
-         "Choosing the analysis after seeing results"),
-        ("Preflight", "One fold per arm, 28 assertions",
-         "A leak or wiring fault found after 90 fits"),
-        ("Stage 3", "Experiments: the leakage study, then arms A, B and C",
-         "\u2014"),
-    ]
-    y = Inches(2.3)
-    row_h, gap = Inches(0.5), Inches(0.06)
-    for index, (stage, gate, blocked) in enumerate(rows):
-        # The freeze carries the navy, because it is the one commitment a
-        # reader cannot verify after the fact and has to take on the record.
-        dark = index == 3
-        box(slide, NAVY if dark else CARD, LEFT, y, BODY_W, row_h,
-            rounded=True, radius=0.14)
-        text(slide, stage, LEFT + pad, y + Inches(0.13), stage_w,
-             Inches(0.3), size=14, bold=True, font=HEAD,
-             colour=GOLD_LIGHT if dark else NAVY)
-        text(slide, gate, LEFT + pad + stage_w, y + Inches(0.14), gate_w,
-             Inches(0.3), size=13.5, colour=WHITE if dark else INK)
-        text(slide, blocked, LEFT + pad + stage_w + gate_w,
-             y + Inches(0.15), blocks_w, Inches(0.3), size=12.5,
-             italic=True,
-             colour=RGBColor(0xD6, 0xDC, 0xE8) if dark else FOOT)
-        y += row_h + gap
-
-    text(slide,
-         "Five defects surfaced in my own checks rather than in review "
-         "\u2014 three in the training pipeline, two in the interface. The "
-         "batch-dependent endpoint cost all ninety fits a re-run.",
-         LEFT, Inches(5.82), BODY_W, Inches(0.9), size=18, colour=NAVY,
-         font=HEAD, line=1.26)
-    notes(slide,
-          "[~50 seconds]\n\n"
-          "How the work ran, because the order matters more than the "
-          "volume.\n\n"
-          "Six stages, each gating the next. References verified at source "
-          "before the review was written. The data audited \u2014 checksums, "
-          "coverage, inter-grader agreement \u2014 before anything trained. "
-          "The pipeline unit-tested, including the metric itself, because a "
-          "Dice that scores an empty slice as perfect flatters every arm "
-          "invisibly.\n\n"
-          "Then the freeze, in navy. Hypotheses, endpoints, the splitting "
-          "rule and the selection rule, fixed in writing before any "
-          "experiment ran. One amendment followed, recorded with the "
-          "evidence that prompted it.\n\n"
-          "Then a preflight \u2014 one fold per arm, twenty-eight assertions "
-          "\u2014 because a wiring fault is cheap to find before ninety fits "
-          "and expensive after.\n\n"
-          "The return on all of it is the line at the bottom. Five defects "
-          "surfaced in my own checks rather than in anyone's review: three "
-          "in the training pipeline, two in the interface. The "
-          "batch-dependent endpoint cost a re-run of all ninety fits. I "
-          "would rather tell you that than have you find it.")
-
-
 def h1(prs):
     slide = page(prs, "Result 1 of 4",
                  "H1 \u2014 context did not pay for itself")
@@ -1041,7 +959,7 @@ def fig_frontier(prs):
         FIGURES / "fig-frontier.png",
         "Arm A dominates Arm B outright; A and C both stay on the frontier.")
     notes(slide,
-          "[~45 seconds]\n\n"
+          "[~50 seconds]\n\n"
           "Accuracy up the vertical axis, peak memory along the horizontal. "
           "Up and to the left is better.\n\n"
           "Arm B \u2014 the 2.5D arm \u2014 is dominated outright: Arm A is more "
@@ -1051,9 +969,10 @@ def fig_frontier(prs):
           "accurate, but the difference is inside the interval, and it costs "
           "seventy-three per cent more memory and more than twice the time "
           "per epoch to get it.\n\n"
-          "So the choice between A and C is not an accuracy decision. "
-          "It is a budget decision \u2014 which is what the application "
-          "implements.")
+          "So the choice between A and C is not an accuracy decision. It is "
+          "a budget decision \u2014 and that is exactly what the application "
+          "implements: it reads the machine, and prefers the smaller encoder "
+          "where both fit, for this reason.")
 
 
 def leakage_numbers(prs):
@@ -1298,7 +1217,7 @@ def fig_app(prs):
         "Exposure stated, measurements in the units counted, and the finding "
         "worded by what is calibrated.")
     notes(slide,
-          "[~45 seconds]\n\n"
+          "[~50 seconds]\n\n"
           "This is a real run, not a mock-up.\n\n"
           "The green bar at the top is the exposure line: NOT SEEN BY THIS "
           "MODEL. This volume was in neither the training nor the validation "
@@ -1308,9 +1227,10 @@ def fig_app(prs):
           "segmented IRF within the placeholder borderline band, measurement "
           "only, NO DME finding inferred. Beneath it, in plain words, that "
           "the threshold is a placeholder and not a clinical result.\n\n"
-          "Then the measurements in the units they were counted in, and "
-          "the B-scan beside its overlay, so a clinician can see what was "
-          "segmented rather than take the number on trust.\n\n"
+          "Then the measurements in the units they were counted in: 8,156 "
+          "pixels cubed, one slice, peak area per slice. And the B-scan "
+          "beside its overlay, so a clinician can see what was segmented "
+          "rather than take the number on trust.\n\n"
           "I can demonstrate this live if the committee would like.")
 
 
@@ -1514,7 +1434,6 @@ SLIDES = [
     title_slide, agenda, problem, disease, literature, gap_in_automation,
     question, constraint,
     cohorts, fig_lineage, arms, fig_window, evaluation, fig_nested,
-    gates,
     h1, fig_paired, frontier_numbers, fig_frontier,
     leakage_numbers, fig_leakage, threshold_numbers, fig_calibration,
     application, fig_app, limits, future_work, conclusion,
