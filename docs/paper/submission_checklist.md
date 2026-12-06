@@ -2,8 +2,15 @@
 
 Built from the Journal of Medical Imaging author guidelines (policy sections),
 the SPIE Guidelines for Ethical Publishing, and the supervisor's notes of
-30 October 2026. Items marked **BLOCKER** must be resolved before the
+30 October 2026, his review of 4 November, his review of 15 November and his
+review of 27 November. Items marked **BLOCKER** must be resolved before the
 manuscript can be submitted at all.
+
+**This file is a log.** Dated passes are left as they were written, and a
+later decision that replaces one says so at the point of replacement rather
+than by editing it away. The tables that describe current state -- the
+blockers, the positioning, the bundle, the open items, who signs what -- are
+rewritten in place and are current to **7 December 2026**.
 
 ## Blockers
 
@@ -33,7 +40,8 @@ manuscript can be submitted at all.
 
 | # | Item | What is required | State |
 | --- | --- | --- | --- |
-| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **THE ONLY REMAINING BLOCKER, and the route below is closed as of 16 November 2026** — see *The determination will not be sought* at the foot of this file. The signed-determination plan is kept for the record, not as the plan: one document went to the Faculty as `determination.md`, built as *Determination - for signature.docx*, Part 3 the applicants' declaration signed by Daher and El Moussaoui, Part 4 the Faculty's determination signed by Dr. Said Hussein as Director, determining that the study is not research with human participants so that approval and consent do not apply. SPIE's consent limb is conditional on human participants and therefore does not bite either way. |
+| 1 | **Human-participants statement** | A statement identifying the institutional oversight or licensing body that approved the study, plus confirmation that informed consent was obtained or waived by that body. | **BLOCKER. Awaiting Dr. El Moussaoui's signature.** Current route, decided 7 December 2026 and superseding both earlier ones: **he issues the determination personally** as the Lebanese University authority. `determination.md` is the instrument, built as *Determination - for signature.docx*; `ethics_determination.md` is the covering request, built as *Determination request - for signature.docx*. Daher is the sole applicant in Part 3 and he signs only as the authority in Part 7 — two signature lines, not three, because he cannot declare the facts and determine on them. **His position, the operative wording, the date and the reference number are deliberately unfilled fields and must not be guessed:** his own review said not to paraphrase or infer the determination. His lack of independence is disclosed on the face of both documents — he is the second author — and the manuscript must repeat that and must not call it an institutional review board approval. SPIE's consent limb is conditional on human participants and does not bite either way. |
+| 1b | **Repository fields** | The Code, Data and Materials section must name the archived release the manuscript cites. | **BLOCKER.** `[REPOSITORY URL]`, `[VERSION TAG]`, `[COMMIT HASH]`, `[ZENODO DOI]`. There is still no remote. `docs/make_paper_docx.py --submission` refuses to build while any bracketed field is open, so the uploadable PDF waits on these and on the four fields inside the ethics placeholder: eight in all. |
 | 2 | Authorship agreed in writing | Authorship and order discussed and agreed, preferably in writing, before submission. | **Settled.** Supervisor's note 2: Daher first author, El Moussaoui corresponding and senior author, on the documented contributions. Applied to the manuscript. Keep his written note as the record. |
 | 3 | Coauthor review | Every coauthor must have the opportunity to review the manuscript before submission. | **In progress.** Supervisor's note 3 requires his written approval of the final version before submission. The bundle below is what he asked for. |
 | 4 | AI disclosure confirmed by the authors | Which AI tool was used and how, in Materials and Methods. SPIE's ethics page additionally asks that the prompts be described. | **Drafted to his note 7** in Sec. 2.8: what the tool did, the four kinds of prompt, what it did *not* do, and the authors' verification of every reference, value, analysis and interpretation, with full responsibility accepted. Both authors must read it and confirm it describes what actually happened. |
@@ -50,40 +58,44 @@ manuscript can be submitted at all.
 | ORCID | Encouraged, not required. | Register at orcid.org if either author lacks one. |
 | Prior publication | Any prior or concurrent appearance must be disclosed at submission. | Not a proceedings paper. The thesis deposit **is** disclosed, in the cover letter. Overlap with the thesis currently measures 8.7% of 8-word sequences, longest verbatim run 33 words — ordinary for a derived paper, and declared rather than discovered. |
 
-## Scientific positioning — his note 6
+## Scientific positioning — his note 6 of 4 November, carried through the later reviews
 
 He required that the +0.1098 never be attributed to slice-level leakage alone,
 because the compared evaluation sets also differ in aggregation breadth and
 equal slice weighting reverses the contrast, and that the qualification be
-central in the title, abstract, methods, results and discussion. Where it now
-sits:
+central in the title, abstract, methods, results and discussion. His review of
+27 November tightened the same requirement again: the phrasing had to stop
+sounding as though aggregation had been isolated experimentally, and
+Sec. 3.5 had to go. Where the qualification sits as of 7 December:
 
 | Place | What it says |
 | --- | --- |
-| Title | "Evaluation independence and aggregation choices move reported segmentation accuracy further than the tested architectural differences" |
-| Abstract, Results | "That figure is not attributable to patient non-independence alone … an asymmetry worth +0.1369" |
-| Abstract, Conclusions | "The two are not separable in this design, which is itself the finding" |
-| Sec. 2.4 | A fourth stated property of the design: the sets differ in pooling breadth, 17 slices from eight patients against 11 from one, and the design cannot separate the two effects |
-| Sec. 3.2 | A closing paragraph: +0.1098 is the size of both changes together, not of either alone |
-| Sec. 3.3 | "What this experiment measures is the joint effect of evaluation independence and aggregation" |
-| Sec. 4.1 | The leakage reading refused outright, with the +0.1369 decomposition |
-| Sec. 4.3 | The limitation retitled "The two evaluation decisions are not separable here" |
-| Sec. 5 | "The +0.1098 is not a measurement of leakage: the pooling asymmetry between the two evaluation sets exceeds it" |
+| Title | "Patient Independence, Metric Aggregation, and Architecture Effects in Retinal OCT Fluid Segmentation" — names the three factors and asserts no ordering between them. It replaced the earlier title, which he withdrew on 15 November for stating an ordering |
+| Abstract, Conclusions | "This is a single-cohort measurement case study, not a general estimate of leakage magnitude" |
+| Sec. 1 | The descriptive change from switching aggregation exceeded the seed-42 contrast, "demonstrating that the latter cannot be attributed to patient non-independence alone" — his replacement wording of 27 November |
+| Sec. 2.4 | "The evaluation sets also differ in pooling breadth, which limits attribution of the observed contrast" — his replacement for the earlier "A fourth property governs…" |
+| Sec. 3.3 | "The descriptive difference between the pooled and equal-slice-weight contrasts exceeded the prespecified seed-42 evaluation contrast… this comparison does not estimate an isolated aggregation effect" — his replacement wording, verbatim |
+| Sec. 4.1 | Retitled "Interpretation of the evaluation-design contrasts" at his request, and the claim now rests "on the ordering of the observed point estimates and their sensitivity to aggregation" rather than on a significant contrast |
+| Sec. 4.3 | The limitation "The two evaluation decisions are not separable here", and a second added 6 December: "The stem adaptation is sized, not removed" |
+| Sec. 5 | The +0.1098 given as the prespecified seed and as the largest of the three, beside the three-seed descriptive mean of +0.0724, with every two-level interval containing zero |
+| ~~Sec. 3.5~~ | **Deleted** on his instruction of 27 November, item 13: a narrative summary rather than a distinct result. A check asserts it is gone rather than reworded |
 
 ## The bundle he asked for (note 3)
 
 | Item | File |
 | --- | --- |
-| Manuscript, Word | `docs/paper/JMI manuscript - draft 2.docx` — 20 pp., double-spaced, line-numbered |
+| Manuscript, Word | `docs/paper/JMI manuscript - draft 4.docx` — double-spaced, not line-numbered; `--submission` produces the line- and page-numbered copy and refuses while a field is open |
 | Manuscript, source | `docs/paper/jmi_evaluation_design.md` |
-| Figures, original vector | `figures/fig-nested-cv.svg`, `fig-leakage.svg`, `fig-aggregation-journal.svg`, `fig-paired-h1.svg` |
+| Figures, journal vector | `figures/fig-nested-cv-journal.svg`, `fig-leakage-journal.svg`, `fig-aggregation-journal.svg`, `fig-paired-h1-journal.svg` — the four the manuscript cites. The thesis variants are separate files and are frozen |
 | Figures, raster | `figures/png/` — the same four at ~1800 px wide |
-| Tables | Tables 1–4, in the manuscript after the references |
-| Cover letter | `docs/paper/cover_letter.md` → *Cover letter - draft.docx* |
-| Ethics determination | `docs/paper/determination.md` → *Determination - for signature.docx*. One combined form: the applicants declare and sign in Part 3, the Faculty determines and signs in Part 4. The earlier separate request, `docs/paper/ethics_determination.md`, is superseded by it and kept only as the record of what was first sent to the supervisor. |
+| Tables | Tables 1–5, in the manuscript after the references |
+| Cover letter | `docs/paper/cover_letter.md` → *Cover letter - draft.docx*. Two fields still open |
+| Ethics determination | `docs/paper/determination.md` → *Determination - for signature.docx*. Part 3 is Daher's declaration alone; Part 7 is Dr. El Moussaoui's determination as the issuing authority. Four fields open, all his to fill |
+| Determination request | `docs/paper/ethics_determination.md` → *Determination request - for signature.docx*. The covering request, readdressed to him on 7 December. Four fields open. The 4 November build addressed to the Faculty Director is in `docs/paper/sent/` |
 | Data and code availability | In the manuscript, after Disclosures |
 | Funding, disclosures, CRediT | In the manuscript, after the Conclusion |
-| Supplementary material | `docs/paper/supplementary.md` → *JMI supplementary - draft 3.docx*, two pages. Three sections: S1 the storage and run-time figures behind Recommendation 4, S2 the four categories of generative-AI prompt, S3 a pointer to the protocol-deviation audit trail in the repository. Built with the same script as the manuscript (`--src docs/paper/supplementary.md`). `docs/frozen_design.md` and the per-fit result files stay linked in the repository rather than submitted. |
+| Supplementary material | `docs/paper/supplementary.md` → *JMI supplementary - draft 4.docx*. Five sections: S1 storage and run-time behind Recommendation 4, S2 generative-AI use, S3 the absent-class rule in the Dice term, S4 the two-level resampling procedure step by step, S5 the protocol-deviation audit trail. S3 and S4 moved out of the main text on his instruction of 27 November, items 8 and 9. Built with the same script (`--src docs/paper/supplementary.md`). `docs/frozen_design.md` and the per-fit result files stay linked in the repository rather than submitted |
+| Superseded builds | `docs/paper/sent/` — draft 3 of the manuscript and supplementary, and the superseded determination request. The verifier requires exactly one build in `docs/paper/`, so a superseded one cannot sit beside it waiting to be attached to an email by mistake |
 
 ## Deep re-check before the supervisor and the journal — resolved
 
@@ -346,8 +358,9 @@ Only one document needs a signature from outside the two authors.
 
 | Document | Who signs | When |
 | --- | --- | --- |
-| **Ethics determination** | **Lebanese University — the body with human-subjects jurisdiction, or the Faculty if none has it.** The only institutional signature in the whole set. | Before submission. Hard blocker. |
-| The same determination, "Requested by" | Daher and El Moussaoui, to request it | Before it goes to the signing body |
+| **Ethics determination**, Part 7 | **Dr. Ali El Moussaoui**, as the Lebanese University authority, with his position, the operative wording, the date and a reference number. Decided 7 December 2026. The only signature in the set from outside Part 3 — and, because he is also the second author, not an independent one, which both documents say on their face. | Before submission. Hard blocker. |
+| The same determination, Part 3 | **Daher alone.** He was a co-signing applicant until 7 December, which would have had him declare the facts and then determine on them. | Before it goes for signature |
+| The covering request | Daher alone | With the determination |
 | SPIE publication agreement | The corresponding author, electronically in SPIE's system | At acceptance, not at submission |
 | Authorship and order | Agreed in writing already (supervisor's note 2). No signature required. | Done |
 | CRediT roles | Supplied in writing by the supervisor (note 4). No signature required. | Done |
@@ -439,10 +452,11 @@ produces what the journal wants. The two differ in format only.
 
 | Requirement | State |
 | --- | --- |
-| **Full affiliation** | Institution, department, city and country are given. The street address and postal code were missing and nothing flagged them; they are now bracketed fields in the manuscript, so the build names them. Only the authors can supply them. |
-| **Author biographies, 75 words each** | Required, and absent entirely until 3 November, when a Biographies section was added after the references with a bracketed slot for each author, so the build counts them among the unfilled fields. Both authors must write their own. |
+| ~~**Full affiliation**~~ | **Done.** "Lebanese University, Faculty of Economics and Business Administration, Place du Musée, Badaro, P.O. Box 6573/14, Beirut, Lebanon." |
+| ~~**Author biographies, 75 words each**~~ | **Done.** Both written, after the references. |
+| ~~**Corresponding author's e-mail**~~ | **Done.** ali.elmoussaoui@ul.edu.lb. |
 | **Initial submission is PDF, not .docx** | The layout is built and proofed: `docs/make_paper_docx.py --submission` produces the single-spaced, line- and page-numbered copy with figures and tables in-line, and it is exported to PDF. It refuses to build while any bracketed field is unfilled, so the uploadable PDF waits on the eight below. `--allow-open-fields` builds the same layout as a proof, marked as one. |
-| **Eight bracketed fields** | The street address; the postal code; the corresponding author's e-mail; the repository URL; the signed institutional determination; the date the Farsiu enquiry was sent; and the two biographies. |
+| **Eight bracketed fields**, as the build counts them on 7 December | Four release fields: `[REPOSITORY URL]`, `[VERSION TAG]`, `[COMMIT HASH]`, `[ZENODO DOI]`. Four inside the ethics placeholder: the instruction block itself, `[exact operative determination]`, `[number]` and `[waived / not applicable]`. The five listed here before — street address, postal code, e-mail, the Farsiu enquiry date and the two biographies — have all been filled. |
 | Plain-language summary, 200 words | Optional, entered on the submission form, not in the manuscript. Worth drafting. |
 | The journal's topical section | The submission form asks which section the paper belongs to. The Digital Library's journal and about pages were blocked by its security service on 2 November after the guidelines page had been read, so the section list has not been seen. One look from an ordinary browser settles it. |
 
@@ -506,11 +520,12 @@ two British spellings and now has none.
 - **Penelope.ai** — free automated formatting check for SPIE authors,
   `https://www.penelope.ai/journals/spie/jmi`. It needs a `.docx`, which now
   exists.
-- **The Farsiu e-mail.** One message to the corresponding author of the source
-  dataset asking whether the original acquisition carried an institutional
-  review board approval, and under what reference. If answered, the
-  human-participants statement can name the oversight body for the source data
-  as well as for the analysis, which is what JMI's wording asks for.
+- ~~**The Farsiu e-mail.**~~ **Sent 30 October 2026**, asking the corresponding
+  author of the source dataset whether the original acquisition carried an
+  institutional review board approval and under what reference. **No reply.**
+  Both determination documents record the enquiry and the silence, and say
+  that a reference will be added if one arrives and that the manuscript will
+  state the absence rather than imply otherwise. Nothing waits on it.
 - JMI's editor-in-chief encourages using a **private or on-premise** AI tool to
   challenge the paper's claims before submission. Note the restriction, and
   note that this is about challenging the work, not writing it.
@@ -603,7 +618,15 @@ them and raises no false positive across the manuscript, the letter or the
 determination. The reported counts rose accordingly: nine open fields in the
 manuscript, four in the letter, eight in the determination.
 
-## The determination will not be sought — 16 November 2026
+## The determination will not be sought — 16 November 2026 — SUPERSEDED 7 December 2026
+
+> **Superseded.** This pass concluded that no determination would be sought
+> at all. The review of 27 November reopened it as blocker 1, and on
+> 7 December the decision became that Dr. El Moussaoui issues it personally.
+> See *Review of 27 November 2026* at the foot of this file. The reasoning
+> below is kept because its central objection survives and is now disclosed
+> in the documents themselves: an individual is not an institutional body,
+> and this determination does not pretend to be one.
 
 The author's decision, and it supersedes *The signatory is settled* above:
 **no Faculty signature and no Director's signature will be obtained, only the
@@ -633,3 +656,130 @@ What replaces it, put to the supervisor in `draft3_email.txt`:
 Do both, in that order. Do not re-draft the Faculty request or re-approach
 Dr. Hussein unless the supervisor overrules the decision — and if he does, the
 bracket stays in and the submission waits, which is the only other option.
+
+## Review of 27 November 2026 — sixteen sections, audited 6 and 7 December
+
+His review of draft 3 is kept verbatim in `docs/paper/supervisor_review_2026-11-27.md`,
+and it recommended major revision before submission. Every section has been
+applied and then audited, two tests per item: his replacement wording present,
+and the wording he flagged absent. **86 tests, 84 pass.** The two that do not
+are blockers 1 and 1b above, which need a person rather than an edit.
+
+Three of the eight the audit first reported open were faults in the audit, not
+the paper — a needle missing because the source wrapped mid-sentence, and a
+volume number missing because it was bolded. It now collapses whitespace and
+emphasis before searching, which is the only reason the remaining two can be
+trusted.
+
+### What the audit found that had been missed
+
+- **Sec. 2.2 still said the arms "differ only in input dimensionality"** —
+  the exact claim his item 7 told the authors to stop making. The same
+  sentence also carried a word-for-word duplication, his item 14c replacement
+  having been pasted in without the clause it replaced being removed. Both
+  fixed 6 December.
+- **The Fig. 1 caption was 146 words** against the 100–130 of his item 15,
+  after an earlier pass had already been made at that item. Now 124, with the
+  one fact that left it moved into Sec. 2.4 as he asked rather than cut.
+- **His item 4 correction had reached the manuscript and nothing else.** He
+  wrote "apply this correction wherever the manuscript refers to nine shared
+  training patients". Four analysis scripts still said each fit trains on nine
+  of the same ten patients, and their note strings are written verbatim into
+  five result files that the Code and Data section says are in the release —
+  so the released artefacts contradicted the paper citing them. Corrected in
+  `analysis_h4_hierarchical.py`, `analysis_hierarchical.py`,
+  `fig_aggregation.py` and `leakage_aggregation_sensitivity.py`, and the five
+  files regenerated: **341 fields compared, 0 numeric changes, 6 prose fields
+  changed**, which is also a check on the reproducibility the paper claims.
+  `docs/thesis/full_export.md` keeps its wording — the thesis is examined and
+  signed off — and a check asserts that it does.
+
+One alarm was the audit's own. Fig. 4 was flagged for not naming seed 42
+inside the image; its figure title already reads "The same predictions,
+aggregated three ways: prespecified seed 42 only." That is what item 15 asks
+for, and the same structure he approved for Fig. 3. The wrong artefact had
+been checked.
+
+### The ablation he asked for, item 7
+
+Ten fits at Arm B, seed 42, the same ten outer folds and the same frozen
+protocol, with the tiled first-convolution kernel divided by the input channel
+count — which removes the initialisation-scale difference and leaves input
+dimensionality as the only change from Arm A. Ten of ten completed, 2.72 h.
+`scripts/analysis_stem_ablation.py` pairs them fold by fold against the
+reported fits and writes `results/analysis_stem_ablation.json`.
+
+| | |
+| --- | --- |
+| Mean pooled Dice, tiled stem as reported | 0.6044 |
+| Mean pooled Dice, divided stem | 0.5692 |
+| Paired mean difference | **−0.0352**, 95% CI [−0.0842, +0.0168] |
+| Resamples below zero | 91.5% |
+| Divided stem ahead in | 2 of 10 folds |
+
+The interval contains zero, so ten paired folds at one seed do not resolve the
+stem adaptation's effect; Sec. 3.1 says that and not that the two
+initialisations perform alike. Two things are still reported of the point
+estimate: it is **larger in magnitude than every contrast in Table 2**, whose
+largest is 0.0265, and its sign is negative under every single-fold deletion,
+−0.0536 to −0.0195. Dividing the stem did not recover accuracy. Table 1 keeps
+"input dimensionality and resulting stem adaptation" in Arm B's row, as his
+item 7 required, and Sec. 4.3 carries "The stem adaptation is sized, not
+removed": the reported contrast was run with the tiled stem and is not
+corrected by the measurement.
+
+Fold 3 is reported separately. It is the only fit among all 90 in the protocol
+sweep whose pooled Dice was exactly zero, and it is a tiled-stem fit of this
+arm and seed; the divided stem reached 0.1302 on the same held-out patient.
+Deleting it moves the difference to −0.0536 with an interval that excludes
+zero, [−0.0949, −0.0151]. **The ten-fold figure remains the reported one** —
+that deletion was not prespecified — and the manuscript says so.
+
+### The rest of the sixteen, in one line each
+
+| § | What he asked for | Where it is |
+| --- | --- | --- |
+| 1 | Ethics, repository fields, formatting precheck, similarity check | Blockers 1 and 1b; the precheck and similarity run are below |
+| 2 | Present it as a methodological sensitivity study, not a confirmed leakage magnitude | Title, abstract and the positioning table above |
+| 3 | Stop implying aggregation was isolated; stop implying the two experiments are statistically comparable | His replacement wordings, verbatim, in Sec. 3.3 and Sec. 1 |
+| 4 | Eight training patients and one inner-validation patient, not nine; call the bootstrap a sensitivity analysis | Applied throughout, and now in the released code and result files too |
+| 5 | Give all three seed estimates, their range and median; mark the mean descriptive | Abstract and Sec. 3.4; "a descriptive mean of +0.0724" |
+| 6 | External replication, or position as a measurement case study | His fallback taken: "a measurement case study on one cohort". RETOUCH could not be obtained on terms this study could satisfy, and Sec. 4.3 says so |
+| 7 | Ablation, or stop claiming one variable; Table 1 row rewritten | Ablation run, above. Table 1 row is his wording |
+| 8 | Say the absent-class rule's firing cannot be quantified retrospectively; move the criticism out of the main text | His sentence verbatim; the discussion is Supplementary S3 |
+| 9 | Compress the Methods; move the audit history and pseudocode to supplementary | S4 and S5; the leak narrative is out of the main text |
+| 10 | Replace the supplementary's slogans with neutral accounting; shorten the AI disclosure | S1 rewritten to stored size, reruns, CPU time and the conclusion; S2 compressed |
+| 11 | Three specific abstract rewordings | All three verbatim. The abstract is **250 words against JMI's limit of 250** — no headroom; any addition costs a cut |
+| 12 | Bound the novelty claim to the literature actually reviewed | "Within the literature reviewed for this study, we did not identify…" |
+| 13 | Delete Sec. 3.5 | Deleted, and a check asserts it is gone rather than reworded |
+| 14 | Ten word-level corrections | All ten applied; each is a REQUIRED/REMOVED pair in the audit |
+| 15 | Figure and table corrections | Fig. 1 caption 124 words; Fig. 2 gives the seed count and the averaging; Fig. 3 relabelled the prespecified seed-42 analysis **and given a three-seed panel (b)**, which was his preferred option; Fig. 4's title names seed 42; Tables 3 and 4 titled "Seed 42 only." with "(seed 42)" in the first column heading; Table 5's column renamed "Bootstrap replicates with contrast < 0" |
+| 16 | Verify the references | Kim et al. 2026 confirmed final at *Biomed. Opt. Express* **17**(7), 3576–3591, with a 29 June 2026 author-list correction notice; the arXiv DOI is off the PyTorch reference; the Duke page carries an access date |
+
+### Verification
+
+`scripts/verify_paper.py` went from 322 checks to **387**, all passing, and
+every new check was sabotage-tested — the property it guards broken on
+purpose, to confirm the check names itself as failed. That found **one check
+dead on arrival**: `results/crossval.csv` has no `divide_stem` column at all,
+so testing its rows with `r.get("divide_stem", "")` could never fail. It now
+asserts the column stays absent and that the CLI guard keeping it absent is
+intact. Several harness defects were found and fixed before any run counted,
+including a newline round-trip that silently rewrote every line ending of an
+LF-stored file under `core.autocrlf`.
+
+All three verifiers clean on 7 December: **387 paper, 170 thesis, 58 deck.**
+
+## Still to do before submission, as of 7 December 2026
+
+| Item | Who | Note |
+| --- | --- | --- |
+| **Sign the determination** | Dr. El Moussaoui | Blocker 1. His position, wording, date and reference. Do not guess any of them |
+| **Repository, release tag and Zenodo DOI** | The authors | Blocker 1b. There is still no remote. The release contents he listed in his item 1 are enumerated in his review |
+| **Penelope.ai formatting precheck** | The authors | `https://www.penelope.ai/journals/spie/jmi`. His item 1 asks for it after the scientific corrections, on the final clean DOCX, then a PDF inspected page by page |
+| **iThenticate or Turnitin similarity check** | The authors | His item 1. Also re-measures the thesis overlap — see below |
+| **Re-measure the thesis overlap** | The authors | The 8.7% of 8-word sequences and 33-word longest run in *Required statements* were measured on an earlier draft. The manuscript has changed substantially since, so the figure is stale and the cover letter quotes it. Re-measure before the letter goes |
+| **Coauthor approval of this version** | Dr. El Moussaoui | His note 3. The cover letter asserts both authors approved *the submitted* manuscript, so it must be this draft and not an earlier one |
+| **The journal's topical section** | The authors | Asked on the submission form; the section list has still not been seen |
+| **Plain-language summary, 200 words** | The authors | Optional, on the form, not in the manuscript |
+| **ORCID** | Both | Encouraged, not required |

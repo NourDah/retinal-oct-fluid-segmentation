@@ -1185,6 +1185,28 @@ in_md("and forbids calling it an institutional review board approval",
       "not described as an institutional review board approval")
 
 
+# -- The submission checklist tracks the current draft, not an old one -----
+# It is an internal tracker, not submitted, so only the two facts that go
+# stale and then get copied out of it are pinned: the title and the build it
+# names as the bundle. It carried a withdrawn title and named draft 2 for
+# three weeks.
+print("\n-- The submission checklist is current --")
+CHK = (ROOT / "docs/paper/submission_checklist.md").read_text(encoding="utf-8")
+chk("the checklist does not carry the withdrawn title",
+    "Evaluation independence and aggregation choices" not in CHK,
+    "clean")
+# docx[-1] is the one build in docs/paper/; the checklist's bundle table must
+# name that file and no earlier one.
+_built = docx[-1].name
+chk("and names the build that actually exists as the bundle",
+    _built in CHK, _built)
+_older = [f"JMI manuscript - draft {i}.docx" for i in range(1, 9)
+          if f"JMI manuscript - draft {i}.docx" != _built]
+_stale = [o for o in _older if o in CHK]
+chk("and names no superseded manuscript build as the bundle",
+    not _stale, f"{len(_stale)} stale: {_stale[:2]}")
+
+
 # -- Every unfilled release field must be one the builder's gate can see --
 # make_paper_docx.py refuses to build the submission layout while a bracketed
 # field is still open, and counts them with OPEN_FIELD below. Its minimum of
