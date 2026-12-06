@@ -281,6 +281,30 @@ in_abstract("abstract largest difference matches Table 2",
 in_abstract("and says every architectural interval contains zero",
             "every architectural interval included zero")
 in_md("Fig. 1 caption names all three panels", "(c) The role of each of the ten")
+# Review of 27 Nov, item 15: the caption is to run 100-130 words. It was 146
+# after the first pass at this item, so the length is now a check rather
+# than a thing to remember.
+_cap = MD.split("**Fig. 1**", 1)[1].split("**Fig. 2**", 1)[0]
+_capn = len(re.sub(r"\*+|`|\^[^\^]*\^", "", _cap).split())
+chk("Fig. 1 caption is within his 100-130 words", 100 <= _capn <= 130,
+    f"{_capn} words")
+# The fact that left the caption had to land in Sec. 2.4, not vanish.
+in_md("and the fact it shed is in Sec. 2.4 instead",
+      "Every patient is held out exactly once.")
+
+# Review of 27 Nov, item 7: Sec. 2.2 may not claim the arms differ in one
+# variable. Sec. 2.2 itself, Table 1 and Sec. 3.1 all say otherwise, and the
+# ablation sized the second difference at more than any contrast in Table 2.
+chk("no sentence claims the arms differ only in input dimensionality",
+    not re.search(r"only in input dimensionality", MD),
+    "absent")
+in_md("2.2 names both differences where it introduces Arm B",
+      "Arm B differs from A in input dimensionality and in the stem "
+      "adaptation that follows from it")
+# The duplicated clause that his item 14c wording was appended to.
+chk("and his window wording is not doubled",
+    MD.count("clamped at volume boundaries") == 1,
+    f'{MD.count("clamped at volume boundaries")} occurrence(s)')
 in_md("Fig. 3 caption expands IRF", "intraretinal\nfluid Dice".replace("\n", " "))
 in_md("Table 3 caption explains its bold", "Bold marks the endpoint declared")
 in_md("Table 4 caption explains its bold", "Bold marks the two differences")

@@ -22,9 +22,8 @@ nothing else.
 A methodological experiment in medical image analysis, conducted as part of
 a Master 2 thesis in management information systems registered in this
 Faculty, and reported in a manuscript submitted for publication under the
-title *Evaluation independence and aggregation choices move reported
-segmentation accuracy further than the tested architectural differences: a
-controlled measurement on retinal optical coherence tomography*.
+title *Patient Independence, Metric Aggregation, and Architecture Effects
+in Retinal OCT Fluid Segmentation*.
 
 The study compares three neural-network configurations for segmenting
 intraretinal fluid in retinal optical coherence tomography images, and then
