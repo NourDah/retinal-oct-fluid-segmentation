@@ -1,7 +1,7 @@
 {
   "purpose": "Post hoc sensitivity analysis requested by the review of 4 November 2026. Reported beside the pre-specified interval of analysis_arms.py, never instead of it, and not transferable to H4, whose fits saved no per-slice output.",
   "addresses": "Sampling variation within a patient, which the flat bootstrap ignores by treating each patient's pooled Dice as one observation.",
-  "does_not_address": "The overlap between folds. Each of the ten models trains on nine of the same ten patients, and no resampling of stored predictions can undo that. These intervals are wider and still not confirmatory.",
+  "does_not_address": "The overlap between folds. The outer folds reuse substantially overlapping development cohorts: each fit uses eight patients for gradient training and one separate patient for inner validation, so predictions from different folds are statistically dependent even though their held-out test patients differ, and no resampling of stored predictions can undo that. These intervals are wider and still not confirmatory.",
   "bootstrap_seed": 20261017,
   "resamples": 10000,
   "patients": [

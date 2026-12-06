@@ -24,8 +24,10 @@ control and which the thesis therefore has to state.
 Each difference carries a percentile bootstrap interval and a
 leave-one-fold-out pass. The interval resamples the ten fold-level
 differences as whole units, which is how the H4 interval is computed, and
-it inherits the same defect: the ten models train on nine of the same ten
-patients, so the units are not independent and the interval is
+it inherits the same defect: the outer folds reuse substantially overlapping
+development cohorts, eight patients for gradient training and one separate
+patient for inner validation in each fit, so the units are not independent
+and the interval is
 anti-conservative. It is reported as a descriptive spread, and an interval
 excluding zero here is not confirmatory evidence. The leave-one-fold-out
 pass is the more honest answer to the question the interval is usually
@@ -126,9 +128,12 @@ def summarise(runs: list[dict], leaky_key: str, clean_key: str,
             "excludes_zero": ci["excludes_zero"],
             "units_are_dependent": True,
             "reading": "The ten fold-level differences are resampled as "
-                       "whole units. Each of the ten models trains on nine "
-                       "of the same ten patients, so the units are not "
-                       "independent and the interval is anti-conservative. "
+                       "whole units. The outer folds reuse substantially "
+                       "overlapping development cohorts: each fit uses "
+                       "eight patients for gradient training and one "
+                       "separate patient for inner validation. The units "
+                       "are therefore not independent and the interval "
+                       "is anti-conservative. "
                        "Read it as a descriptive spread; excluding zero is "
                        "not confirmatory evidence.",
         },

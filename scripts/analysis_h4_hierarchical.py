@@ -20,9 +20,11 @@ Fixes: sampling variation *within* a patient. The flat bootstrap treats each
 fold's gap as one observation with no internal variability, when each side of
 that gap is a pooled ratio over a handful of B-scans.
 
-Survives: the overlap between folds. Each of the ten models trains on nine of
-the same ten patients, and no resampling of stored predictions can undo a
-dependence created before the predictions existed. The instruction is explicit
+Survives: the overlap between folds. The outer folds reuse substantially
+overlapping development cohorts -- each fit uses eight patients for gradient
+training and one separate patient for inner validation -- and no resampling of
+stored predictions can undo a dependence created before the predictions
+existed. The instruction is explicit
 that this limitation stays stated. So the interval here is wider than the flat
 one and still not a confirmatory interval.
 
@@ -323,8 +325,14 @@ def main() -> int:
         "addresses": "Sampling variation within a patient, which the flat "
                      "bootstrap ignores by treating each fold's gap as one "
                      "observation.",
-        "does_not_address": "The overlap between folds. Each of the ten "
-                            "models trains on nine of the same ten patients. "
+        "does_not_address": "The overlap between folds. The outer folds "
+                            "reuse substantially overlapping development "
+                            "cohorts: each fit uses eight patients for "
+                            "gradient training and one separate patient "
+                            "for inner validation. Predictions from "
+                            "different folds are therefore statistically "
+                            "dependent even though their held-out test "
+                            "patients differ. "
                             "No resampling of stored predictions can undo a "
                             "dependence that existed before the predictions "
                             "did, so this interval is wider than the flat one "

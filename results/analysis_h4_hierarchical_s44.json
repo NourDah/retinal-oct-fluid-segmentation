@@ -1,7 +1,7 @@
 {
   "status": "POST HOC ROBUSTNESS ANALYSIS. Specified 4 November 2026, after the results were visible, on the supervisor's instruction. Reported beside the pre-specified interval of analysis_leakage.py and never instead of it.",
   "addresses": "Sampling variation within a patient, which the flat bootstrap ignores by treating each fold's gap as one observation.",
-  "does_not_address": "The overlap between folds. Each of the ten models trains on nine of the same ten patients. No resampling of stored predictions can undo a dependence that existed before the predictions did, so this interval is wider than the flat one and still not confirmatory.",
+  "does_not_address": "The overlap between folds. The outer folds reuse substantially overlapping development cohorts: each fit uses eight patients for gradient training and one separate patient for inner validation. Predictions from different folds are therefore statistically dependent even though their held-out test patients differ. No resampling of stored predictions can undo a dependence that existed before the predictions did, so this interval is wider than the flat one and still not confirmatory.",
   "fitting_seed": 44,
   "bootstrap_seed": 20261013,
   "run_record": "results\\leakage_2D_s44.json",

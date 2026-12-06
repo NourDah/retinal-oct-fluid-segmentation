@@ -1046,6 +1046,64 @@ chk("and the CLI still refuses to append divided fits to it",
     "--divide-stem refuses to write to results/crossval.csv" in CVCLI)
 
 
+# -- Review item 4 reached the release, not only the manuscript -----------
+# "Apply this correction wherever the manuscript refers to nine shared
+# training patients." It was applied to the manuscript and nowhere else for
+# one draft: four analysis scripts still said a fit trains on nine of the
+# same ten patients, and their note strings are written verbatim into five
+# result files that Code & Data says are in the release. A released artefact
+# contradicting the paper that cites it is the failure these guard.
+print("\n-- The eight/one correction reached the code and the results --")
+WRONG = ("nine of the same ten", "trains on nine", "train on nine",
+         "nine of the ten patients")
+offenders = []
+for _p in sorted((ROOT / "scripts").glob("*.py")):
+    # This file is skipped because WRONG above holds those very strings:
+    # a scanner that matches its own banned-word list reports itself.
+    if _p.name == "verify_paper.py":
+        continue
+    _t = _p.read_text(encoding="utf-8")
+    offenders += [f"{_p.name}: {w!r}" for w in WRONG if w in _t]
+chk("no analysis script says a fit trains on nine patients",
+    not offenders, f"{len(offenders)} offender(s): {offenders[:3]}")
+
+# The note the scripts write into the result files must carry his wording,
+# and each file is checked separately: regenerating one and not the others
+# is exactly how four of five came to disagree.
+import json as _json
+NOTES = {
+    "analysis_h4_hierarchical.json": ["does_not_address"],
+    "analysis_h4_hierarchical_s43.json": ["does_not_address"],
+    "analysis_h4_hierarchical_s44.json": ["does_not_address"],
+    "analysis_hierarchical.json": ["does_not_address"],
+}
+for _name, _keys in NOTES.items():
+    _d = load(f"results/{_name}")
+    for _k in _keys:
+        _v = str(_d.get(_k, ""))
+        chk(f"{_name} states the eight/one design",
+            "reuse substantially overlapping development cohorts" in _v
+            and not any(w in _v for w in WRONG),
+            "ok" if "overlapping development cohorts" in _v else _v[:60])
+
+_agg = load("results/leakage_aggregation_sensitivity.json")
+_readings = [v["mean_optimism_ci"]["reading"]
+             for v in _agg["aggregations"].values()]
+chk("all three aggregation readings state the eight/one design",
+    len(_readings) == 3
+    and all("reuse substantially overlapping development cohorts" in r
+            for r in _readings)
+    and not any(w in r for r in _readings for w in WRONG),
+    f"{len(_readings)} readings")
+
+# The frozen thesis keeps its wording: it is examined and signed off, and
+# this check exists so nobody "fixes" it later.
+chk("the examined thesis export is left alone",
+    "nine of the same ten" in
+    (ROOT / "docs/thesis/full_export.md").read_text(encoding="utf-8"),
+    "unchanged, as it must be")
+
+
 # -- Every unfilled release field must be one the builder's gate can see --
 # make_paper_docx.py refuses to build the submission layout while a bracketed
 # field is still open, and counts them with OPEN_FIELD below. Its minimum of

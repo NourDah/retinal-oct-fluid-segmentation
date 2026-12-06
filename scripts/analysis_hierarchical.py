@@ -17,9 +17,10 @@ patient -- so that both sources of sampling variation enter the interval.
 WHAT IT DOES NOT FIX
 --------------------
 It addresses one of the two dependences, not both. The slice level is now
-resampled; the overlap between folds is not. Each of the ten models still
-trains on nine of the same ten patients, and no resampling of the stored
-predictions can undo that, because the predictions were produced by models
+resampled; the overlap between folds is not. The outer folds still reuse
+substantially overlapping development cohorts -- eight patients for gradient
+training and one separate patient for inner validation in each fit -- and no
+resampling of the stored predictions can undo that, because the predictions were produced by models
 that had already shared their training data. Removing that dependence
 needs the fits run again under a resampling scheme, which is a different
 and much larger experiment. So the interval this produces is better than
@@ -210,8 +211,14 @@ def main() -> int:
         "addresses": "Sampling variation within a patient, which the flat "
                      "bootstrap ignores by treating each patient's pooled "
                      "Dice as one observation.",
-        "does_not_address": "The overlap between folds. Each of the ten "
-                            "models trains on nine of the same ten patients, "
+        "does_not_address": "The overlap between folds. The outer folds "
+                            "reuse substantially overlapping development "
+                            "cohorts: each fit uses eight patients for "
+                            "gradient training and one separate patient "
+                            "for inner validation, so predictions from "
+                            "different folds are statistically dependent "
+                            "even though their held-out test patients "
+                            "differ, "
                             "and no resampling of stored predictions can undo "
                             "that. These intervals are wider and still not "
                             "confirmatory.",

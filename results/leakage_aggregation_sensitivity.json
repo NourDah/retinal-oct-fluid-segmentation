@@ -23,7 +23,7 @@
         "n_units": 10,
         "excludes_zero": true,
         "units_are_dependent": true,
-        "reading": "The ten fold-level differences are resampled as whole units. Each of the ten models trains on nine of the same ten patients, so the units are not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
+        "reading": "The ten fold-level differences are resampled as whole units. The outer folds reuse substantially overlapping development cohorts: each fit uses eight patients for gradient training and one separate patient for inner validation. The units are therefore not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
       },
       "jackknife": {
         "leave_one_out_mean": {
@@ -77,7 +77,7 @@
         "n_units": 10,
         "excludes_zero": false,
         "units_are_dependent": true,
-        "reading": "The ten fold-level differences are resampled as whole units. Each of the ten models trains on nine of the same ten patients, so the units are not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
+        "reading": "The ten fold-level differences are resampled as whole units. The outer folds reuse substantially overlapping development cohorts: each fit uses eight patients for gradient training and one separate patient for inner validation. The units are therefore not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
       },
       "jackknife": {
         "leave_one_out_mean": {
@@ -131,7 +131,7 @@
         "n_units": 10,
         "excludes_zero": false,
         "units_are_dependent": true,
-        "reading": "The ten fold-level differences are resampled as whole units. Each of the ten models trains on nine of the same ten patients, so the units are not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
+        "reading": "The ten fold-level differences are resampled as whole units. The outer folds reuse substantially overlapping development cohorts: each fit uses eight patients for gradient training and one separate patient for inner validation. The units are therefore not independent and the interval is anti-conservative. Read it as a descriptive spread; excluding zero is not confirmatory evidence."
       },
       "jackknife": {
         "leave_one_out_mean": {

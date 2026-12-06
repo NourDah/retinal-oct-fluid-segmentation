@@ -10,8 +10,10 @@ patient-level mean to the slice-level mean: two rows point right, one
 points left.
 
 Each row carries a percentile interval over the ten fold-level
-differences. The folds are not independent -- the ten models train on nine
-of the same ten patients -- so the intervals are anti-conservative and are
+differences. The folds are not independent -- they reuse substantially
+overlapping development cohorts, eight patients for gradient training and
+one separate patient for inner validation in each fit -- so the intervals
+are anti-conservative and are
 a descriptive spread rather than a test. That cuts one way only: an
 interval too narrow that still contains zero would contain zero if it were
 drawn correctly, so the two rows containing zero are the safe readings and
