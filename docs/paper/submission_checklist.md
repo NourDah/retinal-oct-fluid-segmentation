@@ -768,7 +768,84 @@ intact. Several harness defects were found and fixed before any run counted,
 including a newline round-trip that silently rewrote every line ending of an
 LF-stored file under `core.autocrlf`.
 
-All three verifiers clean on 7 December: **387 paper, 170 thesis, 58 deck.**
+All three verifiers clean on 7 December: **396 paper, 170 thesis, 58 deck** at the end of that pass; **410 paper** after the bundle check below.
+
+## Pre-send bundle check, 7 December 2026 — four defects, all in the cover letter
+
+Everything in `scripts/verify_paper.py` enforced his review against the
+manuscript. The cover letter goes to the same editor, makes the same claims,
+and was checked for two things only: that it quotes no overlap figure, and
+that it discloses the determination's non-independence. So it drifted, and a
+cross-document sweep of his review against **every** file in the bundle found
+four defects in it and none anywhere else.
+
+| # | Defect | Why it mattered |
+| --- | --- | --- |
+| 1 | The letter offered the paper under the **withdrawn comparative title** — "Evaluation independence and aggregation choices move reported segmentation accuracy further than the tested architectural differences" | His item 2 approved a different title *because* it no longer says one effect beats another. This was the first sentence the editor reads, and it was the one place in the bundle not carrying his title |
+| 2 | "Three configurations **differing in a single variable each**" | His item 7 says stop claiming this unless the ablation is run. It was run, and it sized the second difference at more than any contrast in Table 2 — so our own data contradicted the sentence |
+| 3 | A leftover paragraph claiming the determination "**was made at faculty level**, by the Faculty of Economics and Business Administration" | It sat directly beneath the corrected paragraph saying the University has no competent body and a named individual who is the second author issued it. An editor reading both would see the authors contradict themselves about who issued their own ethics determination. The faculty route closed on 16 November; no faculty determination was ever issued |
+| 4 | "**Some nine times** the architectural difference under test", one sentence after "none larger than +0.0265 Dice" | 0.1098/0.0265 is 4.1. Nine is the ratio against the +0.0125 single-variable contrast — a denominator the sentence did not name, immediately after naming a different one. The manuscript gives both ratios with both denominators; the letter now does too |
+
+All four are corrected. The Farsiu enquiry, which lived inside the deleted
+paragraph, is kept — moved into the paragraph that survives, now with its date
+and the fact that no reply came.
+
+**Ten new checks hold the letter to his review**, and all ten were
+sabotage-tested: the defect each one exists to catch was reintroduced, the
+verifier run, and the check required to name itself as failed. Ten caught,
+none missed, the file byte-identical afterwards.
+
+### A quoted number that nothing computed
+
+Sec. 3.1's fold-3 deletion interval, −0.0949 to −0.0151, existed only as a
+string in the manuscript and a matching string in the verifier. Nothing
+computed it, so nothing could notice it going stale — which is exactly how the
+thesis-overlap figure survived two rewrites. `analysis_stem_ablation.py` now
+writes the whole single-fold-deletion analysis, and the manuscript's sentence
+is rebuilt from what it wrote. Re-running the script changed **none** of the 52
+pre-existing fields and added 44 under one new key. Four more sabotage-tested
+checks bind the text to it.
+
+Both numbers reproduce exactly from the per-fold data: mean of ten −0.035182,
+deletion range −0.0536 to −0.0195 and negative under every deletion, fold 3
+deleted −0.053557 with a bootstrap interval of [−0.094918, −0.015068] at the
+analysis's own seed.
+
+### Caption length: 122, not 124
+
+The Fig. 1 caption check counted the source line, which carries the SVG path
+and the em dash separating it from the caption. Neither prints. A reader counts
+122 words; the check reported 124. It now counts what prints. Still inside his
+100–130, and the covering note quotes 122.
+
+### What was checked and found sound
+
+- **Staleness.** Three result files were newer than the four journal figures
+  built from them. All four were rebuilt: **byte-identical**, which
+  independently confirms the earlier finding that regenerating those files
+  changed no number.
+- **Build currency.** All five documents rebuilt from current source to
+  identical byte sizes, so nothing on disk lagged its Markdown. Of the four
+  rebuilt but unchanged, `word/document.xml` hashed identically — only zip
+  timestamps differed — so they were restored rather than committed as churn.
+- **Rendering.** The built manuscript was opened and read back: 37 pages, 300
+  paragraphs, 5 tables with the right headers, 4 figures at sensible
+  dimensions, and **no leaked markup** — no `**`, no pipes, no carets, no
+  backticks, no markdown links, no SVG paths in the text.
+- **Every figure in Sec. 3.1** reconciled to `results/` and to
+  `crossval.csv`: the one zero-Dice fit among all 90 is fold 3 of
+  `2.5D:resnet18` at seed 42, and the divided stem reached 0.1302 there.
+- **The covering note.** 39 of its factual claims are checked against the
+  artefacts they came from by `scripts/check_draft4_email.py`. One was a
+  tautology when first written — it checked that the note says "124 words"
+  rather than measuring the caption — and finding that is what surfaced the
+  122/124 discrepancy above.
+- **The thesis was not touched.** No file under `docs/thesis/`, no thesis
+  `.docx`, no `.pptx`. `verify_thesis.py` stayed at 170/0 throughout, and it
+  still asserts that `full_export.md` carries its original wording, so no pass
+  can quietly tidy an examined document.
+
+**Verifiers after this pass: 410 paper, 170 thesis, 58 deck. None failing.**
 
 ## Still to do before submission, as of 7 December 2026
 

@@ -284,7 +284,13 @@ in_md("Fig. 1 caption names all three panels", "(c) The role of each of the ten"
 # Review of 27 Nov, item 15: the caption is to run 100-130 words. It was 146
 # after the first pass at this item, so the length is now a check rather
 # than a thing to remember.
+# Count what PRINTS. The source line carries the SVG path and the em dash
+# that separates it from the caption, neither of which reaches the page, so
+# counting the whole line gave 124 where a reader counts 122. Two words is
+# nothing here, but a caption length reported against a limit should be the
+# length the reader sees, not the length of the markup.
 _cap = MD.split("**Fig. 1**", 1)[1].split("**Fig. 2**", 1)[0]
+_cap = _cap.split("—", 1)[1] if "—" in _cap else _cap
 _capn = len(re.sub(r"\*+|`|\^[^\^]*\^", "", _cap).split())
 chk("Fig. 1 caption is within his 100-130 words", 100 <= _capn <= 130,
     f"{_capn} words")
@@ -1006,9 +1012,37 @@ eq("the divided stem's score on that fold",
 # Recomputed here, not copied: the nine-fold mean the paper quotes.
 nine = sum(v["difference"] for f, v in PER.items() if f != "3") / 9
 eq("the nine-fold mean the paper quotes", round(nine, 4), -0.0536)
+# The deletion interval used to be a string in this file and nowhere else:
+# nothing computed it, so nothing could notice it going stale, which is how
+# the thesis-overlap figure survived two rewrites. analysis_stem_ablation.py
+# now writes the whole single-fold-deletion analysis, and the sentence is
+# rebuilt from what it wrote.
+SFD = st["single_fold_deletion"]
+_f3 = SFD["per_deleted_fold"]["3"]
 in_md("3.1 quotes that deletion with its interval",
-      "deleting it moves the paired difference to −0.0536 with an "
-      "interval that excludes zero (−0.0949 to −0.0151)")
+      f'deleting it moves the paired difference to {_f3["mean"]:+.4f} with '
+      f'an interval that excludes zero ({_f3["ci_lower"]:+.4f} to '
+      f'{_f3["ci_upper"]:+.4f})'.replace("-", "−").replace("+", ""))
+chk("and that interval really does exclude zero",
+    _f3["excludes_zero"],
+    f'[{_f3["ci_lower"]:+.4f}, {_f3["ci_upper"]:+.4f}]')
+# The range over all ten deletions, and the direction claim that rests on it.
+# The manuscript sets minus as U+2212, so the expected string is built with
+# it rather than with a hyphen.
+def _minus(x: float) -> str:
+    return f"{x:.4f}".replace("-", "−")
+
+
+chk("3.1 quotes the single-fold deletion range",
+    f'({_minus(SFD["mean_range_low"])} to '
+    f'{_minus(SFD["mean_range_high"])})' in FLATP,
+    f'({_minus(SFD["mean_range_low"])} to '
+    f'{_minus(SFD["mean_range_high"])})')
+chk("the sign really is negative under every deletion",
+    SFD["negative_under_every_deletion"],
+    f'{SFD["mean_range_low"]:+.4f} to {SFD["mean_range_high"]:+.4f}')
+chk("and the paper claims no more than that, scoped to the sign",
+    "its sign is negative under every single-fold deletion" in FLATP)
 in_md("and labels the deletion as not prespecified",
       "that deletion was not prespecified")
 in_md("and keeps the ten-fold figure as the reported one",
@@ -1192,9 +1226,21 @@ in_md("and forbids calling it an institutional review board approval",
 # three weeks.
 print("\n-- The submission checklist is current --")
 CHK = (ROOT / "docs/paper/submission_checklist.md").read_text(encoding="utf-8")
-chk("the checklist does not carry the withdrawn title",
-    "Evaluation independence and aggregation choices" not in CHK,
+# The withdrawn title is banned as the LIVE one, not as a quotation. The
+# tracker is also the log of what was withdrawn and why, and a check that
+# forbade the words outright made it impossible to record that the cover
+# letter had been carrying them -- which is the entry that matters most.
+# So: no Title row may name it, and wherever it appears it must be marked.
+_wt = "Evaluation independence and aggregation choices"
+chk("no Title row in the checklist names the withdrawn title",
+    not re.search(r"\|\s*\*{0,2}Title\*{0,2}\s*\|[^|\n]*" + re.escape(_wt),
+                  CHK),
     "clean")
+_wt_hits = [m.start() for m in re.finditer(re.escape(_wt), CHK)]
+chk("and every mention of it is marked as withdrawn or superseded",
+    all(re.search(r"withdrawn|superseded|former|old|no longer",
+                  CHK[max(0, i - 400):i + 400], re.I) for i in _wt_hits),
+    f"{len(_wt_hits)} mention(s)")
 # docx[-1] is the one build in docs/paper/; the checklist's bundle table must
 # name that file and no earlier one.
 _built = docx[-1].name
@@ -1234,6 +1280,57 @@ chk("and the letter discloses that the determination is not independent",
     "not a determination from a body independent of the authors"
     in re.sub(r"\s+", " ", CL)
     and "second author of this manuscript" in re.sub(r"\s+", " ", CL))
+
+
+# -- The cover letter is held to the same review as the manuscript --------
+# It is the first thing the editor reads and it was the least checked file
+# in the bundle. Four defects had survived in it, all of a kind the
+# manuscript is already guarded against.
+print("\n-- Cover letter (docs/paper/cover_letter.md) --")
+_cl = _flat(CL)
+
+# Item 2. He approved one title and praised it for no longer saying that one
+# effect beats another. The letter's first sentence offered the withdrawn
+# comparative one.
+chk("the letter offers the title he approved",
+    "Patient Independence, Metric Aggregation, and Architecture Effects in "
+    "Retinal OCT Fluid Segmentation" in _cl)
+chk("and not the withdrawn comparative title",
+    "move reported segmentation accuracy further than" not in _cl
+    and "outweigh" not in _cl.lower())
+
+# Item 7. The ablation was run and sized the stem difference at more than
+# any contrast in Table 2, so no document may say the arms differ in one
+# variable -- our own data contradict it.
+chk("the letter does not claim one variable per configuration",
+    "single variable each" not in _cl
+    and "only in input dimensionality" not in _cl)
+chk("and it names the stem adaptation as the second difference",
+    "input dimensionality and in the stem adaptation" in _cl)
+
+# The faculty route closed on 16 November: no faculty body would issue a
+# determination. A paragraph still said one had, next to the paragraph
+# saying the opposite.
+chk("the letter carries no faculty-level determination claim",
+    "made at faculty level" not in _cl)
+chk("and states that no committee has jurisdiction",
+    "none does, and none would issue a determination" in _cl)
+
+# A ratio is only true of a denominator. "Some nine times" sat one sentence
+# after "+0.0265", against which it is 4.1. The manuscript gives both
+# ratios with both denominators; so must the letter.
+chk("the letter's ratio names its denominator",
+    "8.8 times the +0.0125" in _cl and "4.1 times the +0.0265" in _cl)
+chk("and no bare ratio survives",
+    "some nine times" not in _cl)
+chk("and both ratios are marked descriptive",
+    "Both ratios are descriptive" in _cl)
+
+# The Farsiu enquiry was real, sent 30 October, unanswered. Removing the
+# paragraph it lived in must not have taken it with it.
+chk("the letter still records the originating-laboratory enquiry",
+    "written to the originating laboratory" in _cl
+    and "30 October 2026" in _cl and "No reply has been received" in _cl)
 
 
 # -- Every unfilled release field must be one the builder's gate can see --

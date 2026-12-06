@@ -23,6 +23,74 @@
   "divided_higher_in_folds": 2,
   "n_bootstrap": 10000,
   "bootstrap_seed": 20261013,
+  "single_fold_deletion": {
+    "per_deleted_fold": {
+      "0": {
+        "mean": -0.033981,
+        "ci_lower": -0.087866,
+        "ci_upper": 0.021211,
+        "excludes_zero": false
+      },
+      "1": {
+        "mean": -0.035327,
+        "ci_lower": -0.088961,
+        "ci_upper": 0.019876,
+        "excludes_zero": false
+      },
+      "2": {
+        "mean": -0.019542,
+        "ci_lower": -0.060491,
+        "ci_upper": 0.027242,
+        "excludes_zero": false
+      },
+      "3": {
+        "mean": -0.053557,
+        "ci_lower": -0.094918,
+        "ci_upper": -0.015067,
+        "excludes_zero": true
+      },
+      "4": {
+        "mean": -0.038216,
+        "ci_lower": -0.090252,
+        "ci_upper": 0.017522,
+        "excludes_zero": false
+      },
+      "5": {
+        "mean": -0.026402,
+        "ci_lower": -0.077081,
+        "ci_upper": 0.024697,
+        "excludes_zero": false
+      },
+      "6": {
+        "mean": -0.034917,
+        "ci_lower": -0.088027,
+        "ci_upper": 0.02019,
+        "excludes_zero": false
+      },
+      "7": {
+        "mean": -0.044334,
+        "ci_lower": -0.092699,
+        "ci_upper": 0.007786,
+        "excludes_zero": false
+      },
+      "8": {
+        "mean": -0.036604,
+        "ci_lower": -0.088902,
+        "ci_upper": 0.017428,
+        "excludes_zero": false
+      },
+      "9": {
+        "mean": -0.028939,
+        "ci_lower": -0.080952,
+        "ci_upper": 0.0235,
+        "excludes_zero": false
+      }
+    },
+    "mean_range_low": -0.053557,
+    "mean_range_high": -0.019542,
+    "negative_under_every_deletion": true,
+    "note": "Post-hoc influence analysis, not the reported result. The ten-fold estimate above is what Sec. 3.1 reports."
+  },
   "per_fold": {
     "0": {
       "undivided": 0.608402695204122,

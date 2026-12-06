@@ -1,0 +1,171 @@
+Subject: Draft 4 - the stem ablation is run, and the determination needs your signature
+
+
+Dear Dr. El Moussaoui,
+
+Draft 4 is attached with its supplementary file, revised to all sixteen
+sections of your review of 27 November. Thirty-seven pages, about 11,300
+words, abstract at exactly 250. Two items are still open and both are listed
+at the end, because neither can be closed from my side alone.
+
+The ablation you asked for in item 7 is the substantial change, so I will take
+it first.
+
+
+THE STEM ABLATION, ITEM 7
+
+You wrote that the strongest answer was a small ablation, and that failing one
+I should stop saying the arms differ only in input dimensionality. I ran it.
+
+Ten further fits, Arm B at seed 42, over the same ten outer folds, identical in
+every respect except that the tiled first-convolution kernel is divided by the
+input channel count - which removes the initialisation-scale difference and
+leaves input dimensionality as the only change from Arm A. It took 2.7 hours.
+
+Mean pooled Dice was 0.5692 with the divided stem against 0.6044 with the tiled
+stem as reported. The paired mean difference is -0.0352 Dice, 95% CI -0.0842 to
++0.0168, with 91.5% of resamples below zero, and the divided stem ahead in two
+of the ten folds.
+
+So the interval contains zero and ten paired folds at one seed do not resolve
+the effect. Two things are nonetheless true of the point estimate, and the
+paper says both. It is larger in magnitude than any of the three architectural
+contrasts in Table 2, whose largest is +0.0265 - though measured at one seed
+where those are averaged over three. And its sign is negative under every
+single-fold deletion, -0.0536 to -0.0195.
+
+The direction is the part I did not expect. Dividing the stem did not recover
+accuracy; it lost some. The confound is now sized rather than only declared,
+and it is not thereby removed from Table 2: the Arm A minus Arm B contrast I
+report was run with the tiled stem and stands as such. Section 4.3 carries a
+limitation saying exactly that - the stem adaptation is sized, not removed.
+
+One fold is worth your attention because it cuts against me. Fold 3 is the only
+fit among all ninety in the protocol sweep whose pooled Dice was exactly zero,
+and it is a tiled-stem fit of this arm and this seed; the divided stem reached
+0.1302 on the same held-out patient. It is therefore the largest single
+contributor in favour of the divided stem, and deleting it moves the paired
+difference to -0.0536 with an interval that excludes zero, -0.0949 to -0.0151.
+
+I report the ten-fold result as the result. The deletion was not prespecified
+and one fold is far too thin a basis for a claim about stability. But I record
+the observation, because two configurations whose mean Dice cannot be separated
+are still not interchangeable if one of them collapsed completely on a patient
+and the other did not.
+
+Table 1 now reads "input dimensionality and resulting stem adaptation" as you
+specified, and Section 2.2 no longer says the arms differ in one variable.
+
+
+ITEM 4, AND WHERE THE CORRECTION HAD TO REACH
+
+Your correction was that each outer fold trains on eight patients, validates on
+one and holds one out - not on "nine of the same ten patients", which was my
+wording and was wrong.
+
+That phrase was not only in the manuscript. It was in four analysis scripts,
+and those scripts write it as a note into the result files they produce, so the
+released code and the released results both carried it. The four scripts are
+corrected and the five result files regenerated. I compared 341 numeric fields
+across them before and after: none changed. Only the six prose notes did.
+
+
+THE DETERMINATION - WHAT I NEED FROM YOU
+
+You told me you would issue it personally. The document is attached as
+"Determination - for signature" and the request behind it as "Determination
+request".
+
+I have written it so that the difficulty is on its face rather than waiting to
+be found. It states, in Part 1, that you are the applicant's supervisor and the
+second author of the manuscript, and that you are therefore not independent of
+the study on which you determine. The cover letter tells the editor the same
+thing in plain words: that Lebanese University has no ethics committee or
+review board with jurisdiction, that the determination was issued by a named
+individual who is the second author, that it is not a determination from a body
+independent of the authors, and that we do not describe it as an institutional
+review board approval.
+
+I think that is the right way round. An editor comparing the determination with
+the author list sees it regardless, and a determination that discloses the
+relationship is worth more than one that does not. If you would rather it were
+worded differently, or would rather not sign it in these terms, tell me - the
+paper does not go anywhere until this is settled, and I would rather settle it
+with you than discover your objection after submission.
+
+Four fields are left blank for you to fill, because they are yours and not
+mine to guess:
+
+  - the role and office under which you issue the determination
+  - the exact operative wording of the determination itself
+  - its reference number, if you assign one
+  - the date of signature
+
+The manuscript's Use of Human Participants section is a bracketed placeholder
+until those arrive. It is written to be filled from the signed document's own
+wording rather than paraphrased, and the build refuses to produce a submission
+copy while any bracketed field is open, so it cannot be forgotten.
+
+
+ONE THING I FOUND IN MY OWN COVER LETTER
+
+I audited the whole bundle against your review rather than only the manuscript,
+and the cover letter had drifted. It was offering the paper under the old
+comparative title - the one your item 2 approved replacing, because it said one
+effect moves accuracy further than another. It also still described the three
+configurations as differing in a single variable each, which your item 7 and my
+own ablation now contradict. And it carried a leftover paragraph claiming the
+determination was made at faculty level, directly contradicting the paragraph
+above it, which says no faculty body would issue one.
+
+All three are corrected, and the letter now carries your title. I mention it
+because the letter is the first thing the editor reads and you had no reason to
+re-check it, and because it was the only file in the bundle not held to your
+review by an automated check. It is now.
+
+
+THE OTHER FOURTEEN SECTIONS
+
+Addressed. In brief: the two-level bootstrap and the three-seed interval are
+reported as you specified and both are named post hoc; the ten-patient
+limitation is stated in the abstract, the limitations and the conclusion rather
+than only once; the loss-function exception is cut back; the Methods are
+shorter; Results 3.2 to 3.5 are merged into three sections; the abstract and
+the introduction's novelty claim are bounded; your word- and line-level
+corrections are all in; Figure 1's caption is 122 words; Figures 3 and 4 and
+Tables 3 and 4 name seed 42 in the image and in the column heading rather than
+only in the caption; and the reference corrections are made.
+
+On replication I took the fallback you offered: the paper is presented as a
+single-cohort measurement case study, and says so in the title, the abstract
+and the limitations, rather than claiming generality it cannot have from ten
+patients.
+
+Thesis overlap is now measured by a script rather than quoted from an earlier
+draft: 4.2% of the manuscript's eight-word sequences occur in the thesis, and
+the longest verbatim run is 32 words - the description of the nested
+leave-one-patient-out design, which is the methodological passage the cover
+letter says is necessarily shared.
+
+
+STILL OPEN
+
+From you:
+
+  - the determination, signed, with the four fields above
+  - your approval of this draft, since the ablation and the item 4 correction
+    are both new since the copy you reviewed
+  - your ORCID
+  - whether you want suggested reviewers named in the cover letter, and which
+    JMI topical section to submit under
+
+From me:
+
+  - the repository URL, version tag, commit hash and Zenodo DOI - four of the
+    eight bracketed fields; I will fill them when the repository is public
+  - the JMI formatting precheck, and an iThenticate or Turnitin similarity
+    check
+
+Thank you,
+
+Nour Mostapha Daher

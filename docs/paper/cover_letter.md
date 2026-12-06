@@ -14,10 +14,9 @@ outstanding. Not to be sent until the institutional determination of
 
 Dear Editor,
 
-We submit for your consideration a research paper entitled "Evaluation
-independence and aggregation choices move reported segmentation accuracy
-further than the tested architectural differences: a controlled measurement on
-retinal OCT."
+We submit for your consideration a research paper entitled "Patient
+Independence, Metric Aggregation, and Architecture Effects in Retinal OCT
+Fluid Segmentation."
 
 The paper addresses a question the segmentation literature raises constantly
 and rarely measures. Reported Dice coefficients are compared across papers as
@@ -29,9 +28,12 @@ much they matter *relative to the effect a study is actually testing*, measured
 on the same cohort, with the same pipeline and the same frozen protocol, so
 that the two magnitudes can be set side by side.
 
-We supply that comparison for one task. Three configurations differing in a
-single variable each were fitted under nested leave-one-patient-out
-cross-validation at three seeds: ninety fits. The baseline was then refitted
+We supply that comparison for one task. Three configurations were fitted
+under nested leave-one-patient-out cross-validation at three seeds: ninety
+fits. Two of the three contrasts between them isolate a single variable; the
+second arm differs from the baseline in input dimensionality and in the stem
+adaptation its channel count forces, and we report a ten-fold ablation that
+sizes that second difference rather than only declaring it. The baseline was then refitted
 ten times with a fifth of its training slices withheld before any gradient
 step, and each of those checkpoints was scored under two evaluation designs
 and, with no model refitted, three aggregation rules. The two comparisons are
@@ -40,9 +42,13 @@ training without training again — and what makes their magnitudes comparable
 is that both are paired differences over the same ten patients, on the same
 task, under the same endpoint. The architectural differences were inconclusive
 at ten patients, none larger than +0.0265 Dice. Changing the evaluation design
-moved the identical weights by +0.1098 Dice — some nine times the
-architectural difference under test — and re-aggregating the identical
-predictions with equal weight per slice reversed that contrast to −0.0271.
+moved the identical weights by +0.1098 Dice — descriptively 8.8 times the
++0.0125 that separates the two architectures the study was built to compare,
+and 4.1 times the +0.0265 that is the largest difference between any two of its
+arms — and re-aggregating the identical predictions with equal weight per slice
+reversed that contrast to −0.0271. Both ratios are descriptive: numerator and
+denominator come from separate experiments, and no inferential comparison
+between them is claimed.
 
 **Why this journal.** The result is not a new segmentation method, and it would
 sit badly in a venue that asks for one. It is a measurement of how much the
@@ -90,21 +96,17 @@ institutional review board with jurisdiction over this work, so the
 determination was issued by a named individual holding a University position
 who is also the second author of this manuscript. It is therefore not a
 determination from a body independent of the authors, and we do not describe it
-as an institutional review board approval. We will supply the signed document,
-and will follow whatever course the editorial office considers appropriate.
+as an institutional review board approval. Before seeking it we asked whether
+a university-level or faculty-level ethics committee had jurisdiction over the
+question; none does, and none would issue a determination, which is why the
+document takes the form it does. We will supply the signed document, and will
+follow whatever course the editorial office considers appropriate.
 
-We draw one feature of that determination to your attention rather than let
-you find it. It was made at faculty level, by the Faculty of Economics and
-Business Administration of the Lebanese University, in which this work is
-registered and which is the authors' institution, and it states on its face
-that it is made at faculty level. Before requesting it we asked whether a
-university-level ethics committee or institutional review board had
-jurisdiction over the question, and were directed to the Faculty's
-administration. We record that here rather than in the determination, which
-determines and does not argue. We have also written to the originating laboratory to ask whether the
-source acquisition carried an institutional review board approval and under
-what reference; if a reference is supplied it will be added, and if none is,
-the manuscript will say so rather than imply otherwise.
+We have also written to the originating laboratory, on 30 October 2026, to ask
+whether the source acquisition carried an institutional review board approval
+and under what reference. No reply has been received. If a reference is
+supplied it will be added, and if none is, the manuscript will say so rather
+than imply otherwise.
 
 **Use of a generative AI assistant.** This is disclosed in Sec. 2.8 of the
 Materials and Methods, as the journal requires, including what the tool was

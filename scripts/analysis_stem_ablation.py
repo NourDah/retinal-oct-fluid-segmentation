@@ -128,6 +128,35 @@ def main() -> int:
     print(f"  resamples below zero             : {below * 100:.1f}%")
     print(f"  divided higher in                : {positive} of {len(folds)} folds")
 
+    # Single-fold deletion. Sec. 3.1 reports the range of the ten
+    # leave-one-fold-out means, and separately the interval with fold 3
+    # deleted -- fold 3 being the only fit in the whole sweep whose pooled
+    # Dice was exactly zero, and so the largest single contributor in favour
+    # of the divided stem. Both were quoted in the manuscript from a
+    # calculation that lived nowhere, which is how a figure goes stale
+    # unnoticed; they are computed here so the verifier can check the text
+    # against them instead of against a remembered string. The deletion is
+    # a post-hoc influence analysis, NOT the reported result.
+    jack = {}
+    for i, f in enumerate(folds):
+        rest = diffs[:i] + diffs[i + 1:]
+        jlo, jhi, jbelow = paired_bootstrap(rest)
+        jack[str(f)] = {
+            "mean": round(statistics.mean(rest), 6),
+            "ci_lower": round(jlo, 6), "ci_upper": round(jhi, 6),
+            "excludes_zero": not (jlo <= 0 <= jhi),
+        }
+    jmeans = [v["mean"] for v in jack.values()]
+    print(f"\n  single-fold deletion, mean range : "
+          f"{min(jmeans):+.4f} to {max(jmeans):+.4f}")
+    print(f"  negative under every deletion    : "
+          f"{all(m < 0 for m in jmeans)}")
+    _worst = max(jack, key=lambda k: -jack[k]["mean"])
+    print(f"  most influential fold            : {_worst} "
+          f"(mean {jack[_worst]['mean']:+.4f}, "
+          f"CI [{jack[_worst]['ci_lower']:+.4f}, "
+          f"{jack[_worst]['ci_upper']:+.4f}])")
+
     verdict = ("inconclusive at this sample size" if lo <= 0 <= hi
                else "excludes zero")
     print(f"\n  Verdict: the interval {verdict}.")
@@ -146,6 +175,14 @@ def main() -> int:
         "share_of_resamples_below_zero": round(below, 6),
         "divided_higher_in_folds": positive,
         "n_bootstrap": N_BOOT, "bootstrap_seed": BOOT_SEED,
+        "single_fold_deletion": {
+            "per_deleted_fold": jack,
+            "mean_range_low": round(min(jmeans), 6),
+            "mean_range_high": round(max(jmeans), 6),
+            "negative_under_every_deletion": all(m < 0 for m in jmeans),
+            "note": "Post-hoc influence analysis, not the reported result. "
+                    "The ten-fold estimate above is what Sec. 3.1 reports.",
+        },
         "per_fold": {str(f): {"undivided": undivided[f],
                                "divided": divided[f],
                                "difference": round(divided[f] - undivided[f], 6)}
