@@ -9,12 +9,12 @@ that template governs and this draft should be discarded.
 
 ---
 
-**To:** Dr. Said Hussein, Director of the Faculty of Economics and Business Administration, Lebanese University.
+**To:** Dr. Ali El Moussaoui, *[role and office under which this determination is issued]*, Lebanese University.
 
-**From:** Nour Mostapha Daher, master's candidate; Dr. Ali El Moussaoui,
-supervisor.
+**From:** Nour Mostapha Daher, master's candidate, Faculty of Economics and
+Business Administration, Lebanese University.
 
-**Date of request:** 4 November 2026
+**Date of request:** *[date]*
 
 **Subject:** Determination on human-participant involvement in a secondary
 analysis of a published, de-identified retinal imaging dataset, for the
@@ -47,26 +47,34 @@ The work uses no new human-participant data. We nonetheless need a
 determination on record, because the journal asks for the body and not for
 our reasoning.
 
-**A note on standing, and how this office came to be the one asked.** This
-study is registered in a faculty of economics and business administration,
-and its subject matter is medical imaging. A journal may reasonably ask why
-a determination on human-participant involvement comes from this faculty
-rather than from a medical ethics committee, and the authors would rather
-answer that question here than leave it to be asked later.
+**A note on standing, and how this request came to be addressed here.**
+This study is registered in a faculty of economics and business
+administration, and its subject matter is medical imaging. A journal may
+reasonably ask why a determination on human-participant involvement comes
+from this quarter rather than from a medical ethics committee, and the
+author would rather answer that question here than leave it to be asked
+later. The history is therefore set out as it happened.
 
-Before preparing this request the authors asked, through the supervisor,
-whether Lebanese University has a research ethics committee, an
-institutional review board or an equivalent body with jurisdiction over
-human-participant research to which it should be directed. They were advised
-that it should come to this office. The authors have accordingly addressed
-it here, and record how they came to do so.
+A request in substantially these terms was first prepared on 4 November 2026
+and addressed to the Director of the Faculty of Economics and Business
+Administration, the author having been advised that it should come to that
+office. No faculty determination was issued on it. The author was
+subsequently advised that Lebanese University has no research ethics
+committee, institutional review board or equivalent body with jurisdiction
+over human-participant research to which the request could be directed, and
+that the supervisor is the Lebanese University authority who would determine
+it. This request is accordingly readdressed to him.
 
-The authors therefore ask that the determination, if made, say plainly that
-it is made at faculty level and on what basis. A determination that states
-where in the institution it sits is stronger before an editor than one that
-leaves it to be inferred. If this office considers that the request belongs
-elsewhere after all, the authors ask that it be redirected rather than
-refused.
+**The author states the consequence of that plainly rather than leave it to
+be found.** The signatory is the author's thesis supervisor and the second
+author of the manuscript to which the determination relates. He is therefore
+not independent of the study on which he is asked to determine, and this
+determination is not equivalent to one from a body independent of the
+authors. The author does not represent it as such, in the manuscript or
+anywhere else. The author asks that the determination, if made, say plainly
+in what capacity it is made and on what basis, so that an editor can weigh
+it for what it is. If the signatory considers that the request belongs
+elsewhere, the author asks that it be redirected rather than refused.
 
 ## B. What the study is
 
@@ -99,10 +107,10 @@ with it, and this study was conducted within them.
 | Stated terms of use | The releasing page states that the images "are intended for use in research and educational settings", that "Commercialization/redistribution of the images is prohibited", and that "All use of the images should include citation and credit to this paper" |
 | A further stated term | "In the unlikely event that you identify any remaining identifiers in the images, you are prohibited from further disclosure and should destroy all copies of the image." No such identifier was encountered, and the authors did not look for one |
 
-The authors state, as a matter of fact and not of argument:
+The author states, as a matter of fact and not of argument:
 
 1. No participant was recruited, contacted, consented, screened or observed by
-   either author or by anyone acting for them.
+   the author or by anyone acting for them.
 2. No intervention, procedure, examination or measurement was performed on any
    person.
 3. No identifiable record, clinical note, name, date of birth, date of
@@ -119,18 +127,18 @@ The authors state, as a matter of fact and not of argument:
    the Duke Eye Center Medical Retina practice, and imaged under that
    clinic's standard sixty-one-line volume-scan protocol.
 
-The authors also state, so that the record is complete: the originating
+The author also states, so that the record is complete: the originating
 publication does not itself report an institutional review board
 determination, an informed-consent procedure or an ethics approval of any
 kind. That is an assertion of absence, so the basis for it is given: the
 full text of the publication was read for any such statement and none
-appears anywhere in it. The authors make no assertion about one on that
+appears anywhere in it. The author makes no assertion about one on that
 laboratory's behalf, and note that a retrospective identification of
 patients from a clinic's own records of the kind described above would
 ordinarily attract institutional oversight, whether or not the publication
 records it.
 
-The authors have sent an enquiry to the originating laboratory, on 30 October 2026,
+An enquiry was sent to the originating laboratory on 30 October 2026,
 asking whether the original
 acquisition carried an institutional review board approval and under what
 reference. No reply had been received when this request was signed. If a
@@ -143,17 +151,27 @@ and nothing in it waits on a reply.
 ## D. The determination requested
 
 The determination is asked for in substantially the following terms, amended
-as the signatory sees fit. It is written so that the Faculty is the body of
-record and the signatory acts for it, which is the form the journal asks
-for: it requires a named institutional body, not an individual opinion.
+as the signatory sees fit.
 
-> The Faculty of Economics and Business Administration, Lebanese University,
-> acting through the undersigned, has reviewed the study described above,
+**One limitation of this form is stated rather than left implicit.** The
+journal's requirement, quoted in Part A, speaks of an institutional
+oversight or licensing body. The determination below is issued by a named
+individual holding a Lebanese University position, not by a committee, and
+its signatory is a co-author. It is the determination available: the author
+was advised that no faculty determination would be issued and that the
+University has no body with jurisdiction. The author will describe it in the
+manuscript as what it is, and will not call it an institutional review board
+approval or imply independence it does not have. If the signatory prefers to
+issue it expressly for an office of the University rather than personally,
+the author asks that the wording below be amended to say so.
+
+> The undersigned, holding the position stated beneath this determination at
+> Lebanese University, has reviewed the study described above,
 > being a secondary analysis of a published, fully de-identified retinal
 > imaging dataset obtained from its originating laboratory under that
 > laboratory's stated terms of use.
 >
-> The Faculty determines that the study involves **no research with human
+> The undersigned determines that the study involves **no research with human
 > participants as defined for the purposes of institutional review**: no
 > participant was recruited or contacted, no intervention was performed, no
 > identifiable private information was accessed, and no new human-participant
@@ -165,11 +183,11 @@ for: it requires a named institutional body, not an individual opinion.
 > patient data, to any clinical use of the methods described, or to any use of
 > the dataset outside the terms under which it was released.
 >
-> Determined at faculty level on *[date]* under reference *[number]*.
+> Determined on *[date]* under reference *[number]*.
 >
 > *[Signature]*
-> Dr. Said Hussein, Director of the Faculty of Economics and Business Administration, Lebanese University
-> Faculty of Economics and Business Administration, Lebanese University
+> Dr. Ali El Moussaoui
+> *[role and office under which this determination is issued]*, Lebanese University
 
 *A note on the wording, for the signatory's attention.* Two different
 determinations are available here, and the draft above uses only the first.
@@ -177,28 +195,32 @@ Either the study is not research with human participants, in which case
 approval and consent do not apply to it; or it is, and the consent
 requirement is waived. A determination that says both — not required, and
 waived — is internally inconsistent, because a waiver presupposes a
-requirement to set aside. If the Faculty's practice is to issue waivers, the
+requirement to set aside. If the signatory's practice is to issue waivers, the
 second framing should replace the first rather than be combined with it.
 
-The authors have no preference between the two and will reproduce whichever is
-issued. They note only this, it being the signatory's to weigh and not theirs:
+The author has no preference between the two and will reproduce whichever is
+issued, noting only this, it being the signatory's to weigh and not the author's:
 the requirement quoted in Part A speaks of consent being "obtained" or "waived
 by the oversight body", and says nothing about consent being inapplicable. The
 second framing therefore maps onto the journal's wording more neatly. The
 first is nonetheless the more accurate description of this study, in which
 there were no participants to consent and so nothing to waive. Whichever is
-chosen, the authors ask that the determination say something explicit about
+chosen, the author asks that the determination say something explicit about
 informed consent, because the journal asks for a statement on it and a
-determination silent on the point leaves the authors with nothing to
+determination silent on the point leaves the author with nothing to
 reproduce.
 
-## E. What the authors will do with it
+## E. What the author will do with it
 
 The operative sentence will be reproduced in the manuscript's *Use of Human
-Participants* section, naming the Faculty as the body of record together
-with the determination, its date and its reference number, as the journal
-requires. A copy of the signed determination will be uploaded with the
-submission if the journal asks for one.
+Participants* section, naming the signatory and the position under which the
+determination was issued, together with the determination, its date and its
+reference number. The manuscript will also state that the signatory is a
+co-author and so not independent of the study, because that is true and an
+editor will establish it from the author list in any event.
+
+A copy of the signed determination will be uploaded with the submission if
+the journal asks for one.
 
 No part of this request should be read as asking the signatory to endorse
 the study's findings, its methods or its suitability for publication. The
@@ -209,9 +231,5 @@ request concerns human-participant involvement only.
 **Requested by:**
 
 Nour Mostapha Daher, master's candidate
-
-Signature: ______________________________    Date: ______________________
-
-Dr. Ali El Moussaoui, supervisor
 
 Signature: ______________________________    Date: ______________________

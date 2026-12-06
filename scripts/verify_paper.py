@@ -1104,6 +1104,87 @@ chk("the examined thesis export is left alone",
     "unchanged, as it must be")
 
 
+# -- The determination names the right signatory, in both source and build --
+# The Faculty route closed on 16 November 2026: no faculty determination was
+# issued and Lebanese University has no committee with jurisdiction, so the
+# supervisor issues it. Both drafts went on naming the Faculty Director for
+# three weeks, and the built .docx beside them did too -- which is the copy
+# that gets attached to an email. These guard the source and the build
+# together, because fixing one and not the other is what happened.
+print("\n-- The determination is addressed to the right signatory --")
+def _flat(s: str) -> str:
+    """Collapse hard wrapping. These files are wrapped prose, so a needle
+    with a space in it can straddle a line break and miss."""
+    return re.sub(r"\s+", " ", s)
+
+
+DET = _flat((ROOT / "docs/paper/determination.md").read_text(encoding="utf-8"))
+REQ = _flat((ROOT / "docs/paper/ethics_determination.md")
+            .read_text(encoding="utf-8"))
+
+for _name, _txt in (("determination.md", DET), ("ethics_determination.md",
+                                                REQ)):
+    # Only the live addressee is pinned. The request must still record that
+    # it was first sent to the Faculty Director and that nothing issued:
+    # that history is the reason the supervisor is being asked at all.
+    chk(f"{_name} is not addressed to the closed Faculty route",
+        "Said Hussein" not in _txt,
+        "clean" if "Said Hussein" not in _txt else "names the Director")
+    chk(f"{_name} names Dr. Ali El Moussaoui as the issuing authority",
+        "Dr. Ali El Moussaoui" in _txt)
+    # He is the second author. A determination that hides that is worth less
+    # than one that states it, and an editor reads the author list anyway.
+    chk(f"{_name} discloses that the signatory is a co-author",
+        "second author" in _txt and "not independent of the study" in _txt)
+    # His own review said not to paraphrase or infer the determination, so
+    # his wording, position and reference must stay unfilled fields here.
+    # determination.md carries the field twice, in the Part 1 table and over
+    # the signature line, and the request once. Counting rather than testing
+    # presence means filling in either copy fails: a guessed position in one
+    # place and a blank in the other is the likeliest way this goes wrong.
+    # Both files carry it twice: determination.md in the Part 1 table and
+    # over the signature line, the request in its To: line and in Part D.
+    _want = 2
+    _have = _txt.count("[role and office under which this determination is "
+                       "issued]")
+    chk(f"{_name} leaves his position for him to state, in every place",
+        _have == _want, f"{_have} of {_want} field(s)")
+
+chk("the request still records that the Faculty route was tried first",
+    "addressed to the Director of the Faculty" in REQ
+    and "No faculty determination was issued" in REQ)
+chk("determination.md carries the title now on the manuscript",
+    "Patient Independence, Metric Aggregation, and Architecture Effects"
+    in DET and "Evaluation independence and aggregation choices" not in DET)
+# Two signature lines: the applicant in Part 3, the signatory in Part 7.
+# Three would mean the supervisor is signing as an applicant as well, which
+# is what the draft did before and is the thing being removed.
+chk("and the applicant signs it alone, the signatory not being an applicant",
+    DET.count("Signature: ______") == 2, f'{DET.count("Signature: ______")}')
+
+# The built copies are what get sent, so they are checked, not assumed.
+for _f in ("Determination - for signature.docx",
+           "Determination request - for signature.docx"):
+    _p = ROOT / "docs/paper" / _f
+    if not _p.is_file():
+        chk(f"{_f} exists", False, "missing")
+        continue
+    with zipfile.ZipFile(_p) as _z:
+        _d = re.sub(r"<[^>]+>", "",
+                    _z.read("word/document.xml").decode("utf-8"))
+    chk(f"{_f} is built from the current source",
+        "Dr. Ali El Moussaoui" in _d and "Said Hussein" not in _d
+        and "second author" in _d,
+        "current" if "Said Hussein" not in _d else "STALE: names the Director")
+
+# The manuscript's placeholder must still require the disclosure, so that
+# filling it in cannot quietly drop the point.
+in_md("the ethics placeholder requires the independence disclosure",
+      "he is not independent of the study")
+in_md("and forbids calling it an institutional review board approval",
+      "not described as an institutional review board approval")
+
+
 # -- Every unfilled release field must be one the builder's gate can see --
 # make_paper_docx.py refuses to build the submission layout while a bracketed
 # field is still open, and counts them with OPEN_FIELD below. Its minimum of
