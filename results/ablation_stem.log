@@ -1,0 +1,49 @@
+[gpu] No GPU detected (torch.cuda unavailable and nvidia-smi not found/failed). Falling back to CPU-safe 2D settings.
+[gpu] System RAM 5.86 GB total, 0.47 GB available
+[gpu] GPU_VRAM_GB=None COMPUTE_MODE=2D ENCODER_NAME=resnet18 DEVICE=cpu SOURCE=none
+[gpu] encoder chosen because: CPU host with 5.86 GB RAM; resnet50 is also feasible here (needs 4.33 GB) but costs +122% per epoch for an accuracy difference this study could not establish
+[config] COMPUTE_MODE=2D ENCODER_NAME=resnet18 IMG_SIZE=128 CHANNELS=1 BATCH_SIZE=4 ACCUM_STEPS=2 K_SLICES=3 DEVICE=cpu NUM_CLASSES=4 (background/IRF/SRF/PED)
+Sweep: 1 arm(s) x 1 seed(s) x 10 fold(s) = 10 fits
+  protocol rev 37 (2026-10-13): 256px, 2-class, lr 0.001, batch 4x2, <=100 epochs (patience 15, min 20), seeds [42, 43, 44]
+  epochs<= 100, patience 15, min 20
+  img 256, batch 4x2, classes 2, device cpu
+  isolation: one process per fit
+
+[2.5D:resnet18] seed=42 fold=1/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.5624158492017696 (inner_val=0.5696763374564641) peak=722.5 MB epochs=47 (early stop) (2258s)
+[2.5D:resnet18] seed=42 fold=2/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.6036842105263158 (inner_val=0.4272087444326275) peak=911.0 MB epochs=45 (early stop) (981s)
+[2.5D:resnet18] seed=42 fold=3/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.37698713096139286 (inner_val=0.42774453303818616) peak=1005.2 MB epochs=33 (early stop) (705s)
+[2.5D:resnet18] seed=42 fold=4/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.13019390581717452 (inner_val=0.5494917562261831) peak=999.5 MB epochs=27 (early stop) (584s)
+[2.5D:resnet18] seed=42 fold=5/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.6562427932290946 (inner_val=0.6980163217837005) peak=992.0 MB epochs=27 (early stop) (556s)
+[2.5D:resnet18] seed=42 fold=6/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.6868339635613613 (inner_val=0.6112929926315996) peak=1002.5 MB epochs=46 (early stop) (947s)
+[2.5D:resnet18] seed=42 fold=7/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.6274561345863179 (inner_val=0.5981308946647091) peak=994.4 MB epochs=44 (early stop) (896s)
+[2.5D:resnet18] seed=42 fold=8/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.7556210171936997 (inner_val=0.7708095781158948) peak=1005.3 MB epochs=46 (early stop) (935s)
+[2.5D:resnet18] seed=42 fold=9/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.7789741236276344 (inner_val=0.684284518434295) peak=1001.2 MB epochs=46 (early stop) (962s)
+[2.5D:resnet18] seed=42 fold=10/10 ...
+    88 train / 11 val items from 8 / 1 patient_ids, stratified by vendor (seed 42)
+    pooled=0.5136116152450091 (inner_val=0.625065882265924) peak=909.5 MB epochs=40 (early stop) (821s)
+
+Completed 10 fit(s), 0 failed, in 2.72 h
+Rows appended to results\ablation_stem.csv
+Run parameters in results\ablation_stem.json
+
+Pair rows across arms by (seed, fold) and aggregate to per-patient
+Dice before testing; folds share training subjects, so fold-level
+observations are not independent.

@@ -23,7 +23,8 @@ reruns. The figures are these.
 **What retention costs.** The retained per-slice predictions, targets and
 identifiers of the 90 architectural fits occupy 478,557 bytes as compressed
 NumPy archives. Those of the 30 evaluation-design fits occupy 376,348 bytes.
-The two sets are counted separately because they come from different
+Those of the 10 stem-initialisation fits of Sec. 3.1 occupy 51,998 bytes.
+The three sets are counted separately because they come from different
 experiments.
 
 **What the first omission cost.** The architectural sweep originally saved no
@@ -37,15 +38,19 @@ structure therefore required fitting them again. That rerun reproduced the ten
 seed-42 fits exactly and extended the experiment to seeds 43 and 44.
 
 **Summary of the accounting.** Stored output was 478,557 bytes for the
-architectural sweep and 376,348 bytes for the evaluation-design experiment,
-each reported against the experiment it belongs to. Two complete reruns were
+architectural sweep, 376,348 bytes for the evaluation-design experiment
+and 51,998 bytes for the stem-initialisation ablation, each reported
+against the experiment it belongs to. Two complete reruns were
 required: 90
 architectural fits and 30 evaluation-design fits. The 30 evaluation-design
 fits took approximately four hours of CPU time on the single-threaded host
 described in Sec. 2.8. The 90 architectural fits took 24.0 hours in total, at
 a median of 879 seconds per fit. Retention of the prediction arrays was
 therefore inexpensive relative to recomputation, by a margin of under one
-megabyte of storage against approximately 28 hours of CPU time.
+megabyte of storage against approximately 28 hours of CPU time. The ten
+stem-initialisation fits of Sec. 3.1 were a new experiment rather than a
+rerun and are not part of that total; they took 2.7 hours and retained
+their per-slice output from the outset.
 
 ---
 

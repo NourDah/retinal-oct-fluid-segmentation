@@ -447,8 +447,18 @@ chk("the supplement's sweep byte count matches disk",
     f"{sweep:,} bytes" in SUPP, f"{sweep:,} bytes on disk")
 chk("and the re-run's",
     f"{h4:,} bytes" in SUPP, f"{h4:,} bytes on disk")
-chk("the two sets are counted separately, not conflated",
-    f"{sweep + h4:,} bytes" not in SUPP)
+abld = d / "ablation_stem"
+abl_bytes = sum(os.path.getsize(abld / f) for f in os.listdir(abld)
+                if f.endswith(".npz")) if abld.is_dir() else 0
+chk("and the stem ablation's", f"{abl_bytes:,} bytes" in SUPP,
+    f"{abl_bytes:,} bytes on disk")
+# S1 states the sets are counted separately because they are different
+# experiments. Any pairwise or three-way total would contradict that, so
+# every sum is banned rather than just the one that was printed once.
+chk("the three sets are counted separately, not conflated",
+    all(f"{t:,} bytes" not in SUPP for t in
+        (sweep + h4, sweep + abl_bytes, h4 + abl_bytes,
+         sweep + h4 + abl_bytes)))
 chk("the main paper no longer carries the byte counts",
     f"{sweep:,} bytes" not in MD and f"{h4:,} bytes" not in MD)
 in_md("and points at where they went",
@@ -887,6 +897,130 @@ chk("the documentation figure keeps its per-factor qualifier",
     "Gundersen and Kjensmo report 20-30% for each of three factors")
 chk("the doubled 'therefore' is gone from Sec. 1",
     "therefore may therefore" not in MD)
+
+# -- The stem-initialisation ablation (Sec. 3.1, Sec. 4.3) ----------------
+# Every figure below is read out of results/analysis_stem_ablation.json, which
+# scripts/analysis_stem_ablation.py writes from the two CSVs. The manuscript's
+# prose is checked against that file, never against itself.
+print("\n-- Stem ablation (results/analysis_stem_ablation.json) --")
+st = load("results/analysis_stem_ablation.json")
+
+eq("the ablation pairs ten folds", st["n_folds"], 10)
+eq("at the arm the confound belongs to", st["arm"], "2.5D:resnet18")
+eq("and at the prespecified seed", st["seed"], 42)
+# The undivided comparator must be the reported sweep's own Arm B seed-42
+# mean, or the ablation is not paired against what the paper printed.
+eq("the comparator is the reported Arm B seed-42 mean",
+   round(st["mean_undivided"], 4), 0.6044)
+eq("mean pooled Dice with the divided stem",
+   round(st["mean_divided"], 4), 0.5692)
+eq("the paired mean difference",
+   round(st["paired_mean_difference"], 4), -0.0352)
+eq("its lower bound", round(st["ci_lower"], 4), -0.0842)
+eq("its upper bound", round(st["ci_upper"], 4), 0.0168)
+eq("the share of resamples below zero",
+   round(st["share_of_resamples_below_zero"] * 100, 1), 91.5)
+eq("the folds the divided stem led in", st["divided_higher_in_folds"], 2)
+
+in_md("3.1 gives the divided-stem mean", "0.5692 with the divided stem")
+in_md("and the comparator beside it", "0.6044 with the tiled stem as reported")
+in_md("and the paired difference with its interval",
+      "−0.0352 Dice (95% CI −0.0842 to +0.0168; 91.5% of resamples "
+      "below zero)")
+in_md("and the folds the divided stem led in",
+      "the divided stem ahead in 2 of the 10 folds")
+
+# The interval contains zero. The paper must call that unresolved, and must
+# not call it equivalence -- the distinction the whole paper rests on.
+chk("the interval does in fact contain zero",
+    st["ci_lower"] < 0 < st["ci_upper"],
+    f'[{st["ci_lower"]:+.4f}, {st["ci_upper"]:+.4f}]')
+in_md("and 3.1 reports it as unresolved, not as equivalence",
+      "do not resolve the effect of the stem adaptation")
+# "perform alike" is legitimate in Sec. 2.6, where it is what the paper
+# refuses to conclude. It is forbidden anywhere else, so the phrase is pinned
+# to that one denial by count rather than banned outright.
+DENIAL = "never as evidence that two configurations perform alike"
+chk("'perform alike' appears only in the denial that licenses it",
+    MD.count("perform alike") == 1 and DENIAL in MD
+    and "performs the same" not in MD
+    and "perform the same" not in MD,
+    f'{MD.count("perform alike")} occurrence(s)')
+
+# The point estimate is larger than every architectural contrast. That is the
+# reason the ablation is in the paper at all, so the claim is checked against
+# the arms file rather than taken on trust.
+biggest = max(abs(r[2]) for r in ROWS)
+chk("the stem estimate is larger in magnitude than every Table 2 contrast",
+    abs(st["paired_mean_difference"]) > biggest,
+    f'{abs(st["paired_mean_difference"]):.4f} > {biggest:.4f}')
+in_md("and 3.1 says so, scoped to the one seed it was measured at",
+      "larger in magnitude than any of the three architectural contrasts in "
+      "Table 2, though measured at one seed where those are averaged over "
+      "three")
+
+# Measuring the confound must not be allowed to read as removing it.
+in_md("3.1 keeps the reported contrast as run",
+      "It is not thereby removed from Table 2: the reported Arm A-minus-Arm B "
+      "contrast was run with the tiled stem and stands as such.")
+in_md("and 4.3 carries the same limitation",
+      "**The stem adaptation is sized, not removed.**")
+chk("Table 1 still names both variables in Arm B's row",
+    "input dimensionality and resulting stem adaptation" in MD)
+
+# The fold-3 deletion is post hoc and strengthens the result, so the paper is
+# required to label it as post hoc and to keep the ten-fold figure as the one
+# it reports.
+PER = st["per_fold"]
+chk("fold 3 is the only zero-Dice fold in the comparator",
+    [f for f, v in PER.items() if v["undivided"] == 0.0] == ["3"],
+    str([f for f, v in PER.items() if v["undivided"] == 0.0]))
+chk("and the divided stem did not collapse there",
+    PER["3"]["divided"] > 0.0, f'{PER["3"]["divided"]:.4f}')
+eq("the divided stem's score on that fold",
+   round(PER["3"]["divided"], 4), 0.1302)
+# Recomputed here, not copied: the nine-fold mean the paper quotes.
+nine = sum(v["difference"] for f, v in PER.items() if f != "3") / 9
+eq("the nine-fold mean the paper quotes", round(nine, 4), -0.0536)
+in_md("3.1 quotes that deletion with its interval",
+      "deleting it moves the paired difference to −0.0536 with an "
+      "interval that excludes zero (−0.0949 to −0.0151)")
+in_md("and labels the deletion as not prespecified",
+      "that deletion was not prespecified")
+in_md("and keeps the ten-fold figure as the reported one",
+      "The ten-fold result is the result")
+
+# A zero-Dice fit in the sweep is a fact about the sweep, so it is counted
+# from the CSV rather than asserted from the ablation's own file.
+sweep = list(csv.DictReader(
+    (ROOT / "results/crossval.csv").open(encoding="utf-8")))
+zeros = [(r["arm"], r["seed"], r["fold"]) for r in sweep
+         if float(r["test_dice_pooled"]) == 0.0]
+eq("exactly one of the 90 fits scored zero", len(zeros), 1)
+eq("and it is the fold 3 fit of this arm and seed",
+   zeros[0], ("2.5D:resnet18", "42", "3"))
+in_md("3.1 says it is the only such fit among the 90",
+      "the only fit among all 90 in the protocol sweep whose pooled Dice was "
+      "exactly zero")
+
+# The two initialisations must never be pooled into one column.
+abl = list(csv.DictReader(
+    (ROOT / "results/ablation_stem.csv").open(encoding="utf-8")))
+chk("every ablation row is marked as the divided stem",
+    len(abl) == 10 and all(r["divide_stem"] == "True" for r in abl),
+    f"{len(abl)} rows")
+# The frozen sweep predates the flag, so crossval.csv has no divide_stem
+# column at all -- which makes a r.get("divide_stem", "") test on its rows
+# unfailable. The breakable property is that the column stays absent: any
+# divided fit appended to this file would bring it along.
+sweep_cols = list(sweep[0].keys()) if sweep else []
+chk("the frozen sweep file has not gained a divided-stem column",
+    "divide_stem" not in sweep_cols,
+    f"{len(sweep)} rows, {len(sweep_cols)} columns")
+CVCLI = (ROOT / "scripts/crossval_cli.py").read_text(encoding="utf-8")
+chk("and the CLI still refuses to append divided fits to it",
+    "--divide-stem refuses to write to results/crossval.csv" in CVCLI)
+
 
 # -- Every unfilled release field must be one the builder's gate can see --
 # make_paper_docx.py refuses to build the submission layout while a bracketed
