@@ -82,8 +82,16 @@ has not appeared in any conference proceedings.
 fully de-identified imaging dataset obtained from its originating laboratory
 under that laboratory's stated terms of use. No new human-participant data
 were collected, no participant was recruited or contacted, and no identifiable
-record was accessed. The institutional determination is stated in the
-manuscript's *Use of Human Participants* section and names the issuing body.
+record was accessed. The determination is stated in the manuscript's *Use of
+Human Participants* section and names the issuing body and the position under
+which it was issued. We draw your attention to one feature of it rather than
+leave it to be noticed: Lebanese University has no research ethics committee or
+institutional review board with jurisdiction over this work, so the
+determination was issued by a named individual holding a University position
+who is also the second author of this manuscript. It is therefore not a
+determination from a body independent of the authors, and we do not describe it
+as an institutional review board approval. We will supply the signed document,
+and will follow whatever course the editorial office considers appropriate.
 
 We draw one feature of that determination to your attention rather than let
 you find it. It was made at faculty level, by the Faculty of Economics and

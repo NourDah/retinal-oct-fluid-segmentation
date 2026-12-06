@@ -1207,6 +1207,35 @@ chk("and names no superseded manuscript build as the bundle",
     not _stale, f"{len(_stale)} stale: {_stale[:2]}")
 
 
+# -- The thesis-overlap figure is computed, not remembered -----------------
+# A figure measured by hand and quoted in a tracker goes stale silently: the
+# previous one, 8.7% and 33 words, was taken on draft 2 and was still quoted
+# after two rewrites. scripts/measure_thesis_overlap.py computes it now, and
+# the checklist is checked against what that wrote.
+print("\n-- Thesis overlap (results/thesis_overlap.json) --")
+ov = load("results/thesis_overlap.json")
+eq("the overlap is measured over 8-word sequences", ov["n"], 8)
+chk("the measured share is quoted in the checklist",
+    f'{ov["shared_percent"]:.1f}%' in CHK, f'{ov["shared_percent"]:.1f}%')
+chk("and the longest run with it",
+    f'longest verbatim run {ov["longest_run_words"]} words' in CHK,
+    f'{ov["longest_run_words"]} words')
+chk("the superseded figure is marked superseded, not just deleted",
+    "8.7% and 33\nwords, was measured by hand on draft 2" in CHK
+    or "8.7% and 33 words, was measured by hand on draft 2" in CHK)
+# The cover letter quotes no figure, and the checklist must not say it does.
+CL = (ROOT / "docs/paper/cover_letter.md").read_text(encoding="utf-8")
+chk("the cover letter still quotes no overlap figure",
+    f'{ov["shared_percent"]:.1f}%' not in CL and "8.7%" not in CL,
+    "no figure in the letter")
+# "not a" alone was trivially true in any English text, so the whole phrase
+# is pinned, on a whitespace-collapsed copy because the letter is wrapped.
+chk("and the letter discloses that the determination is not independent",
+    "not a determination from a body independent of the authors"
+    in re.sub(r"\s+", " ", CL)
+    and "second author of this manuscript" in re.sub(r"\s+", " ", CL))
+
+
 # -- Every unfilled release field must be one the builder's gate can see --
 # make_paper_docx.py refuses to build the submission layout while a bracketed
 # field is still open, and counts them with OPEN_FIELD below. Its minimum of

@@ -1,0 +1,12 @@
+{
+  "n": 8,
+  "paper_tokens": 8910,
+  "thesis_tokens": 35844,
+  "paper_ngrams": 8903,
+  "shared_ngrams": 372,
+  "shared_percent": 4.18,
+  "longest_run_words": 32,
+  "longest_run_text": "ten outer folds within each fold eight patients train one patient is the inner validation set driving early stopping and checkpoint selection and one patient is the held out test set read",
+  "paper_source": "docs/paper/jmi_evaluation_design.md",
+  "thesis_source": "docs/thesis/full_export.md"
+}
