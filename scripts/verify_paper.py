@@ -226,17 +226,24 @@ def in_abstract(label, text):
 # Item 3 of the review of 15 November 2026: the abstract leads with the
 # three-seed mean and identifies +0.1098 as the pre-specified seed-42
 # result and as the largest of the three. It may not lead with +0.1098.
-in_abstract("abstract gives the three-seed range",
-            "ranged +0.0494 to +0.1098 Dice, averaging +0.0724")
+in_abstract("abstract gives all three seed estimates",
+            "+0.1098, +0.0581 and +0.0494 Dice")
+in_abstract("and marks their mean as descriptive",
+            "a descriptive mean of +0.0724")
 in_abstract("and says every two-level interval contains zero",
-            "every two-level interval including zero")
-in_abstract("and names the seed-42 figure as pre-specified",
-            "the prespecified seed-42 estimate was the largest")
-chk("the abstract does not lead on the largest seed",
-    0 <= ABSTRACT.find("+0.0724") < ABSTRACT.find("was the largest"),
-    "the three-seed mean must precede the seed-42 claim; "
-    f"found at {ABSTRACT.find('+0.0724')} and "
-    f"{ABSTRACT.find('was the largest')}")
+            "each seed-specific two-level interval including zero")
+in_abstract("and names seed 42 as the pre-specified one",
+            "prespecified at seed 42")
+# The guard this replaces required the three-seed mean to precede the
+# seed-42 claim. The abstract no longer makes a seed-42 claim at all, so
+# the guard becomes the stronger one it was standing in for: the largest
+# estimate may never appear on its own, only in the company of the
+# smallest.
+_sent = [s for s in ABSTRACT.split(". ") if "+0.1098" in s]
+chk("the abstract never gives the largest seed on its own",
+    len(_sent) == 1 and "+0.0494" in _sent[0],
+    f"{len(_sent)} sentence(s) carry +0.1098"
+    + ("" if not _sent else f"; smallest alongside: {'+0.0494' in _sent[0]}"))
 # "The direction holds throughout" reads as positive in every fold, which
 # is false: the fold counts are 9, 7 and 6 of 10.
 chk("and does not claim the direction holds throughout",
@@ -248,10 +255,14 @@ chk("and that the size is seed-dependent",
 # The decomposition was cut from the abstract for the word limit. What
 # must hold is that the abstract does not then attribute the gap to
 # non-independence, and that the figure still appears in the body.
+# The abstract now states what the study is NOT ("not a general estimate
+# of leakage magnitude"), so banning the word would ban the disclaimer.
+# What must hold is that no sentence asserts the gap IS leakage.
+_leak = [s for s in ABSTRACT.split(". ")
+         if "leakage" in s.lower() or "non-independence" in s.lower()]
 chk("the abstract does not attribute the gap to leakage",
-    "leakage" not in ABSTRACT.lower()
-    and "non-independence" not in ABSTRACT.lower()
-    or "not varied independently" in ABSTRACT)
+    all(" not " in s or s.lower().startswith("not ") for s in _leak),
+    "; ".join(s[:80] for s in _leak if " not " not in s))
 # The abstract had to drop this for the word limit, so it is the
 # body that must carry it. Both places are checked by their own
 # wording rather than by the phrase the abstract used to use.
@@ -441,7 +452,7 @@ chk("the two sets are counted separately, not conflated",
 chk("the main paper no longer carries the byte counts",
     f"{sweep:,} bytes" not in MD and f"{h4:,} bytes" not in MD)
 in_md("and points at where they went",
-      "Exact volumes and run times are in the supplementary material")
+      "Exact volumes and run times are in Supplementary Sec. S1")
 chk("the supplement names the paper it belongs to",
     "Patient Independence, Metric Aggregation, and Architecture Effects"
     in SUPP)
@@ -474,7 +485,8 @@ for phrase in ("as if they were independent",
                "They are not independent",
                "descriptive cross-validation interval",
                "its excluding zero is not confirmatory",
-               "share most of their training data"):
+               "reuse substantially overlapping development cohorts",
+               "eight patients for gradient training"):
     in_md(f"2.6 says {phrase[:38]!r}", phrase)
 
 # The referee of 4 November asked for intervals on the three aggregation
@@ -643,11 +655,15 @@ chk("and 17 over 8 patients really is about two", round(17 / 8) == 2, "2.125")
 # Item 13: the caption was almost a Methods subsection. It keeps the
 # counts; the confound and the window-boundary argument are in Sec. 2.4,
 # which is where these two guards now look.
-in_md("the caption says the two sets differ in more than independence",
-      "differ in patient count and slice count as well as in patient "
+# Review of 27 Nov, item 15: the caption was over length, so these two
+# statements moved into Sec. 2.4. They are still required; only their
+# address changed, and the caption must now point at it.
+in_md("2.4 says the two sets differ in more than independence",
+      "differ in patient count and in slice count as well as in patient "
       "independence")
-in_md("and points at where that is treated",
-      "Secs. 2.4 and 3.3 treat that confound")
+in_md("and the caption points at Sec. 2.4",
+      "Sec. 2.4 gives the design and the confounds between the two "
+      "evaluation sets")
 chk("the caption no longer argues the Methods case",
     "a 2.5D run would have to clamp" not in MD
     and "why Sec. 3.2's figure cannot be read as leakage alone" not in MD)
@@ -710,11 +726,13 @@ chk("the 3.2 heading states the direction, not the magnitude",
     "training patients than on an unseen patient" in MD
     and "score 0.11 Dice apart" not in MD)
 # The two places that previously gave a bare magnitude now qualify it.
-for where, phrase in (
-        ("What survives", "upward at every seed tried"),
-        ("the Conclusion", "scored higher at every seed "
-                           "tried")):
-    chk(f"{where} qualifies the gap by seed", phrase in MD)
+# Sec. 3.5 was deleted on his item 13 as a narrative restatement, so the
+# Conclusion is now the only place that gives the gap in prose and is the
+# only place that has to qualify it by seed.
+chk("the Conclusion qualifies the gap by seed",
+    "scored higher at every seed tried" in MD)
+chk("and Sec. 3.5 is gone rather than reworded",
+    "### 3.5" not in MD and "What survives" not in MD)
 # Item 9: no section may say one effect outweighs the other.
 for phrase in ("outweigh the architecture", "they outweigh",
                "moved reported performance further than the "
@@ -729,10 +747,11 @@ in_md("the ordering is stated as point estimates",
 in_md("and the absence of a direct test is stated",
       "no inferential comparison between the two effects was performed")
 chk("and says the two-level intervals contain zero",
-    "with no two-level interval excluding zero" in MD
-    and "every two-level interval containing zero" in MD)
-chk("4.1 rests the claim on direction and ordering, not a magnitude",
-    "not on any single magnitude" in MD)
+    "every two-level interval containing zero" in MD)
+chk("4.1 rests the claim on ordering and sensitivity, not a magnitude",
+    "based on the ordering of the observed point estimates and their "
+    "sensitivity to aggregation" in MD
+    and "rather than on a statistically significant contrast" in MD)
 
 # -- The built .docx must not announce the style shell's identity --
 # Item 19 of the review of 15 November 2026 listed "OCT Segmentation Thesis
@@ -758,8 +777,15 @@ if docx:
     chk("the shell's stale counts and dates are gone",
         "2026-09-22" not in core and "<Pages>" not in app
         and "Claude Docs node" not in core)
+    # Pinned on purpose, and advanced by hand with each draft: the point of
+    # the check is that someone decided this build is draft N, not that the
+    # name matches whatever happens to be on disk. Draft 3 was sent on
+    # 16 November 2026 and is archived under docs/paper/sent/, which this
+    # glob does not reach -- superseded builds are moved there rather than
+    # deleted, because two near-identical files in one folder is how the
+    # wrong one gets attached to an email.
     chk("the build is named for the draft it is",
-        "draft 3" in docx[-1].name, docx[-1].name)
+        "draft 4" in docx[-1].name, docx[-1].name)
     chk("and no superseded draft is left beside it",
         len(docx) == 1, "; ".join(d.name for d in docx))
 
@@ -804,7 +830,7 @@ RESOLVED = {
     "10.1016/j.ophtha.2021.04.027", "10.1177/24741264231164846",
     "10.1117/1.429925", "10.1007/978-3-319-24574-4_28", "10.1109/CVPR.2016.90",
     "10.1038/s41592-020-01008-z", "10.1007/978-3-031-25066-8_9",
-    "10.48550/arXiv.1912.01703", "10.1038/s41586-020-2649-2",
+    "10.1038/s41586-020-2649-2",
     "10.1038/s41592-019-0686-2", "10.1364/BOE.599609", "10.1002/mp.15618",
     "10.1016/j.cell.2018.02.010", "10.1038/s41591-018-0107-6",
 }
@@ -816,9 +842,13 @@ chk("every DOI in the list is one the audit resolved",
 # Bibliographic details the audit had to look up, rather than take on trust.
 chk("Kim et al. 2026 carries its completed details",            # his item 23
     "**17**(7), 3576\u20133591 (2026)" in entries[24], entries[24][-80:])
-chk("ref 21's DOI is labelled as the preprint's",               # his item 23
-    "[preprint doi: 10.48550/arXiv.1912.01703]" in entries[21]
-    and "[doi: 10.48550/arXiv" not in entries[21], entries[21][-70:])
+# Review of 27 Nov, item 16: an arXiv DOI stood in for a proceedings paper
+# that has none. Verified on papers.nips.cc, 6 December 2026: the NeurIPS
+# 2019 record shows no DOI and no page range. The entry therefore cites the
+# proceedings page and carries no DOI at all, rather than the preprint's.
+chk("ref 21 cites the proceedings and claims no DOI",            # his item 16
+    "papers.nips.cc" in entries[21]
+    and "doi" not in entries[21].lower(), entries[21][-70:])
 chk("the ECCV workshop volume carries its publication year",
     "205\u2013218 (2023)" in entries[20], entries[20][-60:])
 for n, pages in ((4, "1545\u20131569"), (7, "1172\u20131194"),

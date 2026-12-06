@@ -288,7 +288,7 @@ def leakage() -> str:
     leak = _load("results/leakage_2D_analysis.json")
     rows = leak["per_patient"]
 
-    H = 430
+    H = 672
     x0, y0, w, h = 150, 54, 700, 280
     ylo, yhi, yticks = _dice_axis([r[k] for r in rows
                                    for k in ("clean_dice", "leaky_dice")])
@@ -298,6 +298,8 @@ def leakage() -> str:
         return y0 + h - (v - ylo) / (yhi - ylo) * h
 
     b = []
+    b.append(text(x0 - 110, y0 - 34, "(a)  prespecified seed 42, ten outer folds",
+                  12, "600", INK))
     for v in yticks:
         y = ymap(v)
         b.append(f'<line x1="{x0}" y1="{y:.1f}" x2="{x0 + w}" y2="{y:.1f}" '
@@ -350,6 +352,63 @@ def leakage() -> str:
                   anchor="end"))
     b.append(text(right_x + 66, ly + 4, f"mean {leaky:.4f}", 12, "600",
                   TEST_EDGE, anchor="start"))
+
+    # ---- (b) the three-seed summary -----------------------------------
+    # Panel (a) draws one seed, which the review of 27 November 2026 noted
+    # is the largest of the three. Every number here is read from the three
+    # per-seed analysis files, so the panel cannot drift from Table 5.
+    seeds = [(42, "results/analysis_h4_hierarchical.json"),
+             (43, "results/analysis_h4_hierarchical_s43.json"),
+             (44, "results/analysis_h4_hierarchical_s44.json")]
+    est = [(s, _load(f)["hierarchical"]) for s, f in seeds]
+
+    py0, ph = 470, 108
+    lo = min(min(d["ci_lower"] for _, d in est), 0.0)
+    hi = max(max(d["ci_upper"] for _, d in est), 0.0)
+    pad = (hi - lo) * 0.10
+    lo, hi = lo - pad, hi + pad
+
+    def xmap2(v):
+        return x0 + (v - lo) / (hi - lo) * w
+
+    b.append(text(x0 - 110, py0 - 30,
+                  "(b)  mean contrast per fitting seed, with the two-level "
+                  "interval", 12, "600", INK))
+
+    zx = xmap2(0.0)
+    b.append(f'<line x1="{zx:.1f}" y1="{py0 - 10:.1f}" x2="{zx:.1f}" '
+             f'y2="{py0 + ph:.1f}" stroke="{INK}" stroke-width="1.2"/>')
+    # The zero tick and the axis caption sat on one baseline and collided
+    # where the zero line falls inside the caption's run of text.
+    b.append(text(zx, py0 + ph + 20, "0", 11, "normal", MUTED, anchor="middle"))
+
+    for i, (seed, d) in enumerate(est):
+        y = py0 + 14 + i * 32
+        a, z = xmap2(d["ci_lower"]), xmap2(d["ci_upper"])
+        b.append(f'<line x1="{a:.1f}" y1="{y:.1f}" x2="{z:.1f}" y2="{y:.1f}" '
+                 f'stroke="{MUTED}" stroke-width="1.6"/>')
+        for cap in (a, z):
+            b.append(f'<line x1="{cap:.1f}" y1="{y - 5:.1f}" '
+                     f'x2="{cap:.1f}" y2="{y + 5:.1f}" stroke="{MUTED}" '
+                     f'stroke-width="1.6"/>')
+        px = xmap2(d["point"])
+        b.append(f'<circle cx="{px:.1f}" cy="{y:.1f}" r="4.8" '
+                 f'fill="{LEAK_FILL}" stroke="{LEAK_EDGE}" '
+                 f'stroke-width="1.3"/>')
+        # Right-anchored at x0 - 10, so a long label runs off the left edge
+        # of the canvas; "(declared)" therefore rides with the estimate on
+        # the right, where there is room for it.
+        b.append(text(x0 - 10, y + 4, f"Seed {seed}", 11.5, "normal", INK,
+                      anchor="end"))
+        value = f"{d['point']:+.4f}" + ("  (declared)" if seed == 42 else "")
+        b.append(text(z + 10, y + 4, value, 11.5, "600", INK, anchor="start"))
+
+    b.append(f'<line x1="{x0}" y1="{py0 + ph:.1f}" x2="{x0 + w}" '
+             f'y2="{py0 + ph:.1f}" stroke="{RULE}" stroke-width="1.0"/>')
+    b.append(text(x0 - 110, py0 + ph + 48,
+                  "Difference in pooled IRF Dice between the two evaluation "
+                  "sets", 11, "normal", MUTED))
+
     return svg(W, H, "".join(b))
 
 
@@ -363,6 +422,34 @@ BANNED = ("leaky", "leakage", "matters more", "clean Dice", "Why Patient")
 
 
 MIN_STROKE_PT = 0.5      # SPIE's floor on line weight at final printed size
+
+
+def overflowing_text(svg: str, width: int) -> list[tuple[int, int, str]]:
+    """Text elements whose estimated extent leaves the canvas.
+
+    SVG does not clip text, so a label too long for the space it was placed
+    in simply runs off the artboard and is cropped by the page. Nothing in
+    the SVG says so, and the figure still validates. This caught the
+    three-seed panel's row labels, which were right-anchored at x0 - 10 and
+    started 44 units to the left of the artboard.
+
+    The width estimate is 0.55 em per character, which is a little generous
+    for this sans at these sizes, so the check errs toward reporting a label
+    that in fact fits rather than passing one that does not.
+    """
+    bad = []
+    for m in re.finditer(r"<text([^>]*)>([^<]*)</text>", svg):
+        attrs, body = m.group(1), m.group(2)
+        x = float(re.search(r'x="([-\d.]+)"', attrs).group(1))
+        size = float(re.search(r'font-size="([\d.]+)"', attrs).group(1))
+        anchor_m = re.search(r'text-anchor="(\w+)"', attrs)
+        anchor = anchor_m.group(1) if anchor_m else "start"
+        w = len(body) * size * 0.55
+        left = x if anchor == "start" else (x - w / 2 if anchor == "middle"
+                                             else x - w)
+        if left < 0 or left + w > width:
+            bad.append((round(left), round(left + w), body))
+    return bad
 
 
 def thicken(svg: str, width: int) -> tuple[str, float]:
@@ -387,6 +474,41 @@ def thicken(svg: str, width: int) -> tuple[str, float]:
     return out, min(seen) * pt if seen else 0.0
 
 
+def colliding_text(svg: str) -> list[tuple[str, str]]:
+    """Pairs of text elements that share a baseline and overlap in x.
+
+    SVG draws text wherever it is told, so two labels placed at the same y
+    simply print over one another. This caught the three-seed panel's zero
+    tick, which landed in the middle of the axis caption and rendered as
+    "betweenthe".
+    """
+    items = []
+    for m in re.finditer(r"<text([^>]*)>([^<]*)</text>", svg):
+        attrs, body = m.group(1), m.group(2)
+        if not body.strip():
+            continue
+        x = float(re.search(r'x="([-\d.]+)"', attrs).group(1))
+        y = float(re.search(r'y="([-\d.]+)"', attrs).group(1))
+        size = float(re.search(r'font-size="([\d.]+)"', attrs).group(1))
+        anchor_m = re.search(r'text-anchor="(\w+)"', attrs)
+        anchor = anchor_m.group(1) if anchor_m else "start"
+        w = len(body) * size * 0.55
+        left = x if anchor == "start" else (x - w / 2 if anchor == "middle"
+                                             else x - w)
+        items.append((y, left, left + w, size, body))
+
+    hits = []
+    for i in range(len(items)):
+        yi, li, ri, si, bi = items[i]
+        for j in range(i + 1, len(items)):
+            yj, lj, rj, sj, bj = items[j]
+            # Same line when the baselines are within half the smaller cap
+            # height; overlapping when the x extents intersect.
+            if abs(yi - yj) <= 0.5 * min(si, sj) and li < rj and lj < ri:
+                hits.append((bi, bj))
+    return hits
+
+
 def main() -> None:
     out = ROOT / "figures"
     for name, fn in FIGURES.items():
@@ -404,6 +526,15 @@ def main() -> None:
             raise SystemExit(
                 f"{name}: smallest text is {smallest:.1f} pt at 6.75 in, "
                 f"under SPIE's {MIN_PT:.0f} pt floor")
+        clash = colliding_text(s)
+        if clash:
+            lines = "; ".join(f"{a!r} over {b!r}" for a, b in clash)
+            raise SystemExit(f"{name}: text overlaps text: {lines}")
+        over = overflowing_text(s, width)
+        if over:
+            lines = "; ".join(f"{b!r} spans {l} to {r}" for l, r, b in over)
+            raise SystemExit(f"{name}: text leaves the {width}-unit "
+                             f"canvas and will be cropped: {lines}")
         s, thinnest = thicken(s, width)
         after = min(float(v) for v in
                     re.findall(r'stroke-width="([\d.]+)"', s))
