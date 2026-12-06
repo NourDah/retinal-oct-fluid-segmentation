@@ -42,12 +42,18 @@ class UNet2D(nn.Module):
         in_channels: 1 for plain 2D slices, 2*K+1 for 2.5D slice stacks.
         num_classes: output channels (1 for binary lesion mask).
         pretrained: load ImageNet weights for the encoder.
+        divide_stem: divide the tiled first-conv kernel by in_channels.
+            False for every reported fit; True only in the stem-initialisation
+            ablation. See training/encoders.py::_adapt_first_conv.
     """
 
     def __init__(self, encoder_name: str = "resnet18", in_channels: int = 1,
-                 num_classes: int = 1, pretrained: bool = True):
+                 num_classes: int = 1, pretrained: bool = True,
+                 divide_stem: bool = False):
         super().__init__()
-        self.encoder: ResNetEncoder = build_encoder(EncoderSpec(encoder_name, in_channels, pretrained))
+        self.encoder: ResNetEncoder = build_encoder(
+            EncoderSpec(encoder_name, in_channels, pretrained,
+                         divide_stem=divide_stem))
         enc_ch = self.encoder.out_channels  # [c0, c1, c2, c3, c4] at strides [2,4,8,16,32]
 
         decoder_channels = [256, 128, 64, 32]

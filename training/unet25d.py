@@ -20,11 +20,16 @@ class UNet25D(UNet2D):
         k_slices: half-window size; in_channels resolves to 2*k_slices + 1.
         num_classes: output channels (1 for binary lesion mask).
         pretrained: load ImageNet weights for the encoder.
+        divide_stem: divide the tiled first-conv kernel by in_channels. This
+            is the arm the stem-initialisation ablation varies, and it is the
+            only thing that distinguishes the ablation from Arm B.
     """
 
     def __init__(self, encoder_name: str = "resnet18", k_slices: int = 3,
-                 num_classes: int = 1, pretrained: bool = True):
+                 num_classes: int = 1, pretrained: bool = True,
+                 divide_stem: bool = False):
         in_channels = 2 * k_slices + 1
         super().__init__(encoder_name=encoder_name, in_channels=in_channels,
-                          num_classes=num_classes, pretrained=pretrained)
+                          num_classes=num_classes, pretrained=pretrained,
+                          divide_stem=divide_stem)
         self.k_slices = k_slices

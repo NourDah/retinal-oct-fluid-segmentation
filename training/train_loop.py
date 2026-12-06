@@ -56,6 +56,9 @@ def train_on_split(
     num_classes: int,
     device: torch.device,
     pretrained: bool = True,
+    # Off for every reported fit. True only in the stem-initialisation
+    # ablation -- see training/encoders.py::_adapt_first_conv.
+    divide_stem: bool = False,
     seed: Optional[int] = None,
     memory: Optional[MemoryTracker] = None,
     on_epoch=None,
@@ -121,7 +124,8 @@ def train_on_split(
                              num_workers=0) if val_ds is not None else None
 
     model = build_model(compute_mode, encoder_name, k_slices=k_slices,
-                         num_classes=num_classes, pretrained=pretrained)
+                         num_classes=num_classes, pretrained=pretrained,
+                         divide_stem=divide_stem)
     model.to(device)
 
     loss_kwargs = {}

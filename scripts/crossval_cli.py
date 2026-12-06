@@ -94,7 +94,8 @@ CSV_COLUMNS = [
     "selection_degenerate",
     "host_peak_mb", "host_delta_mb", "host_peak_os_mb", "cuda_peak_mb",
     "batch_size", "accum_steps", "effective_batch_size",
-    "img_size", "k_slices", "num_classes", "pretrained", "isolated",
+    "img_size", "k_slices", "num_classes", "pretrained", "divide_stem",
+    "isolated",
     "seconds", "finished_utc",
 ]
 
@@ -140,7 +141,8 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
                  data_root: Path, img_size: int, batch_size: int, accum_steps: int,
                  num_classes: int, k_slices: int, epochs: int, patience: int,
                  min_epochs: int, pretrained: bool, n_folds: int | None,
-                 isolated: bool, predictions_dir: Path | None = None) -> dict:
+                 isolated: bool, divide_stem: bool = False,
+                 predictions_dir: Path | None = None) -> dict:
     """Train one (arm, seed, fold) and return its row. Writes no checkpoint."""
     device = torch.device(app_config.DEVICE)
     dataset = build_dataset(mode, data_root, img_size=img_size,
@@ -188,7 +190,8 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
             encoder_name=encoder_name, k_slices=k_slices, img_size=img_size,
             batch_size=batch_size, accum_steps=accum_steps,
             learning_rate=protocol.LEARNING_RATE, num_classes=num_classes,
-            device=device, pretrained=pretrained, seed=seed, memory=memory,
+            device=device, pretrained=pretrained, divide_stem=divide_stem,
+            seed=seed, memory=memory,
             on_epoch=on_epoch, early_stop=lambda: state["stop_at"] is not None,
             keep_best_state=True,
         )
@@ -246,6 +249,7 @@ def run_one_fit(*, mode: str, encoder_name: str, seed: int, fold: int,
         "k_slices": k_slices,
         "num_classes": num_classes,
         "pretrained": pretrained,
+        "divide_stem": divide_stem,
         "isolated": isolated,
         "seconds": round(seconds, 1),
         "finished_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
@@ -313,6 +317,18 @@ def main() -> None:
                         help="Where to save each fit's held-out predictions, so "
                              "any statistic can be recomputed without retraining. "
                              "Pass an empty string to disable saving.")
+    # ABLATION ONLY. training/encoders.py tiles the averaged ImageNet stem
+    # kernel across the input channels WITHOUT dividing by their count, so the
+    # 7-channel 2.5D stem starts at roughly seven times the pre-activation
+    # scale of the 1-channel 2D stem. That is a second difference between the
+    # two arms besides the one under test. This flag runs the divided variant
+    # so the difference can be measured instead of disclosed. It must not be
+    # used for a reported arm: every figure in the thesis and the manuscript
+    # comes from fits with this off.
+    parser.add_argument("--divide-stem", action="store_true",
+                        help="ABLATION. Divide the tiled first-conv kernel by "
+                             "its input channel count. Requires --out to be a "
+                             "file other than the protocol sweep's.")
     parser.add_argument("--in-process", action="store_true",
                         help="DEBUG ONLY. Runs every fit in this process, which makes "
                              "peak-memory figures incomparable across arms.")
@@ -347,6 +363,7 @@ def main() -> None:
                    k_slices=protocol.K_SLICES, epochs=args.epochs,
                    patience=args.patience, min_epochs=args.min_epochs,
                    pretrained=pretrained, n_folds=args.folds,
+                   divide_stem=args.divide_stem,
                    predictions_dir=predictions_dir)
 
     # ---- worker: one fit, JSON to stdout -------------------------------
@@ -359,6 +376,19 @@ def main() -> None:
         return
 
     # ---- parent: enumerate the grid and spawn one process per fit ------
+    # A reported arm and an ablation arm carry the same (arm, seed, fold) key,
+    # so if the ablation were appended to the protocol sweep's CSV the resume
+    # logic would read the two as one another and every downstream mean would
+    # silently mix them. The flag and that file are made mutually exclusive
+    # here rather than left to the caller to remember. It sits after the
+    # worker branch on purpose: the worker writes no CSV and is spawned
+    # without --out, so guarding earlier would have failed every spawned fit.
+    if args.divide_stem and args.out == Path("results/crossval.csv"):
+        raise SystemExit(
+            "--divide-stem refuses to write to results/crossval.csv: that file "
+            "holds the reported protocol sweep, whose fits all ran with the "
+            "undivided stem. Pass --out results/ablation_stem.csv.")
+
     arms = [parse_arm(spec) for spec in args.arms.split(",") if spec.strip()]
     args.out.parent.mkdir(parents=True, exist_ok=True)
     done = load_done(args.out)
@@ -420,6 +450,8 @@ def main() -> None:
                 cmd += ["--folds", str(args.folds)]
             if args.no_pretrained:
                 cmd.append("--no-pretrained")
+            if args.divide_stem:
+                cmd.append("--divide-stem")
             proc = subprocess.run(cmd, capture_output=True, text=True)
             line = next((l for l in proc.stdout.splitlines()
                           if l.startswith(RESULT_SENTINEL)), None)
@@ -464,6 +496,7 @@ def main() -> None:
         "batch_size": batch_size, "accum_steps": accum_steps,
         "num_classes": num_classes, "device": app_config.DEVICE,
         "pretrained": pretrained,
+        "divide_stem": args.divide_stem,
         "isolated_per_fit": not args.in_process,
         "fits_completed_this_run": completed, "fits_failed": failed,
         "wall_clock_seconds": round(elapsed, 1),
