@@ -1,0 +1,36 @@
+{
+  "upload_type": "software",
+  "title": "OCT segmentation and evaluation harness: patient independence and metric aggregation in retinal fluid segmentation",
+  "description": "<p>Analysis code, frozen experimental design, verification scripts and per-fit result files supporting the manuscript <em>Patient Independence, Metric Aggregation, and Architecture Effects in Retinal OCT Fluid Segmentation</em>.</p><p>The work measures how far two evaluation decisions &mdash; whether a cross-validation split keeps patients whole, and whether the Dice coefficient is pooled over voxels or averaged over slices &mdash; move reported segmentation accuracy, set against an architectural comparison run on the same cohort, the same pipeline and the same frozen protocol. Architectural differences were inconclusive at ten patients. The evaluation-design contrast was positive at all three seeds, and re-aggregating the identical predictions reversed its sign.</p><p><strong>This archive contains no retinal imaging data.</strong> The Duke diabetic macular oedema cohort analysed here is published separately by the Vision and Image Processing Laboratory, Duke University, under that laboratory's own terms of use, and must be obtained from them. Per-slice prediction arrays are withheld because their targets are the grader annotations distributed with that dataset. What is included is the code, the frozen protocol and its amendment record, the dependency lock file, the split manifests, and the aggregate per-fit results from which every statistic in the manuscript can be recomputed.</p><p>Research software. Not a diagnostic device.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "language": "eng",
+  "creators": [
+    {
+      "name": "Daher, Nour Mostapha",
+      "affiliation": "Lebanese University, Faculty of Economics and Business Administration, Beirut, Lebanon"
+    },
+    {
+      "name": "El Moussaoui, Ali",
+      "affiliation": "Lebanese University, Faculty of Economics and Business Administration, Beirut, Lebanon"
+    }
+  ],
+  "keywords": [
+    "retinal optical coherence tomography",
+    "intraretinal fluid segmentation",
+    "evaluation methodology",
+    "data leakage",
+    "metric aggregation",
+    "cross-validation",
+    "reproducible research"
+  ],
+  "related_identifiers": [
+    {
+      "relation": "isSupplementTo",
+      "identifier": "10.1364/BOE.6.001172",
+      "resource_type": "publication-article",
+      "scheme": "doi"
+    }
+  ],
+  "notes": "The related identifier above is the Duke dataset's originating publication (Chiu et al., Biomedical Optics Express 6(4), 1172-1194, 2015), not this project's own paper. Once the manuscript has a DOI, add it here with relation 'isSupplementTo' and move this entry to 'references'."
+}

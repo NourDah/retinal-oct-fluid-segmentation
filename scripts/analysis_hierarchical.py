@@ -199,6 +199,24 @@ def main() -> int:
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args()
 
+    # results/predictions/ is withheld from the public release: its targets
+    # are the Duke grader annotations, which may not be redistributed. Say
+    # so plainly. Without this the script died inside numpy with
+    # "IndexError: index -1 is out of bounds for axis 0 with size 0", which
+    # tells someone who downloaded the release nothing at all.
+    if not PRED_DIR.is_dir() or not list(PRED_DIR.glob("*.npz")):
+        raise SystemExit(
+            f"no saved predictions in {PRED_DIR}.\n"
+            "These are not part of the public release -- a prediction array "
+            "is paired with\nthe reference mask it was scored against, and "
+            "releasing the pair would\nredistribute the Duke annotations. "
+            "They are available from the corresponding\nauthor, or "
+            "regenerate them with:\n"
+            "  .venv/Scripts/python.exe scripts/crossval_cli.py "
+            "--save-predictions\n"
+            "which needs the imaging data. The result this script writes, "
+            f"{OUT}, is\nin the release already.")
+
     patients, table = load_counts()
     flat = json.loads(ARMS_JSON.read_text(encoding="utf-8"))["comparisons"]
 

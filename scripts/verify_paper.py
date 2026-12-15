@@ -68,6 +68,21 @@ def chk(label, ok, note=""):
         fails.append(label)
 
 
+skipped: list[str] = []
+
+
+def skip(label, why):
+    """Record a check that cannot run here, rather than pass it silently.
+
+    Only for checks that measure something deliberately absent from the
+    public release -- never to make a failing check go away. A skip is
+    printed, counted separately, and listed again at the end, so the
+    difference between "checked" and "could not check" stays visible.
+    """
+    skipped.append(label)
+    print(f"  skip  {label:<62} {why}")
+
+
 print("\n-- Arms (results/analysis_arms.json) --")
 arms = load("results/analysis_arms.json")
 C = arms["comparisons"]
@@ -463,34 +478,63 @@ print("\n-- The storage figures --")
 # architectural fits and, since 4 November 2026, an h4/ subdirectory with
 # the 60 files of the re-run. Summing os.listdir() counted the directory
 # entry itself and broke the match.
-d = ROOT / "results/predictions"
-sweep = sum(os.path.getsize(d / f) for f in os.listdir(d)
-            if f.endswith(".npz"))
-# Item 18: the exact volumes and run times belong in the supplementary
-# material, not in Recommendation 4. They must still be correct there,
-# and the main paper must no longer carry them.
 SUPP = (ROOT / "docs/paper/supplementary.md").read_text(encoding="utf-8")
-h4d = d / "h4"
-h4 = sum(os.path.getsize(h4d / f) for f in os.listdir(h4d)
-         if f.endswith(".npz")) if h4d.is_dir() else 0
-chk("the supplement's sweep byte count matches disk",
-    f"{sweep:,} bytes" in SUPP, f"{sweep:,} bytes on disk")
-chk("and the re-run's",
-    f"{h4:,} bytes" in SUPP, f"{h4:,} bytes on disk")
-abld = d / "ablation_stem"
-abl_bytes = sum(os.path.getsize(abld / f) for f in os.listdir(abld)
-                if f.endswith(".npz")) if abld.is_dir() else 0
-chk("and the stem ablation's", f"{abl_bytes:,} bytes" in SUPP,
-    f"{abl_bytes:,} bytes on disk")
+d = ROOT / "results/predictions"
+# results/predictions/ is deliberately NOT in the release: its targets are
+# the grader annotations distributed with the Duke dataset, which may not be
+# redistributed. The manuscript names this script by path and says it
+# re-checks every figure against the released files, so it has to RUN on the
+# released files. It used to crash here on a fresh clone -- os.listdir on a
+# directory that is not there -- which made that sentence false for anyone
+# who tested it. These three checks measure bytes on the author's disk, so
+# they are skipped, loudly, when the directory is absent.
+if d.is_dir():
+    sweep = sum(os.path.getsize(d / f) for f in os.listdir(d)
+                if f.endswith(".npz"))
+    # Item 18: the exact volumes and run times belong in the supplementary
+    # material, not in Recommendation 4. They must still be correct there,
+    # and the main paper must no longer carry them.
+    h4d = d / "h4"
+    h4 = sum(os.path.getsize(h4d / f) for f in os.listdir(h4d)
+             if f.endswith(".npz")) if h4d.is_dir() else 0
+    chk("the supplement's sweep byte count matches disk",
+        f"{sweep:,} bytes" in SUPP, f"{sweep:,} bytes on disk")
+    chk("and the re-run's",
+        f"{h4:,} bytes" in SUPP, f"{h4:,} bytes on disk")
+    abld = d / "ablation_stem"
+    abl_bytes = sum(os.path.getsize(abld / f) for f in os.listdir(abld)
+                    if f.endswith(".npz")) if abld.is_dir() else 0
+    chk("and the stem ablation's", f"{abl_bytes:,} bytes" in SUPP,
+        f"{abl_bytes:,} bytes on disk")
+else:
+    for _lbl in ("the supplement's sweep byte count matches disk",
+                 "and the re-run's", "and the stem ablation's"):
+        skip(_lbl, "results/predictions/ is not in the release")
+    # The figures those bytes describe must still be IN the supplement,
+    # which is checkable without the directory, so the claim is not
+    # unguarded on a clone -- only its agreement with this disk is.
+    chk("the supplement still states all three storage figures",
+        len(re.findall(r"[\d,]{7,} bytes", SUPP)) >= 3,
+        f'{len(re.findall(r"[\d,]{7,} bytes", SUPP))} figures stated')
 # S1 states the sets are counted separately because they are different
 # experiments. Any pairwise or three-way total would contradict that, so
 # every sum is banned rather than just the one that was printed once.
-chk("the three sets are counted separately, not conflated",
-    all(f"{t:,} bytes" not in SUPP for t in
-        (sweep + h4, sweep + abl_bytes, h4 + abl_bytes,
-         sweep + h4 + abl_bytes)))
-chk("the main paper no longer carries the byte counts",
-    f"{sweep:,} bytes" not in MD and f"{h4:,} bytes" not in MD)
+# Both of these need the byte counts, so both follow the block above.
+if d.is_dir():
+    chk("the three sets are counted separately, not conflated",
+        all(f"{t:,} bytes" not in SUPP for t in
+            (sweep + h4, sweep + abl_bytes, h4 + abl_bytes,
+             sweep + h4 + abl_bytes)))
+    chk("the main paper no longer carries the byte counts",
+        f"{sweep:,} bytes" not in MD and f"{h4:,} bytes" not in MD)
+else:
+    skip("the three sets are counted separately, not conflated",
+         "needs the byte counts")
+    # Checkable without the directory: the paper must carry no byte count
+    # at all, whatever its value.
+    chk("the main paper carries no byte count at all",
+        not re.search(r"[\d,]{7,} bytes", MD),
+        "none in the manuscript")
 in_md("and points at where they went",
       "Exact volumes and run times are in Supplementary Sec. S1")
 chk("the supplement names the paper it belongs to",
@@ -1350,7 +1394,49 @@ for field in ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
         "present" if field in MD else "missing from the manuscript")
 
 
-print(f"\n{checks} checks, {len(fails)} failed")
+# -- The availability statement promises something; the README must keep it -
+# "The repository's README gives the commands that regenerate every table and
+# every figure in this paper from the released result files, with no access
+# to the imaging data required." It did not: README.md documented the web
+# application and had no such section, so a reviewer who checked would have
+# found the claim false. These bind the sentence to the file it is about.
+print("\n-- The README keeps the availability statement's promise --")
+RM = (ROOT / "README.md").read_text(encoding="utf-8")
+_rmf = _flat(RM)
+chk("the README has a reproduction section",
+    "## Reproducing the paper" in RM)
+chk("and it names the verification script the manuscript names",
+    "scripts/verify_paper.py" in RM)
+chk("and a command for every figure in the paper",
+    all(f"fig-{n}-journal.svg" in RM for n in
+        ("nested-cv", "paired-h1", "leakage", "aggregation")),
+    "all four figures mapped to a script")
+chk("and the scripts behind the tables",
+    all(s in RM for s in ("scripts/analysis_arms.py",
+                          "scripts/leakage_aggregation_sensitivity.py",
+                          "scripts/analysis_stem_ablation.py")))
+chk("and it states that the imaging data is not needed",
+    "No\nimaging data is needed" in RM or "No imaging data is needed" in _rmf)
+chk("and explains what is withheld, and why",
+    "results/predictions/" in RM
+    and "redistribute the Duke grader annotations" in _rmf)
+# The manuscript must still be making the promise the README now keeps; if
+# the sentence is ever softened, these checks should be revisited, not left
+# guarding a claim nobody makes.
+in_md("the manuscript still makes that promise",
+      "The repository's README gives the commands that regenerate every "
+      "table and every figure in this paper from the released result files")
+
+
+print(f"\n{checks} checks, {len(fails)} failed"
+      + (f", {len(skipped)} skipped" if skipped else ""))
 for f in fails:
     print("  FAILED:", f)
+for s in skipped:
+    print("  SKIPPED:", s)
+if skipped:
+    print("\nSkipped checks measure files withheld from the public release "
+          "(see the\nDerived predictions paragraph of the manuscript). On "
+          "the authors' machine all\nof them run; nothing here is skipped "
+          "because it failed.")
 sys.exit(1 if fails else 0)

@@ -41,6 +41,7 @@ for the full list of what is deliberately excluded and why.
 
 ## Contents
 
+- [Reproducing the paper](#reproducing-the-paper)
 - [Quick start](#quick-start)
 - [Users and roles](#users-and-roles)
 - [Label scheme](#label-scheme)
@@ -55,6 +56,111 @@ for the full list of what is deliberately excluded and why.
 - [Data formats](#data-formats)
 - [Optional: Celery](#optional-celery)
 - [Notes and limitations](#notes-and-limitations)
+
+---
+
+## Reproducing the paper
+
+Everything in this section runs from the files in this repository alone. No
+imaging data is needed, nothing is downloaded, and no model is retrained.
+
+```powershell
+python -m venv .venv; .venv\Scripts\pip install -r requirements-freeze.txt
+```
+
+`requirements-freeze.txt` pins the exact versions the published results were
+produced with. `requirements.txt` is the looser set for running the web
+application.
+
+### Check every number in the manuscript
+
+```powershell
+.venv\Scripts\python.exe scripts/verify_paper.py
+```
+
+This re-reads every figure, interval, count and ratio in
+`docs/paper/jmi_evaluation_design.md` and compares it against the result
+files it came from. It reports four checks as **skipped**: they measure the
+size on disk of `results/predictions/`, which is not in this release (see
+*Withheld* below). Nothing else is skipped, and the run should end `0
+failed`.
+
+A companion checker holds the manuscript, the supplement and the submission
+letter to each other — that every cross-reference lands, every figure quoted
+in one appears unchanged in the others, and no date has gone stale:
+
+```powershell
+.venv\Scripts\python.exe scripts/final_consistency_audit.py
+```
+
+(`scripts/check_release_ready.py` is an authors' pre-release tool, not a
+reproduction step: it checks the repository is safe and complete to publish.
+It reports the absence of a configured git remote, which is expected in a
+downloaded copy.)
+
+### Regenerate the four figures
+
+```powershell
+.venv\Scripts\python.exe scripts/fig_journal.py
+.venv\Scripts\python.exe scripts/fig_aggregation.py
+```
+
+| Paper | File written | Script |
+| --- | --- | --- |
+| Fig. 1 | `figures/fig-nested-cv-journal.svg` | `fig_journal.py` |
+| Fig. 2 | `figures/fig-paired-h1-journal.svg` | `fig_journal.py` |
+| Fig. 3 | `figures/fig-leakage-journal.svg` | `fig_journal.py` |
+| Fig. 4 | `figures/fig-aggregation-journal.svg` | `fig_aggregation.py` |
+
+Both are deterministic: on an unmodified release they rewrite the four SVGs
+byte for byte.
+
+### Regenerate the statistics behind the tables
+
+| Paper | Statistic | Command |
+| --- | --- | --- |
+| Table 2 | Paired architectural comparisons | `scripts/analysis_arms.py` |
+| Table 3, 4 | Evaluation design and the three aggregations | `scripts/leakage_aggregation_sensitivity.py` |
+| Sec. 3.1 | The stem-initialisation ablation | `scripts/analysis_stem_ablation.py` |
+
+Each reads the per-fit result files in `results/` and rewrites its own
+`results/*.json`. The bootstraps are seeded, so the numbers reproduce
+exactly.
+
+### Rebuild the manuscript
+
+```powershell
+.venv\Scripts\python.exe docs/make_paper_docx.py
+```
+
+Add `--submission` for the single-spaced submission layout; it refuses to
+build while any bracketed field is still unfilled.
+
+### Withheld, and why
+
+`results/predictions/` — the per-slice prediction arrays of the 90
+architectural fits, the 30 evaluation-design fits and the 10
+stem-initialisation fits — is **not** in this release. Each array is paired
+with the reference mask it was scored against, so releasing the pair would
+redistribute the Duke grader annotations, which the dataset's terms do not
+permit. They are retained in full and available from the corresponding
+author.
+
+Two scripts need them and will say so rather than crash:
+
+```
+scripts/analysis_hierarchical.py
+scripts/analysis_h4_hierarchical.py
+```
+
+The result files they produce are in the release, so every statistic that
+depends on them is still checkable — `verify_paper.py` reads those files,
+not the predictions.
+
+The imaging data itself is not here either. The Duke diabetic macular oedema
+cohort must be obtained from the Vision and Image Processing Laboratory at
+Duke University under their terms; `data/README.md` records where, and the
+conversion scripts rebuild the arrays used here from that download.
 
 ---
 
