@@ -1,0 +1,197 @@
+# Freeze, archive and submit — the runbook
+
+Written 16 December 2026, against the supervisor's instruction of the same
+day: *finish the ethics determination, freeze the repository, generate the
+Zenodo DOI, perform the JMI formatting precheck, run iThenticate, perform one
+final consistency audit, submit.*
+
+The steps below are in dependency order. Three of them cannot be done from
+this machine by me, and they are marked **YOU** or **HIM**. Nothing after a
+blocked step can start until it clears.
+
+---
+
+## The circularity, resolved first
+
+The manuscript cites a repository release by URL, tag, commit and DOI — and
+the manuscript lives in that repository. It cannot cite the commit that
+contains it.
+
+It does not need to. What is archived and cited is the **code, protocol and
+per-fit results** at the frozen commit. The four citation fields are filled in
+afterwards, which makes a later commit. That later commit is not the cited
+one, and does not need to be: the archive is immutable and complete for its
+purpose, which is to let a reader recompute every number in the paper.
+
+So: freeze, mint, then fill. Do not try to make the archive contain its own
+DOI.
+
+---
+
+## 1. The ethics determination — **HIM**
+
+Blocking everything. `docs/paper/Determination - for signature.docx` needs:
+
+| Field | Who supplies it |
+| --- | --- |
+| The role and office under which he issues it | Dr. El Moussaoui |
+| The exact operative wording of the determination | Dr. El Moussaoui |
+| Its reference number, if he assigns one | Dr. El Moussaoui |
+| The date of signature | Dr. El Moussaoui |
+
+Then transcribe the operative wording into the manuscript's *Use of Human
+Participants* section **verbatim, not paraphrased**, replacing the bracketed
+placeholder. His item 1 is explicit about that.
+
+That closes four of the eight open bracketed fields.
+
+---
+
+## 2. Freeze the repository — **YOU** for the remote, then me
+
+There is no git remote. Creating the account and the repository is yours;
+pushing is publishing, so it is also yours to authorise.
+
+Before anything is pushed, run:
+
+```powershell
+.venv\Scripts\python.exe scripts/check_release_ready.py
+```
+
+It checks the eleven contents his item 1 enumerates, and three safety
+properties whose failure cannot be undone once the repository is public: that
+no patient image, credential or restricted artefact is in the working tree, in
+**any commit in history**, or among the images ever committed. Publishing a
+repository publishes every blob ever committed — deleting a file does not
+remove it.
+
+All three pass. The check prints how many objects it scanned and how many
+images have ever been committed — at the time of writing, 20 images, every
+one a generated chart or schematic and none a scan. The object count rises
+with every commit, so read it from the run rather than from here.
+
+Then, once the remote exists:
+
+```powershell
+git remote add origin <the URL you created>
+```
+
+```powershell
+git tag -a v1.0.0 -m "Release archived at Zenodo and cited by the JMI manuscript"
+```
+
+```powershell
+git push origin master --tags
+```
+
+---
+
+## 3. Zenodo — **YOU**
+
+Zenodo mints the DOI from a GitHub release, so this follows step 2.
+
+1. Sign in to Zenodo with the GitHub account, under **GitHub** in the
+   settings, and switch the repository on. It must be enabled *before* the
+   release is published, or Zenodo will not see it.
+2. On GitHub, publish a release from the `v1.0.0` tag.
+3. Zenodo deposits automatically and mints two DOIs. **Cite the concept
+   DOI** — the one that always resolves to the latest version — not the
+   version DOI of this single release.
+
+`.zenodo.json` in the repository root supplies the metadata: title, authors,
+affiliations, licence, keywords, and a description that states plainly that
+the archive contains no retinal imaging data. It is already consistent with
+`CITATION.cff` — the titles are character-identical, and neither carries an
+e-mail address.
+
+After the DOI exists, fill in:
+
+- `CITATION.cff` — replace `https://github.com/OWNER/REPO`, and add the
+  concept DOI as a `doi:` key
+- the manuscript — `[REPOSITORY URL]`, `[VERSION TAG]`, `[COMMIT HASH]`,
+  `[ZENODO DOI]`
+- the cover letter — `[repository URL]`
+
+That closes the remaining four bracketed fields. The build gate will then let
+`--submission` produce the uploadable copy.
+
+---
+
+## 4. Formatting precheck — **YOU**
+
+`https://www.penelope.ai/journals/spie/jmi`, free for SPIE authors. It wants a
+DOCX. His item 1 asks for it *after* the scientific corrections, on the final
+clean build, then a PDF inspected page by page.
+
+Build the submission copy:
+
+```powershell
+.venv\Scripts\python.exe docs/make_paper_docx.py --submission --out "docs/paper/JMI manuscript - submission.docx"
+```
+
+It refuses to build while any bracketed field is open, so this cannot run
+before steps 1 and 3 are done. That refusal is the point.
+
+**This uploads the manuscript to a third party.** Say the word and I will
+drive it in the browser; I will not upload the paper anywhere without you
+telling me to.
+
+---
+
+## 5. iThenticate or Turnitin — **YOU**
+
+Needs an institutional account, which I have no access to. Note what it is
+and is not: it is a similarity check against *published literature*. The
+self-overlap with the thesis is a separate, already-measured quantity — 4.2%
+of eight-word sequences, longest verbatim run 32 words, by
+`scripts/measure_thesis_overlap.py` — and the cover letter discloses the
+derivation without quoting a figure.
+
+Expect the thesis to surface if it has been deposited anywhere indexed. That
+is disclosed, not concealed.
+
+---
+
+## 6. Final consistency audit — me, last
+
+Run after every field is filled and before the upload:
+
+```powershell
+.venv\Scripts\python.exe scripts/verify_paper.py
+```
+
+```powershell
+.venv\Scripts\python.exe scripts/final_consistency_audit.py
+```
+
+Note that several checks in `verify_paper.py` currently assert the bracketed
+fields are **still open**. Once they are filled those checks must be inverted
+to assert the real values — tell me when you have the DOI and I will do it in
+the same pass. A checker that still demands a placeholder after the
+placeholder is gone is a checker that will fail for the wrong reason, and the
+temptation then is to delete it.
+
+---
+
+## 7. Submit — **YOU and HIM**
+
+He is corresponding author. The submission form will want:
+
+- the topical section — still not chosen; the list has not been seen
+- ORCIDs for both authors — his is still outstanding, yours needs registering
+- an optional 200-word plain-language summary
+- suggested reviewers, if wanted — three names at neither author's
+  institution, none a recent collaborator. The cover letter has a bracketed
+  slot for them that is currently empty, and leaving it empty is fine.
+
+The bundle: manuscript PDF, supplementary, cover letter, and the signed
+determination held ready in case the editorial office asks.
+
+---
+
+## Housekeeping when it goes
+
+`docs/paper/sent/` holds draft 3. When draft 4 is sent, move it and its
+supplementary there, so there is never a second near-identical manuscript
+beside the current build. `verify_paper.py` enforces exactly one
+`JMI manuscript - draft *.docx` in `docs/paper/` for that reason.
