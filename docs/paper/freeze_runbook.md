@@ -222,6 +222,27 @@ licence to reproduce and store — but publication needs the author's
 specific consent, which is the part that matters for an unpublished
 manuscript.
 
+### Submission: 29 December 2026
+
+The cover letter is dated 29 December 2026 and the first author performs the
+upload. The two are not the same role and the distinction matters on the
+form: the manuscript names Dr. El Moussaoui as corresponding author and
+prints his address for correspondence, so the submitting author and the
+corresponding author differ, and the form must be filled to say so rather
+than defaulting to whoever is signed in.
+
+What goes up:
+
+| File | Purpose |
+|---|---|
+| `JMI manuscript - submission.pdf` | The merged PDF the journal requires at initial submission, figures and tables in-line |
+| `Cover letter - submission.pdf` | The separate cover letter the guidelines require |
+| `JMI manuscript - submission.docx` | Held back for first revision, when an editable file and individual figure files are requested |
+
+Both PDFs are produced by `scripts/export_pdf.ps1` from the `.docx` builds
+and are not tracked, for the reason that directory `docs/build/` was deleted:
+a generated file nothing verifies goes stale quietly.
+
 ### The report, and what was done about it
 
 25 checks: 16 passed, 9 failed, every one of them marked optional. Only

@@ -10,7 +10,7 @@ outstanding. Not to be sent until the institutional determination of
 
 **Subject:** Submission of an original research paper
 
-**Date:** *[date of submission]*
+**Date:** 29 December 2026
 
 ---
 

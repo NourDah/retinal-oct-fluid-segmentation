@@ -1538,10 +1538,17 @@ chk("and it is dropped only under --submission",
     "manuscript = WORKING_NOTE.sub" in _bld
     and _bld.index("manuscript = WORKING_NOTE.sub")
     > _bld.index("if args.submission"))
-# A submission cover letter is dated, and the date is not knowable until it
-# goes, so it is a tracked field rather than a guess.
-chk("the cover letter has a date field for the submission date",
-    "**Date:**" in CL and "[date of submission]" in CL)
+# A submission cover letter is dated. The date was a tracked field for as
+# long as it was unknowable; it was set to 29 December 2026 on 28 December,
+# the day before the first author uploads. The guard is inverted rather than
+# deleted, the way the release fields and the ethics placeholder were: it now
+# asserts the line carries a real date and no longer the placeholder, so the
+# letter cannot regress to shipping "[date of submission]" in its Date line.
+_date_line = next((l for l in CL.splitlines() if l.startswith("**Date:**")), "")
+chk("the cover letter's date line is filled, not still a placeholder",
+    bool(_date_line) and "[date of submission]" not in _date_line
+    and re.search(r"\d{1,2} \w+ \d{4}", _date_line) is not None,
+    _date_line.replace("**", "") or "no Date line")
 chk("and no longer calls itself a proposal in its heading",
     "# Cover letter" in CL and "# Proposed cover letter" not in CL)
 
