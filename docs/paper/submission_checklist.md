@@ -948,6 +948,57 @@ including a reference one character out, the date read in US order, "waived"
 substituted for "not applicable", each disclosure sentence trimmed, and the
 sent note quietly rewritten.
 
+## Frozen, archived and cited — 28 December 2026
+
+The repository is public, the release is archived, and the manuscript cites
+both. **Zero open bracketed fields**, and `--submission` builds for the first
+time: *no open fields: uploadable*.
+
+| What | Value |
+| --- | --- |
+| Repository | `https://github.com/NourDah/retinal-oct-fluid-segmentation` |
+| Release tag | `v1.0.0` |
+| Cited commit | `c2270f3` |
+| **Concept DOI** | **`10.5281/zenodo.25727113`** |
+| Version DOI (**not** cited) | `10.5281/zenodo.25727114` |
+
+The concept DOI is the one in the paper. It always resolves to the latest
+version; the version DOI would pin a reader to v1.0.0 even after a correction
+is archived. A check asserts the version DOI appears nowhere in the
+manuscript.
+
+Zenodo's deposit was verified against `.zenodo.json`: title character-identical
+to `CITATION.cff`, both creators with affiliations, type software, MIT,
+open access, the description stating the archive contains no retinal imaging
+data, and the Duke dataset's paper DOI as a related identifier.
+
+The push was verified in both directions — the eleven required release
+contents are present and fetchable, and `users.json`, `data/raw`,
+`results/predictions` and `figures/screens` all return 404.
+
+### The circularity, as the runbook predicted
+
+The cited commit `c2270f3` does not contain the DOI that cites it. It cannot:
+the fields were filled afterwards, which makes a later commit. What is
+archived and citable is the code, protocol and per-fit results at the frozen
+commit, which is all a reader needs to recompute every number in the paper.
+
+### Nine checks inverted at the freeze
+
+Four in `verify_paper.py`, three in `check_release_ready.py`, two in
+`final_consistency_audit.py` and two in `check_draft4_email.py` asserted the
+release fields were *still open*, so that nothing could claim an archive that
+did not exist. The archive exists now, so they assert the published values
+instead. Eight sabotage cases on the new ones, all caught — including the
+version DOI substituted for the concept DOI, a transposed digit, a wrong
+commit, a placeholder creeping back, and `CITATION.cff` drifting out of step
+with the paper.
+
+### Still open in the cover letter
+
+`[date of submission]`, filled on the day it goes, and the optional suggested
+reviewers slot.
+
 ## Still to do before submission, as of 7 December 2026
 
 | Item | Who | Note |

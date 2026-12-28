@@ -32,7 +32,8 @@ authors:
       Lebanese University, Faculty of Economics and Business Administration,
       Beirut, Lebanon
 license: MIT
-repository-code: https://github.com/OWNER/REPO
+repository-code: https://github.com/NourDah/retinal-oct-fluid-segmentation
+doi: 10.5281/zenodo.25727113
 keywords:
   - retinal optical coherence tomography
   - intraretinal fluid segmentation

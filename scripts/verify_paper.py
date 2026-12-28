@@ -1428,21 +1428,46 @@ chk("the letter still records the originating-laboratory enquiry",
     and "30 October 2026" in _cl and "No reply has been received" in _cl)
 
 
-# -- Every unfilled release field must be one the builder's gate can see --
-# make_paper_docx.py refuses to build the submission layout while a bracketed
-# field is still open, and counts them with OPEN_FIELD below. Its minimum of
-# five characters inside the brackets let "[TAG]" through: an unfilled field
-# the gate could not see. The placeholder is now "[VERSION TAG]". This check
-# asserts that each of the four release fields is long enough to be counted,
-# so a future short placeholder fails here rather than slipping into a
-# submitted PDF.
+# -- The release fields are filled, and filled with what was published ----
+# Until 28 December this asserted the opposite: that each of the four release
+# placeholders was still present AND long enough for the builder's gate to
+# count it. That mattered because the gate's minimum of five characters
+# inside the brackets had once let "[TAG]" through -- an unfilled field the
+# gate could not see, which would have reached a submitted PDF.
+#
+# The repository was pushed and archived on 28 December, so the fields have
+# answers and the old checks fail by construction. Inverting them is the only
+# honest move; deleting them would leave the most citation-critical sentence
+# in the paper unguarded. They now assert the published values, and the gate
+# check is kept in the one form that still means something: no bracketed
+# field of any kind survives anywhere in the manuscript.
 OPEN_FIELD = re.compile(r"\*?\[(?!(?:preprint )?doi: )[A-Za-z][^\]]{4,}\]\*?")
 counted = set(OPEN_FIELD.findall(MD))
-for field in ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
-              "[ZENODO DOI]"):
-    chk(f"the {field} placeholder is present and the build gate counts it",
-        field in MD and field in counted,
-        "present" if field in MD else "missing from the manuscript")
+chk("no bracketed field is left anywhere in the manuscript",
+    not counted, f"{len(counted)} left: {sorted(counted)[:3]}")
+
+_AVAIL = _flat(MD).split("Availability", 1)[1][:1200]
+for _label, _want in (
+        ("the repository URL is the one that was pushed",
+         "https://github.com/NourDah/retinal-oct-fluid-segmentation"),
+        ("the version tag is the one that was released", "version tag v1.0.0"),
+        ("the commit is the one the release points at", "commit c2270f3"),
+        # The CONCEPT DOI, not the version DOI. The version DOI
+        # (…25727114) pins a reader to v1.0.0 even after a correction is
+        # archived; the concept DOI always resolves to the latest.
+        ("the DOI is the concept DOI, not this version's",
+         "doi: 10.5281/zenodo.25727113")):
+    chk(_label, _want in _AVAIL, _want[:52])
+chk("and the version DOI is not cited in its place",
+    "25727114" not in MD, "concept DOI only")
+# CITATION.cff must agree with the paper, or a reader gets two answers.
+_CFF = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
+chk("CITATION.cff names the same repository",
+    "https://github.com/NourDah/retinal-oct-fluid-segmentation" in _CFF)
+chk("and carries the same concept DOI",
+    "doi: 10.5281/zenodo.25727113" in _CFF)
+chk("and no longer carries the OWNER/REPO placeholder",
+    "OWNER/REPO" not in _CFF)
 
 
 # -- The builder's working-note pattern must still match a working note ----

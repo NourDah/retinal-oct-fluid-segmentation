@@ -179,12 +179,15 @@ k = len(OPEN.findall((ROOT / "docs/paper/jmi_evaluation_design.md")
                      .read_text(encoding="utf-8")))
 chk("the note as sent said eight, and still does",
     "eight bracketed fields" in T, "unedited")
-chk("four remain today, the determination's four having been filled",
-    k == 4, f"{k}")
+chk("none remain today: the determination's four were transcribed, "
+    "and the release's four filled at the freeze", k == 0, f"{k}")
 says("the note says eight", "eight bracketed fields")
-chk("four of them are the release fields",
-    all(f'[{x}]' in MD for x in ("REPOSITORY URL", "VERSION TAG",
-                                 "COMMIT HASH", "ZENODO DOI")))
+chk("the four release placeholders are gone, replaced by real values",
+    not any(f'[{x}]' in MD for x in ("REPOSITORY URL", "VERSION TAG",
+                                     "COMMIT HASH", "ZENODO DOI"))
+    and all(v in MD for v in
+            ("github.com/NourDah/retinal-oct-fluid-segmentation",
+             "v1.0.0", "c2270f3", "10.5281/zenodo.25727113")))
 says("and the note lists four for the signatory", "Four fields are left blank")
 
 print(f"\n{n} claims checked, {len(fails)} failed")

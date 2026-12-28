@@ -150,18 +150,30 @@ chk("every image ever committed is a generated figure", not stray,
     f"{len(imgs)} images, none a scan" if not stray else str(stray[:3]),
     fatal=True)
 
-print("\n-- Honesty: nothing claims what it has not got " + "-" * 15)
+print("\n-- Honesty: everything claims exactly what it has " + "-" * 11)
+# Before the freeze this block asserted the opposite -- that CITATION.cff
+# still held its OWNER/REPO placeholder and no doi: key, and that all four
+# manuscript fields were still open -- so that nothing could claim an archive
+# that did not exist. The archive exists now: pushed to GitHub and deposited
+# at Zenodo on 28 December. The claims are checked against what was actually
+# published rather than dropped.
+URL = "https://github.com/NourDah/retinal-oct-fluid-segmentation"
+CONCEPT = "10.5281/zenodo.25727113"      # resolves to the latest version
+VERSION = "25727114"                      # this release only; must not be cited
 CFF = (ROOT / "CITATION.cff").read_text(encoding="utf-8")
-chk("CITATION.cff still has its repository placeholder",
-    "OWNER/REPO" in CFF, "placeholder present — fill at freeze time")
-chk("and claims no DOI yet",
-    not re.search(r"(?m)^doi:", CFF), "no doi: key")
+chk("CITATION.cff names the real repository", URL in CFF)
+chk("and no placeholder survives in it", "OWNER/REPO" not in CFF)
+chk("and it carries the concept DOI", f"doi: {CONCEPT}" in CFF)
 
 MD = (ROOT / "docs/paper/jmi_evaluation_design.md").read_text(
     encoding="utf-8")
-for f in ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
-          "[ZENODO DOI]"):
-    chk(f"the manuscript's {f} is still open", f in MD)
+for _f, _v in (("repository URL", URL), ("version tag", "v1.0.0"),
+               ("commit", "c2270f3"), ("Zenodo concept DOI", CONCEPT)):
+    chk(f"the manuscript's {_f} is filled in", _v in MD, _v[:48])
+chk("and it cites the concept DOI, not this version's",
+    VERSION not in MD, "concept only")
+chk("no bracketed field is left in the manuscript",
+    not re.findall(r"\*?\[(?!(?:preprint )?doi: )[A-Za-z][^\]]{4,}\]\*?", MD))
 
 print("\n-- State of the repository itself " + "-" * 28)
 dirty = [l for l in git("status", "--porcelain").split("\n") if l.strip()]

@@ -236,19 +236,24 @@ for n, c in counts.items():
 # Was eight until 28 December: the four release fields, which wait on the
 # push and the DOI, plus the four of the determination, which waited on his
 # signature. He signed on 8 December under reference ULR-P126 and the ethics
-# passage is now transcribed, so four remain. The count is pinned rather
+# passage is now transcribed. The count is pinned rather
 # than merely bounded, because a field reappearing is as wrong as one
 # vanishing, and verify_paper.py checks the transcribed wording itself.
-chk("the manuscript has exactly the four the trackers name",
-    counts["jmi_evaluation_design"] == 4, f'{counts["jmi_evaluation_design"]}')
+# Eight, then four when he signed the determination, now none: the
+# repository was pushed and archived on 28 December and the four release
+# fields have answers. Each count in turn was asserted exactly, not merely
+# bounded, so that a field reappearing failed as loudly as one vanishing.
+chk("the manuscript has no open fields left at all",
+    counts["jmi_evaluation_design"] == 0, f'{counts["jmi_evaluation_design"]}')
 chk("the supplementary has none", counts["supplementary"] == 0)
 RELEASE = ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
            "[ZENODO DOI]")
-chk("the four release fields are all still open",
-    all(f in MD for f in RELEASE),
-    f"{sum(f in MD for f in RELEASE)} of 4")
-chk("and they are the only ones left",
-    counts["jmi_evaluation_design"] == len(RELEASE))
+chk("none of the four release placeholders survives",
+    not any(f in MD for f in RELEASE),
+    f"{sum(f in MD for f in RELEASE)} of 4 still open")
+chk("and each has been replaced by a published value",
+    all(v in MD for v in ("github.com/NourDah/retinal-oct-fluid-segmentation",
+                          "v1.0.0", "c2270f3", "10.5281/zenodo.25727113")))
 # The other side of the check this replaced, which asserted the ethics
 # passage was STILL a placeholder so that filling it could not go unnoticed.
 chk("the ethics placeholder is filled, not still open",

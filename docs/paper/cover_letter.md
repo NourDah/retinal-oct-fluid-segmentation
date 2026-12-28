@@ -121,7 +121,7 @@ responsibility for the entire content of the manuscript.
 
 The analysis code, the design document that fixed the hypotheses and endpoints
 before any experiment ran together with its amendment record, and the per-fit
-result files are available at *[repository URL]*. The held-out predictions and their
+result files are available at https://github.com/NourDah/retinal-oct-fluid-segmentation (doi: 10.5281/zenodo.25727113). The held-out predictions and their
 identifiers are retained, so any statistic reported in the paper can be
 recomputed without retraining.
 
