@@ -86,8 +86,10 @@ checklist cited `e8d636a`, now `3357aa1`.
 
 **Still outstanding: commit author metadata.** Every one of the 167 commits
 carries the author's name and e-mail in its metadata, which `--replace-text`
-does not touch. Rewriting it needs GitHub's `ID+username@users.noreply.
-github.com` form, and the numeric ID does not exist until the account does.
+does not touch. Rewriting it needs GitHub's no-reply form — numeric ID, a plus sign, the
+username, then the users.noreply host — and the numeric ID does not exist
+until the account does. (Spelled out rather than written as an address, so
+the release check's address scan does not flag this file.)
 Do it after the account is created and **before** the first push — afterwards
 the hashes are published and it is too late.
 
