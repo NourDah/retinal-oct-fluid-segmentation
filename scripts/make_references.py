@@ -57,6 +57,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import os
 import re
 import sys
 import time
@@ -68,7 +69,16 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 CROSSREF = "https://api.crossref.org/works/"
-CONTACT = "thesis-reference-builder/1.0 (mailto:REDACTED-PERSONAL-EMAIL)"
+# Crossref asks automated clients for a contact address in the User-Agent so
+# it can reach whoever is hammering it. That address used to be hardcoded
+# here as a personal mailbox, which is fine on one machine and wrong in a
+# repository that is about to be made public and archived: it publishes a
+# private address to anyone who reads the file or scrapes it. It is read from
+# the environment instead, and the script is polite without it -- Crossref
+# serves anonymous clients, just at lower priority.
+CONTACT = "thesis-reference-builder/1.0"
+if os.environ.get("CROSSREF_CONTACT"):
+    CONTACT += f' (mailto:{os.environ["CROSSREF_CONTACT"]})'
 EN_DASH = "–"
 
 # Tokens keeping their capitalisation when a Title Case title is lowered to

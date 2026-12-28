@@ -22,9 +22,12 @@ authors:
     affiliation: >-
       Lebanese University, Faculty of Economics and Business Administration,
       Beirut, Lebanon
+  # No email key. CFF allows one and Zenodo will happily publish it, which
+  # puts a personal mailbox in machine-readable metadata for anything that
+  # reads the repository. Correspondence runs through the address printed in
+  # the paper itself, which is where a reader of the paper will look.
   - given-names: Ali
     family-names: El Moussaoui
-    email: ali.elmoussaoui@ul.edu.lb
     affiliation: >-
       Lebanese University, Faculty of Economics and Business Administration,
       Beirut, Lebanon

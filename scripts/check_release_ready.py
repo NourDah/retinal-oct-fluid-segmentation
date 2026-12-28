@@ -98,6 +98,35 @@ FORBIDDEN = (r"users\.json|data/raw/|/images/|/masks/|results/predictions|"
              r"figures/screens|\.env$|credential|\.pem$|\.key$|secret|"
              r"signed.*\.pdf|docs/paper/signed/")
 
+# Addresses in the files themselves, not just in their names. Publishing put
+# two in reach: the supervisor's in CITATION.cff, which Zenodo copies into
+# machine-readable deposit metadata, and a personal mailbox hardcoded as a
+# Crossref User-Agent in scripts/make_references.py. The manuscript is the
+# deliberate exception -- JMI prints the corresponding author's address, so
+# it belongs there and nowhere else.
+_ADDR = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+_ALLOWED = {"docs/paper/jmi_evaluation_design.md",   # required by the journal
+            "docs/paper/cover_letter.md",            # goes to the editor
+            "docs/paper/submission_checklist.md",    # internal tracker
+            "scripts/final_consistency_audit.py"}    # checks the two above
+_leaky = []
+for _p in TRACKED:
+    if not _p or _p in _ALLOWED:
+        continue
+    _f = ROOT / _p
+    if not _f.is_file() or _f.stat().st_size > 2_000_000:
+        continue
+    try:
+        _t = _f.read_text(encoding="utf-8")
+    except (UnicodeDecodeError, OSError):
+        continue
+    if _ADDR.search(_t):
+        _leaky.append(_p)
+chk("no e-mail address outside the documents that need one", not _leaky,
+    str(_leaky[:3]) if _leaky else "clean")
+chk("CITATION.cff carries no email key for Zenodo to publish",
+    "email:" not in (ROOT / "CITATION.cff").read_text(encoding="utf-8"))
+
 live = [p for p in TRACKED if p and re.search(FORBIDDEN, p, re.I)]
 chk("nothing forbidden is tracked in the working tree", not live,
     str(live[:3]) if live else "clean", fatal=True)
