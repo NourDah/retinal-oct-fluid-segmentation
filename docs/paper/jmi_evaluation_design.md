@@ -1,6 +1,6 @@
 # Patient Independence, Metric Aggregation, and Architecture Effects in Retinal OCT Fluid Segmentation
 
-**Nour Mostapha Daher**^a^ and **Ali El Moussaoui**^a,\*^
+**Nour Moustapha Daher**^a^ and **Ali El Moussaoui**^a,\*^
 
 ^a^Lebanese University, Faculty of Economics and Business Administration, Place du Musée, Badaro, P.O. Box 6573/14, Beirut, Lebanon
 
@@ -323,7 +323,7 @@ Dr. Ali El Moussaoui, Associate Professor in the MIS Department of the Lebanese 
 
 ## CRediT Contributor Roles
 
-**Nour Mostapha Daher:** software, formal analysis, investigation, data curation, validation, visualization, writing – original draft; and methodology, shared with the second author.
+**Nour Moustapha Daher:** software, formal analysis, investigation, data curation, validation, visualization, writing – original draft; and methodology, shared with the second author.
 **Ali El Moussaoui:** conceptualization, supervision, project administration, validation, writing – review and editing; and methodology, shared with the first author.
 
 Neither author claims funding acquisition, no funding having supported the work. Both authors confirmed these roles in writing before submission.
@@ -366,7 +366,7 @@ The authors thank the Vision and Image Processing Laboratory at Duke University 
 
 ## Biographies
 
-Nour Mostapha Daher is a candidate for the Master 2 in management information systems at the Faculty of Economics and Business Administration, Lebanese University, expected in 2026. The master's thesis develops the segmentation pipeline and the evaluation harness reported in this paper. Current research interests are medical image analysis, intraretinal fluid segmentation in optical coherence tomography, and how splitting and aggregation choices affect reported accuracy.
+Nour Moustapha Daher is a candidate for the Master 2 in management information systems at the Faculty of Economics and Business Administration, Lebanese University, expected in 2026. The master's thesis develops the segmentation pipeline and the evaluation harness reported in this paper. Current research interests are medical image analysis, intraretinal fluid segmentation in optical coherence tomography, and how splitting and aggregation choices affect reported accuracy.
 
 Ali El Moussaoui received his PhD in computer science from the University of Perpignan, France, in 2011. He is an associate professor at Lebanese University, where he teaches computer science, management information systems, data analysis, machine learning, and artificial intelligence. His research interests include machine learning, data science, reproducible computational research, processor architecture, and decision support systems. He also has professional experience in healthcare information systems and technology consultancy.
 

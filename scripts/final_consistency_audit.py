@@ -157,15 +157,44 @@ for label, val, where in (
 # -------------------------------------------------------------- 3. who we are
 head("3. The authors are spelled the same everywhere")
 
-IDENT = {
-    "the first author's name": "Nour Mostapha Daher",
-    "the second author's name": "Ali El Moussaoui",
-    "the institution": "Lebanese University",
-}
-for label, s in IDENT.items():
-    where = [n for n in DOCS if s in FLAT[n]]
-    chk(f"{label} is spelled one way, wherever it appears",
-        len(where) >= 2, f"in {len(where)} of {len(DOCS)} documents")
+# This used to count the documents a name appeared in and pass at two or
+# more, which is the weak-count antipattern the title check below is written
+# against: two files agreeing while a third disagrees passed silently. It did
+# exactly that when the first author's name was corrected on 28 December --
+# reverting any single file was caught by nothing.
+#
+# The first author's name is deliberately NOT the same in all five. The paper
+# spells it "Nour Moustapha Daher". The two determination documents mirror an
+# instrument signed on 8 and 28 December that reads "Nour Mostapha Daher",
+# and a signed document cannot be restyled after the fact. That split is
+# pinned here in both directions, so neither side can drift onto the other:
+# correcting the determination to match the paper would make it disagree with
+# the signature it carries.
+_PAPER_DOCS = ("jmi_evaluation_design", "supplementary", "cover_letter")
+_SIGNED_DOCS = ("determination", "ethics_determination")
+NAME_PAPER = "Nour Moustapha Daher"
+NAME_SIGNED = "Nour Mostapha Daher"
+
+_missing = [n for n in _PAPER_DOCS if NAME_PAPER not in FLAT[n]]
+chk("the first author's name is spelled one way across the paper",
+    not _missing, f"missing from: {_missing}" if _missing else "all three")
+_stale = [n for n in _PAPER_DOCS if NAME_SIGNED in FLAT[n]]
+chk("and the pre-correction spelling survives nowhere in it",
+    not _stale, f"still in: {_stale}" if _stale else "clean")
+# Presence of the signed spelling is not enough: determination.md names the
+# applicant twice, so changing one of the two left the other to satisfy a
+# mere "appears somewhere" test. The variant must be absent outright.
+_drifted = [n for n in _SIGNED_DOCS
+            if NAME_SIGNED not in FLAT[n] or NAME_PAPER in FLAT[n]]
+chk("the determination still matches the name on the signature",
+    not _drifted, f"drifted: {_drifted}" if _drifted else "both")
+
+for label, s, must in (("the second author's name", "Ali El Moussaoui", DOCS),
+                       ("the institution", "Lebanese University",
+                        [n for n in DOCS if n != "supplementary"])):
+    where = [n for n in must if s in FLAT[n]]
+    chk(f"{label} is spelled one way, in every document that names it",
+        len(where) == len(must), f"in {len(where)} of {len(must)}")
 
 # The corresponding address is quoted in the manuscript and the letter and
 # must match character for character; an editor mails it.

@@ -109,7 +109,7 @@ IMAGES: list = []            # (relationship id, png path)
 
 
 def doc_properties(part: str, title: str, authors: str =
-                   "Nour Mostapha Daher; Ali El Moussaoui") -> bytes:
+                   "Nour Moustapha Daher; Ali El Moussaoui") -> bytes:
     """A fresh docProps part, so the shell's identity does not travel.
 
     `title` is read from the manuscript's own H1 rather than restated, so

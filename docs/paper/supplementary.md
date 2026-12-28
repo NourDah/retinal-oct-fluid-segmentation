@@ -1,7 +1,7 @@
 # Supplementary material
 
 *Patient Independence, Metric Aggregation, and Architecture Effects in
-Retinal OCT Fluid Segmentation.* Nour Mostapha Daher and Ali El Moussaoui.
+Retinal OCT Fluid Segmentation.* Nour Moustapha Daher and Ali El Moussaoui.
 
 This file holds material moved out of the main manuscript on review: the
 operational detail behind Recommendation 4 (S1), the record of generative-AI

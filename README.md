@@ -16,7 +16,7 @@ Runs natively; no Docker required.
 
 ## Authorship and citation
 
-**Nour Mostapha Daher** and **Ali El Moussaoui**
+**Nour Moustapha Daher** and **Ali El Moussaoui**
 Lebanese University, Faculty of Economics and Business Administration, Beirut, Lebanon
 
 This repository holds the analysis code, the frozen experimental design with
