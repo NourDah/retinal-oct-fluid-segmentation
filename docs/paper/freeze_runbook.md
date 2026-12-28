@@ -28,7 +28,22 @@ DOI.
 
 ---
 
-## 1. The ethics determination — **HIM**
+## 1. The ethics determination — **DONE, 28 December 2026**
+
+He returned it signed: reference **ULR-P126**, dated **08/12/2026**,
+issued as *Associate Professor - MIS department*. His operative wording is
+transcribed into the manuscript's *Use of Human Participants* section,
+quoted rather than paraphrased, with consent recorded as **not applicable**
+(his Part 4 says the requirement does not arise) rather than waived. Open
+fields: eight → four.
+
+Two things outstanding from it: **Part 3, the applicant's declaration, is
+still unsigned** — sign it and reissue the PDF; and the signed PDF is
+**gitignored and must never be committed**, because publishing this
+repository publishes every blob in its history and a signature cannot be
+withdrawn afterwards.
+
+~~Blocking everything.~~ Originally:
 
 Blocking everything. `docs/paper/Determination - for signature.docx` needs:
 
@@ -73,7 +88,7 @@ with every commit, so read it from the run rather than from here.
 Then, once the remote exists:
 
 ```powershell
-git remote add origin <the URL you created>
+git remote add origin https://github.com/<your-username>/retinal-oct-fluid-segmentation.git
 ```
 
 ```powershell
@@ -83,6 +98,13 @@ git tag -a v1.0.0 -m "Release archived at Zenodo and cited by the JMI manuscript
 ```powershell
 git push origin master --tags
 ```
+
+The branch is `master`, not `main`. Git Credential Manager is installed and
+configured as the credential helper, so the first push opens a browser
+window to sign in to GitHub; there is no personal access token to create.
+
+The repository must be **public** before the Zenodo step — Zenodo's GitHub
+integration does not see private repositories.
 
 ---
 
