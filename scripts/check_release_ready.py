@@ -149,6 +149,11 @@ chk("and nothing forbidden is anywhere in history", not ever,
     fatal=True)
 
 # Any image ever committed should be a generated figure, not a scan.
+# docs/build/ stays in this exclusion although the directory was deleted on
+# 28 December 2026: the scan walks every object in history, and the five
+# generated charts committed under docs/build/png/ are still reachable
+# there. Removing "docs/build" from the pattern makes this check fail on
+# files that are perfectly legitimate -- tested, not assumed.
 imgs = sorted({l.split(" ", 1)[1] for l in git(
     "rev-list", "--objects", "--all").split("\n")
     if " " in l and re.search(r"\.(png|jpg|jpeg|tif|tiff|dcm|nii)$",

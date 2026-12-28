@@ -86,3 +86,11 @@ scratch_*.sh
 *signed*.pdf
 *Signed*.pdf
 docs/paper/signed/
+
+# Build outputs. docs/build/ was tracked until 28 December 2026 and carried
+# two proofs from 3 November that stayed public long after they went stale:
+# the title the supervisor later withdrew, the second author's name
+# misspelled "Almoussawi", and ten unfilled placeholder fields. The current
+# builds live in docs/paper/ and are rebuilt from source on demand, so there
+# is no reason to publish an output directory alongside them.
+docs/build/
