@@ -100,3 +100,8 @@ docs/build/
 # would rot the same way docs/build/ did. scripts/export_pdf.ps1 regenerates
 # it in one command, so there is nothing to preserve by committing it.
 docs/paper/*.pdf
+# ...and in any folder someone makes under it to stage an upload. The
+# pattern above stops at one level, so a dated "for submission" folder of
+# copies was untracked but not ignored, and a `git add -A` would have
+# committed it.
+docs/paper/**/*.pdf
