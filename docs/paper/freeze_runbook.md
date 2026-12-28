@@ -222,6 +222,37 @@ licence to reproduce and store — but publication needs the author's
 specific consent, which is the part that matters for an unpublished
 manuscript.
 
+### The report, and what was done about it
+
+25 checks: 16 passed, 9 failed, every one of them marked optional. Only
+one was a real breach of a JMI rule.
+
+| Flag | Verdict |
+|---|---|
+| Abstract exceeds the word limit (252) | **Real.** JMI's maximum is 250 and a whitespace split put us at exactly 250, so we were sitting on the limit and failing another counter. Trimmed to 243. |
+| No ethical review board named | False positive by design. There is no board; the Use of Human Participants section says so and gives the determination instead. |
+| No ethical approval received | Same. The section states approval was not required and why. |
+| No abbreviated title | Not a JMI requirement. "Parts of a Manuscript" asks for no running head. |
+| No word count | Not a JMI requirement either. |
+| No ORCID for each author | Strongly encouraged, not required, and linked on the submission form rather than in the manuscript. Register before submitting. |
+| No section called "Funding" | JMI combines it as "Acknowledgments/Funding Sources". Absence of funding is stated in both Disclosures and Acknowledgments. |
+| Figures not in this file | False negative. Four PNGs are genuinely embedded; the tool cannot see images. |
+| Use the same author information when you submit | Advisory, not a finding. |
+
+The report is generic to journals rather than specific to JMI, so it
+misses requirements JMI does make. Those were checked by hand against
+"Parts of a Manuscript" and all hold: line numbers and page numbers are
+present, there are no footnotes, the abstract is structured in the four
+required parts, keywords number six against a 3-to-6 rule, and both
+biographies are inside the 75-word limit at 65 and 69.
+
+One judgement call is recorded rather than acted on. JMI reserves bold
+and italic for math, and the manuscript uses bold in three ways: run-in
+headings in the limitations and availability sections, volume numbers in
+the reference list, and two term definitions on first use. The first two
+are house style that typesetting expects; only the two definitions could
+be read as emphasis. Approved text was not restyled for this.
+
 ---
 
 ## 5. iThenticate or Turnitin — **YOU**
