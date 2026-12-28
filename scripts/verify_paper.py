@@ -19,6 +19,7 @@ import csv
 import json
 import os
 import re
+import subprocess
 import zipfile
 import statistics
 import sys
@@ -1453,6 +1454,27 @@ for field in ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
 # the pattern did not match. The letter is the first thing the editor reads.
 # A stripper that strips nothing is the same class of bug as a check that
 # checks nothing, so it is tested the same way: against the live documents.
+# -- Any commit hash quoted in the tracker must still resolve --------------
+# Two history rewrites on 28 December -- one purging a personal address from
+# old blobs, one putting commit author metadata on GitHub's no-reply form --
+# renumbered every commit. Three places named commits by hash and all three
+# went stale silently: a checker that pointed at a missing commit counted an
+# empty diff and reported "0 of 4" rather than erroring, and the tracker
+# simply cited hashes that no longer existed. A hash in prose is a dangling
+# pointer waiting to happen, so every one is resolved here.
+print("\n-- Commit hashes quoted in the tracker still resolve --")
+_hashes = sorted(set(re.findall(r"`([0-9a-f]{7,40})`", CHK)))
+chk("the tracker quotes at least one commit hash", bool(_hashes),
+    f"{len(_hashes)} found")
+for _h in _hashes:
+    _r = subprocess.run(["git", "rev-parse", "--verify", f"{_h}^{{commit}}"],
+                        capture_output=True, text=True, cwd=str(ROOT))
+    _subj = subprocess.run(["git", "log", "-1", "--format=%s", _h],
+                           capture_output=True, text=True,
+                           cwd=str(ROOT)).stdout.strip()
+    chk(f"  {_h} resolves", _r.returncode == 0, _subj[:54] or "NOT A COMMIT")
+
+
 print("\n-- The builder still strips the internal working note --")
 # Import the builder and use the compiled object. Parsing the pattern out of
 # the source text was brittle in exactly the way this check is meant to

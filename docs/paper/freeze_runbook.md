@@ -84,14 +84,21 @@ commit `51141ba` by hash and silently counted an empty diff afterwards — it
 now finds that commit by its subject line, which survives a rewrite; and the
 checklist cited `e8d636a`, now `3357aa1`.
 
-**Still outstanding: commit author metadata.** Every one of the 167 commits
-carries the author's name and e-mail in its metadata, which `--replace-text`
-does not touch. Rewriting it needs GitHub's no-reply form — numeric ID, a plus sign, the
-username, then the users.noreply host — and the numeric ID does not exist
-until the account does. (Spelled out rather than written as an address, so
-the release check's address scan does not flag this file.)
-Do it after the account is created and **before** the first push — afterwards
-the hashes are published and it is too late.
+**Commit author metadata — DONE, 28 December 2026.** GitHub account
+`NourDah` (numeric id 374841947) was created, and a second `git
+filter-repo --mailmap` run put every author and committer entry on the
+account's no-reply address. 338 entries, all now that address; 169
+commits; tag preserved; `git fsck` clean. The repository's local
+`user.email` is set to the same address so the next commit does not
+reintroduce the old one.
+
+That rewrite renumbered every commit a second time, so the two hashes the
+tracker cites changed again — now `e76be82` and `eddf4cb`, quoted there
+with their subject lines. `verify_paper.py` now resolves every hash the
+tracker quotes, so a dangling pointer fails instead of sitting there.
+
+**No further rewrites.** Each one renumbers everything. The next step is
+the push.
 
 ---
 
