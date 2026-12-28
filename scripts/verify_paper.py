@@ -245,11 +245,11 @@ def in_abstract(label, text):
 in_abstract("abstract gives all three seed estimates",
             "+0.1098, +0.0581 and +0.0494 Dice")
 in_abstract("and marks their mean as descriptive",
-            "a descriptive mean of +0.0724")
+            "descriptive mean +0.0724")
 in_abstract("and says every two-level interval contains zero",
             "each seed-specific two-level interval including zero")
 in_abstract("and names seed 42 as the pre-specified one",
-            "prespecified at seed 42")
+            "Seed 42 was prespecified")
 # The guard this replaces required the three-seed mean to precede the
 # seed-42 claim. The abstract no longer makes a seed-42 claim at all, so
 # the guard becomes the stronger one it was standing in for: the largest
@@ -335,8 +335,11 @@ in_md("Table 4 caption explains its bold", "Bold marks the two differences")
 ab = MD.split("## Abstract", 1)[1].split("**Keywords", 1)[0]
 n = len(re.sub(r"\*+|\^[\d,\\*ab]+\^|`", "", ab).split())
 checks += 1
-ok = n <= 250
-print(f"  {'ok ' if ok else 'FAIL'}  {'abstract word count (limit 250)':<58} {n}")
+# JMI's hard limit is 250. SPIE's own precheck (Penelope) tokenizes the
+# same abstract 2 words higher than a whitespace split does, so we hold a
+# margin rather than sit on the limit and fail someone else's counter.
+ok = n <= 245
+print(f"  {'ok ' if ok else 'FAIL'}  {'abstract word count (limit 250, margin to 245)':<58} {n}")
 if not ok:
     fails.append("abstract word count")
 

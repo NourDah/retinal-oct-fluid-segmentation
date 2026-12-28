@@ -120,7 +120,13 @@ chk("about 11,300 words", "11,300" in T)
 chk("abstract at 250", "abstract at exactly 250" in T)
 ab = MD.split("## Abstract", 1)[1].split("**Keywords", 1)[0]
 nw = len(re.sub(r"\*+|\^[\d,\\*ab]+\^|`", "", ab).split())
-chk("and the abstract really is 250", nw == 250, f'{nw} words')
+# Historical: the note sent to the supervisor said 250, and it did say so
+# (checked above against T). The abstract has since been trimmed, because
+# SPIE's own precheck tokenized it 2 words over JMI's hard 250 limit. The
+# live count is therefore checked against the margin, not against the
+# figure the sent note quotes.
+chk("and the abstract has since been trimmed below the limit",
+    nw <= 245, f'{nw} words now, {"250"} in the sent note')
 
 print("\n-- the overlap figures --")
 OV = json.loads((ROOT / "results/thesis_overlap.json")
