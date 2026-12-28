@@ -94,3 +94,9 @@ docs/paper/signed/
 # builds live in docs/paper/ and are rebuilt from source on demand, so there
 # is no reason to publish an output directory alongside them.
 docs/build/
+
+# Generated PDFs. The .docx builds under docs/paper/ are tracked and are
+# checked by verify_paper.py; a PDF exported from them has no such check and
+# would rot the same way docs/build/ did. scripts/export_pdf.ps1 regenerates
+# it in one command, so there is nothing to preserve by committing it.
+docs/paper/*.pdf
