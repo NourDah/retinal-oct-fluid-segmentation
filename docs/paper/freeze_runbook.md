@@ -62,6 +62,37 @@ That closes four of the eight open bracketed fields.
 
 ---
 
+## 1b. History rewrite — **DONE, 28 December 2026**
+
+Before the first push, while it was still free to do, `git filter-repo
+--replace-text` purged a personal mailbox from the two old blobs of
+`scripts/make_references.py` that carried it as a Crossref User-Agent
+contact. 167 commits preserved, the `phase1-freeze` tag preserved, working
+tree unchanged, `git fsck` clean, and zero commits still containing the
+string. A full backup bundle of the pre-rewrite history was written first to
+`C:/Users/Lenovo/Desktop/m2-thesis-backup-before-rewrite.bundle` and verified
+as a complete history; keep it until the push has succeeded.
+
+**The supervisor's address was deliberately NOT purged.** `--replace-text`
+rewrites every blob including the current ones, so purging it would have
+stripped it from the manuscript's *Address all correspondence to* line, which
+JMI prints and requires. It stays, and it is published in the paper in any
+case.
+
+Two consequences of the rewrite, both fixed: `check_draft4_email.py` named
+commit `51141ba` by hash and silently counted an empty diff afterwards — it
+now finds that commit by its subject line, which survives a rewrite; and the
+checklist cited `e8d636a`, now `3357aa1`.
+
+**Still outstanding: commit author metadata.** Every one of the 167 commits
+carries the author's name and e-mail in its metadata, which `--replace-text`
+does not touch. Rewriting it needs GitHub's `ID+username@users.noreply.
+github.com` form, and the numeric ID does not exist until the account does.
+Do it after the account is created and **before** the first push — afterwards
+the hashes are published and it is too late.
+
+---
+
 ## 2. Freeze the repository — **YOU** for the remote, then me
 
 There is no git remote. Creating the account and the repository is yours;

@@ -143,7 +143,18 @@ _n1 = len(re.sub(r"[*`_]", " ", _c1.group(1)).split()) if _c1 else -1
 chk("Fig. 1's caption really is 122 words", _n1 == 122, f'{_n1} words')
 
 print("\n-- the file counts in the item 4 paragraph --")
-out = subprocess.run(["git", "show", "--stat", "--format=", "51141ba"],
+# Found by subject, not by hash. This used to name commit 51141ba, and the
+# history rewrite of 28 December -- which purged a personal address from two
+# old blobs -- gave every commit a new hash, so the check silently counted
+# nothing and reported 0 of 4 against an empty diff. A commit message
+# survives a rewrite; an abbreviated hash does not.
+SUBJECT = "Carry the eight/one correction into the released code and results"
+_rev = subprocess.run(
+    ["git", "log", "-1", "--format=%H", f"--grep={SUBJECT}", "--fixed-strings"],
+    capture_output=True, text=True, cwd=str(ROOT)).stdout.strip()
+chk("the item 4 commit is still findable in history", bool(_rev),
+    _rev[:7] if _rev else "NOT FOUND by subject")
+out = subprocess.run(["git", "show", "--stat", "--format=", _rev or "HEAD"],
                      capture_output=True, text=True, cwd=str(ROOT)).stdout
 scripts = re.findall(r"scripts/(\w+)\.py", out)
 jsons = re.findall(r"results/(\w+)\.json", out)
