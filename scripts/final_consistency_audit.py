@@ -261,6 +261,25 @@ chk("the ethics placeholder is filled, not still open",
 chk("and the determination it quotes is the one he signed",
     "ULR-P126" in MD and "8 December 2026" in MD)
 
+# The Duke enquiry of 30 October 2026 couples two live documents. The cover
+# letter promises that if the laboratory supplies an IRB reference it "will
+# be added, and if none is, the manuscript will say so rather than imply
+# otherwise". The two must therefore move together, and this check is written
+# to stay correct in BOTH worlds rather than to pin today's one: asserting
+# "no reply has been received" outright would fail on the day someone
+# correctly updates it. The signed determination is deliberately excluded --
+# its clause 3.4 speaks of the position at the moment of signing, which no
+# later reply can falsify.
+_letter = FLAT["cover_letter"]
+_no_reply = "No reply has been received" in _letter
+_says_none = ("does not itself report an institutional review board "
+              "determination") in MD
+chk("the Duke enquiry reads the same way in the letter and the manuscript",
+    _no_reply == _says_none,
+    "both report no reference" if _no_reply and _says_none
+    else ("letter updated, manuscript still says none" if _says_none
+          else "manuscript updated, letter still says no reply"))
+
 # ------------------------------------------------------------------- verdict
 print()
 for n in notes:
