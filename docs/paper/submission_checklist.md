@@ -999,6 +999,21 @@ with the paper.
 `[date of submission]`, filled on the day it goes, and the optional suggested
 reviewers slot.
 
+## Formatting precheck run — 28 December 2026
+
+The submission copy went to the SPIE-sponsored Penelope technical check
+(`penelope.ai/journals/spie/jmi`), his item 1. It checks 30+ parameters
+across ethics, declarations, title page, abstract, structure, figures and
+tables, referencing and counts. The report is returned by e-mail to the
+first author's university address, which is not recorded here.
+
+The university address was used rather than a personal one, consistent
+with the same day's work removing a personal mailbox from the repository
+and its history.
+
+Whatever it flags is formatting, not science: the science was closed by
+his instruction of 16 December and nothing in this pass reopens it.
+
 ## Still to do before submission, as of 7 December 2026
 
 | Item | Who | Note |

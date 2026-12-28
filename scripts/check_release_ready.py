@@ -105,13 +105,20 @@ FORBIDDEN = (r"users\.json|data/raw/|/images/|/masks/|results/predictions|"
 # deliberate exception -- JMI prints the corresponding author's address, so
 # it belongs there and nowhere else.
 _ADDR = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+# The allow-list used to pass ANY address in these four files, which let the
+# first author's own university address into the published checklist. Only
+# one address may ever appear in this repository: the corresponding author's,
+# which JMI requires on the title page and prints with the paper. Every other
+# address fails, in allow-listed files as much as anywhere else.
+_PERMITTED = "ali.elmoussaoui@ul.edu.lb"
 _ALLOWED = {"docs/paper/jmi_evaluation_design.md",   # required by the journal
             "docs/paper/cover_letter.md",            # goes to the editor
             "docs/paper/submission_checklist.md",    # internal tracker
-            "scripts/final_consistency_audit.py"}    # checks the two above
+            "scripts/final_consistency_audit.py",    # checks the two above
+            "scripts/check_release_ready.py"}        # names it just above
 _leaky = []
 for _p in TRACKED:
-    if not _p or _p in _ALLOWED:
+    if not _p:
         continue
     _f = ROOT / _p
     if not _f.is_file() or _f.stat().st_size > 2_000_000:
@@ -120,10 +127,13 @@ for _p in TRACKED:
         _t = _f.read_text(encoding="utf-8")
     except (UnicodeDecodeError, OSError):
         continue
-    if _ADDR.search(_t):
-        _leaky.append(_p)
-chk("no e-mail address outside the documents that need one", not _leaky,
-    str(_leaky[:3]) if _leaky else "clean")
+    _found = set(_ADDR.findall(_t))
+    if _p in _ALLOWED:
+        _found.discard(_PERMITTED)
+    if _found:
+        _leaky.append(f"{_p}:{sorted(_found)[0]}")
+chk("no e-mail address but the corresponding author's, and only where needed",
+    not _leaky, str(_leaky[:3]) if _leaky else "clean")
 chk("CITATION.cff carries no email key for Zenodo to publish",
     "email:" not in (ROOT / "CITATION.cff").read_text(encoding="utf-8"))
 

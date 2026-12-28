@@ -207,9 +207,20 @@ until ..." — which would go to the editor-in-chief at the top of the first
 page. The flag drops it, and refuses to build while the letter's own three
 fields are open.
 
-**This uploads the manuscript to a third party.** Say the word and I will
-drive it in the browser; I will not upload the paper anywhere without you
-telling me to.
+**Done, 28 December 2026.** The submission copy was uploaded with the
+author's explicit authorisation, under the first author's university
+address rather than a personal one. The report is returned by e-mail from
+the precheck service's own contact address. Neither address is recorded
+here: this file is published, and `check_release_ready.py` fails the
+release if an address-shaped string appears outside the few documents
+that must carry one.
+
+The form's last step is a terms agreement, and the author accepted it
+rather than having it accepted for them. The clause worth knowing: content
+uploaded carries a worldwide, **irrevocable**, royalty-free, sub-licensable
+licence to reproduce and store — but publication needs the author's
+specific consent, which is the part that matters for an unpublished
+manuscript.
 
 ---
 
