@@ -1214,19 +1214,21 @@ for _name, _txt in (("determination.md", DET), ("ethics_determination.md",
     # than one that states it, and an editor reads the author list anyway.
     chk(f"{_name} discloses that the signatory is a co-author",
         "second author" in _txt and "not independent of the study" in _txt)
-    # His own review said not to paraphrase or infer the determination, so
-    # his wording, position and reference must stay unfilled fields here.
-    # determination.md carries the field twice, in the Part 1 table and over
-    # the signature line, and the request once. Counting rather than testing
-    # presence means filling in either copy fails: a guessed position in one
-    # place and a blank in the other is the likeliest way this goes wrong.
-    # Both files carry it twice: determination.md in the Part 1 table and
-    # over the signature line, the request in its To: line and in Part D.
+    # Until 28 December this asserted that his position was STILL an unfilled
+    # field in both places, so that nobody could guess it on his behalf: his
+    # review said not to paraphrase or infer the determination. He signed on
+    # 8 December and the field now has an answer, so the check is inverted
+    # rather than dropped. The reason for counting both copies is unchanged
+    # -- a position filled in one place and left blank in the other is the
+    # likeliest way this goes wrong -- so both must now carry it. The string
+    # is his own, from the signature block of the signed PDF.
+    _role = "Associate Professor - MIS department"
     _want = 2
-    _have = _txt.count("[role and office under which this determination is "
-                       "issued]")
-    chk(f"{_name} leaves his position for him to state, in every place",
-        _have == _want, f"{_have} of {_want} field(s)")
+    _have = _txt.count(_role)
+    chk(f"{_name} states the position he signed under, in every place",
+        _have == _want, f"{_have} of {_want}")
+    chk(f"{_name} has no unfilled position field left",
+        "[role and office under which this determination is" not in _txt)
 
 chk("the request still records that the Faculty route was tried first",
     "addressed to the Director of the Faculty" in REQ
@@ -1255,12 +1257,60 @@ for _f in ("Determination - for signature.docx",
         and "second author" in _d,
         "current" if "Said Hussein" not in _d else "STALE: names the Director")
 
-# The manuscript's placeholder must still require the disclosure, so that
-# filling it in cannot quietly drop the point.
-in_md("the ethics placeholder requires the independence disclosure",
-      "he is not independent of the study")
-in_md("and forbids calling it an institutional review board approval",
-      "not described as an institutional review board approval")
+# The determination was signed on 8 December 2026 under reference ULR-P126
+# and the placeholder was filled on 28 December. These checks were written
+# the other way round: while the field was open they asserted that its
+# INSTRUCTION text still demanded the independence disclosure, so that
+# filling it in could not quietly drop the point. Filling it in removed the
+# instruction, and they had to be inverted rather than deleted -- deleting
+# them is exactly the quiet drop they existed to prevent. They now assert
+# the prose itself, and bind each transcribed value to the signed document.
+print("\n-- The signed determination, as transcribed into the paper --")
+_eth = _flat(MD).split("## Use of Human Participants", 1)[1].split("## CRediT", 1)[0]
+chk("the determination placeholder is filled, not still open",
+    "TO BE COMPLETED" not in _eth and "[Name and position" not in _eth)
+# The four values, exactly as the signed PDF carries them.
+for _label, _v in (("the signatory is named", "Dr. Ali El Moussaoui"),
+                   ("with his position", "Associate Professor in the MIS Department"),
+                   ("the reference is quoted", "reference ULR-P126"),
+                   ("and the date of signature", "dated 8 December 2026")):
+    chk(_label, _v in _eth, _v)
+# His operative wording, quoted rather than paraphrased. Both halves of the
+# finding are in quotation marks in the paper because they are his sentences.
+chk("his operative determination is quoted verbatim",
+    '"does not constitute research involving human participants for the '
+    'purposes of institutional review"' in _eth)
+chk("and so is the consequence he drew from it",
+    '"institutional review board approval is accordingly not required for '
+    'this study"' in _eth)
+# Not applicable, NOT waived: his Part 4 says the requirement does not arise
+# because there are no participants, which is not a body waiving a
+# requirement that did arise. The distinction is the honest one and JMI asks
+# the question separately, so it is pinned in both directions.
+chk("informed consent is recorded as not applicable",
+    "informed consent for this secondary analysis was not applicable" in _eth)
+chk("and is not misdescribed as a waiver",
+    "was waived" not in _eth and "waiver" not in _eth)
+# The three things the passage must say about who issued it. These are the
+# substance the open-field instruction used to demand.
+chk("the paper says it was an individual and not a committee",
+    "named individual holding a Lebanese University position and not by a "
+    "committee" in _eth)
+chk("that the individual is an author and not independent",
+    "second author of this manuscript and is therefore not independent" in _eth)
+chk("that no University body has jurisdiction",
+    "no research ethics committee or institutional review board with "
+    "jurisdiction over this work" in _eth)
+chk("and that no faculty determination was issued",
+    "no faculty determination was issued" in _eth)
+chk("it is not represented as an institutional review board approval",
+    "not an institutional review board approval and is not represented as "
+    "one" in _eth)
+# The determination's own scope wording bars this, so the paper must not
+# claim the determination endorses the findings.
+chk("and is not represented as an endorsement of the findings",
+    not re.search(r"determination[^.]{0,80}(endors|approv\w* the (findings|"
+                  r"methods|study))", _eth, re.I))
 
 
 # -- The submission checklist tracks the current draft, not an old one -----

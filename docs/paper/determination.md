@@ -6,9 +6,9 @@
 
 | | |
 | --- | --- |
-| Reference | *[reference number assigned by the issuing authority]* |
-| Date | *[date of signature]* |
-| Issued by | Dr. Ali El Moussaoui, *[role and office under which this determination is issued]*, Lebanese University |
+| Reference | *ULR-P126* |
+| Date | 08/12/2026 |
+| Issued by | Dr. Ali El Moussaoui, *Associate Professor - MIS department - Business Faculty building Office 301, Hadath Campus*, Lebanese University |
 | Applicant | Nour Mostapha Daher, master's candidate, Faculty of Economics and Business Administration, Lebanese University |
 
 This document is in two halves. In Part 3 the applicant declares the facts
@@ -176,8 +176,7 @@ laboratory supplies information that is inconsistent with Part 3.
 
 ## 7. Signed by the issuing authority
 
-Dr. Ali El Moussaoui, *[role and office under which this determination is
-issued]*, Lebanese University
+Dr. Ali El Moussaoui, *Associate Professor - MIS department - Business Faculty building Office 301, Hadath Campus*, Lebanese University
 
 Signature: ______________________________    Date: ______________________
 

@@ -233,16 +233,28 @@ OPEN = re.compile(r"\*?\[(?!(?:preprint )?doi: )[A-Za-z][^\]]{4,}\]\*?")
 counts = {n: len(OPEN.findall(t)) for n, t in DOCS.items()}
 for n, c in counts.items():
     print(f"       {n:<26} {c} open")
-chk("the manuscript has exactly the eight the trackers name",
-    counts["jmi_evaluation_design"] == 8, f'{counts["jmi_evaluation_design"]}')
+# Was eight until 28 December: the four release fields, which wait on the
+# push and the DOI, plus the four of the determination, which waited on his
+# signature. He signed on 8 December under reference ULR-P126 and the ethics
+# passage is now transcribed, so four remain. The count is pinned rather
+# than merely bounded, because a field reappearing is as wrong as one
+# vanishing, and verify_paper.py checks the transcribed wording itself.
+chk("the manuscript has exactly the four the trackers name",
+    counts["jmi_evaluation_design"] == 4, f'{counts["jmi_evaluation_design"]}')
 chk("the supplementary has none", counts["supplementary"] == 0)
 RELEASE = ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
            "[ZENODO DOI]")
 chk("the four release fields are all still open",
     all(f in MD for f in RELEASE),
     f"{sum(f in MD for f in RELEASE)} of 4")
-chk("the ethics placeholder is still a placeholder",
-    "TO BE COMPLETED BEFORE SUBMISSION" in MD)
+chk("and they are the only ones left",
+    counts["jmi_evaluation_design"] == len(RELEASE))
+# The other side of the check this replaced, which asserted the ethics
+# passage was STILL a placeholder so that filling it could not go unnoticed.
+chk("the ethics placeholder is filled, not still open",
+    "TO BE COMPLETED BEFORE SUBMISSION" not in MD)
+chk("and the determination it quotes is the one he signed",
+    "ULR-P126" in MD and "8 December 2026" in MD)
 
 # ------------------------------------------------------------------- verdict
 print()

@@ -77,3 +77,12 @@ figures/screens/
 
 # Throwaway runner scripts for long background jobs.
 scratch_*.sh
+
+# Signed documents carry handwritten signatures. This repository is published
+# to GitHub and archived on Zenodo, and git history is permanent: a signature
+# committed once cannot be withdrawn by deleting the file later. The signed
+# determination lives outside the repository; what the paper needs from it is
+# its wording, which is quoted in the manuscript, not the image of the page.
+*signed*.pdf
+*Signed*.pdf
+docs/paper/signed/

@@ -9,7 +9,7 @@ that template governs and this draft should be discarded.
 
 ---
 
-**To:** Dr. Ali El Moussaoui, *[role and office under which this determination is issued]*, Lebanese University.
+**To:** Dr. Ali El Moussaoui, *Associate Professor - MIS department - Business Faculty building Office 301, Hadath Campus*, Lebanese University.
 
 **From:** Nour Mostapha Daher, master's candidate, Faculty of Economics and
 Business Administration, Lebanese University.
@@ -183,11 +183,11 @@ the author asks that the wording below be amended to say so.
 > patient data, to any clinical use of the methods described, or to any use of
 > the dataset outside the terms under which it was released.
 >
-> Determined on *[date]* under reference *[number]*.
+> Determined on *[date]* under reference *ULR-P126*.
 >
 > *[Signature]*
 > Dr. Ali El Moussaoui
-> *[role and office under which this determination is issued]*, Lebanese University
+> *Associate Professor - MIS department - Business Faculty building Office 301, Hadath Campus*, Lebanese University
 
 *A note on the wording, for the signatory's attention.* Two different
 determinations are available here, and the draft above uses only the first.

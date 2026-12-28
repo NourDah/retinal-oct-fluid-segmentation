@@ -885,6 +885,69 @@ should not be mixed with anything else.
 | One final consistency audit | **Done.** `scripts/final_consistency_audit.py`, 24 checks |
 | Submit | Last |
 
+## The determination came back signed — 28 December 2026
+
+He returned it as a PDF, signed, reference **ULR-P126**, dated **08/12/2026**
+— 8 December, in day-month order, which is how the manuscript writes it so
+no reader takes it for 12 August. His position as he signed it: *Associate
+Professor - MIS department - Business Faculty building Office 301, Hadath
+Campus, Lebanese University*.
+
+His operative determination, quoted in the manuscript rather than
+paraphrased, is that the study *"does not constitute research involving
+human participants for the purposes of institutional review"* and that
+*"institutional review board approval is accordingly not required for this
+study"*.
+
+Informed consent is recorded as **not applicable, not waived**. His Part 4
+says the requirement "does not arise" because the study involves no human
+participants. A waiver is a body setting aside a requirement that did arise;
+this is not that, and the two are not interchangeable on a submission form.
+He also makes no finding about the consent arrangements under which Duke
+originally acquired the dataset, and the manuscript says so.
+
+The manuscript's ethics passage is now filled and carries all three required
+sentences, including the disclosure that the determination was issued by a
+named individual rather than a committee, that the individual is the second
+author and not independent, that the University has no body with
+jurisdiction, and that no faculty determination was issued.
+
+**Open fields: eight → four.** Only the release fields remain — repository
+URL, version tag, commit hash, Zenodo DOI.
+
+### Two things this raised
+
+**The signed PDF must never be committed.** `docs/paper/` is tracked, and
+this repository is about to be published to GitHub and archived on Zenodo.
+Git history is permanent: a signature committed once is not withdrawn by
+deleting the file in a later commit. The PDF is gitignored, the pattern is
+in `check_release_ready.py`'s forbidden list, and the guard was tested
+against the real filename. What the paper needs from that document is its
+wording, which is quoted; nobody needs the image of the page.
+
+**Part 3 is unsigned.** The determination is in two halves: the applicant
+declares the facts and signs, then the issuing authority determines on that
+declaration and signs. Part 4 and Part 7 carry his signature. The applicant's
+signature block — *Nour Mostapha Daher, master's candidate* — is still blank,
+with blank date. A determination made "on that declaration and on nothing
+else", where the declaration is unsigned, is weaker than it needs to be. This
+should be signed and the PDF reissued before anything is uploaded.
+
+### Five checks were inverted, not deleted
+
+Five checks asserted that these fields were *still open*, so that filling
+them could not quietly drop the disclosures. Filling them made all five fail,
+and deleting them would have been exactly the silent drop they guarded
+against. They now assert the transcribed wording instead. The covering note
+of 16 December says "eight bracketed fields"; it was sent, so it is **not**
+edited to match — its checker now pins that claim as the historical statement
+it is and checks today's count separately.
+
+Twenty-three sabotage cases across the new and inverted checks: all caught,
+including a reference one character out, the date read in US order, "waived"
+substituted for "not applicable", each disclosure sentence trimmed, and the
+sent note quietly rewritten.
+
 ## Still to do before submission, as of 7 December 2026
 
 | Item | Who | Note |

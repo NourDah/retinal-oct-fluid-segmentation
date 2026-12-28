@@ -86,8 +86,17 @@ for label, pat in REQUIRED:
 print("\n-- Safety: what publishing would expose " + "-" * 22)
 # The forbidden list, as the project has maintained it: patient imagery,
 # grader annotations, password hashes, screenshots of real scans.
+#
+# Signed documents join that list. The determination came back on 28 December
+# as a PDF carrying a handwritten signature, and docs/paper/ is tracked, so
+# dropping it beside the drafts would have published a signature to GitHub
+# and archived it on Zenodo. Git history is permanent: deleting the file in a
+# later commit does not withdraw the blob. What the paper needs from that PDF
+# is its wording, which is quoted in the manuscript. The page image is not
+# needed by anyone and lives outside the repository.
 FORBIDDEN = (r"users\.json|data/raw/|/images/|/masks/|results/predictions|"
-             r"figures/screens|\.env$|credential|\.pem$|\.key$|secret")
+             r"figures/screens|\.env$|credential|\.pem$|\.key$|secret|"
+             r"signed.*\.pdf|docs/paper/signed/")
 
 live = [p for p in TRACKED if p and re.search(FORBIDDEN, p, re.I)]
 chk("nothing forbidden is tracked in the working tree", not live,

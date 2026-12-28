@@ -155,11 +155,21 @@ chk("and five result files regenerated", len(jsons) == 5,
 says("the note says four scripts", "four analysis scripts")
 says("and five result files", "five result files")
 
-print("\n-- the eight open fields --")
+print("\n-- the open fields the note described --")
+# The note was sent on 16 December and said "eight bracketed fields". That
+# was true when it went. On 28 December he returned the signed determination
+# (ULR-P126, signed 8 December) and its four fields were transcribed, so the
+# manuscript now holds four. The note is a sent artefact and is NOT edited to
+# match: rewriting what was sent would falsify the record. So the check is
+# split -- the note's own claim is pinned as the historical statement it is,
+# and the live count is checked separately against what is true today.
 OPEN = re.compile(r"\*?\[(?!(?:preprint )?doi: )[A-Za-z][^\]]{4,}\]\*?")
 k = len(OPEN.findall((ROOT / "docs/paper/jmi_evaluation_design.md")
                      .read_text(encoding="utf-8")))
-chk("eight bracketed fields in the manuscript", k == 8, f'{k}')
+chk("the note as sent said eight, and still does",
+    "eight bracketed fields" in T, "unedited")
+chk("four remain today, the determination's four having been filled",
+    k == 4, f"{k}")
 says("the note says eight", "eight bracketed fields")
 chk("four of them are the release fields",
     all(f'[{x}]' in MD for x in ("REPOSITORY URL", "VERSION TAG",
