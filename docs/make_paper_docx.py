@@ -88,9 +88,22 @@ RE_INLINE = re.compile(r"(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\^[^\^]+\^)")
 # the narrower pattern counted as an unfilled field.
 OPEN_FIELD = re.compile(r"\*?\[(?!(?:preprint )?doi: )[A-Za-z][^\]]{4,}\]\*?")
 
-# The working note in the title block, which says of itself that it goes.
+# A working note addressed to ourselves, which must not reach the journal.
+#
+# This used to match one exact sentence in the manuscript's title block,
+# "*Target: ... removed before submission.*". That sentence was edited away
+# months ago, so the pattern had quietly become dead code -- and meanwhile
+# the cover letter grew a note of its own ("Draft for the supervisor's
+# approval ... Not to be sent until ...") that the narrow pattern did not
+# match. The letter is the first thing the editor-in-chief reads, and
+# --submission was rendering that note straight into it.
+#
+# So the pattern is now structural rather than literal: a leading italic
+# paragraph, possibly wrapped over several lines, that says of itself that
+# it is internal. Any document in the bundle can carry one.
 WORKING_NOTE = re.compile(
-    r"^\*Target:.*removed before submission\.\*\s*", re.MULTILINE)
+    r"(?ms)^\*(?=[^*]*?(?:before submission|not to be sent"
+    r"|for the supervisor's approval|internal))[^*]+?\*\s*")
 
 IMAGES: list = []            # (relationship id, png path)
 

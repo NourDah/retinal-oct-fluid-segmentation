@@ -1394,6 +1394,58 @@ for field in ("[REPOSITORY URL]", "[VERSION TAG]", "[COMMIT HASH]",
         "present" if field in MD else "missing from the manuscript")
 
 
+# -- The builder's working-note pattern must still match a working note ----
+# make_paper_docx.py strips an internal note under --submission. The pattern
+# used to match one literal sentence in the manuscript's title block; that
+# sentence was edited away months ago, so the pattern silently became dead
+# code -- and the cover letter had meanwhile grown a note of its own,
+# "Draft for the supervisor's approval ... Not to be sent until ...", which
+# the pattern did not match. The letter is the first thing the editor reads.
+# A stripper that strips nothing is the same class of bug as a check that
+# checks nothing, so it is tested the same way: against the live documents.
+print("\n-- The builder still strips the internal working note --")
+# Import the builder and use the compiled object. Parsing the pattern out of
+# the source text was brittle in exactly the way this check is meant to
+# prevent: it depended on how the re.compile call happened to be laid out,
+# and a one-line definition made it report "no pattern defined" while a
+# multi-line one made it eval a tuple and crash the verifier outright. The
+# object is the thing that runs; test the object.
+_bld = (ROOT / "docs/make_paper_docx.py").read_text(encoding="utf-8")
+sys.path.insert(0, str(ROOT / "docs"))
+try:
+    import make_paper_docx as _mpd
+    _pat = _mpd.WORKING_NOTE
+    _ok_import = True
+except Exception as _e:                                   # pragma: no cover
+    _pat, _ok_import = None, False
+    _why = _e
+chk("make_paper_docx.py imports and defines a working-note pattern",
+    _ok_import and _pat is not None,
+    "" if _ok_import else f"import failed: {_why}")
+if _pat is not None:
+    _notes = {n: len(_pat.findall(t)) for n, t in
+              (("cover_letter", CL),
+               ("jmi_evaluation_design", MD),
+               ("supplementary", SUPP))}
+    chk("and it matches the cover letter's note, so it is not dead code",
+        _notes["cover_letter"] == 1, f'{_notes["cover_letter"]} match(es)')
+    chk("and matches nothing in the manuscript or the supplement",
+        _notes["jmi_evaluation_design"] == 0 and _notes["supplementary"] == 0,
+        f'{_notes["jmi_evaluation_design"]}, {_notes["supplementary"]}')
+chk("the cover letter still carries the note for the reading copy",
+    "Draft for the supervisor's approval" in _flat(CL))
+chk("and it is dropped only under --submission",
+    "manuscript = WORKING_NOTE.sub" in _bld
+    and _bld.index("manuscript = WORKING_NOTE.sub")
+    > _bld.index("if args.submission"))
+# A submission cover letter is dated, and the date is not knowable until it
+# goes, so it is a tracked field rather than a guess.
+chk("the cover letter has a date field for the submission date",
+    "**Date:**" in CL and "[date of submission]" in CL)
+chk("and no longer calls itself a proposal in its heading",
+    "# Cover letter" in CL and "# Proposed cover letter" not in CL)
+
+
 # -- The availability statement promises something; the README must keep it -
 # "The repository's README gives the commands that regenerate every table and
 # every figure in this paper from the released result files, with no access

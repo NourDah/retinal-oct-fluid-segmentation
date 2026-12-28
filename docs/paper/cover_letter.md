@@ -1,4 +1,4 @@
-# Proposed cover letter
+# Cover letter
 
 *Draft for the supervisor's approval. The bracketed fields are the ones still
 outstanding. Not to be sent until the institutional determination of
@@ -9,6 +9,8 @@ outstanding. Not to be sent until the institutional determination of
 **To:** The Editor-in-Chief, *Journal of Medical Imaging*, SPIE
 
 **Subject:** Submission of an original research paper
+
+**Date:** *[date of submission]*
 
 ---
 

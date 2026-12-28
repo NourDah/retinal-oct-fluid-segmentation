@@ -110,7 +110,8 @@ After the DOI exists, fill in:
   concept DOI as a `doi:` key
 - the manuscript — `[REPOSITORY URL]`, `[VERSION TAG]`, `[COMMIT HASH]`,
   `[ZENODO DOI]`
-- the cover letter — `[repository URL]`
+- the cover letter — `[repository URL]`, and `[date of submission]`, which
+  is filled on the day it goes
 
 That closes the remaining four bracketed fields. The build gate will then let
 `--submission` produce the uploadable copy.
@@ -131,6 +132,18 @@ Build the submission copy:
 
 It refuses to build while any bracketed field is open, so this cannot run
 before steps 1 and 3 are done. That refusal is the point.
+
+Build the letter the same way, and only this way:
+
+```powershell
+.venv\Scripts\python.exe docs/make_paper_docx.py --src docs/paper/cover_letter.md --out "docs/paper/Cover letter - submission.docx" --style letter --submission
+```
+
+Without `--submission` the letter still carries its internal note to the
+supervisor — "Draft for the supervisor's approval ... Not to be sent
+until ..." — which would go to the editor-in-chief at the top of the first
+page. The flag drops it, and refuses to build while the letter's own three
+fields are open.
 
 **This uploads the manuscript to a third party.** Say the word and I will
 drive it in the browser; I will not upload the paper anywhere without you
