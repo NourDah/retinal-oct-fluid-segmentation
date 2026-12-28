@@ -1,0 +1,64 @@
+Subject: Determination for signature — the four fields only you can supply
+
+Dear Dr. El Moussaoui,
+
+Thank you. I have stopped the analysis where you said to stop it; the stem
+ablation is the last fit the paper reports, and I am not reopening the
+interval.
+
+Of your nine points, eight are either done or are mine to do, and I am doing
+them. The consistency audit is done and is now a script that runs alongside
+the other checkers. The repository is ready to freeze and the Zenodo metadata
+is written. The formatting precheck and iThenticate follow once the
+manuscript is final.
+
+The first item is the one I cannot finish myself. The determination is the
+single artefact in the submission that only you can complete, and the
+manuscript holds four fields that stay open until you do:
+
+  1. The role and office under which you issue the determination. JMI
+     requires the body or person making it to be named, and the paper states
+     this exactly as you give it. I will not approximate it.
+
+  2. The operative wording of the determination itself. The manuscript
+     reproduces your sentence as you write it rather than summarising it, so
+     that a reader sees the determination and not my gloss on it. Please
+     write it as you wish it to appear.
+
+  3. A reference number, if you assign one. If you do not, say so and the
+     paper will state that none was assigned.
+
+  4. The date of signature. JMI asks separately about informed consent, so
+     the same passage records whether consent was waived or not applicable
+     as determined on that review.
+
+The document is attached as "Determination - for signature.docx".
+
+One thing in that passage concerns you directly, and I would rather you saw
+it now than at submission. Alongside your wording the paper states plainly
+that the determination is issued by a named individual holding a Lebanese
+University position rather than by a committee; that this individual is the
+second author of the manuscript and is therefore not independent of the
+study; that the University has no research ethics committee or institutional
+review board with jurisdiction over this work; and that no faculty
+determination was issued. It is not described as an institutional review
+board approval anywhere. The determination document itself discloses the
+same relationship on its face.
+
+I believe this is the right way round. An editor comparing the determination
+with the author list would see the relationship regardless, and a paper that
+states it first is in a better position than one that waits to be asked. But
+it is your name on it, so tell me if you want it worded differently.
+
+Until the four fields arrive the submission copy cannot be built at all: the
+build refuses while any field is open, which is a check I would rather have
+than a manuscript that goes out with a bracket in it.
+
+Two smaller questions, neither urgent:
+
+  - Your ORCID, if you have one.
+  - Whether you want suggested reviewers named in the cover letter. The slot
+    is optional and I have left it empty.
+
+With thanks,
+Nour Mostapha Daher

@@ -847,6 +847,44 @@ and the em dash separating it from the caption. Neither prints. A reader counts
 
 **Verifiers after this pass: 410 paper, 170 thesis, 58 deck. None failing.**
 
+## Draft 4 sent, and his reply of 16 December 2026 — the science is closed
+
+Draft 4 went to him with the covering note of `docs/paper/draft4_email.txt`:
+the stem ablation he asked for in item 7, the item 4 correction to the fold
+arithmetic, the determination for signature, and the fourteen other sections
+of his 27 November review. He replied in nine lines:
+
+> The scientific work is sufficiently mature. Do not keep searching for new
+> analyses to increase significance. Finish the ethics determination. Freeze
+> the repository. Generate the Zenodo DOI. Perform the JMI formatting
+> precheck. Run iThenticate. Perform one final consistency audit. Submit.
+
+Two things that reply settles, and one it does not.
+
+It **closes the science**. No further experiments, re-fits or sensitivity
+analyses, however tempting a wider interval looks. The stem ablation is the
+last fit this paper reports. It also **approves draft 4**, which answers his
+own note 3 on coauthor approval for everything except the release fields and
+the determination wording, neither of which existed when he read it.
+
+It does **not** supply the determination. "Finish the ethics determination"
+is addressed to the authors, but the determination is the one artefact in
+the bundle that only he can complete: it is his signature, his office, his
+operative wording and his date, and the manuscript must quote that wording
+verbatim rather than paraphrase it. He is the bottleneck on his own
+instruction, and he may not have noticed. The ask back to him is narrow and
+should not be mixed with anything else.
+
+| His instruction | Status |
+| --- | --- |
+| Finish the ethics determination | **Blocked on him.** Four fields and a signature |
+| Freeze the repository | Ready. No remote exists yet; history scanned clean |
+| Generate the Zenodo DOI | Ready. `.zenodo.json` written, matches `CITATION.cff` |
+| JMI formatting precheck | Waits on the submission build, which waits on the fields |
+| Run iThenticate | Needs the institutional account |
+| One final consistency audit | **Done.** `scripts/final_consistency_audit.py`, 24 checks |
+| Submit | Last |
+
 ## Still to do before submission, as of 7 December 2026
 
 | Item | Who | Note |
