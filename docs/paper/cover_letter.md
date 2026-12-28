@@ -136,10 +136,6 @@ from any funding agency in the public, commercial, or not-for-profit sectors.
 Both authors have read and approved the submitted manuscript and agree to its
 submission, and the contributor roles are stated in the manuscript.
 
-*[Optional, if wanted: suggested reviewers — three names with affiliations and
-e-mail addresses, none of them at either author's institution and none a
-recent collaborator.]*
-
 Thank you for considering the paper.
 
 Yours sincerely,
