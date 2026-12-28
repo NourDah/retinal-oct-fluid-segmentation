@@ -1,8 +1,8 @@
 {
   "n": 8,
-  "paper_tokens": 8910,
+  "paper_tokens": 8903,
   "thesis_tokens": 35844,
-  "paper_ngrams": 8903,
+  "paper_ngrams": 8896,
   "shared_ngrams": 372,
   "shared_percent": 4.18,
   "longest_run_words": 32,
