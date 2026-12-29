@@ -1027,3 +1027,28 @@ his instruction of 16 December and nothing in this pass reopens it.
 | **The journal's topical section** | The authors | Asked on the submission form; the section list has still not been seen |
 | **Plain-language summary, 200 words** | The authors | Optional, on the form, not in the manuscript |
 | **ORCID** | Both | Encouraged, not required |
+
+## Submitted, 29 December 2026
+
+Manuscript **JMI-260886P-1**, lodged through SPIE's Author Hub. The list above
+is kept as it stood; what follows says how each open item actually closed, so
+the record shows the outcome rather than the intention.
+
+| Item above | How it closed |
+| --- | --- |
+| Sign the determination | Signed by both parties, 8 and 28 December. ULR-P126 |
+| Repository, release tag, Zenodo DOI | `v1.0.0`, commit `c2270f3`, concept DOI `10.5281/zenodo.25727113` |
+| Penelope.ai precheck | Run. 16 passed, 9 optional failures, one real: the abstract, trimmed 250 → 243 |
+| iThenticate or Turnitin | Handled by the supervisor ahead of submission. The self-overlap re-measurement against the exact submitted copy is unchanged at 4.2%, longest run 32 words |
+| Coauthor approval | Draft 4 approved across his sixteen sections. The four changes since — the ethics passage filled with his own signed wording, the repository fields filled with published values, the abstract trimmed, the first author's name spelling corrected — alter no result, no number and no claim |
+| The journal's topical section | **Image Perception, Observer Performance, and Technology Assessment.** The list was finally visible on the form: nine categories, and this is the only one covering assessment methodology. The paper proposes no method, so Image Processing would have filed it beside the architecture papers it argues against |
+| Plain-language summary | Drafted at 196 words and available, `docs/paper/plain_language_summary.md` |
+| ORCID | Both. The first author registered one on the day; the second author's is `0000-0003-0343-8721`, verified against the public ORCID record, whose e-mail matches the corresponding address printed in the manuscript |
+
+Open access was declined. SPIE's gold route is 1,675 USD against a paper that
+states no funding supported it; their green route is free and permits
+immediate deposit with no embargo, which is where the code archive already
+sits. The choice has no bearing on review or on timing, and SPIE say so on the
+form.
+
+Nothing further is due from the authors until the editorial office responds.

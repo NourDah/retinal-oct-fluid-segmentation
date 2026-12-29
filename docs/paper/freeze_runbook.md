@@ -243,6 +243,38 @@ Both PDFs are produced by `scripts/export_pdf.ps1` from the `.docx` builds
 and are not tracked, for the reason that directory `docs/build/` was deleted:
 a generated file nothing verifies goes stale quietly.
 
+### Submitted
+
+Lodged 29 December 2026 through SPIE's Author Hub at `jmi.msubmit.net`.
+
+| | |
+|---|---|
+| Manuscript number | **JMI-260886P-1** |
+| Type and category | Research Paper; Image Perception, Observer Performance, and Technology Assessment |
+| Corresponding author, submission and review | Nour Moustapha Daher |
+| Corresponding author, post-publication | Ali El Moussaoui, as the title page prints |
+| Open access | Declined. Green open access, which SPIE provide free: deposit permitted immediately, no embargo. Gold was 1,675 USD against no funding. |
+| Associate editors preferred | Chen, Myers, Astley Theodossiadis, Kupinski, Gavrielides |
+| Reviewers suggested | Bogunović (Vienna), Hanbury (TU Wien), Isensee (DKFZ) — each drawn from the reference list |
+
+SPIE's form splits the corresponding-author role in two, which is why the
+submitting author and the printed contact can differ without the record
+contradicting the manuscript. Review correspondence reaches the first author;
+readers of the published paper are directed to the second.
+
+Two of the form's answers are worth recording because they were judgement
+calls, not transcription. Human or animal involvement was answered **no**, on
+the determination's own wording that the study "does not constitute research
+involving human participants for the purposes of institutional review";
+answering yes would have put the form at odds with the signed instrument.
+Prior publication was answered **no**: the thesis is neither a proceedings
+paper nor a journal article, and the cover letter discloses the relationship
+to it in writing regardless.
+
+The signed determination was not uploaded. Nothing asked for it, the
+manuscript quotes its operative wording and cites ULR-P126, and an
+unrequested upload would attach a signed document to the submission record.
+
 ### The report, and what was done about it
 
 25 checks: 16 passed, 9 failed, every one of them marked optional. Only
